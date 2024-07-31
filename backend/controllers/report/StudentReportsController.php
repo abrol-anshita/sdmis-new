@@ -11,6 +11,7 @@ use common\models\StudentFee;
 use common\models\report\StudentReports;
 use yii\data\Pagination;
 use common\models\AuthItem;
+use components\Security;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -860,13 +861,15 @@ $headerFields = [
     {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-            if (empty($postData['courseCode'])) {
+
+            $courseCode = Security::cryptoAesDecrypt($postData['courseCode'], Yii::$app->params['hashKey']);
+            if (empty($courseCode)) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
             $params = [
-                'courseCode' => $postData['courseCode']
+                'courseCode' => $courseCode
             ];
-            $subject = \common\models\Subject::getSubjectDropdown($postData['courseCode']);
+            $subject = \common\models\Subject::getSubjectDropdown($courseCode);
             $str = '';
             if (!empty($subject)) {
                 $str .= "<option value=''>Select Subject</option>";

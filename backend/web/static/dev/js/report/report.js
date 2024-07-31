@@ -7,17 +7,17 @@ var ReportController = (function ($) {
             $('#publicexamsearch-regional_code').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var regionalCode = elem.val();
+                var regionalCode = (elem.val()).toString();
                 if (regionalCode === "") {
                     $(".district,.state").val('');
                     $(".district,.state").trigger("chosen:updated");
                     return;
                 }
-
+                var encryptedregionalCode = CryptoJS.AES.encrypt(regionalCode, encriptionKey).toString();
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/common/location/get-state',
                     dataType: 'json',
-                    data: {regionalCode: regionalCode, _csrf: yii.getCsrfToken()},
+                    data: {regionalCode: encryptedregionalCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.state').html(data.template);
@@ -40,17 +40,17 @@ var ReportController = (function ($) {
             $('.state').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var statecode = elem.val();
+                var statecode = (elem.val()).toString();
                 if (statecode === "") {
                     $(".district").val('');
                     $(".district").trigger("chosen:updated");
                     return;
                 }
-
+                var encryptedstatecode = CryptoJS.AES.encrypt(statecode, encriptionKey).toString();
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/common/location/get-district',
                     dataType: 'json',
-                    data: {statecode: statecode, _csrf: yii.getCsrfToken()},
+                    data: {statecode: encryptedstatecode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $(".district").html(data.template);
@@ -88,10 +88,12 @@ var ReportController = (function ($) {
             $('.course-type').on('change', function (e){
                 e.preventDefault();
                 var elem = $(this);
-                var courseType = elem.val();
+                var courseType = (elem.val()).toString();
+
+                var encryptedcourseType = CryptoJS.AES.encrypt(courseType, encriptionKey).toString();
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/report/student-reports/get-subjects',
-                    data: {courseCode: courseType, _csrf: yii.getCsrfToken()},
+                    data: {courseCode: encryptedcourseType, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         if (data != "") {
                             $(".subject").html(data);

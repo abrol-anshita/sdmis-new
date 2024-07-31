@@ -45,15 +45,16 @@ var CommonStudentController = (function ($) {
         getStudyCenter: function() {
             $('#attendancesheetsearch-regional_center_code').on('change', function (){
                 var elem = $(this);
-                var regionalCenterCode = elem.val();
+                var regionalCenterCode = (elem.val()).toString();
                 if (typeof regionalCenterCode === "undefined" || regionalCenterCode === "") {
                     return;
                 }
+                var encryptedregionalCenterCode = CryptoJS.AES.encrypt(regionalCenterCode, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/exam/attendance-sheet/get-study-center',
                     dataType: 'json',
-                    data: {regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()},
+                    data: {regionalCenterCode: encryptedregionalCenterCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('#attendancesheetsearch-study_center_code').html(data.template);
@@ -76,9 +77,10 @@ var CommonStudentController = (function ($) {
         changeIsConsumed: function(){
             $('.isConsumed').on('change', function (e) {
                 var elem = $(this);
-                var isConsumedStatus = $(this).val();
+                var isConsumedStatus = ($(this).val()).toString();
                 var transactionId = elem.data('transaction_id');
-                
+                var encryptedtransactionId = CryptoJS.AES.encrypt(transactionId, encriptionKey).toString();
+                var encryptedisConsumedStatus = CryptoJS.AES.encrypt(isConsumedStatus, encriptionKey).toString();
                 var  message = '<div class="form-group has-margin-top-20">'+
                     '<p class="form-conrol message"> Are you sure you want to change consumed status ?</p>'+
                 '</div>';
@@ -102,7 +104,11 @@ var CommonStudentController = (function ($) {
                             $.ajax({
                                 type: 'POST',
                                 url: baseHttpPath + '/student/change-is-consumed',
-                                data: {transactionId: transactionId, isConsumedStatus: isConsumedStatus, _csrf: yii.getCsrfToken()},
+                                data: {
+                                    transactionId: encryptedtransactionId, 
+                                    isConsumedStatus: encryptedisConsumedStatus, 
+                                    _csrf: yii.getCsrfToken()
+                                },
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         window.location = window.location;
@@ -129,6 +135,7 @@ var CommonStudentController = (function ($) {
             $('.changeBlock').on('click', function (e) {
                 var elem = $(this);
                 var guid = elem.data('guid');
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 var  message = '<div class="form-group has-margin-top-20">'+
                     '<p class="form-conrol message"> Are you sure you want to change the block from block 1 to block 2 ?</p>'+
                 '</div>';
@@ -151,7 +158,7 @@ var CommonStudentController = (function ($) {
                             $.ajax({
                                 type: 'POST',
                                 url: baseHttpPath + '/student/change-block',
-                                data: {guid: guid, _csrf: yii.getCsrfToken()},
+                                data: {guid: encryptedguid, _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         window.location = window.location;
@@ -176,12 +183,13 @@ var CommonStudentController = (function ($) {
             $('.regionalCenter').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var regionalCenterCode = elem.val();
+                var regionalCenterCode = (elem.val()).toString();
+                var encryptedregionalCenterCode = CryptoJS.AES.encrypt(regionalCenterCode, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/api/get-study-center',
                     dataType: 'json',
-                    data: {regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()},
+                    data: {regionalCenterCode: encryptedregionalCenterCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.dropdownStudyCenter').html(data.template);
@@ -206,7 +214,8 @@ var CommonStudentController = (function ($) {
                 var  message = '<div class="form-group has-margin-top-20">'+
                     '<textarea class="form-conrol message" placeholder="Write a message..."></textarea>'+
                 '</div>';
-                
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+
                 bootbox.confirm({
                     title: "Reject Admission",
                     message: message,
@@ -228,7 +237,7 @@ var CommonStudentController = (function ($) {
                                 type: 'POST',
                                 url: baseHttpPath + '/student/reject-admission',
                                 dataType: 'json',
-                                data: {guid: guid, message: message, _csrf: yii.getCsrfToken()},
+                                data: {guid: encryptedguid, message: message, _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         window.location = window.location;
@@ -258,7 +267,7 @@ var CommonStudentController = (function ($) {
               if(typeof guid === "undefined" || guid === "") {
                   return;
               }
-              
+              var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
               bootbox.confirm({
                 title: "Confirm",
                 message: 'Do you really want to generate student reference number?',
@@ -280,7 +289,7 @@ var CommonStudentController = (function ($) {
                             type: 'POST',
                             url: url,
                             dataType: 'json',
-                            data: {guid: guid, _csrf: yii.getCsrfToken()},
+                            data: {guid: encryptedguid, _csrf: yii.getCsrfToken()},
                             success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         $.fn.ShowFlashMessages({
@@ -318,7 +327,7 @@ var CommonStudentController = (function ($) {
               if(typeof guid === "undefined" || guid === "") {
                   return;
               }
-              
+              var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
               bootbox.confirm({
                 title: "Confirm",
                 message: 'Do you really want to queue student transaction?',
@@ -340,7 +349,7 @@ var CommonStudentController = (function ($) {
                             type: 'POST',
                             url: url,
                             dataType: 'json',
-                            data: {guid: guid, _csrf: yii.getCsrfToken()},
+                            data: {guid: encryptedguid, _csrf: yii.getCsrfToken()},
                             success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         $.fn.ShowFlashMessages({
@@ -379,7 +388,7 @@ var CommonStudentController = (function ($) {
                 if(typeof guid === "undefined" || guid === "") {
                     return;
                 }
-                
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 bootbox.confirm({
                   title: "Confirm",
                   message: 'Do you really want to call the student?',
@@ -401,7 +410,7 @@ var CommonStudentController = (function ($) {
                               type: 'POST',
                               url: url,
                               dataType: 'json',
-                              data: {guid: guid, _csrf: yii.getCsrfToken()},
+                              data: {guid: encryptedguid, _csrf: yii.getCsrfToken()},
                               success: function (data, textStatus, jqXHR) {
                                       if (data.success == "1") {
                                           $.fn.ShowFlashMessages({
@@ -458,7 +467,7 @@ var CommonStudentController = (function ($) {
                 if (typeof url === 'undefined' || url === '') {
                     return;
                 }
-
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 $('#notificationModal').modal('show');
                 $('.notyMessage').html('Do you really want to send email or notification to student regarding documents?');
                 $(".chzn-select").chosen({width: '100%'});
@@ -499,7 +508,7 @@ var CommonStudentController = (function ($) {
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/notification',
                         dataType: 'json',
-                        data: {studentGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        data: {studentGuid: encryptedguid, reason: message, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 $('#notificationModal').modal('hide');
@@ -532,6 +541,7 @@ var CommonStudentController = (function ($) {
                 if (typeof url === 'undefined' || url === '') {
                     return;
                 }
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 $('#notificationModal').modal('show');
                 $('.notyMessage').html('Do you really want to reject this admission?');
                 $(".chzn-select").chosen({width: '100%'});
@@ -570,7 +580,7 @@ var CommonStudentController = (function ($) {
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/reject-application',
                         dataType: 'json',
-                        data: {studentGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        data: {studentGuid: encryptedguid, reason: message, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -604,7 +614,7 @@ var CommonStudentController = (function ($) {
                 $('#notificationModal').modal('show');
                 $('.notyMessage').html('Do you really want to Un-reject this admission?');
                 $(".chzn-select").chosen({width: '100%'});
-
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 var init = 0;
                 $('.reason').val('');
                 $('.document--reason').on('change', function () {
@@ -639,7 +649,7 @@ var CommonStudentController = (function ($) {
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/un-reject-admission',
                         dataType: 'json',
-                        data: {studentGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        data: {studentGuid: encryptedguid, reason: message, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -664,7 +674,7 @@ var CommonStudentController = (function ($) {
                 var elem = $(this);
                 var url = 'student';
                 var studentGuid = $(this).data("guid");
-                var mediaId = $(this).data("mediaid");
+                var mediaId = ($(this).data("mediaid")).toString();
                 if (typeof studentGuid === 'undefined' || studentGuid === '') {
                     var studentGuid = $(elem).closest('ul').data('guid');
                 }
@@ -677,6 +687,8 @@ var CommonStudentController = (function ($) {
                 $('.notyMessage').html('Do you really want to reject this Video Request?');
                 $(".chzn-select").chosen({width: '100%'});
 
+                var encryptedguid = CryptoJS.AES.encrypt(studentGuid, encriptionKey).toString();
+                var encryptedmediaId = CryptoJS.AES.encrypt(mediaId, encriptionKey).toString();
                 var init = 0;
                 $('.comments').val('Student Video rejected');
                 $('.confirmMessage').off().on('click', function() {
@@ -693,7 +705,7 @@ var CommonStudentController = (function ($) {
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/approve-reject-video',
                         dataType: 'json',
-                        data: {studentGuid: studentGuid, mediaId: mediaId, reason: message, _csrf: yii.getCsrfToken()},
+                        data: {studentGuid: encryptedguid, mediaId: encryptedmediaId, reason: message, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -718,7 +730,7 @@ var CommonStudentController = (function ($) {
                 var elem = $(this);
                 var url = 'student';
                 var studentGuid = $(this).data("guid");
-                var mediaId = $(this).data("mediaid");
+                var mediaId = ($(this).data("mediaid")).toString();
                 if (typeof studentGuid === 'undefined' || studentGuid === '') {
                     var studentGuid = $(elem).closest('ul').data('guid');
                 }
@@ -732,6 +744,9 @@ var CommonStudentController = (function ($) {
                 $(".chzn-select").chosen({width: '100%'});
 
                 var init = 0;
+                var encryptedguid = CryptoJS.AES.encrypt(studentGuid, encriptionKey).toString();
+                var encryptedmediaId = CryptoJS.AES.encrypt(mediaId, encriptionKey).toString();
+
                 $('.comments').val('Student Video approved');
                 $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
@@ -746,7 +761,7 @@ var CommonStudentController = (function ($) {
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/approve-reject-video',
                         dataType: 'json',
-                        data: {studentGuid: studentGuid, mediaId: mediaId, approved: 1, reason: message, _csrf: yii.getCsrfToken()},
+                        data: {studentGuid: encryptedguid, mediaId: encryptedmediaId, approved: 1, reason: message, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -778,6 +793,7 @@ var CommonStudentController = (function ($) {
                 if (typeof url === 'undefined' || url === '') {
                     return;
                 }
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 $('#prevSubjectsModal').modal('show');
 
                 $('.markSelectedToc').off().on('click', function () {
@@ -801,7 +817,7 @@ var CommonStudentController = (function ($) {
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/mark-toc',
                         dataType: 'json',
-                        data: {studentGuid: guid, subjects: toc_subjects, _csrf: yii.getCsrfToken()},
+                        data: {studentGuid: encryptedguid, subjects: toc_subjects, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -834,6 +850,7 @@ var CommonStudentController = (function ($) {
              if (typeof url === 'undefined' || url === '') {
                  return;
              }
+             var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
              $('#MarkTOCFeeModal').modal('show');
 
              $('.markTocLateFee').off().on('click', function () {
@@ -841,7 +858,7 @@ var CommonStudentController = (function ($) {
                      type: 'POST',
                      url: baseHttpPath + '/' + url + '/mark-toc-fee',
                      dataType: 'json',
-                     data: {studentGuid: guid, _csrf: yii.getCsrfToken()},
+                     data: {studentGuid: encryptedguid, _csrf: yii.getCsrfToken()},
                      success: function (data, textStatus, jqXHR) {
                          if (data.success == "1") {
                              window.location = window.location;
@@ -1366,17 +1383,17 @@ var CommonStudentController = (function ($) {
             $('.state').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var statecode = elem.val();
+                var statecode = (elem.val()).toString();
                 if (statecode === "") {
                     $(".district").val('');
                     $(".district").trigger("chosen:updated");
                     return;
                 }
-
+                var encryptedstatecode = CryptoJS.AES.encrypt(statecode, encriptionKey).toString();
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/loc/get-district',
                     dataType: 'json',
-                    data: {statecode: statecode, _csrf: yii.getCsrfToken()},
+                    data: {statecode: encryptedstatecode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $(".district").html(data.template);
@@ -1406,12 +1423,12 @@ var CommonStudentController = (function ($) {
                 if(typeof guid === "undefined" || guid === "") {
                     return;
                 }
-                
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/student/load-study-center-modal',
                     dataType: 'json',
-                    data: {guid: guid, _csrf: yii.getCsrfToken()},
+                    data: {guid: encryptedguid, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('#studyCenterModal').html(data.template);
@@ -1422,13 +1439,13 @@ var CommonStudentController = (function ($) {
                             
                             $('.district').off('change', '.district').on('change', function (e) {
                                 e.preventDefault();
-                                var districtCode = $(this).val();
-
+                                var districtCode = ($(this).val()).toString();
+                                var encrypteddistrictCode = CryptoJS.AES.encrypt(districtCode, encriptionKey).toString();
                                 $.ajax({
                                     type: 'POST',
                                     url: baseHttpPath + '/student/find-study-center',
                                     dataType: 'json',
-                                    data: {guid: guid, districtCode: districtCode, _csrf: yii.getCsrfToken()},
+                                    data: {guid: encryptedguid, districtCode: encrypteddistrictCode, _csrf: yii.getCsrfToken()},
                                     success: function (data, textStatus, jqXHR) {
                                         if (data.success == "1") {
                                             $('#studyCenterModal').find('.firstStudyCenter').html(data.template);
@@ -1477,7 +1494,7 @@ var CommonStudentController = (function ($) {
                                     type: 'POST',
                                     url: baseHttpPath + '/student/save-study-center',
                                     dataType: 'json',
-                                    data: {guid: guid, studyCenters: studyCenters,  _csrf: yii.getCsrfToken()},
+                                    data: {guid: encryptedguid, studyCenters: studyCenters,  _csrf: yii.getCsrfToken()},
                                     success: function (data, textStatus, jqXHR) {
                                         if (data.success == "1") {
                                             window.location = window.location ;
@@ -1578,7 +1595,7 @@ var CommonStudentController = (function ($) {
                 if (typeof guid === "undefined" || guid === "") {
                     return;
                 }
-
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 bootbox.confirm({
                     title: "Confirm",
                     message: 'Do you really want to delete this study center from student?',
@@ -1599,7 +1616,7 @@ var CommonStudentController = (function ($) {
                                 type: 'POST',
                                 url: baseHttpPath + '/student/delete-study-center',
                                 dataType: 'json',
-                                data: {guid: guid, studyCenterId: studyCenterId,  _csrf: yii.getCsrfToken()},
+                                data: {guid: encryptedguid, studyCenterId: studyCenterId,  _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         window.location = window.location;
@@ -1626,14 +1643,15 @@ var CommonStudentController = (function ($) {
                 e.preventDefault();
                 var elem = $(this);
                 var guid = elem.data('guid');
-                var subjectCode = elem.data('subjectcode');
+                var subjectCode = (elem.data('subjectcode')).toString();
                 if (typeof subjectCode === "undefined" || subjectCode === "") {
                     return;
                 }
                 if (typeof guid === "undefined" || guid === "") {
                     return;
                 }
-                
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                var encryptedsubjectCode = CryptoJS.AES.encrypt(subjectCode, encriptionKey).toString();
 //                var  message = 
 //                    '<div class="form-group has-margin-top-20">'+
 //                        '<input type="checkbox" id="ode" name="ode">'+
@@ -1664,7 +1682,7 @@ var CommonStudentController = (function ($) {
                                 type: 'POST',
                                 url: baseHttpPath + '/student/delete-subject',
                                 dataType: 'json',
-                                data: {guid: guid, subjectCode: subjectCode,  _csrf: yii.getCsrfToken()},
+                                data: {guid: encryptedguid, subjectCode: encryptedsubjectCode,  _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         window.location = window.location;
@@ -1755,15 +1773,16 @@ var CommonStudentController = (function ($) {
         getSubject: function() {
             $('.course_code').on('change', function (){
                 var elem = $(this);
-                var courseCode = elem.val();
+                var courseCode = (elem.val()).toString();
                 if (typeof courseCode === "undefined" || courseCode === "") {
                     return;
                 }
+                var encryptedcourseCode = CryptoJS.AES.encrypt(courseCode, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/common/dropdown-list/get-subject',
                     dataType: 'json',
-                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    data: {courseCode: encryptedcourseCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.subject_code').html(data.template);
@@ -1786,15 +1805,16 @@ var CommonStudentController = (function ($) {
          getlabSubject: function() {
             $('.course_code').on('change', function (){
                 var elem = $(this);
-                var courseCode = elem.val();
+                var courseCode = (elem.val()).toString();
                 if (typeof courseCode === "undefined" || courseCode === "") {
                     return;
                 }
+                var encryptedcourseCode = CryptoJS.AES.encrypt(courseCode, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/common/dropdown-list/get-lab-subject',
                     dataType: 'json',
-                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    data: {courseCode: encryptedcourseCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.subject_code').html(data.template);
@@ -1877,7 +1897,7 @@ var CommonStudentController = (function ($) {
               if(typeof guid === "undefined" || guid === "") {
                   return;
               }
-              
+              var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
               bootbox.confirm({
                 title: "Confirm",
                 message: 'Do you really want to allow student to re-register?',
@@ -1899,7 +1919,7 @@ var CommonStudentController = (function ($) {
                             type: 'POST',
                             url: url,
                             dataType: 'json',
-                            data: {guid: guid, _csrf: yii.getCsrfToken()},
+                            data: {guid: encryptedguid, _csrf: yii.getCsrfToken()},
                             success: function (data, textStatus, jqXHR) {
                                 if (data.success == "1") {
                                     alert('Student is allowed to re-register.');
@@ -2083,14 +2103,18 @@ CommonStudentController.CreateUpdate = (function ($) {
         $(".toc_subject").on("change", function() {
             var elem = $(this);
             var studentGuid= elem.data("studentguid");
-            var subjectCode = elem.data("subjectcode");
+            var subjectCode = (elem.data("subjectcode")).toString();
             var tocType= elem.val();
+
+            var encryptedguid = CryptoJS.AES.encrypt(studentGuid, encriptionKey).toString();
+            var encryptedsubjectCode = CryptoJS.AES.encrypt(subjectCode, encriptionKey).toString();
+            
             $.ajax({
                 type: 'POST',
                 url: baseHttpPath + '/student/change-subject-toc',
                 // url: "http://niosadmin.com/student/change-subject-toc",
                 dataType: 'json',
-                data: {studentGuid: studentGuid,subjectCode: subjectCode , tocType: tocType,_csrf: yii.getCsrfToken()},
+                data: {studentGuid: encryptedguid,subjectCode: encryptedsubjectCode , tocType: tocType,_csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
                         alert("Subject TOC changed");

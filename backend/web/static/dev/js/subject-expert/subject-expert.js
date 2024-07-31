@@ -172,16 +172,16 @@ SubjectExpertController.CreateUpdate = (function ($) {
         $('.country').on('change', function (e) {
             e.preventDefault();
             var elem = $(this);
-            var countrycode = elem.val();
+            var countrycode = (elem.val()).toString();
             if (countrycode === "") {
                 $(".district,.state").val('');
                 $(".district,.state").trigger("chosen:updated");
                 return;
             }
-
+            var encryptedcountrycode = CryptoJS.AES.encrypt(countrycode, encriptionKey).toString();
             $.ajax({type: 'post',
                 url: baseHttpPath + '/api/get-state',
-                data: {country: countrycode, _csrf: yii.getCsrfToken()},
+                data: {country: encryptedcountrycode, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                         $('.state').html(data);
                         $(".state").trigger("chosen:updated");
@@ -297,16 +297,16 @@ SubjectExpertController.CreateUpdate = (function ($) {
         $('.state').on('change', function (e) {
             e.preventDefault();
             var elem = $(this);
-            var statecode = elem.val();
+            var statecode = (elem.val()).toString();
             if (statecode === "") {
                 $(".district").val('');
                 $(".district").trigger("chosen:updated");
                 return;
             }
-
+            var encryptedstatecode = CryptoJS.AES.encrypt(statecode, encriptionKey).toString();
             $.ajax({type: 'post',
                 url: baseHttpPath + '/api/get-district',
-                data: {state: statecode, _csrf: yii.getCsrfToken()},
+                data: {state: encryptedstatecode, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                         $(".district").html(data);
                         $(".district").trigger("chosen:updated");
@@ -326,16 +326,16 @@ SubjectExpertController.CreateUpdate = (function ($) {
         $('.cores_country').on('change', function (e) {
             e.preventDefault();
             var elem = $(this);
-            var countrycode = elem.val();
+            var countrycode = (elem.val()).toString();
             if (countrycode === "") {
                 $(".cores_district,.cores_state").val('');
                 $(".cores_district,.cores_state").trigger("chosen:updated");
                 return;
             }
-
+            var encryptedcountrycode = CryptoJS.AES.encrypt(countrycode, encriptionKey).toString();
             $.ajax({type: 'post',
                 url: baseHttpPath + '/api/get-state',
-                data: {country: countrycode, _csrf: yii.getCsrfToken()},
+                data: {country: encryptedcountrycode, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                         $('.cores_state').html(data);
                         $(".cores_state").trigger("chosen:updated");
@@ -355,16 +355,16 @@ SubjectExpertController.CreateUpdate = (function ($) {
         $('.cores_state').on('change', function (e) {
             e.preventDefault();
             var elem = $(this);
-            var statecode = elem.val();
+            var statecode = (elem.val()).toString();
             if (statecode === "") {
                 $(".cores_district").val('');
                 $(".cores_district").trigger("chosen:updated");
                 return;
             }
-
+            var encryptedstatecode = CryptoJS.AES.encrypt(statecode, encriptionKey).toString();
             $.ajax({type: 'post',
                 url: baseHttpPath + '/api/get-district',
-                data: {state: statecode, _csrf: yii.getCsrfToken()},
+                data: {state: encryptedstatecode, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                         $(".cores_district").html(data);
                         $(".cores_district").trigger("chosen:updated");

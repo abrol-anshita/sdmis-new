@@ -13,6 +13,7 @@ use common\models\StudentStudyCenter;
 use common\models\StudyCenterSeat;
 use common\models\caching\ModelCache;
 use common\models\AuthItem;
+use components\Security;
 
 /**
  *
@@ -26,14 +27,18 @@ trait StudentStudyCenterTrait
         if (!Yii::$app->user->can(AuthItem::LOAD_STUDY_CENTRE_MODAL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasAdminRole() 
-                && !Yii::$app->user->hasSubAdminRole()
-                && !Yii::$app->user->hasMakerRole()
-                && !Yii::$app->user->hasVerifierRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
         }
+        // if (!Yii::$app->user->hasAdminRole() 
+        //         && !Yii::$app->user->hasSubAdminRole()
+        //         && !Yii::$app->user->hasMakerRole()
+        //         && !Yii::$app->user->hasVerifierRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
-        $guid = Yii::$app->request->post('guid');
+        $encguid = Yii::$app->request->post('guid');
+        $guid = Security::cryptoAesDecrypt($encguid, Yii::$app->params['hashKey']);
         $model = $this->__validateModelAndAccess($guid);
         
         $studentAddress = \common\models\StudentAddress::getStudentAddress($model->id);
@@ -80,15 +85,21 @@ trait StudentStudyCenterTrait
         if (!Yii::$app->user->can(AuthItem::FIND_STUDY_CENTRE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-          if (!Yii::$app->user->hasAdminRole() 
-                && !Yii::$app->user->hasSubAdminRole()
-                && !Yii::$app->user->hasMakerRole()
-                && !Yii::$app->user->hasVerifierRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
         }
+        //   if (!Yii::$app->user->hasAdminRole() 
+        //         && !Yii::$app->user->hasSubAdminRole()
+        //         && !Yii::$app->user->hasMakerRole()
+        //         && !Yii::$app->user->hasVerifierRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
-        $guid = Yii::$app->request->post('guid');
-        $districtCode = Yii::$app->request->post('districtCode');
+        $encguid = Yii::$app->request->post('guid');
+        $encdistrictCode = Yii::$app->request->post('districtCode');
+
+        $guid = Security::cryptoAesDecrypt($encguid, Yii::$app->params['hashKey']);
+        $districtCode = Security::cryptoAesDecrypt($encdistrictCode, Yii::$app->params['hashKey']);
         if (empty($guid) || empty($districtCode)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
@@ -120,19 +131,22 @@ trait StudentStudyCenterTrait
         if (!Yii::$app->user->can(AuthItem::SAVE_STUDY_CENTRE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasAdminRole() 
-                && !Yii::$app->user->hasSubAdminRole()
-                && !Yii::$app->user->hasMakerRole()
-                && !Yii::$app->user->hasVerifierRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
         }
+        // if (!Yii::$app->user->hasAdminRole() 
+        //         && !Yii::$app->user->hasSubAdminRole()
+        //         && !Yii::$app->user->hasMakerRole()
+        //         && !Yii::$app->user->hasVerifierRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         $postParams = Yii::$app->request->post();
         if (empty($postParams['guid']) || empty($postParams['studyCenters'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-
-        $model = $this->__validateModelAndAccess($postParams['guid']);
+        $guid = Security::cryptoAesDecrypt($postParams['guid'], Yii::$app->params['hashKey']);
+        $model = $this->__validateModelAndAccess($guid);
 
         try {
 
@@ -194,19 +208,22 @@ trait StudentStudyCenterTrait
         if (!Yii::$app->user->can(AuthItem::STUDENT_DELETE_STUDY_CENTRE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if (!Yii::$app->user->hasAdminRole() 
-                && !Yii::$app->user->hasSubAdminRole()
-                && !Yii::$app->user->hasMakerRole()
-                && !Yii::$app->user->hasVerifierRole()) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
         }
+        // if (!Yii::$app->user->hasAdminRole() 
+        //         && !Yii::$app->user->hasSubAdminRole()
+        //         && !Yii::$app->user->hasMakerRole()
+        //         && !Yii::$app->user->hasVerifierRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         $postParams = Yii::$app->request->post();
         if (empty($postParams['guid']) || empty($postParams['studyCenterId'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-
-        $model = $this->__validateModelAndAccess($postParams['guid']);
+        $guid = Security::cryptoAesDecrypt($postParams['guid'], Yii::$app->params['hashKey']);
+        $model = $this->__validateModelAndAccess($guid);
 
         $params = [
             'studyCenterId' => $postParams['studyCenterId']
@@ -255,6 +272,9 @@ trait StudentStudyCenterTrait
         die;
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
         }
 
         $postParams = Yii::$app->request->post();

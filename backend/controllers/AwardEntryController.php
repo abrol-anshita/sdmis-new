@@ -13,6 +13,7 @@ use common\models\search\OndemandAwardMediaSearch;
 use common\models\OndemandAward;
 use common\models\Regional;
 use common\models\AuthItem;
+use components\Security;
 
 class AwardEntryController extends AdminController
 {
@@ -199,16 +200,18 @@ class AwardEntryController extends AdminController
         }
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-        
-            if (empty($postData['marks'])) {
+            $marks = Security::cryptoAesDecrypt($postData['marks'], Yii::$app->params['hashKey']);
+            $guid = Security::cryptoAesDecrypt($postData['guid'], Yii::$app->params['hashKey']);
+
+            if (empty($marks)) {
                 throw new \components\exceptions\AppException('Marks cannot be empty');
             }
-            if ($postData['marks'] > 100) {
+            if ($marks > 100) {
                 throw new \components\exceptions\AppException('Marks cannot be greater than 100');
             }
             $params = [
-                'marks' => $postData['marks'] == 'null' ? NULL : $postData['marks'],
-                'guid' => $postData['guid'],
+                'marks' => $marks == 'null' ? NULL : $marks,
+                'guid' => $guid,
             ];
             
             $addMarks = \common\models\OndemandAward::addMarks($params);
@@ -225,8 +228,10 @@ class AwardEntryController extends AdminController
         if(empty($postData['courseCode'])){
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }
+
+        $courseCode = Security::cryptoAesDecrypt($postData['courseCode'], Yii::$app->params['hashKey']);
         
-        $subject = \common\models\Subject::getSubjectDropdown($postData['courseCode'], [
+        $subject = \common\models\Subject::getSubjectDropdown($courseCode, [
             'onDemand' => \common\models\Subject::IS_ON_DEMAND_YES,
             'tradeIsNull' => true
         ]);
@@ -245,8 +250,13 @@ class AwardEntryController extends AdminController
         if(empty($postData['subjectCode'])){
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }
+        $params = [];
+        $params['subjectCode'] = Security::cryptoAesDecrypt($postData['subjectCode'], Yii::$app->params['hashKey']);
+        $params['regionalCode'] = Security::cryptoAesDecrypt($postData['regionalCode'], Yii::$app->params['hashKey']);
+        $params['academicYearCode'] = Security::cryptoAesDecrypt($postData['academicYearCode'], Yii::$app->params['hashKey']);
+        $params['blockCode'] = Security::cryptoAesDecrypt($postData['blockCode'], Yii::$app->params['hashKey']);
 
-        $serials = \common\models\OndemandAward::getSerialDropdown($postData);
+        $serials = \common\models\OndemandAward::getSerialDropdown($params);
         if(empty($serials)){
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }

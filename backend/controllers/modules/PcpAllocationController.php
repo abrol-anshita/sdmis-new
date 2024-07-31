@@ -14,6 +14,7 @@ use common\models\Block;
 use common\models\caching\ModelCache;
 use common\models\PcpCalendar;
 use common\models\AuthItem;
+use components\Security;
 use Yii;
 
 class PcpAllocationController extends AdminController {
@@ -106,23 +107,34 @@ class PcpAllocationController extends AdminController {
     }
 
     public function actionGetStudyCentre() {
+        
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
         $postParams = Yii::$app->request->post();
 
         if (empty($postParams) || empty($postParams['guid']) || empty($postParams['districtCode'])) {
             throw new \components\exceptions\AppException('Invalid Parameters passed');
         }
-        $studyCentre = StudyCenter::findByGuid($postParams['guid']);
+        
+
+        $guid = Security::cryptoAesDecrypt($postParams['guid'], Yii::$app->params['hashKey']);
+        $districtCode = Security::cryptoAesDecrypt($postParams['districtCode'], Yii::$app->params['hashKey']);
+        $courseCode = Security::cryptoAesDecrypt($postParams['courseCode'], Yii::$app->params['hashKey']);
+
+        $studyCentre = StudyCenter::findByGuid($guid);
         $params = [
             'studyCenterCategory' => StudyCenter::CATEGORY_ACADEMIC,
             'status' => 1,
-            'districtCode' => $postParams['districtCode']
+            'districtCode' => $districtCode,
         ];
-        if (!empty($postParams['courseCode'])) {
+        if (!empty($courseCode)) {
             $params['joinWithStudyCenterCourse'] = 'innerJoin';
-            $params['course'] = $postParams['courseCode'];
+            $params['course'] = $courseCode;
         }
 
-        if (!empty($studyCentre['is_science']) && $postParams['courseCode'] == Course::SENIOR_SECONDARY) {
+        if (!empty($studyCentre['is_science']) && $courseCode == Course::SENIOR_SECONDARY) {
             $params['isScience'] = 1;
         }
         if (!empty($studyCentre['jail'])) {

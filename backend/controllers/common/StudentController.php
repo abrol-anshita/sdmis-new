@@ -418,6 +418,9 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::SEND_MESSAGE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postParams = Yii::$app->request->post();
         if ((!isset($postParams['studentGuid']) || empty($postParams['studentGuid']))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -441,8 +444,8 @@ class StudentController extends \backend\controllers\AdminController
         //         ) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         // }
-
-        $model = $this->findByModel($postParams['studentGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['studentGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
         try {
@@ -809,8 +812,14 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::REJECT_ADM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
         $postParams = Yii::$app->request->post();
-        if (!isset($postParams['guid']) || empty($postParams['guid'])) {
+        $guid = Security::cryptoAesDecrypt($postParams['guid'], Yii::$app->params['hashKey']);
+        if (!isset($guid) || empty($guid)) {
             throw new \components\exceptions\AppException("Oops! You trying to update student doesn't exist.");
         }
 
@@ -818,7 +827,7 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        $model = $this->findByModel($postParams['guid']);
+        $model = $this->findByModel($guid);
         $this->__validateAccess($model);
         
         if($model->application_status == Student::APPLICATION_PERMANENTLY_REJECTED) {
@@ -860,6 +869,10 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::UNREJECT_ADM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update student doesn't exist.");
@@ -868,8 +881,8 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-
-        $model = $this->findByModel($postParams['studentGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['studentGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         $this->__validateAccess($model);
         
         if($model->application_status == Student::APPLICATION_STATUS_PENDING) {
@@ -911,6 +924,10 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::REJECT_ADM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update student doesn't exist.");
@@ -934,8 +951,8 @@ class StudentController extends \backend\controllers\AdminController
         //    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         // }
         
-
-        $model = $this->findByModel($postParams['studentGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['studentGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         $this->__validateAccess($model);
         if ($model->application_status == Student::APPLICATION_STATUS_REJECTED || $model->application_status == Student::APPLICATION_PERMANENTLY_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This admission has been already rejected.');
@@ -1702,7 +1719,12 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::QUEUE_TRANSACTION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $guid = Yii::$app->request->post('guid');
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
+        $encguid = Yii::$app->request->post('guid');
+        $guid = Security::cryptoAesDecrypt($encguid, Yii::$app->params['hashKey']);
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
@@ -1745,6 +1767,10 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::QUEUE_REFERANCE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        
         // if (!Yii::$app->user->hasMakerRole() 
         //         && !Yii::$app->user->hasOnDemandMakerRole() 
         //         && !Yii::$app->user->hasSubAdminRole() 
@@ -1753,7 +1779,8 @@ class StudentController extends \backend\controllers\AdminController
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
 
-        $guid = Yii::$app->request->post('guid');
+        $encguid = Yii::$app->request->post('guid');
+        $guid = Security::cryptoAesDecrypt($encguid, Yii::$app->params['hashKey']);
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
@@ -1780,8 +1807,15 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionChangeIsConsumed()
     {
-        $transactionId = Yii::$app->request->post('transactionId');
-        $isConsumedStatus = Yii::$app->request->post('isConsumedStatus');
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
+        $enctransactionId = Yii::$app->request->post('transactionId');
+        $encisConsumedStatus = Yii::$app->request->post('isConsumedStatus');
+
+        $transactionId = Security::cryptoAesDecrypt($enctransactionId, Yii::$app->params['hashKey']);
+        $isConsumedStatus = Security::cryptoAesDecrypt($encisConsumedStatus, Yii::$app->params['hashKey']);
         if(empty($transactionId) || $isConsumedStatus == NULL){
             return \components\Helper::outputJsonResponse(['success' => 0, 'message' => 'Invalid data.']);
         }
@@ -1854,14 +1888,19 @@ class StudentController extends \backend\controllers\AdminController
                 && !\Yii::$app->user->hasSubAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        
         $postData = Yii::$app->request->post();
         
         if (empty($postData['guid'])) {
             throw new \components\exceptions\AppException('guid can not be empty');
         }
-        $studentModel = $this->findByModel($postData['guid']);
+        $guid = Security::cryptoAesDecrypt($postData['guid'], Yii::$app->params['hashKey']);
+        $studentModel = $this->findByModel($guid);
         if(empty($studentModel)){
-            throw new \components\exceptions\AppException('No student found with the guid-'. $postData['guid']);
+            throw new \components\exceptions\AppException('No student found with the guid-'. $guid);
         }
         if($studentModel->stream_code != Stream::STREAM_1CODE){
             throw new \components\exceptions\AppException('Block change is applicable for stream 1 block 1 unpaid student.');
@@ -1980,6 +2019,9 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::DELETE_SUBJECTS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
@@ -1989,11 +2031,13 @@ class StudentController extends \backend\controllers\AdminController
         if (empty($postParams['guid']) || empty($postParams['subjectCode'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
+        $guid = Security::cryptoAesDecrypt($postParams['guid'], Yii::$app->params['hashKey']);
+        $subjectCode = Security::cryptoAesDecrypt($postParams['subjectCode'], Yii::$app->params['hashKey']);
 
-        $model = $this->findByModel($postParams['guid']);
+        $model = $this->findByModel($guid);
 
         $params = [
-            'subjectCode' => $postParams['subjectCode']
+            'subjectCode' => $subjectCode
         ];
 
         $studentSubject = \common\models\StudentSubject::findByStudentId($model->id, $params);
@@ -2009,7 +2053,7 @@ class StudentController extends \backend\controllers\AdminController
             //Delete Student Study Center
             \common\models\StudentSubject::deleteAll('student_id =:studentId AND subject_code =:subjectCode', [
                 ':studentId' => $model->id,
-                ':subjectCode' => $postParams['subjectCode']
+                ':subjectCode' => $subjectCode
             ]);
         }
         catch (\Exception $ex) {
@@ -2210,7 +2254,12 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::CALL_STUDENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $guid = Yii::$app->request->post('guid');
+
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        $encguid = Yii::$app->request->post('guid');
+        $guid = Security::cryptoAesDecrypt($encguid, Yii::$app->params['hashKey']);
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
@@ -2365,9 +2414,13 @@ class StudentController extends \backend\controllers\AdminController
     {
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-            $studentGuid = $postData['studentGuid'];
-            $subjectCode = $postData['subjectCode'];
+            $encstudentGuid = $postData['studentGuid'];
+            $encsubjectCode = $postData['subjectCode'];
             $isToc = $postData['tocType'];
+
+            $studentGuid = Security::cryptoAesDecrypt($encstudentGuid, Yii::$app->params['hashKey']);
+            $subjectCode = Security::cryptoAesDecrypt($encsubjectCode, Yii::$app->params['hashKey']);
+
             $studentModel = Student::findByGuid($studentGuid);
             if(!empty($studentModel)){
                 $studentSubjectModel = StudentSubject::findByStudentId($studentModel['id'], ['subjectCode' => $subjectCode, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
@@ -2433,6 +2486,10 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::APPROVE_REJECT_VIDEO)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
         $postParams = Yii::$app->request->post();
         if ((!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) || (!isset($postParams['mediaId']) || empty($postParams['mediaId']))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -2443,12 +2500,11 @@ class StudentController extends \backend\controllers\AdminController
         }
         
         
-
-        $model = $this->findByModel($postParams['studentGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['studentGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         $this->__validateAccess($model);
         
-         
-        $mediaModel = \common\models\Media::findById($postParams['mediaId']);
+        $mediaModel = \common\models\Media::findById(Security::cryptoAesDecrypt($postParams['mediaId'], Yii::$app->params['hashKey']));
         if ($mediaModel === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -2514,7 +2570,7 @@ class StudentController extends \backend\controllers\AdminController
         }
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-            $studentGuid = $postData['guid'];
+            $studentGuid = Security::cryptoAesDecrypt($postData['guid'], Yii::$app->params['hashKey']);
 
             if(empty($studentGuid)){
                 throw new \components\exceptions\AppException("No student found with this guid");

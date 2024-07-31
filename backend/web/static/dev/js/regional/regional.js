@@ -7,17 +7,17 @@ var RegionalController = (function ($) {
             $('.country').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var countrycode = elem.val();
+                var countrycode = (elem.val()).toString();
                 if (countrycode === "") {
                     $(".district,.state").val('');
                     $(".district,.state").trigger("chosen:updated");
                     return;
                 }
-
+                var encryptedcountrycode = CryptoJS.AES.encrypt(countrycode, encriptionKey).toString();
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/loc/get-state',
                     dataType: 'json',
-                    data: {countrycode: countrycode, _csrf: yii.getCsrfToken()},
+                    data: {countrycode: encryptedcountrycode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.state').html(data.template);
@@ -41,17 +41,17 @@ var RegionalController = (function ($) {
             $('.state').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var statecode = elem.val();
+                var statecode = (elem.val()).toString();
                 if (statecode === "") {
                     $(".district").val('');
                     $(".district").trigger("chosen:updated");
                     return;
                 }
-
+                var encryptedstatecode = CryptoJS.AES.encrypt(statecode, encriptionKey).toString();
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/loc/get-district',
                     dataType: 'json',
-                    data: {statecode: statecode, _csrf: yii.getCsrfToken()},
+                    data: {statecode: encryptedstatecode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $(".district").html(data.template);

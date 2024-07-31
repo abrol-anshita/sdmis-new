@@ -79,18 +79,27 @@ var AwardEntryController = (function ($) {
                 var elem = $(this);
                 //var marks  = elem.val();
                 var guid = elem.attr('guid');
-                var practical_marks = $('#' + guid + 'pr' ).val();
-                var marks = $('#' + guid + 'mr' ).val();
+                var practical_marks = ($('#' + guid + 'pr' ).val()).toString();
+                var marks = ($('#' + guid + 'mr' ).val()).toString();
                 var prevMarks = elem.attr('prevMarks');
 
                 if (marks === "" && practical_marks === "") {
                     return false;
                 }
 
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                var encryptedPracticalMarks = CryptoJS.AES.encrypt(practical_marks, encriptionKey).toString();
+                var encryptedMarks = CryptoJS.AES.encrypt(marks, encriptionKey).toString();
+
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/award-entry/add-marks',
                     dataType: 'json',
-                    data: {marks: marks, practical_marks : practical_marks, guid : guid, _csrf: yii.getCsrfToken()},
+                    data: {
+                        marks: encryptedMarks, 
+                        practical_marks : encryptedPracticalMarks, 
+                        guid : encryptedguid, 
+                        _csrf: yii.getCsrfToken()
+                    },
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             if(marks == 'null'){
@@ -115,15 +124,19 @@ var AwardEntryController = (function ($) {
         getSubjectCode: function() {
             $('.course_code').on('change', function (){
                 var elem = $(this);
-                var courseCode = elem.val();
+                var courseCode = (elem.val()).toString();
                 if (typeof courseCode === "undefined" || courseCode === "") {
                     return;
                 }
+                var encryptedcourseCode = CryptoJS.AES.encrypt(courseCode, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/award-entry/get-subject-code',
                     dataType: 'json',
-                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    data: {
+                        courseCode: encryptedcourseCode, 
+                        _csrf: yii.getCsrfToken()
+                    },
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.subject_code').html(data.template);
@@ -147,21 +160,32 @@ var AwardEntryController = (function ($) {
         getSerialCode: function() {
             $('.subject_code').on('change', function (){
                 var elem = $(this);
-                var subjectCode = elem.val();
-                var regionalCode = $('.regional_code').val();
-                var academicYearCode = $('.academic-year').val();
-                var blockCode = $('.block').val();
+                var subjectCode = (elem.val()).toString();
+                var regionalCode = ($('.regional_code').val()).toString();
+                var academicYearCode = ($('.academic-year').val()).toString();
+                var blockCode = ($('.block').val()).toString();
+
                 if (typeof subjectCode === "undefined" || subjectCode === "") {
                     return;
                 }
                 if (typeof regionalCode === "undefined" || regionalCode === "") {
                     return;
                 }
+                var encryptedsubjectCode = CryptoJS.AES.encrypt(subjectCode, encriptionKey).toString();
+                var encryptedregionalCode = CryptoJS.AES.encrypt(regionalCode, encriptionKey).toString();
+                var encryptedacademicYearCode = CryptoJS.AES.encrypt(academicYearCode, encriptionKey).toString();
+                var encryptedblockCode = CryptoJS.AES.encrypt(blockCode, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/award-entry/get-serial-code',
                     dataType: 'json',
-                    data: {subjectCode: subjectCode, regionalCode : regionalCode, academicYearCode: academicYearCode, blockCode: blockCode, _csrf: yii.getCsrfToken()},
+                    data: {
+                        subjectCode: encryptedsubjectCode, 
+                        regionalCode : encryptedregionalCode, 
+                        academicYearCode: encryptedacademicYearCode, 
+                        blockCode: encryptedblockCode, 
+                        _csrf: yii.getCsrfToken(),
+                    },
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.sheet_serial_no').html(data.template);

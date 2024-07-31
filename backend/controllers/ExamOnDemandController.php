@@ -4,6 +4,7 @@ namespace backend\controllers;
 
 use Yii;
 use common\models\AuthItem;
+use components\Security;
 
 class ExamOnDemandController extends AdminController
 {
@@ -37,7 +38,12 @@ class ExamOnDemandController extends AdminController
     
     public function actionGetSubject()
     {
-        $enrollment_no = Yii::$app->request->post('enrollment_no');
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        
+        $encenrollmentno = Yii::$app->request->post('enrollment_no');
+        $enrollment_no = Security::cryptoAesDecrypt($encenrollmentno, Yii::$app->params['hashKey']);
         if (empty($enrollment_no)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }

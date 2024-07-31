@@ -12,6 +12,7 @@ use common\models\StudentResultCorrectionDocument;
 use yii\web\UploadedFile;
 use yii\helpers\ArrayHelper;
 use common\models\AuthItem;
+use components\Security;
 
 /**
  * Description of StudentResultCorrectionController
@@ -195,7 +196,12 @@ class StudentResultCorrectionController extends AdminController
         if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_CALL_STUDENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $guid = Yii::$app->request->post('guid');
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        
+        $encguid = Yii::$app->request->post('guid');
+        $guid = Security::cryptoAesDecrypt($encguid, Yii::$app->params['hashKey']);
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
@@ -413,13 +419,20 @@ class StudentResultCorrectionController extends AdminController
         if (!Yii::$app->user->can(AuthItem::STUDENT_RESULT_CORRECTION_ASSIGN_TO_USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postParams = Yii::$app->request->post();
         if(empty($postParams['userid'])){
             throw new \components\exceptions\AppException("Invalid User or No User selected");
         }
-        $assigned_user_id  = $postParams['userid'];
+        
+        $assigned_user_id  = Security::cryptoAesDecrypt($postParams['userid'], Yii::$app->params['hashKey']);
         $requestGuid = $postParams['requestGuid'];
-        $model = $this->findByModel($postParams['requestGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
+        
+
+        $model = $this->findByModel($guid);
         if(empty($model)){
             throw new \components\exceptions\AppException("Invalid Request.");
         }
@@ -427,7 +440,7 @@ class StudentResultCorrectionController extends AdminController
              throw new \components\exceptions\AppException("This request is already assigned to user ");
         }
         $status = StudentResultCorrection::STATUS_ASSIGNED;
-        $comments = $postParams['comments'];
+        $comments = Security::cryptoAesDecrypt($postParams['comments'], Yii::$app->params['hashKey']);
        
        
         $model->status = $status;
@@ -589,6 +602,9 @@ class StudentResultCorrectionController extends AdminController
         if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_REJECT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postParams = Yii::$app->request->post();
         if (empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update request doesn't exist.");
@@ -597,8 +613,8 @@ class StudentResultCorrectionController extends AdminController
         if (empty($postParams['reason'])) {
             throw new \components\exceptions\AppException("Result Correction reject request reason cannot be empty.");
         }
-        
-        $model = $this->findByModel($postParams['requestGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         if ($model->status == StudentResultCorrection::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -621,7 +637,7 @@ class StudentResultCorrectionController extends AdminController
                 (new \common\models\LogStudentResultCorrection)->saveLog([
                     'student_result_correction_id' => $model->id,
                     'application_status' => StudentResultCorrection::STATUS_REJECTED,
-                    'comments' => $postParams['reason'],
+                    'comments' => Security::cryptoAesDecrypt($postParams['reason'], Yii::$app->params['hashKey']),
                     'user_by' => Yii::$app->user->id
                 ]);
                 
@@ -647,13 +663,16 @@ class StudentResultCorrectionController extends AdminController
         if (!Yii::$app->user->hasModulePermission(AuthItem::STUDENT_RESULT_CORRECTION_FORWARD_TO_SPOT_EVALUATION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postParams = Yii::$app->request->post();
         //echo "<pre>";print_r($postParams);exit;
         if ((!isset($postParams['requestGuid']) || empty($postParams['requestGuid']))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-        
-        $model = $this->findByModel($postParams['requestGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         
         if($model->status == StudentResultCorrection::STATUS_FORWARDED){
             throw new \components\exceptions\AppException("Oops! This request is already Forward");

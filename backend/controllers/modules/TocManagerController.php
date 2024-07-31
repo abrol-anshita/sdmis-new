@@ -6,6 +6,7 @@ use Yii;
 use backend\controllers\common\StudentController;
 use common\models\caching\ModelCache;
 use common\models\AuthItem;
+use components\Security;
 /**
  * Description of TocManagerController
  *
@@ -50,7 +51,8 @@ class TocManagerController extends StudentController
     public function actionMarkToc(){
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-            $studentGuid = $postData['studentGuid'];
+            $encstudentGuid = $postData['studentGuid'];
+            $studentGuid = Security::cryptoAesDecrypt($encstudentGuid, Yii::$app->params['hashKey']);
             $studentParams['selectCols'] = array('id', 'application_status', 'pay_status');
             $student = \common\models\Student::findByGuid($studentGuid, $studentParams);
             $studentId = $student['id'];
@@ -112,7 +114,8 @@ class TocManagerController extends StudentController
     public function actionMarkTocFee(){
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-            $studentGuid = $postData['studentGuid'];
+            $encstudentGuid = $postData['studentGuid'];
+            $studentGuid = Security::cryptoAesDecrypt($encstudentGuid, Yii::$app->params['hashKey']);
             $studentParams[ 'resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
             try {
                 $student = \common\models\Student::findByGuid($studentGuid, $studentParams);

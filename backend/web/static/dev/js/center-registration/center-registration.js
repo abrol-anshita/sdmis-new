@@ -10,17 +10,17 @@ var CenterRegistrationController = (function ($) {
             $('.country').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var countrycode = elem.val();
+                var countrycode = (elem.val()).toString();
                 if (countrycode === "") {
                     $(".district,.state").val('');
                     $(".district,.state").trigger("chosen:updated");
                     return;
                 }
-
+                var encryptedcountrycode = CryptoJS.AES.encrypt(countrycode, encriptionKey).toString();
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/loc/get-state',
                     dataType: 'json',
-                    data: {countrycode: countrycode, _csrf: yii.getCsrfToken()},
+                    data: {countrycode: encryptedcountrycode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.state').html(data.template);
@@ -43,17 +43,18 @@ var CenterRegistrationController = (function ($) {
             $('.state').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var statecode = elem.val();
+                var statecode = (elem.val()).toString();
                 if (statecode === "") {
                     $(".district").val('');
                     $(".district").trigger("chosen:updated");
                     return;
                 }
+                var encryptedstatecode = CryptoJS.AES.encrypt(statecode, encriptionKey).toString();
 
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/loc/get-district',
                     dataType: 'json',
-                    data: {statecode: statecode, _csrf: yii.getCsrfToken()},
+                    data: {statecode: encryptedstatecode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $(".district").html(data.template);
@@ -138,8 +139,11 @@ var CenterRegistrationController = (function ($) {
         changeIsConsumed: function () {
             $('.isConsumed').on('change', function (e) {
                 var elem = $(this);
-                var isConsumedStatus = $(this).val();
+                var isConsumedStatus = ($(this).val()).toString();
                 var transactionId = elem.data('transaction_id');
+
+                var encryptedisConsumedStatus = CryptoJS.AES.encrypt(isConsumedStatus, encriptionKey).toString();
+                var encryptedtransactionId = CryptoJS.AES.encrypt(transactionId, encriptionKey).toString();
 
                 var message = '<div class="form-group has-margin-top-20">' +
                         '<p class="form-conrol message"> Are you sure you want to change consumed status ?</p>' +
@@ -164,7 +168,7 @@ var CenterRegistrationController = (function ($) {
                             $.ajax({
                                 type: 'POST',
                                 url: baseHttpPath + '/ai/center-registration/change-is-consumed',
-                                data: {transactionId: transactionId, isConsumedStatus: isConsumedStatus, _csrf: yii.getCsrfToken()},
+                                data: {transactionId: encryptedtransactionId, isConsumedStatus: encryptedisConsumedStatus, _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         window.location = window.location;

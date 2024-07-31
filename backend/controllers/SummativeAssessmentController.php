@@ -12,7 +12,7 @@ use common\models\Stream;
 use common\models\Subject;
 use Yii;
 use common\models\AuthItem;
-
+use components\Security;
 
 
 class SummativeAssessmentController extends AdminController
@@ -73,13 +73,18 @@ class SummativeAssessmentController extends AdminController
 
     public function actionGetExamCentreSubject()
     {
-        $examCentreCode = Yii::$app->request->post('examCentreCode');
-        $courseCode = Yii::$app->request->post('courseCode');
+        $encExamCentreCode = Yii::$app->request->post('examCentreCode');
+        $encCourseCode = Yii::$app->request->post('courseCode');
+        $encAssessmentType = Yii::$app->request->post('assessmenttype');
+
+        $examCentreCode = Security::cryptoAesDecrypt($encExamCentreCode, Yii::$app->params['hashKey']);
+        $courseCode = Security::cryptoAesDecrypt($encCourseCode, Yii::$app->params['hashKey']);
+        $assessmentType = Security::cryptoAesDecrypt($encAssessmentType, Yii::$app->params['hashKey']);
+
         if (empty($examCentreCode) || empty($courseCode)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-        $assessmentType = Yii::$app->request->post('assessmenttype');
-
+    
     if($courseCode == Course::SECONDARY){
         $activeBlockDate = Block::getActiveBlockDate(Stream::STREAM_3CODE);
     }else{
@@ -118,14 +123,17 @@ class SummativeAssessmentController extends AdminController
                 if(!(array_key_exists('guid',$postData)) || empty($postData['guid'])){
                     return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => 'Invalid guid']);
                 }
-                $summativeModel = ExamOnDemandPractical::findByGuid($postData['guid'],['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+
+                $summativeModel = ExamOnDemandPractical::findByGuid(Security::cryptoAesDecrypt($postData['guid'], Yii::$app->params['hashKey']),
+                ['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+
                 if($summativeModel == NULL){
                     throw new \components\exceptions\AppException(Yii::t('app', 'Invalid Student'));
                 }
                 $success = 1;
                 $summativeModel->modified_by = \Yii::$app->user->id;
-                $summativeModel->practical_marks = $postData['sumMarks'];
-                $summativeModel->attendance_type = $postData['attendanceType'];
+                $summativeModel->practical_marks = Security::cryptoAesDecrypt($postData['sumMarks'], Yii::$app->params['hashKey']);
+                $summativeModel->attendance_type = Security::cryptoAesDecrypt($postData['attendanceType'], Yii::$app->params['hashKey']);
 
                 if (!($summativeModel->validate() && $summativeModel->save())) {
                     return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $summativeModel->getErrors(),'id' => $summativeModel->id]);
@@ -140,7 +148,9 @@ class SummativeAssessmentController extends AdminController
 
     public function actionGetStudyCentreByRegionalCode()
     {
-        $regionalCode = Yii::$app->request->post('regionalcode');
+        $encRegionalCode = Yii::$app->request->post('regionalcode');
+        $regionalCode = Security::cryptoAesDecrypt($encRegionalCode, Yii::$app->params['hashKey']);
+
         if (!isset($regionalCode) || empty($regionalCode)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }

@@ -6,6 +6,7 @@ use Yii;
 use common\models\PublicExamAttendance;
 use common\models\caching\ModelCache;
 use common\models\AuthItem;
+use components\Security;
 
 /**
  * Description of AttendanceController
@@ -238,11 +239,12 @@ class AttendanceController extends \backend\controllers\AdminController
         // }
         if (Yii::$app->request->isAjax) {
             $postData = Yii::$app->request->post();
-            if (empty($postData['regionalCode'])) {
+            $regionalCode = Security::cryptoAesDecrypt($postData['regionalCode'], Yii::$app->params['hashKey']);
+            if (empty($regionalCode)) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
             $params = [
-                'regionalCode' => $postData['regionalCode'],
+                'regionalCode' => $regionalCode,
                 'joinPublicExamCenter' => 'innerJoin'
             ];
 

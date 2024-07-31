@@ -314,14 +314,15 @@ var TmaAllocationController = (function ($) {
             $('.regionalCenter').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var regionalCenterCode = elem.val();
+                var regionalCenterCode = (elem.val()).toString();
                 var data = {
-                    regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()
+                    regionalCenterCode: CryptoJS.AES.encrypt(regionalCenterCode, encriptionKey).toString(), _csrf: yii.getCsrfToken()
                 };
-                var mediumCode = $('#rcLevel').data('medium-code');
-                var subjectCode = $('#rcLevel').data('subject-code');
-                data['mediumCode'] = mediumCode;
-                data['subjectCode'] = subjectCode;
+                var mediumCode = ($('#rcLevel').data('medium-code')).toString();
+                var subjectCode = ($('#rcLevel').data('subject-code')).toString();
+                 
+                data['mediumCode'] = CryptoJS.AES.encrypt(mediumCode, encriptionKey).toString();
+                data['subjectCode'] = CryptoJS.AES.encrypt(subjectCode, encriptionKey).toString();
                 
                 $.ajax({
                     type: 'POST',
@@ -352,14 +353,15 @@ var TmaAllocationController = (function ($) {
             $('.regionalCenter').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var regionalCenterCode = elem.val();
+                var regionalCenterCode = (elem.val()).toString();
                 var data = {
-                    regionalCode: regionalCenterCode, _csrf: yii.getCsrfToken()
+                    regionalCode: CryptoJS.AES.encrypt(regionalCenterCode, encriptionKey).toString(), _csrf: yii.getCsrfToken()
                 };
-                var mediumCode = $('#rcLevel').data('medium-code');
-                var subjectCode = $('#rcLevel').data('subject-code');
-                data['mediumCode'] = mediumCode;
-                data['subjectCode'] = subjectCode;
+                var mediumCode = ($('#rcLevel').data('medium-code')).toString();
+                var subjectCode = ($('#rcLevel').data('subject-code')).toString();
+               
+                data['mediumCode'] = CryptoJS.AES.encrypt(mediumCode, encriptionKey).toString();
+                data['subjectCode'] = CryptoJS.AES.encrypt(subjectCode, encriptionKey).toString();
                 
                 $.ajax({
                     type: 'POST',
@@ -401,14 +403,15 @@ var TmaAllocationController = (function ($) {
             $('.dropdownStudyCenter').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var studyCentreID = elem.val();
+                var studyCentreID = (elem.val()).toString();
                 var data = {
-                    studyCentreId: studyCentreID, _csrf: yii.getCsrfToken()
+                    studyCentreId: CryptoJS.AES.encrypt(studyCentreID, encriptionKey).toString(), _csrf: yii.getCsrfToken()
                 };
-                var mediumCode = $('#rcLevel').data('medium-code');
-                var subjectCode = $('#rcLevel').data('subject-code');
-                data['mediumCode'] = mediumCode;
-                data['subjectCode'] = subjectCode;
+                var mediumCode = ($('#rcLevel').data('medium-code')).toString();
+                var subjectCode = ($('#rcLevel').data('subject-code')).toString();
+                
+                data['mediumCode'] = CryptoJS.AES.encrypt(mediumCode, encriptionKey).toString();
+                data['subjectCode'] = CryptoJS.AES.encrypt(subjectCode, encriptionKey).toString();
                 
                 $.ajax({
                     type: 'POST',
@@ -448,12 +451,13 @@ var TmaAllocationController = (function ($) {
             $('.js-regionalCenterFilter').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var regionalCenterCode = elem.val();
+                var regionalCenterCode = (elem.val()).toString();
+                var encryptedregionalCenterCode = CryptoJS.AES.encrypt(regionalCenterCode, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/api/get-study-center',
                     dataType: 'json',
-                    data: {regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()},
+                    data: {regionalCenterCode: encryptedregionalCenterCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.js-dropdownStudyCenterFilter').html(data.template);

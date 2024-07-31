@@ -28,12 +28,13 @@ var StudentEserviceController = (function($) {
                                 '</div>');
                         return;
                     }
-
+                    var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    var encryptedMessage = CryptoJS.AES.encrypt(message, encriptionKey).toString();
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/reject-eservice',
                         dataType: 'json',
-                        data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, reason: encryptedMessage, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -81,11 +82,13 @@ var StudentEserviceController = (function($) {
                         return;
                     }
 
+                    var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    var encryptedMessage = CryptoJS.AES.encrypt(message, encriptionKey).toString();
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/forward-to-computer-unit-eservice',
                         dataType: 'json',
-                        data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, reason: encryptedMessage, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -117,7 +120,8 @@ var StudentEserviceController = (function($) {
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
-                
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    
                 bootbox.confirm({
                         title: "Confirm",
                         message: 'Master name - '+ name +' exists . Do you really want to mark Master Name exist?',
@@ -143,7 +147,7 @@ var StudentEserviceController = (function($) {
                                     type: 'POST',
                                     url: url,
                                     dataType: 'json',
-                                    data: {requestGuid: guid, _csrf: yii.getCsrfToken()},
+                                    data: {requestGuid: encryptedguid, _csrf: yii.getCsrfToken()},
                                     success: function(data, textStatus, jqXHR) {
                                         if (data.success == "1") {
                                             
@@ -223,12 +227,13 @@ var StudentEserviceController = (function($) {
                                 '</div>');
                         return;
                     }
-
+                    var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    var encryptedMessage = CryptoJS.AES.encrypt(message, encriptionKey).toString();
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/move-to-pending',
                         dataType: 'json',
-                        data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, reason: encryptedMessage, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -274,12 +279,14 @@ var StudentEserviceController = (function($) {
                                 '</div>');
                         return;
                     }
+                    var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    var encryptedMessage = CryptoJS.AES.encrypt(message, encriptionKey).toString();
 
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/approve-eservice',
                         dataType: 'json',
-                        data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, comments: encryptedMessage, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -323,12 +330,13 @@ var StudentEserviceController = (function($) {
                                 '</div>');
                         return;
                     }
-
+                    var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    var encryptedMessage = CryptoJS.AES.encrypt(message, encriptionKey).toString();
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/verify-eservice',
                         dataType: 'json',
-                        data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, comments: encryptedMessage, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -373,11 +381,14 @@ var StudentEserviceController = (function($) {
                         return;
                     }
 
+                    var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    var encryptedMessage = CryptoJS.AES.encrypt(message, encriptionKey).toString();
+
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/re-verify-eservice',
                         dataType: 'json',
-                        data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, comments: encryptedMessage, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -422,11 +433,14 @@ var StudentEserviceController = (function($) {
                         return;
                     }
 
+                    var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    var encryptedMessage = CryptoJS.AES.encrypt(message, encriptionKey).toString();
+
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/final-verify-eservice',
                         dataType: 'json',
-                        data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, comments: encryptedMessage, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -471,11 +485,14 @@ var StudentEserviceController = (function($) {
                         return;
                     }
 
+                    var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    var encryptedMessage = CryptoJS.AES.encrypt(message, encriptionKey).toString();
+
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/forward-eservice',
                         dataType: 'json',
-                        data: {requestGuid: guid, comments: message, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, comments: encryptedMessage, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -1007,7 +1024,8 @@ var StudentEserviceController = (function($) {
                 if(typeof guid === "undefined" || guid === "") {
                     return;
                 }
-                
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    
                 bootbox.confirm({
                   title: "Confirm",
                   message: 'Do you really want to call the student?',
@@ -1029,7 +1047,7 @@ var StudentEserviceController = (function($) {
                               type: 'POST',
                               url: url,
                               dataType: 'json',
-                              data: {guid: guid, _csrf: yii.getCsrfToken()},
+                              data: {guid: encryptedguid, _csrf: yii.getCsrfToken()},
                               success: function (data, textStatus, jqXHR) {
                                       if (data.success == "1") {
                                           $.fn.ShowFlashMessages({

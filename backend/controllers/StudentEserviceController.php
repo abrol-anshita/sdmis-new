@@ -9,6 +9,7 @@ use common\models\caching\ModelCache;
 use common\models\MessageTemplate;
 use common\models\AuthItem;
 use common\models\StudentActivity;
+use components\Security;
 
 /**
  * Description of StudentEserviceController
@@ -127,6 +128,10 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->can(AuthItem::REJECT_ESERVICE_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         
         $postParams = Yii::$app->request->post();
         if (empty($postParams['requestGuid'])) {
@@ -140,8 +145,8 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasJDSSSRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-
-        $model = $this->findByModel($postParams['requestGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         // $this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
@@ -159,7 +164,7 @@ class StudentEserviceController extends AdminController
                 $data = [
                     'student_id' => $model->student_id,
                     'student_eservice_id' => $model->id,
-                    'message' => $postParams['reason'],
+                    'message' => Security::cryptoAesDecrypt($postParams['reason'], Yii::$app->params['hashKey']),
                     'type' => \common\models\Notification::TYPE_REJECT_ESERVICE,
                     'user_created_by' => Yii::$app->user->id
                 ];
@@ -190,6 +195,9 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->can(AuthItem::MOVE_TO_PENDING_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         
         $postParams = Yii::$app->request->post();
         
@@ -204,8 +212,8 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-
-        $model = $this->findByModel($postParams['requestGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         // $this->__validateAccess($model);
         if ($model->status == StudentEservice::IS_NOT_PROCESS) {
             throw new \components\exceptions\AppException('Oops! This Request has been already pending state.');
@@ -219,7 +227,7 @@ class StudentEserviceController extends AdminController
                 $data = [
                     'student_id' => $model->student_id,
                     'student_eservice_id' => $model->id,
-                    'message' => $postParams['reason'],
+                    'message' => Security::cryptoAesDecrypt($postParams['reason'], Yii::$app->params['hashKey']),
                     'type' => \common\models\Notification::TYPE_PENDING_ESERVICE,
                     'user_created_by' => Yii::$app->user->id
                 ];
@@ -282,14 +290,18 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->can(AuthItem::MARK_MASTERNAME)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
 
        if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
        && !Yii::$app->user->hasEvalApproverRole()
        ) {
            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
        }
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
 
-        $model = $this->findByModel($postParams['requestGuid']);
+        $model = $this->findByModel($guid);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -337,13 +349,16 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->can(AuthItem::APPROVE_ESERVICE_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
-
-        $model = $this->findByModel($postParams['requestGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
 
         if (!Yii::$app->user->hasAdminRole()) {
             if($model->status == StudentEservice::IS_NOT_PROCESS) {
@@ -381,12 +396,12 @@ class StudentEserviceController extends AdminController
         }
         $transaction = \Yii::$app->db->beginTransaction();
         try {
-
+            $comments = Security::cryptoAesDecrypt($postParams['comments'], Yii::$app->params['hashKey']);
             $model->status = StudentEservice::STATUS_APPROVED;
             if ($model->save(TRUE, ['status'])) {
                 $data = [
                     'student_id' => $model->student_id,
-                    'message' => isset($postParams['comments']) ? $postParams['comments'] : 'Request Confirmed',
+                    'message' => isset($comments) ? $comments : 'Request Confirmed',
                     'student_eservice_id' => $model->id,
                     'type' => \common\models\Notification::TYPE_CONFIRM_ESERVICE,
                     'user_created_by' => Yii::$app->user->id
@@ -419,6 +434,9 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->can(AuthItem::VERIFY_ESERVICE_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         
         $postParams = Yii::$app->request->post();        
 
@@ -431,8 +449,8 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasVerifierRole() && !Yii::$app->user->hasOnDemandCheckerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceVerifierRole() && !Yii::$app->user->hasStudentEserviceApproverRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-
-        $model = $this->findByModel($postParams['requestGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         $studentModal= \common\models\Student::findById($model->student_id);
         if($studentModal['is_deleted'] == 1){
             throw new \components\exceptions\AppException('Oops! This student doesn\'t exist.');
@@ -454,7 +472,7 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException('Oops! Not Elegible for change');
         }
 
-        $comments = $postParams['comments'];
+        $comments = Security::cryptoAesDecrypt($postParams['comments'], Yii::$app->params['hashKey']);
         $this->_changeStatus($model, $status, $comments);
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
@@ -529,19 +547,22 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->can(AuthItem::REVERIFY_ESERVICE_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postParams = Yii::$app->request->post();
 
         if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
         $status = StudentEservice::STATUS_REVERIFIED;
-        $comments = $postParams['comments'];
+        $comments = Security::cryptoAesDecrypt($postParams['comments'], Yii::$app->params['hashKey']);
         if (
                 !Yii::$app->user->hasAsstSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-
-        $model = $this->findByModel($postParams['requestGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         //$this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
@@ -571,6 +592,10 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->can(AuthItem::FINAL_VERIFY_ESERVICE_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         
         $postParams = Yii::$app->request->post();
 
@@ -578,14 +603,14 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
         $status = StudentEservice::STATUS_FINALVERIFIED;
-        $comments = $postParams['comments'];
+        $comments = Security::cryptoAesDecrypt($postParams['comments'], Yii::$app->params['hashKey']);
 
         if (
                 !Yii::$app->user->hasSOSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-
-        $model = $this->findByModel($postParams['requestGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         //$this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
@@ -612,6 +637,10 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->can(AuthItem::FORWARD_ESERVICE_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         
         $postParams = Yii::$app->request->post();
 
@@ -619,14 +648,14 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
         }
         $status = StudentEservice::STATUS_FORWARDED;
-        $comments = $postParams['comments'];
+        $comments = Security::cryptoAesDecrypt($postParams['comments'], Yii::$app->params['hashKey']);
 
         if (
                 !Yii::$app->user->hasJDSSSRole() && !Yii::$app->user->hasStudentEserviceApproverRole() && !Yii::$app->user->hasAdminRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-
-        $model = $this->findByModel($postParams['requestGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
         //$this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
@@ -1776,8 +1805,12 @@ class StudentEserviceController extends AdminController
          if (!Yii::$app->user->can(AuthItem::CALL_STUDENT_ESERVICEC)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         
-        $guid = Yii::$app->request->post('guid');
+        $encguid = Yii::$app->request->post('guid');
+        $guid = Security::cryptoAesDecrypt($encguid, Yii::$app->params['hashKey']);
         if (empty($guid)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
@@ -1811,6 +1844,10 @@ class StudentEserviceController extends AdminController
         if (!Yii::$app->user->can(AuthItem::FORWARD_TO_COMPUTER_UNIT_ESERVICE_REQUEST)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         
         $postParams = Yii::$app->request->post();
         if (empty($postParams['requestGuid'])) {
@@ -1820,8 +1857,8 @@ class StudentEserviceController extends AdminController
         if (empty($postParams['reason'])) {
             throw new \components\exceptions\AppException("Eservice Forward To Computer Unit request reason can not be empty.");
         }
-
-        $model = $this->findByModel($postParams['requestGuid']);
+        $guid = Security::cryptoAesDecrypt($postParams['requestGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($guid);
 
 
         if ($model->status == StudentEservice::STATUS_APPROVED) {
@@ -1836,7 +1873,7 @@ class StudentEserviceController extends AdminController
                 $data = [
                     'student_id' => $model->student_id,
                     'student_eservice_id' => $model->id,
-                    'message' => $postParams['reason'],
+                    'message' => Security::cryptoAesDecrypt($postParams['reason'], Yii::$app->params['hashKey']),
                     'type' => \common\models\Notification::TYPE_FORWARDED_TO_COMPUTER_UNIT_ESERVICE,
                     'user_created_by' => Yii::$app->user->id
                 ];
@@ -1847,7 +1884,7 @@ class StudentEserviceController extends AdminController
                     'student_id' => $model->student_id,
                     'application_status' => $model->status,
                     'student_eservice_id' => $model->id,
-                    'comments' => $postParams['reason'],
+                    'comments' => Security::cryptoAesDecrypt($postParams['reason'], Yii::$app->params['hashKey']),
                     'application_type' => StudentActivity::APPLICATION_TYPE_ESERVICE,
                     'user_by' => Yii::$app->user->id
                 ]);

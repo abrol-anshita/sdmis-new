@@ -15,6 +15,7 @@ use common\models\StudentSubjectTmaLog;
 use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
 use common\models\AuthItem;
+use components\Security;
 
 /**
  *
@@ -1101,6 +1102,9 @@ trait StudentTmaTrait
      */
     public function actionGetSubjectExpertData()
     {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postParams = Yii::$app->request->post();
         if (empty($postParams['regionalCode']) && empty($postParams['studyCentreId'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
@@ -1111,16 +1115,16 @@ trait StudentTmaTrait
         }
 
         if(isset($postParams['regionalCode']) && !empty($postParams['regionalCode'])){
-             $params['regionalCode'] = $postParams['regionalCode'];
+             $params['regionalCode'] = Security::cryptoAesDecrypt($postParams['regionalCode'], Yii::$app->params['hashKey']);
         }
        
         if(isset($postParams['studyCentreId']) && !empty($postParams['studyCentreId'])){
-            $params['studyCentreId'] = $postParams['studyCentreId'];
+            $params['studyCentreId'] = Security::cryptoAesDecrypt($postParams['studyCentreId'], Yii::$app->params['hashKey']);
         }
         
         $params['joinWithSubjectExpert'] = 'innerJoin';
-        $params['subjectCode'] = $postParams['subjectCode'];
-        $params['mediumCode'] = $postParams['mediumCode'];
+        $params['subjectCode'] = Security::cryptoAesDecrypt($postParams['subjectCode'], Yii::$app->params['hashKey']);
+        $params['mediumCode'] = Security::cryptoAesDecrypt($postParams['mediumCode'], Yii::$app->params['hashKey']);
         $params['selectCols'] = [
             new \yii\db\Expression('DISTINCT subject_expert_detail.subject_expert_id as subject_expert_id'), 
             'subject_expert_detail.id',
