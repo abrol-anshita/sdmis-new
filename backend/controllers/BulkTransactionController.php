@@ -14,6 +14,7 @@ use common\models\AuthItem;
 use common\models\BulkTransaction;
 use common\models\search\BulkTransactionSearch;
 use common\models\caching\ModelCache;
+use components\Security;
 
 /**
  * Description of BulkTransactionController
@@ -93,13 +94,16 @@ class BulkTransactionController extends AdminController
         if(!Yii::$app->user->can(AuthItem::BULK_TRANSACTION_CHECK_STATUS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postParams = Yii::$app->request->post();
         if (empty($postParams['id'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
-        
+        $id = Security::cryptoAesDecrypt($postParams['id'], Yii::$app->params['hashKey']);
         $template = '';
-        $model = $this->findByModel($postParams['id']);
+        $model = $this->findByModel($id);
 
         if ($model->status == BulkTransaction::TYPE_STATUS_PAID) {
             throw new \components\exceptions\AppException('Oops! You have already paid');

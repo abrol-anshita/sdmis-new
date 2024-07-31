@@ -755,8 +755,8 @@ class StudentController extends \backend\controllers\AdminController
         //            && !Yii::$app->user->hasAdmissionApproverRole()) {
         //    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         // }
-
-        $model = $this->findByModel($postParams['studentGuid']);
+        $studentGuid = Security::cryptoAesDecrypt($postParams['studentGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($studentGuid);
         $this->__validateAccess($model);
         if ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_REJECTED || $model->application_status == Student::APPLICATION_PERMANENTLY_REJECTED) {
             throw new \components\exceptions\AppException('Oops! Your admission has been already approved. so you can not approve/reject this document.');
@@ -1070,6 +1070,9 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::VERIFY_ADM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -1101,8 +1104,8 @@ class StudentController extends \backend\controllers\AdminController
 //                   && !Yii::$app->user->hasAdmissionApproverRole()) {
 //           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
 //        }
-
-        $model = $this->findByModel($postParams['studentGuid']);
+        $studentGuid = Security::cryptoAesDecrypt($postParams['studentGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($studentGuid);
         $this->__validateAccess($model);
 
         //check student all document is approved or not
@@ -1261,6 +1264,9 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::ALLOCATE_CENTRE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postParams = Yii::$app->request->post();
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
@@ -1275,8 +1281,8 @@ class StudentController extends \backend\controllers\AdminController
         //            && !Yii::$app->user->hasNepiaMakerRole()) {
         //    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         // }
-
-        $model = $this->findByModel($postParams['studentGuid']);
+        $studentGuid = Security::cryptoAesDecrypt($postParams['studentGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($studentGuid);
         $this->__validateAccess($model);
         
         //check student all document is approved or not
@@ -1599,8 +1605,8 @@ class StudentController extends \backend\controllers\AdminController
         //            && !Yii::$app->user->hasNepiaMakerRole()) {
         //    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         // }
-
-        $model = $this->findByModel($postParams['studentGuid']);
+        $studentGuid = Security::cryptoAesDecrypt($postParams['studentGuid'], Yii::$app->params['hashKey']);
+        $model = $this->findByModel($studentGuid);
         $this->__validateAccess($model);
 
         $updateAttr = [];

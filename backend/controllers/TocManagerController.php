@@ -16,6 +16,7 @@ use common\models\Board;
 use frontend\models\RegistrationForm;
 use common\models\Subject;
 use common\models\AuthItem;
+use components\Security;
 
 /**
  * Description of TocaManager
@@ -292,13 +293,17 @@ class TocManagerController extends AdminController
         if (!Yii::$app->user->can(AuthItem::TOC_UPDATE_DETAILS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postData = Yii::$app->request->post();
 //        pr($postData);
         try{
             if (empty($postData['board']) || empty($postData['year']) || empty($postData['roll_no'])) {
                 throw new \components\exceptions\AppException('previous details cannot be empty');
             }
-            $studentModel = Student::findById($postData['studentId'], [
+            $studentId = Security::cryptoAesDecrypt($postData['studentId'], Yii::$app->params['hashKey']);
+            $studentModel = Student::findById($studentId, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
@@ -306,33 +311,34 @@ class TocManagerController extends AdminController
                 throw new \components\exceptions\AppException('Invalid Student Id');
             }
             
-            $studentModel->previous_board = $postData['board'];
+            $studentModel->previous_board = Security::cryptoAesDecrypt($postData['board'], Yii::$app->params['hashKey']);
             $studentModel->previous_year_of_passing = $postData['year'];
             $studentModel->previous_roll_number = $postData['roll_no'];
             if(!$studentModel->save(true, ['previous_board', 'previous_year_of_passing', 'previous_roll_number'])){
                 throw new \components\exceptions\AppException('Previous details can not be saved');
             }
+            $subjectCode = Security::cryptoAesDecrypt($postData['subjectCode'], Yii::$app->params['hashKey']);
             
             $theoryParams = [
                 'marks' => $postData['th'],
                 'type' =>  StudentSubject::TYPE_THEORY,
-                'subjectCode' => $postData['subjectCode']
+                'subjectCode' => $subjectCode
             ];
             
-            $this->addMarks($postData['studentId'], $theoryParams);
+            $this->addMarks($studentId, $theoryParams);
             
             $practicalParams = [
                 'marks' => !empty($postData['pr']) ? $postData['pr'] : 'null',
                 'type' =>  StudentSubject::TYPE_PRACTICAL,
-                'subjectCode' => $postData['subjectCode']
+                'subjectCode' => $subjectCode
             ];
-            $this->addMarks($postData['studentId'], $practicalParams);
+            $this->addMarks($studentId, $practicalParams);
             
             $statusParams = [
-                'status' => $postData['status'],
-                'subjectCode' => $postData['subjectCode']
+                'status' => Security::cryptoAesDecrypt($postData['status'], Yii::$app->params['hashKey']),
+                'subjectCode' => $subjectCode
             ];
-            $this->updateStatus($postData['studentId'], $statusParams);
+            $this->updateStatus($studentId, $statusParams);
             
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());

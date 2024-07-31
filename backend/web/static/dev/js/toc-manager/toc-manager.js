@@ -29,9 +29,13 @@ var TocController = (function ($) {
         updateStatus: function () {
             $('.toc-status').on('change', function (e) {
                 var elem = $(this);
-                var studentId = elem.attr('studentId');
-                var subjectCode = elem.attr('subjectCode');
-                var status = elem.val();
+                var studentId = (elem.attr('studentId')).toString();
+                var subjectCode = (elem.attr('subjectCode')).toString();
+                var status = (elem.val()).toString();
+
+                var encryptedstudentId = CryptoJS.AES.encrypt(studentId, encriptionKey).toString();
+                var encryptedsubjectCode = CryptoJS.AES.encrypt(subjectCode, encriptionKey).toString();
+                var encryptedstatus = CryptoJS.AES.encrypt(status, encriptionKey).toString();
 
                 if (status === "") {
                     return false;
@@ -56,7 +60,12 @@ var TocController = (function ($) {
                             $.ajax({type: 'post',
                                 url: baseHttpPath + '/toc-manager/update-status',
                                 dataType: 'json',
-                                data: {status: status, studentId : studentId, subjectCode: subjectCode, _csrf: yii.getCsrfToken()},
+                                data: {
+                                    status: encryptedstatus, 
+                                    studentId : encryptedstudentId, 
+                                    subjectCode: encryptedsubjectCode, 
+                                    _csrf: yii.getCsrfToken(),
+                                },
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                     }
@@ -107,10 +116,24 @@ var TocController = (function ($) {
             if(!studentId || !board || !year || !roll_no){
                 return false;
             }
+            var encryptedstudentId = CryptoJS.AES.encrypt((studentId).toString(), encriptionKey).toString();
+            var encryptedsubjectCode = CryptoJS.AES.encrypt((subjectCode).toString(), encriptionKey).toString();
+            var encryptedboard = CryptoJS.AES.encrypt((board).toString(), encriptionKey).toString();
+            var encryptedstatus = CryptoJS.AES.encrypt((status).toString(), encriptionKey).toString();
             $.ajax({type: 'post',
                 url: baseHttpPath + '/toc-manager/update-details',
                 dataType: 'json',
-                data: {studentId : studentId, subjectCode:subjectCode, board: board, year: year, roll_no: roll_no, th: th, pr: pr, status: status, _csrf: yii.getCsrfToken()},
+                data: {
+                    studentId : encryptedstudentId, 
+                    subjectCode: encryptedsubjectCode, 
+                    board: encryptedboard, 
+                    year: year, 
+                    roll_no: roll_no, 
+                    th: th, 
+                    pr: pr, 
+                    status: encryptedstatus, 
+                    _csrf: yii.getCsrfToken()
+                },
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
                         window.location = window.location;
