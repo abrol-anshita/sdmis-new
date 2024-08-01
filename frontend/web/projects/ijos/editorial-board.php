@@ -34,75 +34,6 @@ include("includes/core/_global-header.php");
       <div class="ooschead"> EDITORIAL BOARD</div>
       <div class="c-martyrs c-martyrs-xs">
         <div class="c-martyrs__listitem">
-          <div class="c-martyrs__listitem-item">
-            <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
-            <div class="content">
-              <h3 class="head">Dr. Rajiv Kumar Singh</h3>
-              <h3 class="subhead">Chief Editor,</br>Director (Academic)</h3>
-              <p class="detail">Academic Department, National Institute of Open Schooling(NIOS), A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309</p>
-              <p class="detail"> Contact No-0120-4089899, Email: diracad@nios.ac.in</p>
-            </div>
-          </div>
-          <div class="c-martyrs__listitem-item">
-            <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
-            <div class="content">
-              <h3 class="head">Dr. Sandhya Kumar</h3>
-              <h3 class="subhead">Deputy Director (Academic) </h3>
-              <p class="detail"> Room No.302, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309</p>
-              <p class="detail">Contact No-0120-4626912, Email:sandhyakumar@nios.ac.in</p>
-            </div>
-          </div>
-             <div class="c-martyrs__listitem-item">
-            <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
-            <div class="content">
-              <h3 class="head">Dr. B K Rai</h3>
-              <h3 class="subhead">Deputy Director(Academic)  </h3>
-              <p class="detail">NIOS </p>
-              <p class="detail">Room No.302, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
-              <p class="detail">Contact No-0120-4626907, Email: bkrai@nios.ac.in </p>
-            </div>
-          </div>
-          <div class="c-martyrs__listitem-item">
-            <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
-            <div class="content">
-              <h3 class="head">Dr. Sukanta K. Mahapatra</h3>
-              <h3 class="subhead">Assistant Director (Academic)  </h3>
-              <p class="detail">NIOS </p>
-              <p class="detail">Room No.302, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
-              <p class="detail">Contact No-0120-4626907, Email:sukantamahapatra@nios.ac.in </p>
-            </div>
-          </div>
-          <div class="c-martyrs__listitem-item">
-            <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
-            <div class="content">
-              <h3 class="head">Ms. Anshul Kharbanda</h3>
-              <h3 class="subhead">Academic Officer </h3>
-              <p class="detail">Room No.308, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
-              <p class="detail">Contact No-0120-4626944, Email: anshulkharbanda@nios.ac.in </p>
-            </div>
-          </div>
-          <div class="c-martyrs__listitem-item">
-            <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
-            <div class="content">
-              <h3 class="head">Ms. Manju Churungu </h3>
-              <h3 class="subhead">Assistant Librarian </h3>
-              <p class="detail">Library Unit, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
-              <p class="detail">Contact No-0120-4089890, Email:manjuchrungu@nios.ac.in'</p>
-            </div>
-          </div>
-          <div class="c-martyrs__listitem-item">
-            <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
-            <div class="content">
-              <h3 class="head">Dr. Udayana</h3>
-              <h3 class="subhead">Consultant (Teacher Education)  </h3>
-              <p class="detail">Library Unit, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
-              <p class="detail">Contact No-0120-4626933, Email: manjuchrungu@nios.ac.in </p>
-            </div>
-          </div>          
-        </div>
-      </div>
-     <div class="ooschead">EDITORIAL TEAM MEMBERS</div> 
-         <div class="c-martyrs c-martyrs-xs">
             <div class="c-martyrs__listitem">
                 <div class="c-martyrs__listitem-item">
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
@@ -180,8 +111,17 @@ include("includes/core/_global-header.php");
                         <p class="detail">Email:bkrai@nios.ac.in </p>
                         <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/bkrai.aspx" target="_blank"> https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/bkrai.aspx </a> </p>
                     </div>
-                </div>
-                <div class="c-martyrs__listitem-item">
+                </div> 
+          <div class="c-martyrs__listitem-item">
+            <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
+            <div class="content">
+              <h3 class="head">Ms. Manju Churungu </h3>
+              <h3 class="subhead">Assistant Librarian </h3>
+              <p class="detail">Library Unit, NIOS,A-24-25, Sector 62, NOIDA, Uttar Pradesh-201309 </p>
+              <p class="detail">Contact No-0120-4089890, Email:manjuchrungu@nios.ac.in'</p>
+            </div>
+          </div>
+          <div class="c-martyrs__listitem-item">
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
                     <div class="content">
                         <h3 class="head">Dr. Sukanta Kumar Mahapatra</h3>
@@ -232,9 +172,10 @@ include("includes/core/_global-header.php");
                         </p>
                         <p class="detail">Email:aoeng@nios.ac.in </p>
                         </div>
-                </div>
-                   
+                </div>        
         </div>
+      </div>
+     
       </div>
       
     </div>
