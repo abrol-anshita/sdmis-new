@@ -18,7 +18,13 @@ use \yii\helpers\Url;
                     <div class="inner__wrapper">
                         <div class="row">
                             <div class="col-12">
-                                <div class="inner__wrapper__head">PCP DETAILS 2021-22</div>
+                                <div class="inner__wrapper__head">PCP DETAILS <?php 
+                                $model = \common\models\Student::findByGuid(\Yii::$app->student->identity->guid,[
+                                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                                    ]); 
+                                
+                                echo $model->academicYearCode->name;                    
+                                ?></div>
                                 <div class="inner__wrapper__main">
                                     <div class="document__wrapper fees__wrapper">
                                         <div class="fees__wrapper__block">
@@ -32,7 +38,7 @@ use \yii\helpers\Url;
                                                             <th>SUBJECT</th>
                                                             <th>BATCH ID</th>
                                                             <th>LAST UPDATE</th>
-                                                            <th>Calendar</th>
+                                                            <th>CALENDER</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
