@@ -95,7 +95,7 @@
                             <tr>
 
                                 <td style="text-align: center; padding-bottom: 2mm;  width: 100%">
-                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" class="img-fluid" style="margin-bottom:2mm;"><br>
+                                    <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main-2024-new.png" class="img-fluid" style="margin-bottom:2mm;"><br>
                                     <span style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 10pt;">April-May 2019 Examination</span>
                                     <span style="display: block; font-weight: normal; font-size: 9pt;">Attendence Roll Theory</span>
                                 </td>

@@ -46,8 +46,8 @@ class OtherTransactionSearch extends OtherTransaction
      */
     public function search($params)
     {
-        $query = OtherTransaction::find()
-                ->where('status != :isCreated', [':isCreated' => OtherTransaction::TYPE_STATUS_FOR_CREATED]);
+        $query = OtherTransaction::find();
+                // ->where('status != :isCreated', [':isCreated' => OtherTransaction::TYPE_STATUS_FOR_CREATED]);
                 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -75,6 +75,8 @@ class OtherTransactionSearch extends OtherTransaction
         $query->andFilterWhere(['like', 'other_transaction.amount', $this->amount]);
         $query->andFilterWhere(['like', 'other_transaction.transaction_id', $this->transaction_id]);
         $query->andFilterWhere(['is_consumed' => $this->is_consumed]);
+
+        // echo $query->createCommand()->getRawSql();die;
         
         return $dataProvider;
     }

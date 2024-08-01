@@ -44,7 +44,7 @@ $this->registerJs('CommonStudentController.listing();');
                     <div class="filters-wrapper  adm-u-pad7_10">
                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/subject-expert-and-student-name-tma-report']) ?>" method="get" id="subject-wise-report">
                             <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                               
-                                <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                     <div class="form-grider design1">
                                         <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                             <div class="form-group">
@@ -58,7 +58,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         </div>
                                     </div>
                                 <?php } ?>
-                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                         <div class="form-group">
@@ -126,11 +126,11 @@ $this->registerJs('CommonStudentController.listing();');
                             <thead>
                                 <tr>
                                     <th>SR NO.</th>
-                                    <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                    <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                         <th>REGIONAL CENTRE</th>
                                     <?php } ?>
 
-                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                         <th>AI NAME</th>
                                     <?php } ?>
 
@@ -153,10 +153,10 @@ $this->registerJs('CommonStudentController.listing();');
                                         ?>
                                         <tr>
                                             <td align="right"><?= $count++; ?></td>
-                                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                            <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                             <td><?= $record['RCName']; ?></td>
                                             <?php } ?>
-                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                             <td><?= $record['AIName']; ?></td>
                                             <?php } ?>
                                             <td><?= $record['SubjectExpertName']; ?></td>

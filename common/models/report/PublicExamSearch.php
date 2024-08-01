@@ -57,7 +57,7 @@ class PublicExamSearch extends \yii\base\Model {
     public function rules() {
         return [
             [['state_code', 'district_code', 'course_code', 'regional_code', 'study_center_id', 'subject_code', 'is_practical',
-            'academic_year_code', 'stream__block_code', 'exam_type', 'stream_code', 'exam_year', 'exam_month', 'stream_block_code'], 'integer'],
+            'academic_year_code', 'stream__block_code', 'exam_type', 'stream_code', 'exam_year', 'exam_month', 'stream_block_code', 'recheck_type'], 'integer'],
             [['sort', 'sort_type', 'enrollment_no', 'from_date', 'to_date', 'exam_date', 'block_code', 'exam_from_date', 
                 'exam_to_date', 'application_from_date', 'application_to_date'], 'string']
         ];

@@ -113,6 +113,26 @@ $this->registerJs("RegistrationController.studentResponse()");
 //}
 //Dashboard Popup shown to all students end
 
+// Dashboard APAAR/ABC Popup shown to all students start
+if(empty($studentModel->abc_apar_id)){
+    if (!Yii::$app->session->has('student_logged_in_apaar_notification')) {
+        Yii::$app->session->set('student_logged_in_apaar_notification', 1);
+    }
+    $popupDispCount = Yii::$app->session->get('student_logged_in_apaar_notification');
+    
+    if ($popupDispCount <= 3) {
+        $popupDispCount++;
+        Yii::$app->session->set('student_logged_in_apaar_notification', $popupDispCount);
+        $js =<<<JS
+            $(document).ready(function(){
+                $('#ApaarRegistrationModal').modal('show');
+        });
+        JS;
+        $this->registerJs($js, $this::POS_END);
+    }
+}
+// Dashboard APAAR/ABC Popup shown to all students end
+
 $this->title = 'Dashboard';
 ?>
 <div class="student-dashboard">
@@ -606,6 +626,26 @@ $this->title = 'Dashboard';
                                             </ul> 
                                         </div>
                                     </div>
+                                    <div class="counters__wrapper__main--tile clr11">  
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-graduation-cap"></span></div>
+                                        <div class="counters__wrapper__main--tile--title">
+                                        ACADEMIC BANK OF CREDITS
+                                        </div>
+                                        <div class="counters__wrapper__main--tile__action">
+                                            <ul>
+                                                <?php if (!empty($studentModel->abc_apar_id)): ?>
+                                                    <li>
+                                                        <a class="counters__wrapper__main--tile__action--item" href="javascript:void(0)">APAAR/ABC ID</a>
+                                                    </li>
+                                                    <li>
+                                                        <h3 style='font-size: 20px'><?=rtrim(chunk_split($studentModel->abc_apar_id, 4, '-'), '-')?></h3>
+                                                    </li> 
+                                                <?php else: ?>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" target='_blank' href="<?= yii\helpers\Url::toRoute(['/home/create-abc-apar-id', 'guid' => $studentModel->guid])?>">Create APAAR/ABC ID <span class="new--highlighterV2">New</span></a></li> 
+                                                <?php endif; ?>
+                                            </ul> 
+                                        </div>
+                                    </div>
                                     <div class="counters__wrapper__main--tile swayam">  
                                         <div class="counters__wrapper__main--tile--title">
                                             E-Library/E-Resources
@@ -884,6 +924,7 @@ $this->title = 'Dashboard';
                                 <th scope="col">Evaluation Status</th>
                                 <th scope="col">TMA Status</th>
                                 <th scope="col">Marks</th>
+                                <th scope="col">Weightage Marks</th>
                                 <th scope="col">View Tma</th>
                                 <th scope="col">Evaluator's feedback about TMA</th>
                               </tr>
@@ -947,6 +988,11 @@ $this->title = 'Dashboard';
                                             <?php 
                                             
                                             echo !empty($subject['tma_marks']) ? $subject['tma_marks'] :'-';  ?>
+                                        </td>
+                                        <td>
+                                            <?php 
+                                            
+                                            echo !empty($subject['tma_weightage_marks']) ? round($subject['tma_weightage_marks'], 1) :'-';  ?>
                                         </td>
                                         <?php
                                             $urlTma = Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['/home/tma-marks', 'studentId' => Yii::$app->student->identity->id, 'subjectCode' => $subject['subject_code']]),['class' => 'media',
@@ -1051,5 +1097,5 @@ $this->title = 'Dashboard';
         </div>
     </div>
 </div>
-<?= $this->render('partials/image_modal.php') ?>
+<?= $this->render('partials/image_modal.php', ['studentModel' => $studentModel]) ?>
 <?= $this->render('partials/_vos-consent-modal.php') ?>

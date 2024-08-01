@@ -29,7 +29,7 @@ use common\models\Student;
                                 </tr>
                                 <tr>
                                     <td valign="top" style="border-bottom:solid 0.264583333mm #000000; padding-bottom:4px;" align="center">
-                                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" class="logotop" ></td>
+                                        <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main-2024-new.png" class="logotop" ></td>
                                 </tr>
                             </table>
 

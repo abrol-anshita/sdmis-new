@@ -20,9 +20,12 @@ use Yii;
  * @property int|null $is_pilot
  * @property int|null $tma_max_marks
  * @property int|null $tma_min_marks
+ * @property int|null $theory_max_marks
+ * @property int|null $practical_max_marks
  * @property int|null $is_iti_toc
  * @property int|null $is_toc
  * @property int|null $is_vocational
+ * @property int|null $is_agneevir
  * @property int|null $is_active
  * @property int|null $is_deleted
  * @property int|null $created_on
@@ -35,11 +38,10 @@ use Yii;
  * @property CourseExamGroupSubject[] $courseExamGroupSubjects
  * @property CourseGroupSubject[] $courseGroupSubjects
  * @property CourseGroup[] $courseGroups
- * @property CourseGroup[] $courseGroups0
  * @property User $createdBy
+ * @property ExamCenterCalendarDetail[] $examCenterCalendarDetails
  * @property ExamCentrePracticalCalendar[] $examCentrePracticalCalendars
  * @property ExamCentrePracticalSubject[] $examCentrePracticalSubjects
- * @property ExamDatesheet[] $examDatesheets
  * @property ExamOnDemand[] $examOnDemands
  * @property ExaminationPaper[] $examinationPapers
  * @property ExistingStudentSubjectTmaLog[] $existingStudentSubjectTmaLogs
@@ -66,6 +68,7 @@ use Yii;
  * @property StudentRecheckSubject[] $studentRecheckSubjects
  * @property StudentResultCorrection[] $studentResultCorrections
  * @property StudentResult[] $studentResults
+ * @property StudentSubjectRecheck[] $studentSubjectRechecks
  * @property StudentSubjectTmaLog[] $studentSubjectTmaLogs
  * @property StudentSubject[] $studentSubjects
  * @property Student[] $students
@@ -74,6 +77,7 @@ use Yii;
  * @property StudyCentreSubject[] $studyCentreSubjects
  * @property SubjectExpertDetail[] $subjectExpertDetails
  * @property TextbookAmount[] $textbookAmounts
+ * @property TmaDetail[] $tmaDetails
  * @property Tma[] $tmas
  * @property Trade $trade
  * @property UploadExam[] $uploadExams
@@ -96,7 +100,7 @@ class Subject extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'course_code', 'name'], 'required'],
-            [['code', 'course_code', 'trade_id', 'is_practical', 'on_demand', 'is_language', 'medium_code', 'is_science', 'is_pilot', 'tma_max_marks', 'tma_min_marks', 'is_iti_toc', 'is_toc', 'is_vocational', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['code', 'course_code', 'trade_id', 'is_practical', 'on_demand', 'is_language', 'medium_code', 'is_science', 'is_pilot', 'tma_max_marks', 'tma_min_marks', 'theory_max_marks', 'practical_max_marks', 'is_iti_toc', 'is_toc', 'is_vocational', 'is_agneevir', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
@@ -129,9 +133,12 @@ class Subject extends \yii\db\ActiveRecord
             'is_pilot' => 'Is Pilot',
             'tma_max_marks' => 'Tma Max Marks',
             'tma_min_marks' => 'Tma Min Marks',
+            'theory_max_marks' => 'Theory Max Marks',
+            'practical_max_marks' => 'Practical Max Marks',
             'is_iti_toc' => 'Is Iti Toc',
             'is_toc' => 'Is Toc',
             'is_vocational' => 'Is Vocational',
+            'is_agneevir' => 'Is Agneevir',
             'is_active' => 'Is Active',
             'is_deleted' => 'Is Deleted',
             'created_on' => 'Created On',
@@ -192,16 +199,6 @@ class Subject extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[CourseGroups0]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getCourseGroups0()
-    {
-        return $this->hasMany(CourseGroup::class, ['id' => 'course_group_id'])->viaTable('course_group_subject', ['subject_code' => 'code']);
-    }
-
-    /**
      * Gets query for [[CreatedBy]].
      *
      * @return \yii\db\ActiveQuery
@@ -209,6 +206,16 @@ class Subject extends \yii\db\ActiveRecord
     public function getCreatedBy()
     {
         return $this->hasOne(User::class, ['id' => 'created_by']);
+    }
+
+    /**
+     * Gets query for [[ExamCenterCalendarDetails]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getExamCenterCalendarDetails()
+    {
+        return $this->hasMany(ExamCenterCalendarDetail::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -229,16 +236,6 @@ class Subject extends \yii\db\ActiveRecord
     public function getExamCentrePracticalSubjects()
     {
         return $this->hasMany(ExamCentrePracticalSubject::class, ['subject_code' => 'code']);
-    }
-
-    /**
-     * Gets query for [[ExamDatesheets]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getExamDatesheets()
-    {
-        return $this->hasMany(ExamDatesheet::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -502,6 +499,16 @@ class Subject extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[StudentSubjectRechecks]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentSubjectRechecks()
+    {
+        return $this->hasMany(StudentSubjectRecheck::class, ['subject_code' => 'code']);
+    }
+
+    /**
      * Gets query for [[StudentSubjectTmaLogs]].
      *
      * @return \yii\db\ActiveQuery
@@ -579,6 +586,16 @@ class Subject extends \yii\db\ActiveRecord
     public function getTextbookAmounts()
     {
         return $this->hasMany(TextbookAmount::class, ['subject_code' => 'code']);
+    }
+
+    /**
+     * Gets query for [[TmaDetails]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getTmaDetails()
+    {
+        return $this->hasMany(TmaDetail::class, ['subject_code' => 'code']);
     }
 
     /**

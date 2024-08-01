@@ -95,15 +95,32 @@ class OtherTransaction extends BaseOtherTransaction
         ];
     }
     
-    public function afterSave($insert, $changedAttributes)
-    {
-//        if (\Yii::$app->id == 'app-frontend') {
-//            // Send email notification to student regrading payment
-//            \Yii::$app->email->sendTransactionSuccessEmail($this->id);
-//        }
-        
+   public function afterSave($insert, $changedAttributes)
+   {
+        try {
+            if(!$insert) {
+                if(!empty($this->response) && !empty($changedAttributes)) {
+                    $logTransaction = new \common\models\LogTransaction();
+                    $logTransaction->type = LogTransaction::TYPE_OTHER_TRANSACTION;
+                    $logTransaction->gateway_id = (string)$this->gateway_id;
+                    $logTransaction->transaction_id = $this->id;
+                    $logTransaction->request = $changedAttributes['request'] ?? $this->request;
+                    $logTransaction->response_amount = $changedAttributes['response_amount'] ?? $this->response_amount;
+                    $logTransaction->status = $changedAttributes['status'] ?? $this->status;
+                    $logTransaction->response = $changedAttributes['response'] ?? $this->response;
+                    if(!$logTransaction->save()){
+                        return FALSE;
+                    }
+                }
+            }
+        }
+        catch (\Exception $ex) {
+            return FALSE;
+        }
+
         return parent::afterSave($insert, $changedAttributes);
     }
+
 
     private static function findByParams($params = [])
     {
@@ -462,6 +479,7 @@ class OtherTransaction extends BaseOtherTransaction
         }
 
         try {
+            LogSchedular::saveLogScheduler($transactionIds, LogSchedular::TYPE_OTHER_TRANSACTION);
             $this->processPayuScheduler($transactionIds, $paymentApi);
         }
         catch (\Exception $ex) {

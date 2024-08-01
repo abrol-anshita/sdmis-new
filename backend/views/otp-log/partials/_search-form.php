@@ -38,7 +38,7 @@ $showSearchCls = (isset($searchParams['OtpSearch']) && array_filter($searchParam
     <div class="filters-wrapper__action">
       <div class="adm-c-button cml-10">
         <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
-        <a href="/video-gallery/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+        <a href="/otp-log/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
       </div>
     </diV>
   </div>

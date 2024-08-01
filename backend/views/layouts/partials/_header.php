@@ -1,7 +1,7 @@
 <div class="adm-c-header__wrapper adm-c-header__wrapper-xs design2">
     <div class="adm-c-header__wrapper__ls">
         <a href="javascript:;" class="adm-c-header__wrapper__responsiveLogo">
-            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" class="img-fluid" alt="National institute of open learning">
+            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo-2024-new.png" class="img-fluid" alt="National institute of open learning">
         </a>
         <div class="adm-c-header__wrapper__brandingName"><?= strtoupper(Yii::$app->params['brand']) ?></div>
     </div>

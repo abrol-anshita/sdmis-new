@@ -89,7 +89,7 @@ $params = serialize($params);
                         <tbody>
                             <tr>
                                 <td style="width:25%; vertical-align: middle;" valign="middle" align="left"><?= isset($result->result_date) ? 'Result Declaration Date-'.$result->result_date : '' ?></td>
-                                <td style="width:50%;" valign="middle" align="left"><img src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" style="margin-left:10mm;" align="middle"></td>
+                                <td style="width:50%;" valign="middle" align="left"><img src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo-2024.png" style="margin-left:10mm;" align="middle"></td>
                                 <td style="width:25%; vertical-align: middle;" valign="middle" align="left">Print Date-<?= date('d-m-Y') ?></td>
                             </tr>
                         </tbody>

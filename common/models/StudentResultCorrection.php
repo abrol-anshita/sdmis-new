@@ -243,7 +243,7 @@ class StudentResultCorrection extends BaseStudentResultCorrection
                     $model->created_by = $studentId;
                     $model->status = $status;
                     $model->exam_year = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
-                    $model->exam_block = \common\models\Block::BLOCK_2CODE;
+                    $model->exam_block = \common\models\Block::BLOCK_1CODE;
                     $existSameEntry = self::findByStudentId($studentId, [
                                 'resultCorrectionId' => $val->result_correction_id,
                                 'studentFeeId' => $studentFeeId,

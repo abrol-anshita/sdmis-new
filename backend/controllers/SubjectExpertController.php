@@ -1,6 +1,7 @@
 <?php
 namespace backend\controllers;
 
+use backend\models\LoginForm;
 use backend\models\SubjectExpertForm;
 use Yii;
 use common\models\SubjectExpert;
@@ -351,7 +352,8 @@ class SubjectExpertController extends AdminController
         if(empty($user)){
             throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");
         }
-        Yii::$app->user->login($subjectExpert->user, 3600 * 24 * 30);
+        (new LoginForm())->loginWithUserModel($subjectExpert->user);
+        // Yii::$app->user->login($subjectExpert->user, 3600 * 24 * 30);
         return $this->redirect(\Yii::$app->homeUrl);
     }
 

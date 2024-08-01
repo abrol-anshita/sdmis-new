@@ -11,6 +11,7 @@ use common\models\caching\ModelCache;
 use common\models\AccountHead;
 use common\models\UserConnection;
 use common\models\BulkTransactionDetail;
+use common\models\LogTransaction;
 use common\models\Student;
 use common\models\Transaction;
 
@@ -31,6 +32,7 @@ class BasePaymentController extends \backend\controllers\HomeController
     protected $students = null;
     protected $studentFeeIds = null;
     protected $studyCentreId = null;
+    protected $logTransactionId = null;
     private $obj;
     private $sessionKey = '_payment';
 
@@ -67,16 +69,19 @@ class BasePaymentController extends \backend\controllers\HomeController
 
     public function actionRequest($csc = NULL)
     {
-        if ($this->appModule === StudentFee::BULK_PAYMENT) {
-            $this->_validateAdmission();
-            $totalFee = $this->getStudentFeeAmount();
-            $this->__initTransaction($totalFee, $this->appModule);
-        }
-        if ($this->appModule === StudentFee::BULK_PAYMENT_EXAM_FEE) {
-            $this->_validateAdmission();
-            $totalFee = $this->getStudentFeeAmountByStudentId();
-            $this->__initTransaction($totalFee, $this->appModule);
-        }
+        $this->_validateAdmission();
+        $totalFee = $this->getFeesData();
+        $this->__initTransaction($totalFee, $this->appModule);
+        // if ($this->appModule === StudentFee::BULK_PAYMENT) {
+        //     $this->_validateAdmission();
+        //     $totalFee = $this->getStudentFeeAmount();
+        //     $this->__initTransaction($totalFee, $this->appModule);
+        // }
+        // if ($this->appModule === StudentFee::BULK_PAYMENT_EXAM_FEE) {
+        //     $this->_validateAdmission();
+        //     $totalFee = $this->getStudentFeeAmountByStudentId();
+        //     $this->__initTransaction($totalFee, $this->appModule);
+        // }
     }
 
     public function actionSuccess($postParams = null)
@@ -133,15 +138,16 @@ class BasePaymentController extends \backend\controllers\HomeController
 
         // Create Order In Table while generate transaction
         if($this->integration === self::GATEWAY_PAYU){
-            $requestedParams = [
-                'txnid' => $orderId,
-                'amount' => $amount,
-                'productinfo' => $this->appModule,
-                'firstname' => $this->_userModel->username,
-                'udf1' => $this->_userModel->role_id,
-                'udf2' => implode(',', $this->students),
-                'udf8' => Transaction::PORTAL_SDMIS
-            ];
+            $requestedParams = $this->_setPayURequestedParams($orderId, $amount);
+            // $requestedParams = [
+            //     'txnid' => $orderId,
+            //     'amount' => $amount,
+            //     'productinfo' => $this->appModule,
+            //     'firstname' => $this->_userModel->username,
+            //     'udf1' => $this->_userModel->role_id,
+            //     'udf2' => implode(',', $this->students),
+            //     'udf5' => Transaction::PORTAL_SDMIS
+            // ];
         }
 
         $transactionData = [
@@ -176,19 +182,40 @@ class BasePaymentController extends \backend\controllers\HomeController
 
         if ($this->integration === self::GATEWAY_PAYU) {
 
-            $requestedParams['key'] = $this->obj->merchantKey;
-            $hash = $this->obj->hashSalt($requestedParams);
+            // $requestedParams['key'] = $this->obj->merchantKey;
+            // $hash = $this->obj->hashSalt($requestedParams);
 
-            $requestedParams['hash'] = $hash;
-            $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
-            $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
-
+            // $requestedParams['hash'] = $hash;
+            // $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
+            // $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
+            $this->_saveLogTransaction($transactionId, $requestedParams);
             return $this->renderPartial('payu-redirect', [
                 'action' => Yii::$app->params['payu']['url'],
                 'paramList' => $requestedParams
             ]);
         }
     }
+
+    private function _setPayURequestedParams($orderId, $amount){
+        $requestedParams = [
+            'txnid' => $orderId,
+            'amount' => $amount,
+            'productinfo' => $this->appModule,
+            'firstname' => $this->_userModel->username,
+            'udf1' => $this->_userModel->role_id,
+            'udf2' => implode(',', $this->students),
+            'udf5' => Transaction::PORTAL_SDMIS
+        ];
+        
+        $requestedParams['key'] = $this->obj->merchantKey;
+        $hash = $this->obj->hashSalt($requestedParams);
+
+        $requestedParams['hash'] = $hash;
+        $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/success';
+        $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/payu/failed';
+
+        return $requestedParams;
+   }
 
     private function __responseTransaction($transactionId, $status, $responseParams = [])
     {
@@ -219,8 +246,27 @@ class BasePaymentController extends \backend\controllers\HomeController
                 $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
                 $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
             }
-            
+            $responseData = \yii\helpers\Json::encode($responseParams);
+            if (empty($responseData)) {
+                $responseData = serialize($responseParams);
+            }
+            $transactionModel->responseData = $responseData;
             if ($transactionModel->save()) {
+//                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
+//                    'type' => LogTransaction::TYPE_BULK_TRANSACTION,
+//                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+//                ]);
+               //if ($logTransaction !== null) {
+//                    $logTransaction = new LogTransaction();
+//                    $responseData = \yii\helpers\Json::encode($responseParams);
+//                    if (empty($responseData)) {
+//                        $responseData = serialize($responseParams);
+//                    }
+//                    $logTransaction->response_amount = $transactionModel->response_amount;
+//                    $logTransaction->response = $responseData;
+//                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+//                    $logTransaction->save();
+               // }
                 $transaction->commit();
                 if ($transactionModel->status == BulkTransaction::TYPE_STATUS_PAID) {
                     //After Success Payment Perform some action
@@ -337,6 +383,22 @@ class BasePaymentController extends \backend\controllers\HomeController
         return [];
     }
 
+    /**
+     * 
+     * @param type $transactionId
+     * @param type $requestedParams
+     * save requested data into log_transaction table
+     */
+    private function _saveLogTransaction($transactionId, $requestedParams){
+        $logParams = [
+            'type' => LogTransaction::TYPE_BULK_TRANSACTION,
+            'transaction_id' => $transactionId,
+            'status' => Transaction::TYPE_STATUS_FOR_CREATED,
+            'request' => \yii\helpers\Json::encode($requestedParams)
+        ];
+       $this->logTransactionId = (new \common\models\LogTransaction)->createLogTransaction($logParams);
+    }
+
     protected function getStudentFeeAmount()
     {
         $studentFeeModels = [];
@@ -353,6 +415,16 @@ class BasePaymentController extends \backend\controllers\HomeController
 
         return $totalFee;
     }  
+
+    protected function getFeesData() {
+        if ($this->appModule === StudentFee::BULK_PAYMENT) {
+            $totalFee = $this->getStudentFeeAmount();
+        }
+        if ($this->appModule === StudentFee::BULK_PAYMENT_EXAM_FEE) {
+            $totalFee = $this->getStudentFeeAmountByStudentId();
+        }
+        return $totalFee;
+    }
     
     protected function getStudentFeeAmountByStudentId()
     {

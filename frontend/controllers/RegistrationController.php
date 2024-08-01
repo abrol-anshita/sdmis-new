@@ -80,6 +80,9 @@ class RegistrationController extends AppController
         if (!Yii::$app->student->isGuest) {
             $this->studentId = Yii::$app->student->identity->id;
             $this->_studentModel = Yii::$app->student->identity;
+            if (Student::isStudentTransactionPending($this->studentId) && in_array($action->id, ['basic-detail', 'optional-detail', 'subject', 'study-center', 'document-upload'])) {
+                throw new \components\exceptions\AppException('You are not allowed to perform this action  due to pending payment', 403);
+            }
         }
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && $this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES && in_array($action->id, ['basic-detail'])) {
             return $this->redirect(['/registration/exam-dates']);
@@ -255,6 +258,7 @@ class RegistrationController extends AppController
             $courseCode = $this->_studentModel->course_code;
             $model->loadBasicDetails();
             $model->loadAddressDetails($this->studentId);
+            $model->loadAgniveerBatchId($this->studentId);
         } else {
             //echo "kkk";exit;
             $courseCode = $indexList['course_code'];
@@ -367,6 +371,9 @@ class RegistrationController extends AppController
 
     public function actionSubject()
     {
+        if (Student::isStudentTransactionPending(Yii::$app->student->identity->id)) {
+            throw new \components\exceptions\AppException('You are not allowed to perform this action  due to pending payment', 403);
+        }
         $token = null;
         $aiUserInfo = $this->_validateAiRegistration();
         if (!empty($aiUserInfo) && !empty($this->_studentModel)) {
@@ -420,6 +427,7 @@ class RegistrationController extends AppController
             return $this->redirect(\components\Helper::buildUrl('document-upload', ['token' => $token]));
         }
         else if ($this->_studentModel->stream_code >= 3) {
+            Yii::$app->session->set('exam_center_on_demand_calendar_notification',true); 
             return $this->redirect(['exam-center']);
         }
         else {
@@ -473,7 +481,7 @@ class RegistrationController extends AppController
     }
 
     //Saving Default Study Centre
-       private function _saveDefaultStudyCentrePreference(){
+    private function _saveDefaultStudyCentrePreference(){
         $studyCenterId = \common\models\StudentStudyCenter::findByStudentId(Yii::$app->student->identity->id);
         if(empty($studyCenterId)){
             $record = new \common\models\StudentStudyCenter();
@@ -977,14 +985,49 @@ class RegistrationController extends AppController
             if (empty($examCenterDetail['seats_available'])) {
                 throw new \components\exceptions\AppException('No seats available for this center!!');
             }
-            $examCenterDates = \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], [
-                        'seat' => $examCenterDetail['seats_available']
-            ]);
 
+            // // commented below as functionality updated: kept only for record Can be deleted later
+            // $examCenterDates = \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], [
+            //             // 'seat' => $examCenterDetail['seats_available'] //  NOTE:: params were not used inside getExamDates(), seat param passed had no use
+            // ]);
+            
             $studentExamDates = [];
+            // NOTE:: to show calendar dates on which the subject is permitted to
+            // IMPORTANT:: INNER JOIN as only dates for Exam Center which have subject mapped will show 
+            $examCenterDatesParams['joinExamCenterCalendarDetail'] = 'innerJoin';
             if (!empty($this->_studentModel->id)) {
                 $studentExamDates = \common\models\StudentExamOndemand::getStudentExamDates($postData['examCenterId']);
+
+                if(!empty($postData['subjectCode'])){
+                    // subject specific - used at the time of rebook                 
+                    $examCenterDatesParams['examCenterCalendarDetailSubjectCode'] = $postData['subjectCode'];
+
+                } else {
+
+                    // removing dates of all applied subject so they don't show  
+                    $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\StudentExamOndemand::findByStudentId($this->studentId, [
+                        'resultCount' => 'all'
+                    ]), 'subject_code');
+                    $studentSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
+                            'notToc' => true
+                    ]);
+                    $studentSubjects = array_keys($studentSubjects);
+                    $examCenterDatesParams['examCenterCalendarDetailSubjectCode'] = array_diff($studentSubjects, $appliedSubjects);
+                }
+    
+                // getting already set exam dates 
+                $examOnDemandDates = \common\models\ExamOnDemand::findByStudentId($this->studentId, [
+                    'selectCols' => ['proposed_date'],
+                    'resultCount' => 'all'
+                ]);
+                
+                if(!empty($examOnDemandDates)){
+                    $examOnDemandDates =  \yii\helpers\ArrayHelper::getColumn($examOnDemandDates,'proposed_date',false) ;
+                    $examCenterDatesParams['notInDate'] = $examOnDemandDates;
+                }
             }
+
+            $examCenterDates = \common\models\ExamCenterCalendar::getExamDates($postData['examCenterId'], $examCenterDatesParams);
 
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
             if (!empty($examCenterDates)) {
@@ -1040,30 +1083,49 @@ class RegistrationController extends AppController
 
     public function actionGetMainSubject()
     {
-        $appliedSubjects = [];
-        $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
-                    'notToc' => true
-        ]);
-        $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\StudentExamOndemand::findByStudentId($this->studentId, [
-                            'resultCount' => 'all'
-                        ]), 'subject_code');
-        $list = [];
-        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-        foreach ($subjects as $key => $subject) {
-            if (!in_array($key, $appliedSubjects)) {
-                $list[$key] = $subject;
+        if (Yii::$app->request->isAjax) {
+            $examCenterId = Yii::$app->request->post('examCenterId');
+            $date = Yii::$app->request->post('date');
+
+            $appliedSubjects = [];
+            $subjects = \common\models\StudentSubject::getStudentSubject($this->studentId, [
+                        'notToc' => true
+            ]);
+            
+            $appliedSubjects = \yii\helpers\ArrayHelper::getColumn(\common\models\StudentExamOndemand::findByStudentId($this->studentId, [
+                                'resultCount' => 'all'
+                            ]), 'subject_code');
+            
+            $list = [];
+            $examCenterCalendarSubjects = \common\models\ExamCenterCalendar::findByExamCenterCode($examCenterId, [
+                'selectCols' => ['exam_center_calendar_detail.subject_code'],
+                'date' => $date,
+                'notInExamCenterCalendarDetailSubjectCode' => $appliedSubjects,
+                'joinExamCenterCalendarDetail' => 'innerJoin',
+                'resultCount' => 'all'
+            ]);
+
+            $examCenterCalendarSubjects = !empty($examCenterCalendarSubjects) ? \yii\helpers\ArrayHelper::getColumn($examCenterCalendarSubjects,'subject_code',false) : [];
+
+            Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+            if(!empty($examCenterCalendarSubjects)){
+                foreach ($subjects as $key => $subject) {
+                    if (!in_array($key, $appliedSubjects) && in_array($key, $examCenterCalendarSubjects)) {
+                        $list[$key] = $subject;
+                    }
+                }
             }
-        }
-        if (!empty($list)) {
+            if (!empty($list)) {
+                return [
+                    'status' => 1,
+                    'modal' => $this->renderPartial('partials/_subject_modal', ['list' => $list])
+                ];
+            }
+
             return [
-                'status' => 1,
-                'modal' => $this->renderPartial('partials/_subject_modal', ['list' => $list])
+                'status' => 0
             ];
         }
-
-        return [
-            'status' => 0
-        ];
     }
 
     public function actionSubmitMainSubject()
@@ -1073,18 +1135,20 @@ class RegistrationController extends AppController
             throw new \components\exceptions\AppException('Invalid Args supplied !!');
         }
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-        $proposeDate = date('Y-m-d', strtotime($postData['date']));
+        $proposeDate =  date('Y-m-d', strtotime($postData['date']));
         $currentDate = date('Y-m-d');
 
-        if ($this->_studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
-            $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
-        }
-        else {
-            $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
-        }
+        // Note: current six plus days commented as dates are mapped now 
+        // if ($this->_studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
+        //     $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
+        // }
+        // else {
+        //     $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
+        // }
 
         $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($postData['centerId'], [
-                    'date' => $proposeDate
+            'joinExamCenterCalendarDetail' => 'innerJoin',
+            'date' => $proposeDate
         ]);
         if (empty($examCenterCalendarData)) {
             return [
@@ -1103,15 +1167,17 @@ class RegistrationController extends AppController
         if ($proposeDate < $currentDate) {
             return [
                 'status' => 0,
-                'message' => 'You can not select this date'
+                'message' => 'Selected date could not be less then current date !!'
             ];
         }
-        if ($proposeDate < $currentDatePlusDays) {
-            return [
-                'status' => 0,
-                'message' => 'You can not select this date'
-            ];
-        }
+
+        // Note: current six plus days commented as dates are mapped now 
+        // if ($proposeDate < $currentDatePlusDays) {
+        //     return [
+        //         'status' => 0,
+        //         'message' => 'You can not select this date'
+        //     ];
+        // }
         $params = [
             'studentId' => $this->studentId,
             'examCenterCode' => $postData['centerId'],
@@ -1759,6 +1825,8 @@ class RegistrationController extends AppController
             }
         }
 
+        Yii::$app->session->set('exam_center_on_demand_calendar_notification',true); 
+
         return $this->render('exam-dates', [
                     'existingSubject' => $existingSubject,
                     'studentSubject' => $studentSubject,
@@ -1823,6 +1891,7 @@ class RegistrationController extends AppController
 
         $model = new \frontend\models\RegistrationForm;
         $model->loadExamCenter($this->studentId);
+        // Yii::$app->session->set('exam_center_on_demand_calendar_notification',true); 
         return $this->render('book-exam-date', ['model' => $model, 'subjectCode' => $subjectCode]);
     }
 
@@ -1842,12 +1911,13 @@ class RegistrationController extends AppController
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
         $proposeDate = date('Y-m-d', strtotime($postData['date']));
         $currentDate = date('Y-m-d');
-        if ($this->_studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
-            $currentDatePlusSixDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
-        }
-        else {
-            $currentDatePlusSixDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
-        }
+        // Note: current six plus days commented as dates are mapped now 
+        // if ($this->_studentModel->existing_learner === Student::IS_EXISTING_LEARNER_YES) {
+        //     $currentDatePlusSixDays = date('Y-m-d', strtotime(Yii::$app->params['existing.learner.exam.date']));
+        // }
+        // else {
+        //     $currentDatePlusSixDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
+        // }
 
         $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($postData['centerId'], [
                     'date' => $proposeDate
@@ -1857,6 +1927,16 @@ class RegistrationController extends AppController
             return [
                 'status' => 0,
                 'message' => 'Exam Centre: You cannot select this date !!'
+            ];
+        }
+
+        $allMappedDates = \common\models\ExamCenterCalendar::getAllMappedDates($postData['centerId'],[
+            'examCenterCalendarDetailSubjectCode' => $postData['subjectCode']
+        ]);
+        if(!in_array($proposeDate,$allMappedDates)){
+            return [
+                'status' => 0,
+                'message' => 'Exam Centre: Selected date is Invalid !!'
             ];
         }
 
@@ -1973,19 +2053,21 @@ class RegistrationController extends AppController
                 'message' => 'Selected date could not be less then current date !!'
             ];
         }
-        if ($proposeDate <= $currentDatePlusSixDays) {
-            return [
-                'status' => 0,
-                'message' => 'After Six Days: You can not select this date'
-            ];
-        }
+
+        // Note: current six plus days commented as dates are mapped now 
+        // if ($proposeDate <= $currentDatePlusSixDays) {
+        //     return [
+        //         'status' => 0,
+        //         'message' => 'After Six Days: You can not select this date'
+        //     ];
+        // }
        
         $params = [
             'proposeDate' => $proposeDate,
             'examCenterCode' => $postData['centerId'],
             'subjectCode' => $postData['subjectCode'],
             'studentId' => $this->studentId,
-            'currentDatePlusSixDays' => $currentDatePlusSixDays
+            // 'currentDatePlusSixDays' => $currentDatePlusSixDays
         ];
         
         // Condition for ODE Consent
@@ -2169,6 +2251,7 @@ class RegistrationController extends AppController
     {
 
         $model = new \frontend\models\RegistrationForm;
+        Yii::$app->session->set('exam_center_on_demand_calendar_notification',true); 
         return $this->render('_exam-center-seats', ['model' => $model]);
     }
 

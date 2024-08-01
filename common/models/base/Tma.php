@@ -13,6 +13,7 @@ use Yii;
  * @property int $subject_code
  * @property int|null $medium_code
  * @property int|null $media_id
+ * @property float|null $weightage_marks
  * @property int|null $is_verified
  * @property int|null $is_active
  * @property int $is_deleted
@@ -43,6 +44,7 @@ class Tma extends \yii\db\ActiveRecord
         return [
             [['guid', 'academic_year_code', 'subject_code', 'created_by'], 'required'],
             [['academic_year_code', 'subject_code', 'medium_code', 'media_id', 'is_verified', 'is_active', 'is_deleted', 'created_by', 'created_on'], 'integer'],
+            [['weightage_marks'], 'number'],
             [['guid'], 'string', 'max' => 36],
             [['guid'], 'unique'],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::class, 'targetAttribute' => ['academic_year_code' => 'code']],
@@ -65,6 +67,7 @@ class Tma extends \yii\db\ActiveRecord
             'subject_code' => 'Subject Code',
             'medium_code' => 'Medium Code',
             'media_id' => 'Media ID',
+            'weightage_marks' => 'Weightage Marks',
             'is_verified' => 'Is Verified',
             'is_active' => 'Is Active',
             'is_deleted' => 'Is Deleted',

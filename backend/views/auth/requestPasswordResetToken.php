@@ -21,7 +21,7 @@
 <div class="adm-c-login__wrap__information">
    <div class="adm-c-login__wrap__information__header">
       <a href="javascript:;" class="logo">
-      <img  src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" class="img-fluid" />
+      <img  src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/logo-2024.png" class="img-fluid" />
       </a>
       <div class="adm-c-login__wrap__information__content">
          <div class="adm-c-login__wrap__information__content-title">Welcome to the Govt Portal</div>

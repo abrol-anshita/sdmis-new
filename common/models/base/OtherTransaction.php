@@ -8,25 +8,27 @@ use Yii;
  * This is the model class for table "other_transaction".
  *
  * @property int $id
- * @property string $gateway_id
+ * @property string|null $gateway_id
  * @property string $transaction_id
  * @property int $reference_type
  * @property int $reference_id
  * @property int $other_fees_id
  * @property string $type
- * @property string $amount
- * @property string $response_amount
- * @property string $status
- * @property int $is_consumed
- * @property string $response
- * @property string $requested_data
- * @property int $is_processed
- * @property int $beanstalk_job_id
- * @property string $failed_msg
- * @property int $created_on
- * @property int $modified_on
+ * @property float|null $amount
+ * @property float|null $response_amount
+ * @property string|null $status
+ * @property int|null $is_consumed
+ * @property string|null $response
+ * @property string|null $requested_data
+ * @property int|null $is_processed
+ * @property int|null $beanstalk_job_id
+ * @property string|null $failed_msg
+ * @property int|null $created_on
+ * @property int|null $modified_on
+ * @property string|null $dba_comments
  *
  * @property BeanstalkJob $beanstalkJob
+ * @property OtherTransactionRefund[] $otherTransactionRefunds
  */
 class OtherTransaction extends \yii\db\ActiveRecord
 {
@@ -50,6 +52,7 @@ class OtherTransaction extends \yii\db\ActiveRecord
             [['amount', 'response_amount'], 'number'],
             [['gateway_id', 'transaction_id'], 'string', 'max' => 100],
             [['status'], 'string', 'max' => 50],
+            [['dba_comments'], 'string', 'max' => 255],
             [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
         ];
     }
@@ -78,10 +81,13 @@ class OtherTransaction extends \yii\db\ActiveRecord
             'failed_msg' => 'Failed Msg',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
+            'dba_comments' => 'Dba Comments',
         ];
     }
 
     /**
+     * Gets query for [[BeanstalkJob]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getBeanstalkJob()
@@ -89,8 +95,13 @@ class OtherTransaction extends \yii\db\ActiveRecord
         return $this->hasOne(BeanstalkJob::className(), ['id' => 'beanstalk_job_id']);
     }
 
-    public function getOtherFee()
+    /**
+     * Gets query for [[OtherTransactionRefunds]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getOtherTransactionRefunds()
     {
-        return $this->hasOne(OtherFee::className(), ['id' => 'other_fees_id']);
+        return $this->hasMany(OtherTransactionRefund::className(), ['other_transaction_id' => 'id']);
     }
 }

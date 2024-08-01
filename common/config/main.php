@@ -44,12 +44,13 @@ return [
             'loginUrl' => ['library-users/login'],
             'identityCookie' => ['name' => 'NIOSSTUDENTSID'],
         ],
-        'session' => [
-            'class' => 'yii\web\Session',
-            'cookieParams' => ['httponly' => true, 'lifetime' => 3600 * 24 * 3],
-            'timeout' => 3600 * 24 * 3,
-            'useCookies' => true,  
-        ],
+        // 'session' => [
+        //     'name' => 'advanced-common',
+        //     'class' => 'yii\web\Session',
+        //     'cookieParams' => ['secure' => false,'httponly' => false, 'lifetime' => 3600 * 24 * 3],
+        //     'timeout' => 3600 * 24 * 3,
+        //     'useCookies' => true,  
+        // ],
         'mailer' => [
             'class' => 'yii\swiftmailer\Mailer',
             'viewPath' => '@common/mail',

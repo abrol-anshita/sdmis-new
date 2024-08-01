@@ -31,6 +31,7 @@ class UploadTmaForm extends \yii\base\Model
     public $mediun_code;
     public $tma_papers;
     public $tma;
+    public $weightage_marks;
 
     /**
      * @return array the validation rules.
@@ -42,6 +43,7 @@ class UploadTmaForm extends \yii\base\Model
             [['file'], 'file', 'extensions' => 'pdf', 'maxSize' => 5242880, 'tooBig' => 'The file size is too big. its size cannot exceed 5 mb.'],
             [['medium','subject_code','academic_year_code','mediun_code','course_code'], 'integer'],
             [['media_id'], 'integer'],
+            [['weightage_marks'], 'number'],
             [['tma_papers',], 'safe']
         ];
     }
@@ -108,7 +110,9 @@ class UploadTmaForm extends \yii\base\Model
                                 $model->academic_year_code = $this->academic_year_code;
                                 $model->subject_code = $this->subject_code;
                                 $model->media_id = $media_id;
+                                $model->weightage_marks = $this->weightage_marks[$this->subject_code];
                                 $model->created_by = Yii::$app->user->id;
+
                                 if (!$model->save()) {
                                     throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));
                                 }
@@ -164,6 +168,7 @@ class UploadTmaForm extends \yii\base\Model
                             $model->academic_year_code = $this->academic_year_code;
                             $model->subject_code = $this->subject_code;
                             $model->media_id = $media_id;
+                            $model->weightage_marks = $this->weightage_marks[$this->subject_code];
                             $model->created_by = Yii::$app->user->id;
                             if (!$model->save()) {
                                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));

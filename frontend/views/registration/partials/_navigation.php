@@ -27,6 +27,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <a href="javascript:;">Academic Prospectus</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2024Website.pdf" target="_blank"> 
+                                                    2024-25
+                                                </a> 
+                                            </li>
+                                            <li class="">
                                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Acad_Prospectus_2023-24_17Nov2023.pdf" target="_blank"> 
                                                     2023-24
                                                 </a> 
@@ -132,7 +137,7 @@ $this->registerJs('RegistrationController.createUpdate();');
     <?php $odeblockCode = Block::getActiveBlock(Stream::STREAM_3CODE); ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>"> 
-                                                        Jan 2024 to Mar 2024
+                                                        July 2024 to Sep 2024
                                                     </a>
                                                 </li> 
                                                 <li>
@@ -548,7 +553,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
                                                 <a href="https://results.nios.ac.in/" target="_blank"> 
-                                                    Check Result (Oct /Nov - 2023)
+                                                    Check Result (April /May - 2024)
                                                 </a> 
                                             </li>
                                             <li class="">
@@ -723,6 +728,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </a> 
                                     </li>
                                     <li class="">
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-wise-medium-wise-admissions-report" target="_blank"> 
+                                            Subject And Medium Wise Admission Report
+                                        </a> 
+                                    </li>
+                                    <li class="">
                                         <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/pcp-batch" target="_blank"> 
                                             PCP Schedule
                                         </a> 
@@ -742,11 +752,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             Study Centre Counter List
                                         </a> 
                                     </li>
-                                    <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/sc-wise-dril-down-report" target="_blank" > 
+                                    <!-- <li class="">
+                                        <a href="</?= \Yii::$app->params['adminDomain'] ?>/auth/sc-wise-dril-down-report" target="_blank" > 
                                             AI Wise Students
                                         </a> 
-                                    </li>
+                                    </li> -->
                                     <li class="">
 
                                         <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/obe-centres-uploaded-datesheet-report" target="_blank" > 

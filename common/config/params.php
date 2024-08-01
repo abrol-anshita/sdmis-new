@@ -39,7 +39,7 @@ return [
     
     'applicationEnv' => 'PROD',
 
-    'cacheBustingTimestamp' => '2024043004', 
+    'cacheBustingTimestamp' => '2024043011', 
 
     'master.password' => 'ispl@nios!@12',
     
@@ -234,5 +234,11 @@ return [
             'childSplitPercent' => .25,
             'transactionFee' => 50,
         ]
-    ]
+    ],
+    'awardEntryAgniveer' => [
+        'entry' => [
+            'startDate' => '2024-07-25',
+            'endDate' => '2024-07-31'
+        ],
+    ],
 ];

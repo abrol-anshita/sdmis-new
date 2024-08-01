@@ -9,6 +9,7 @@ use common\models\caching\ModelCache;
 use common\models\StudentAddress;
 use yii\helpers\ArrayHelper;
 use DateTime;
+use Exception;
 
 /**
  * Description of Student
@@ -166,6 +167,14 @@ class Student extends BaseStudent implements IdentityInterface
     public $tma_medium_code;
     public $password;
     public $prevData = null;
+    public $tma_marks;
+    public $theory_marks;
+    public $practical_marks;
+    public $tmaMaxMarks;
+    public $theoryMaxMarks;
+    public $practMaxMarks;
+    public $is_appear;
+    
     /**
      * @inheritdoc
      */
@@ -508,6 +517,18 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->andWhere(['IN', 'student.block_code', $params['inBlockCode']]);
         }
 
+        if (!empty($params['gender'])) {
+            $modelAQ->andWhere($tableName . '.gender =:gender', [':gender' => $params['gender']]);
+        }
+
+        if (!empty($params['disabilityType'])) {
+            $modelAQ->andWhere($tableName . '.disability_id =:disabilityType', [':disabilityType' => $params['disabilityType']]);
+        }
+
+        if (!empty($params['socialClass'])) {
+            $modelAQ->andWhere($tableName . '.social_class_id =:socialClass', [':socialClass' => $params['socialClass']]);
+        }
+
         if (!empty($params['courseCode'])) {
             if(is_array($params['courseCode'])){
                 $modelAQ->andWhere(['IN', $tableName . '.course_code', $params['courseCode']]);
@@ -739,6 +760,10 @@ class Student extends BaseStudent implements IdentityInterface
         if (isset($params['pcpCentreId'])) {
             $modelAQ->andWhere($tableName . '.pcp_centre_id =:pcpCentreId', [':pcpCentreId' => $params['pcpCentreId']]);
         }
+
+        if (isset($params['mediumCode'])) {
+            $modelAQ->andWhere($tableName . '.medium_code =:mediumCode', [':mediumCode' => $params['mediumCode']]);
+        }
         
         if (isset($params['inStudyCentreIds'])) {
             $modelAQ->andWhere(['IN', $tableName . '.study_center_id', $params['inStudyCentreIds']]);
@@ -773,6 +798,18 @@ class Student extends BaseStudent implements IdentityInterface
                 if (isset($params['SubjectExpertName'])) {
                     $modelAQ->andWhere(['like', 'subject_expert.name', $params['SubjectExpertName']]);
                 }
+            }
+
+            if (isset($params['isTransferOfCredit'])) {
+                $modelAQ->andWhere('student_subject.is_transfer_of_credit = :isTransferOfCredit', [':isTransferOfCredit' => $params['isTransferOfCredit']]);
+            }
+
+            if (isset($params['isGreaterThanSubjectCode'])) {
+                $modelAQ->andWhere('student_subject.subject_code > :isGreaterThanSubjectCode', [':isGreaterThanSubjectCode' => $params['isGreaterThanSubjectCode']]);
+            }
+
+            if (isset($params['isLessThanSubjectCode'])) {
+                $modelAQ->andWhere('student_subject.subject_code < :isLessThanSubjectCode', [':isLessThanSubjectCode' => $params['isLessThanSubjectCode']]);
             }
 
             if (isset($params['isNotNullTmaUploadDate'])) {
@@ -1833,22 +1870,7 @@ class Student extends BaseStudent implements IdentityInterface
                         . ", round(( SUM(CASE WHEN application_status = " . self::APPLICATION_STATUS_APPROVED . " THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " THEN 1 ELSE 0 END) * 100 ),0) AS approved_percentage, round(( SUM(CASE WHEN application_status = " . self::APPLICATION_STATUS_VERIFIED . " THEN 1 ELSE 0 END)/SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " THEN 1 ELSE 0 END) * 100 ),0) AS verified_percentage"
                         . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_DOC_REQUIRED . " THEN 1 ELSE 0 END) as doc_required"
                         . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_PENDING . " THEN 1 ELSE 0 END) as pending"
-                        . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_PROVISIONAL_APPROVED . " THEN 1 ELSE 0 END) as provisional_approved"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_GENERAL." THEN student.id END) General"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_JAIL." THEN student.id END) Jail"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_NEPIA." THEN student.id END) Nepia"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_SPQEM." THEN student.id END) Spqem"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_ITI." THEN student.id END) iti"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_OBE." THEN student.id END) obe"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_ORMAS." THEN student.id END) ormas"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_UN_WOMEN." THEN student.id END) unWomen"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_DELHI_GOVT." THEN student.id END) delhiGovt"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_SSSLSG." THEN student.id END) SSSLSG"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_OOSC." THEN student.id END) OOSC"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_TEJASVINI." THEN student.id END) TEJASVINI"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_JAMAAT_E_ULEMA." THEN student.id END) JAMAATEULEMA"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_PLAN_INDIA." THEN student.id END) PLANINDIA"
-                        .", COUNT(CASE WHEN student.is_special_category = ".self::SPECIAL_CATEGORY_CORRECTION_HOME." THEN student.id END) CCI")],
+                        . ", SUM(CASE WHEN pay_status = " . self::PAY_STATUS_PAID . " and application_status = " . self::APPLICATION_STATUS_PROVISIONAL_APPROVED . " THEN 1 ELSE 0 END) as provisional_approved")],
             'joinRegional' => 'innerJoin',
             'groupBy' => 'regional_code',
             'resultCount' => caching\ModelCache::RETURN_ALL
@@ -2265,7 +2287,7 @@ class Student extends BaseStudent implements IdentityInterface
         $result = Yii::$app->sendgrid->sendEmail($emailParams);
     }
 
-    public static function getAllStudentRelatedData($model = [])
+    public static function getAllStudentRelatedData($model)
     {
 
         if (empty($model)) {
@@ -2363,6 +2385,15 @@ class Student extends BaseStudent implements IdentityInterface
         if (!empty($studentEservice)) {
             $data['student_eservice'] = \yii\helpers\ArrayHelper::toArray($studentEservice);
             \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        //Delete Student From Student Profile
+        $profileModel = StudentProfile::findByStudentId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        $data['student_profile'] = [];
+        if(!empty($profileModel)){
+            \common\models\StudentProfile::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
         $studentTransactions = \common\models\Transaction::findByStudentId($model->id, [
@@ -2706,7 +2737,7 @@ class Student extends BaseStudent implements IdentityInterface
                 $query->andWhere('reference_no IS NULL');
                 $query ->andWhere(['application_status' => 0]);
                // $query ->andWhere(['is_processed' => self::IS_NOT_PROCESS]);
-                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 500 DAY)")) ;
+                $query->andWhere(new \yii\db\Expression("from_unixtime(created_on) < (now() - INTERVAL 180 DAY)")) ;
                 $query->limit(500);
                 $students =  $query ->asArray()->all();
                 if (empty($students)) {
@@ -2762,6 +2793,24 @@ class Student extends BaseStudent implements IdentityInterface
                     $childStudentModel->parent_child_id = NULL;
                     $childStudentModel->save(true, ['parent_child_id']);
                 }
+
+                //Detele student from Student Parent Child
+                $parentChildModel = StudentParentChild::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(!empty($parentChildModel)){
+                    if(!empty($parentChildModel->parent_id) && empty($parentChildModel->child_id)){
+                        \common\models\StudentParentChild::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+                    }
+                }
+
+                //Detele student from Student Profile
+                $profileModel = StudentProfile::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(!empty($profileModel)){
+                    \common\models\StudentProfile::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+                }
                 
                 $dummyData = $model->getAllStudentChildData($model);
                 
@@ -2776,6 +2825,7 @@ class Student extends BaseStudent implements IdentityInterface
                 $deletedStudent->name = $model->name;
                 $deletedStudent->email = $model->email;
                 $deletedStudent->mobile_no = $model->mobile_no;
+                $deletedStudent->academic_year_code = $model->academic_year_code;
                 $deletedStudent->stream_code = $model->stream_code;
                 $deletedStudent->block_code =$model->block_code;
                 $deletedStudent->course_code = $model->course_code;
@@ -2904,6 +2954,11 @@ class Student extends BaseStudent implements IdentityInterface
         if (!empty($studentModel)) {
             return 1;
         }
+
+        // clearing double spaces
+        $studentData['name'] = preg_replace('/[ ]{2,}/',' ',$studentData['name']);
+        $studentData['fname'] = preg_replace('/[ ]{2,}/',' ',$studentData['fname']);
+        $studentData['mname'] = preg_replace('/[ ]{2,}/',' ',$studentData['mname']);
         
         $nameParams = [
             'name' => strtolower($studentData['name']),
@@ -3002,7 +3057,9 @@ class Student extends BaseStudent implements IdentityInterface
                 \frontend\models\RegistrationForm::AddAddress($studentModel->enrollment_no);
             }
             Yii::$app->email->sendRegistrationSuccessEmail($studentModel->id, $password);
-            Yii::$app->student->login($studentModel, 3600 * 60 * 60);
+            // Yii::$app->student->login($studentModel, 3600 * 60 * 60);
+            $loginModel = new \frontend\models\LoginForm();
+            $loginModel->loginWithStudentModel($studentModel);
             StudentAddress::addPermanentAddress($studentModel->id, $studentData['stateCode']);
         }
 
@@ -3914,6 +3971,15 @@ class Student extends BaseStudent implements IdentityInterface
         ];
     }
 
+    public static function getGenderDropDown()
+    {
+        return [
+            self::GENDER_MALE => 'male',
+            self::GENDER_FEMALE => 'female',
+            self::GENDER_TRANSGENDER => 'transgender',
+        ];
+    }
+
     public static function isAppliedForChange($studentId, $params = [])
     {
         $studentModel = self::findById($studentId);
@@ -4197,18 +4263,22 @@ class Student extends BaseStudent implements IdentityInterface
         $activeBlockCode = Block::getActiveBlock($studentModel['stream_code']);
         $studentYearCode = $studentModel['academic_year_code'];
         $studentBlockCode = $studentModel['block_code'];
+
         if ($studentYearCode == ($activeYearCode - 1)) {
             if ($activeBlockCode == Block::BLOCK_2CODE || $studentBlockCode == Block::BLOCK_1CODE) {
                 $studentYearBlockStatus = true;
+            } else {
+                return false;
             }
-            return false;
         }
         
         if ($studentYearCode == ($activeYearCode - 5)) {
-            if ($activeBlockCode == Block::BLOCK_1CODE || $studentBlockCode == Block::BLOCK_2CODE) {
+            if (($activeBlockCode == Block::BLOCK_1CODE && $studentBlockCode == Block::BLOCK_2CODE)) {
                 $studentYearBlockStatus = true;
+            } else {
+                return false;
             }
-            return false;
+            
         }
         if ($studentYearCode > ($activeYearCode - 5) && $studentYearCode <= ($activeYearCode - 2)) {
             $studentYearBlockStatus = true;
@@ -4218,7 +4288,8 @@ class Student extends BaseStudent implements IdentityInterface
         }
         
         $blockDateModel = BlockDate::findByStreamCode($studentModel['stream_code'], [
-                    'blockCode' => (($activeBlockCode == Block::BLOCK_2CODE) ? Block::BLOCK_1CODE : Block::BLOCK_2CODE),
+                    // 'blockCode' => (($activeBlockCode == Block::BLOCK_2CODE) ? Block::BLOCK_1CODE : Block::BLOCK_2CODE),
+                    'blockCode' => $activeBlockCode,
                     'academicYearCode' => $activeYearCode,
         ]);
         
@@ -5643,34 +5714,118 @@ class Student extends BaseStudent implements IdentityInterface
         return $data;
     }
     
-     public static function checkPublicExamEligibilty($studentModel){
-        $msg = 'Not Eligible - ';
+     public static function checkPublicExamEligibilty($studentModel, $returnMsg = false){
+        // $msg = 'Not Eligible - ';
         if($studentModel->is_exam_fee == Student::EXAM_FEE_NOT_ELIGIBLE){
-            throw new \components\exceptions\AppException($msg . 'Current admission block 1: You are registered for next admission session');
+            // throw new \components\exceptions\AppException($msg . 'Current admission block 1: You are registered for next admission session');
+            $msg = 'Current admission block 1: You are registered for next admission session';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_DURATION_EXPIRED){
-            throw new \components\exceptions\AppException($msg . 'Duration Expired');
+            // throw new \components\exceptions\AppException($msg . 'Duration Expired');
+            $msg = 'Duration Expired';
         }
 //        if($studentModel->is_exam_fee == Student::EXAM_FEE_MCASE){
 //            throw new \components\exceptions\AppException($msg . "You don't have minimum 2 years gap between passing 10th and 12th. You can apply only for maximum 4 subjects");
 //        }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_STREAM){
-            throw new \components\exceptions\AppException($msg .'Stream 3, 4: You are not registered for Public Exams');
+            // throw new \components\exceptions\AppException($msg .'Stream 3, 4: You are not registered for Public Exams');
+            $msg = 'Stream 3, 4: You are not registered for Public Exams';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_PAID){
-            throw new \components\exceptions\AppException($msg . 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result');
+            // throw new \components\exceptions\AppException($msg . 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result');
+            $msg = 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_ADMISSION){
-         throw new \components\exceptions\AppException($msg .'Current admission block 1: You are registered for next admission session');
+        //  throw new \components\exceptions\AppException($msg .'Current admission block 1: You are registered for next admission session');
+            $msg = 'Current admission block 1: You are registered for next admission session';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RW){
-         throw new \components\exceptions\AppException($msg .'RW: Result withheld');
+        //  throw new \components\exceptions\AppException($msg .'RW: Result withheld');
+            $msg = 'RW: Result withheld';
         }
         if($studentModel->is_exam_fee != Student::EXAM_FEE_ELIGIBLE && $studentModel->is_exam_fee != Student::EXAM_FEE_MCASE ){
-         echo "jj";exit;
-         throw new \components\exceptions\AppException('You are not allowed to pay Exam Fee');
+        //  throw new \components\exceptions\AppException('You are not allowed to pay Exam Fee');
+            $msg = 'You are not allowed to pay Exam Fee';
+        }
+
+        if ($returnMsg) {
+            if (!empty($msg)) {
+                return $studentModel->name . ' Not Eligible - ' . $msg;
+            }
+            return false;
+        } elseif(!empty($msg)) {
+            throw new \components\exceptions\AppException('Not Eligible - ' . $msg);
         }
         
     }
+
+    public static function isStudentTransactionPending($studentId) {
+        $transaction = Transaction::findByStudentId($studentId, [
+            'payStatus' => [Transaction::TYPE_STATUS_FOR_CREATED],
+            'greaterCreatedOn' => time() - 6 * 60 * 60
+        ]);
+        // print_r($transaction);die;
+        
+        if ($transaction) {
+            return true;
+        }
+        $bulkTransaction = BulkTransactionDetail::findByStudentId($studentId, [
+            'joinBulkTransaction' => 'innerJoin',
+            'payStatus' => [BulkTransaction::TYPE_STATUS_FOR_CREATED],
+            'greaterCreatedOn' => time() - 6 * 60 * 60
+        ]);
+        
+        if ($bulkTransaction) {
+            return true;
+        }
+        return false;
+    }
+
+    public static function getSubjectWiseMediumWiseAdmissionsData($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT student.academic_year_code'),
+                'student.regional_code rcCode',
+                'regional.name rcName',
+                'stream.name streamName',
+                'block.name blockName',
+                new \yii\db\Expression('(CASE WHEN student.course_code = 2 THEN "Secondary" WHEN student.course_code = 3 THEN "Sr Secondary" END) course'),
+                'subject.code subjectCode',
+                'subject.name subjectName',
+                'medium.name medium',
+                new \yii\db\Expression('COUNT(student_subject.student_id) Totalstudents')
+            ],
+            'joinStudentSubject' => 'innerJoin',
+            'joinSubject' => 'innerJoin',
+            'joinMedium' => 'innerJoin',
+            'joinRegional' => 'innerJoin',
+            'joinBlock' => 'innerJoin',
+            'joinStream' => 'innerJoin',
+            'payStatus' => Student::PAY_STATUS_PAID,
+            'isTransferOfCredit' => StudentSubject::IS_TOC_NO,
+            'isGreaterThanSubjectCode' => 200,
+            'isLessThanSubjectCode' => Subject::SUBJECT_FABRICATION_MODULING_AND_WELDING,
+            'groupBy' => [
+                'student.academic_year_code',
+                'student.stream_code',
+                'student.block_code',
+                new \yii\db\Expression('CASE WHEN student.course_code = 2 THEN "Secondary" WHEN student.course_code = 3 THEN "Sr Secondary" END'),
+                'subject.code',
+                'medium.name',
+            ],
+            'orderBy' => [
+               'student.stream_code' => SORT_ASC,
+               'student.block_code' => SORT_ASC,
+               'subject.code' => SORT_ASC
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL
+        ];
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+
 }
 

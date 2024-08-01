@@ -5,6 +5,7 @@ namespace common\models;
 use common\models\base\SubjectExpert as BaseSubjectExpert;
 use common\models\caching\ModelCache;
 use components\Security;
+use backend\models\LoginForm;
 use Yii;
 use yii\web\IdentityInterface;
 
@@ -354,7 +355,8 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
                 return $subjectExpertModel;                
             }
             Yii::$app->email->sendSubjectExpertRegistrationSuccessEmail($userModel);
-            Yii::$app->user->login($userModel, 3600 * 60 * 60);
+            // Yii::$app->user->login($userModel, 3600 * 60 * 60);
+            (new LoginForm())->loginWithUserModel($userModel);
             
         } else {
             throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($subjectExpertModel->errors));
@@ -367,7 +369,8 @@ class SubjectExpert extends BaseSubjectExpert implements IdentityInterface
     public static function autoLogin($id)
     {
         $user = self::findById($id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        Yii::$app->user->login($user, 3600 * 60 * 60);
+        (new LoginForm())->loginWithUserModel($user);
+        // Yii::$app->user->login($user, 3600 * 60 * 60);
     }
 
     public function createApplicationNo()

@@ -23,6 +23,7 @@ return [
             \Yii::$app->response->redirect($redirectUrl, 301)->send();
             \Yii::$app->end();
         }
+        (new \components\behaviors\LoginBehavior())->validateUserSession();
        
     },
     'modules' => [],
