@@ -3,6 +3,8 @@
 namespace common\models;
 
 use Yii;
+use components\Security;
+
 use common\models\base\ExistingStudent as BaseExistingStudent;
 
 /**
@@ -155,9 +157,10 @@ class ExistingStudent extends BaseExistingStudent
         if (empty($params['enrollmentNo']) || empty($params['courseCode'])) {
             return 0;
         }
-
+        $enrollmentNo = Security::cryptoAesDecrypt($params['enrollmentNo'], Yii::$app->params['hashKey']);
+        $course = Security::cryptoAesDecrypt($params['courseCode'], Yii::$app->params['hashKey']);
         $data = \common\models\Student::findByKeys([
-                    'enrolmentNo' => $params['enrollmentNo'],
+                    'enrolmentNo' => $enrollmentNo,
                     'existOnly' => true,
         ]);
         
@@ -165,7 +168,7 @@ class ExistingStudent extends BaseExistingStudent
             return 2;
         }
 
-        $student = self::findByEnrollmentNo($params['enrollmentNo']);
+        $student = self::findByEnrollmentNo($enrollmentNo);
 
         if (empty($student)) {
             return 0;
@@ -174,10 +177,10 @@ class ExistingStudent extends BaseExistingStudent
         if ($student['TOT_RES'] == 'RW') {
             return 0;
         }
-        if ($params['courseCode'] == 2) {
+        if ($course == 2) {
             $courseCode = 1;
         }
-        else if ($params['courseCode'] == 3) {
+        else if ($course == 3) {
             $courseCode = 2;
         }
 

@@ -1,3 +1,5 @@
+var genrerateOTPCounter = 0;
+var validateOTPCounter = 0;
 var ResultCorrectionController = (function ($) {
     return {
         createUpdate: function () {
@@ -60,17 +62,17 @@ ResultCorrectionController.CreateUpdate = (function ($) {
             $(".change-fee").hide();
             $('#fee_amount').text('');
             var detail_id  = $(this).val();
-            var eservice_id = $('#otherdetailschangeform-correction_type').val();
+            var eservice_id = ($('#otherdetailschangeform-correction_type').val()).toString();
             if(detail_id === 'undefined' || detail_id === ''){
                 alert('Please enter valid detail.');
                 return false;
             }
-
+            var encryptedeservice_id = CryptoJS.AES.encrypt(eservice_id, encriptionKey).toString();
             if((detail_id == 1 || detail_id == 4 || detail_id == 33 || detail_id == 'male')){
                 $.ajax({
                     url: 'change-fees',
                     method: 'post',
-                    data: {new_details: detail_id, eservice_id : eservice_id, _csrf: yii.getCsrfToken()},
+                    data: {new_details: detail_id, eservice_id : encryptedeservice_id, _csrf: yii.getCsrfToken()},
                     success: function(data){
                         if(data.differenceFees > 0){
                             $(".change-fee").show();
@@ -118,12 +120,17 @@ ResultCorrectionController.CreateUpdate = (function ($) {
             if (window.lockOtpRequest) {
                 return;
             }
+            if(genrerateOTPCounter >= 5) {
+                $.fn.General_ShowNotification({message: 'Please try again after sometime.'});
+                return;
+            }
             $.ajax({
                 url: '/result-correction/send-otp',
                 method: 'post',
                 data: {},
                 success: function (data) {
                     if (data.status == 1) {
+                        genrerateOTPCounter = genrerateOTPCounter + 1;
                         $('#globalLoader').addClass('hide');
                         $('#ShowModal').html(data.modal);
                         $('#ShowModal').data('email', data.emailOtpId);
@@ -153,17 +160,27 @@ ResultCorrectionController.CreateUpdate = (function ($) {
         });
 
         $('#ShowModal').on('click', '#ModalSubmit', function () {
-            var emailOtp = $('#emailOtp').val();
+            var emailOtp = $('#emailOtp').val().trim();
             var emailOtpId = $('#ShowModal').data('email');
-            var mobileOtp = $('#mobileOtp').val();
+            var mobileOtp = $('#mobileOtp').val().trim();
             var mobileOtpId = $('#ShowModal').data('mobile');
             if (!mobileOtp && !emailOtp) {
                 return false;
             }
+            if(validateOTPCounter >= 5) {
+                $.fn.General_ShowNotification({message: 'Please try again after sometime.'});
+                return;
+            }
             $.ajax({
                 url: '/result-correction/validate-otp',
                 method: 'post',
-                data: {mobileOtp: mobileOtp, mobileOtpId: mobileOtpId, emailOtp: emailOtp, emailOtpId: emailOtpId, _csrf: yii.getCsrfToken()},
+                data: {
+                    emailOtp: CryptoJS.AES.encrypt(emailOtp, encriptionKey).toString(), 
+                    emailOtpId: CryptoJS.AES.encrypt(emailOtpId, encriptionKey).toString(),
+                    mobileOtp: CryptoJS.AES.encrypt(mobileOtp, encriptionKey).toString(),
+                    mobileOtpId: CryptoJS.AES.encrypt(mobileOtpId, encriptionKey).toString(),
+                    _csrf: yii.getCsrfToken()
+                },
                 success: function (data) {
                     if (data.mobileValidated == 1) {
                         $('#mobileOtp').closest('div.form-group').addClass('disabled');

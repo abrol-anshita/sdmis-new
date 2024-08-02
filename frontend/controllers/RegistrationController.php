@@ -670,7 +670,8 @@ class RegistrationController extends AppController
     public function actionGetRegional()
     {
         if (Yii::$app->request->isAjax) {
-            $state = Yii::$app->request->post()['state'];
+            $encstate = Yii::$app->request->post()['state'];
+            $state = Security::cryptoAesDecrypt($encstate, Yii::$app->params['hashKey']);
             if (empty($state)) {
                 throw new \components\exceptions\AppException('state not found');
             }
@@ -695,10 +696,11 @@ class RegistrationController extends AppController
     public function actionGetDistrict()
     {
         if (Yii::$app->request->isAjax) {
-            $state = Yii::$app->request->post()['state'];
-            if (empty($state)) {
+            $encstate = Yii::$app->request->post()['state'];
+            if (empty($encstate)) {
                 throw new \components\exceptions\AppException('state not found');
             }
+            $state = Security::cryptoAesDecrypt($encstate, Yii::$app->params['hashKey']);
             $params = [
                 'stateCode' => $state
             ];
@@ -720,7 +722,8 @@ class RegistrationController extends AppController
     public function actionGetDistrictForCalendar()
     {
         if (Yii::$app->request->isAjax) {
-            $state = Yii::$app->request->post()['state'];
+            $encstate = Yii::$app->request->post()['state'];
+            $state = Security::cryptoAesDecrypt($encstate, Yii::$app->params['hashKey']);
             if (empty($state)) {
                 throw new \components\exceptions\AppException('state not found');
             }
@@ -891,7 +894,7 @@ class RegistrationController extends AppController
             }
 
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            $boardDetail = \common\models\Board::findByCode($postData['board']);
+            $boardDetail = \common\models\Board::findByCode(Security::cryptoAesDecrypt($postData['board'], Yii::$app->params['hashKey']));
             if (!empty($boardDetail)) {
                 return [
                     'status' => 1,
@@ -913,7 +916,7 @@ class RegistrationController extends AppController
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
             $params = [
-                'countryCode' => $postData['country']
+                'countryCode' => Security::cryptoAesDecrypt($postData['country'], Yii::$app->params['hashKey'])
             ];
             if (!empty($postData['showStudyCenter']) && $postData['showStudyCenter'] == 1) {
                 $params ['isStudyCenterState'] = 1;
@@ -947,7 +950,7 @@ class RegistrationController extends AppController
 //                throw new \components\exceptions\AppException('No region code found for this district !!');
 //            }
             $params = [
-                'districtCode' => $postData['district']
+                'districtCode' => Security::cryptoAesDecrypt($postData['district'], Yii::$app->params['hashKey'])
             ];
             $examCenters = \common\models\ExamCenter::getExamCenterDropdown($params);
             $districtModel = \common\models\location\District::findByCode($postData['district']);
@@ -1084,7 +1087,8 @@ class RegistrationController extends AppController
     public function actionGetMainSubject()
     {
         if (Yii::$app->request->isAjax) {
-            $examCenterId = Yii::$app->request->post('examCenterId');
+            $encexamCenterId = Yii::$app->request->post('examCenterId');
+            $examCenterId = Security::cryptoAesDecrypt($encexamCenterId, Yii::$app->params['hashKey']);
             $date = Yii::$app->request->post('date');
 
             $appliedSubjects = [];
@@ -1145,8 +1149,10 @@ class RegistrationController extends AppController
         // else {
         //     $currentDatePlusDays = date('Y-m-d', strtotime(Yii::$app->params['nonexisting.learner.exam.date']));
         // }
+        $centerId = Security::cryptoAesDecrypt($postData['centerId'], Yii::$app->params['hashKey']);
+        $subjectCode = Security::cryptoAesDecrypt($postData['subjectCode'], Yii::$app->params['hashKey']);
 
-        $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($postData['centerId'], [
+        $examCenterCalendarData = \common\models\ExamCenterCalendar::findByExamCenterCode($centerId, [
             'joinExamCenterCalendarDetail' => 'innerJoin',
             'date' => $proposeDate
         ]);
@@ -1180,8 +1186,8 @@ class RegistrationController extends AppController
         // }
         $params = [
             'studentId' => $this->studentId,
-            'examCenterCode' => $postData['centerId'],
-            'subjectCode' => $postData['subjectCode'],
+            'examCenterCode' => $centerId,
+            'subjectCode' => $subjectCode,
             'proposeDate' => $proposeDate,
         ];
         $isSaved = (new \common\models\StudentExamOndemand)->saveRecord($params);
@@ -1254,7 +1260,8 @@ class RegistrationController extends AppController
             if (empty($postData) && empty($postData['district'])) {
                 throw new \components\exceptions\AppException('Invalid Args supplied !!');
             }
-            $studyCenters = \common\models\StudyCenter::findByDistrictCode($postData['district']);
+            $district = Security::cryptoAesDecrypt($postData['district'], Yii::$app->params['hashKey']);
+            $studyCenters = \common\models\StudyCenter::findByDistrictCode($district);
             if (!empty($studyCenters)) {
                 return [
                     'status' => 1,
@@ -1324,10 +1331,10 @@ class RegistrationController extends AppController
             }
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                        'studyCenterId' => $postData['code']
+                        'studyCenterId' => Security::cryptoAesDecrypt($postData['code'], Yii::$app->params['hashKey'])
             ]);
             $studyCenterSeat = \common\models\StudyCenterSeat::find()->where([
-                        'study_center_id' => $postData['code'],
+                        'study_center_id' => Security::cryptoAesDecrypt($postData['code'], Yii::$app->params['hashKey']),
                         'stream_code' => $this->_studentModel->stream_code,
                         'block_code' => $this->_studentModel->block_code
                     ])->one();
@@ -1345,7 +1352,7 @@ class RegistrationController extends AppController
             else {
                 $studentStudyCenter = new \common\models\StudentStudyCenter;
                 $studentStudyCenter->student_id = $this->studentId;
-                $studentStudyCenter->study_center_id = $postData['code'];
+                $studentStudyCenter->study_center_id = Security::cryptoAesDecrypt($postData['code'], Yii::$app->params['hashKey']);
                 $studentStudyCenter->perference = $postData['pref'];
                 $newPreference = 1;
             }
@@ -1383,7 +1390,7 @@ class RegistrationController extends AppController
             }
             $studentStudyCenter = \common\models\StudentStudyCenter::findByStudentId($this->studentId, [
                         'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                        'studyCenterId' => $postData['code']
+                        'studyCenterId' => Security::cryptoAesDecrypt($postData['code'], Yii::$app->params['hashKey'])
             ]);
             if (!empty($studentStudyCenter)) {
                 if ($studentStudyCenter->delete()) {
@@ -1503,7 +1510,8 @@ class RegistrationController extends AppController
             if (empty($postParams['stateCode'])) {
                 throw new \components\exceptions\AppException('Invalid Args !!');
             }
-            $stateModel = \common\models\location\State::findByCode($postParams['stateCode']);
+            $stateCode = Security::cryptoAesDecrypt($postParams['stateCode'], Yii::$app->params['hashKey']);
+            $stateModel = \common\models\location\State::findByCode($stateCode);
             if (!empty($stateModel)) {
                 return $stateModel['pincode'];
             }
@@ -1692,7 +1700,8 @@ class RegistrationController extends AppController
             }
 
             Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
-            $subjectDetail = \common\models\Subject::findByCode($postData['subjectCode']);
+            $subjectCode = Security::cryptoAesDecrypt($postData['subjectCode'], Yii::$app->params['hashKey']);
+            $subjectDetail = \common\models\Subject::findByCode($subjectCode);
             if (!empty($subjectDetail)) {
                 return [
                     'status' => 1,
@@ -2702,12 +2711,15 @@ class RegistrationController extends AppController
     
     public function actionDeleteStudyCenter()
     {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postData = Yii::$app->request->post();
         if(empty($postData['guid'])){
             throw new \components\exceptions\AppException('guid can\'t be empty');
         }
-        
-        $studentModel = Student::findByGuid($postData['guid'], [
+        $guid = Security::cryptoAesDecrypt($postData['guid'], Yii::$app->params['hashKey']);
+        $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
         

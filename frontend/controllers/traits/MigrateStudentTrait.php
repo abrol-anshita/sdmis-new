@@ -19,6 +19,7 @@ use common\models\Block;
 use yii\web\UploadedFile;
 use frontend\models\ChangeExamCenterModel;
 use common\models\Course;
+use components\Security;
 
 /**
  * Trait contains all the functions to migrate student from 10th to 12th.
@@ -453,7 +454,7 @@ trait MigrateStudentTrait
         }
 
         $centerData = ChangeExamCenterModel::getCenterData($this->_studentModel->enrollment_no, [
-            'regionalCenterCode' => $postData['regionalCenterCode']
+            'regionalCenterCode' => Security::cryptoAesDecrypt($postData['regionalCenterCode'], Yii::$app->params['hashKey'])
         ]);
         $centerList = [];
         if (!empty($centerData) &&  !empty($centerData['listOfExamCenters'])) {

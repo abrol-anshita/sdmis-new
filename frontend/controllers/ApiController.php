@@ -5,6 +5,7 @@ namespace frontend\controllers;
 use Yii;
 use common\models\OtpLogs;
 use common\models\caching\ModelCache;
+use components\Security;
 
 /**
  * Description of ApiController
@@ -28,8 +29,12 @@ class ApiController extends AppController
 
     public function actionGetSubject()
     {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $params = [];
-        $courseCode = Yii::$app->request->post('courseCode');
+        $enccourseCode = Yii::$app->request->post('courseCode');
+        $courseCode = Security::cryptoAesDecrypt($enccourseCode, Yii::$app->params['hashKey']);
         $subjects = \common\models\Subject::getSubjectDropdown($courseCode, [
             'tradeIsNull' => true,
         ]);
@@ -38,8 +43,12 @@ class ApiController extends AppController
     }
     public function actionGetLabSubject()
     {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $params = [];
-        $courseCode = Yii::$app->request->post('courseCode');
+        $enccourseCode = Yii::$app->request->post('courseCode');
+        $courseCode = Security::cryptoAesDecrypt($enccourseCode, Yii::$app->params['hashKey']);
         $subjects = \common\models\Subject::getSubjectDropdown($courseCode, [
             'tradeIsNull' => true,
             'isSecSrSecOnly'=>TRUE,
