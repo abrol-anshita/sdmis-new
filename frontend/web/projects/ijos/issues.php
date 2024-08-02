@@ -25,21 +25,6 @@ include("includes/core/_global-header.php");
                     <div class="c-issuelist">
                         <div class="c-issuelist__listitem">
                             <div class="c-issuelist__listitem-contentname">
-                                <h2 class="issuehead">Open Schooling: New Era, New Relevance, New Methods</h2>
-                                <h2 class="issuesubhead">Sir John Daniel</h2>
-                            </div>
-                            <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/Ch-1_New.pdf" target="_blank" class="linkview">
-                                    <div class="imageswrap">
-                                        <img class="u-img" src="../dist/images/pdf-icon.png"/>
-                                    </div>
-                                    <div class="view">View</div>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="c-issuelist__listitem">
-                            <div class="c-issuelist__listitem-contentname">
                                 <h2 class="issuehead">Impact of Online Education on Academic Performance of Beginners Spanish Students at the University of Guyana during the Covid-19 Pandemic</h2>
                                 <h2 class="issuesubhead"> Juan Carlos Romero Diaz</h2>
                             </div>
