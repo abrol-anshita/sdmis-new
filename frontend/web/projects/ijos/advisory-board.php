@@ -35,7 +35,7 @@ include("includes/core/_global-header.php");
       <div class="c-martyrs c-martyrs-xs">
         <div class="c-martyrs__listitem">
           <div class="c-martyrs__listitem-item">
-              <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"> <img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Prof. Saroj Sharma</h3>
               <h3 class="subhead">Chief Advisor</h3>
@@ -43,7 +43,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap"style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"> <img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Dr. Rajiv Kumar Singh </h3>
               <h3 class="subhead">Director (Academic) </h3>
@@ -51,7 +51,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap"style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Prof. Humayun Akhter </h3>
               <h3 class="subhead">Vice-Chancellor</h3>
@@ -59,7 +59,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Dr. Daniel Tau </h3>
               <h3 class="subhead">Vice-Chancellor </h3>
@@ -67,7 +67,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Dr. Sunil Jayantha Nawaratna</h3>
               <h3 class="subhead">Director General</h3>
@@ -75,7 +75,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board</div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Dr. H.V. Murangi </h3>
               <h3 class="subhead">Chief Executive Officer</h3>
@@ -83,7 +83,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board</div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Prof. Romeela Mohee </h3>
               <h3 class="subhead">Former Vice-Chancellor</h3>
@@ -91,7 +91,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board</div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" /> </div>
             <div class="content">
               <h3 class="head">Prof. Chandra B. Sharma</h3>
               <h3 class="subhead">Former Chairman, NIOS </h3>
@@ -99,7 +99,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board</div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Prof. Pranati Panda</h3>
               <h3 class="subhead">Professor & Head, Dept. of School & NFE</h3>
@@ -107,7 +107,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Dr. Ramesh C. Sharma </h3>
               <h3 class="subhead">Associate Professor</h3>
@@ -115,7 +115,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" /> </div>
             <div class="content">
               <h3 class="head">Ms. Francis Ferriera</h3>
               <h3 class="subhead">Acting Director : Skills</h3>
@@ -123,7 +123,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Dr. Tony Mays</h3>
               <h3 class="subhead">Education Specialist : Open Schooling</h3>
@@ -131,7 +131,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Prof. Madhu Parhar</h3>
               <h3 class="subhead">Director</h3>
@@ -139,7 +139,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" /> </div>
             <div class="content">
               <h3 class="head">Prof. Rose Ruto-Korir</h3>
               <h3 class="subhead">Director </h3>
@@ -147,7 +147,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Prof. Anita Rastogi</h3>
               <h3 class="subhead">Faculty of Education</h3>
@@ -155,7 +155,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Prof. Pankaj Arora</h3>
               <h3 class="subhead">Dean Students Welfare</h3>
@@ -163,7 +163,7 @@ include("includes/core/_global-header.php");
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
-            <div class="imgwrap" style="color:white;text-align:center;"> Advisory Board </div>
+            <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" /> </div>
             <div class="content">
               <h3 class="head">Dr. Rekha Koul</h3>
               <h3 class="subhead">Dean International</h3>
