@@ -294,11 +294,11 @@ class RegistrationForm extends \yii\base\Model
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'aadhar';
                 }", 'message' => 'Please enter valid Aadhaar'],
-            [['identity_no'],'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
+            [['identity_no'],'match', 'pattern' => '/^N3\d{6}[A-Z]$/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_navy';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'angiveer_id_navy';
-                }", 'message' => 'Please enter valid Agniveer Id'],
+                }", 'message' => 'Identity No. is invalid . It  should start with N3 followed by six digits and end with Uppercase letter.'],
             [['identity_no'], 'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_airforce';
             }, 'whenClient' => "function (attribute, value) {

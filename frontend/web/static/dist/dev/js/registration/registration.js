@@ -715,7 +715,7 @@ RegistrationController.CreateUpdate = (function ($) {
         $('.js-identity_no').on('blur', function(e){
             e.preventDefault();
             var identityType = $('#registrationform-identity_type').val();
-            if((identityType === 'angiveer_id_airforce') || (identityType === 'angiveer_id_navy') ){
+            if((identityType === 'angiveer_id_airforce') ){
                 var identityNumber = $('.js-identity_no').val();
                 if (identityNumber.length != 7) {
                     bootbox.alert('Identity No. is not invalid.');
