@@ -782,6 +782,14 @@ class HomeController extends AppController
             throw new \components\exceptions\AppException("No exam result found with enrollment no {$studentModel->enrollment_no}!!");
         }
 
+        //get second last and third last digit
+        $accountHead = substr($result['data']['account_sub_head'], 3, -1);
+
+        //elegibility check for student to apply for recheck/re-val for on demand 
+        if ($accountHead == 10 || $accountHead == 04) {
+            throw new \components\exceptions\AppException("You are not allowed to perform this action!!");
+        }
+
         /** Process Start 
          * To open recheck/re-val for 15 days after result declared  
         **/
@@ -957,6 +965,14 @@ class HomeController extends AppController
         $result = StudentSubjectRecheck::getResult($studentModel->enrollment_no, true, false);
         if (empty($result['data'])) {
             throw new \components\exceptions\AppException("No public exam result found with enrollment no {$studentModel->enrollment_no}!!");
+        }
+
+        //get second last and third last digit
+        $accountHead = substr($result['data']['account_sub_head'], 3, -1);
+
+        //elegibility check for student to apply for recheck/re-val for public exam 
+        if ($accountHead != 10 && $accountHead != 04) {
+            throw new \components\exceptions\AppException("You are not allowed to perform this action!!");
         }
 
         /** Process Start 
