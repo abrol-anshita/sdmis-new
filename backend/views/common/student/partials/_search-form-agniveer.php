@@ -227,7 +227,8 @@ $form = yii\bootstrap\ActiveForm::begin([
         <div class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3 studentSearchBtn', 'type' => 'submit']) ?>
             <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>" class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary  ">Reset</a>
-            
+            <input type="submit" class="btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3  theme-button" value="Export"
+                formaction="/student/export-agniveer-data" />
         </div>
     </div>
 </div>
