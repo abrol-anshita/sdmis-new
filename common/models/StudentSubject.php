@@ -1200,4 +1200,13 @@ class StudentSubject extends BaseStudentSubject
 
         return (true && !$marksError);
     }
+
+    public static function getAgniveerAttendanceDropdowns()
+    {
+        return [
+            self::ABSENT_IN_THEORY => 'Absent in Theory',
+            self::ABSENT_IN_PRACTICAL => 'Absent in Practical',
+            self::ABSENT_IN_BOTH => 'Absent in Both',
+        ];
+    }
 }

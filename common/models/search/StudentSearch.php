@@ -69,6 +69,7 @@ class StudentSearch extends \common\models\Student
     public $tmaMarksAwarded;
     public $theoryMarksAwarded;
     public $practicalMarksAwarded;
+    public $is_appear;
     
     public $paid = FALSE;    
     public $approved = FALSE;
@@ -115,7 +116,7 @@ class StudentSearch extends \common\models\Student
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'is_deleted', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
-                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category','page_size','trade_id','subject_code','tmaMarksAwarded','theoryMarksAwarded','practicalMarksAwarded'], 'integer']
+                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category','page_size','trade_id','subject_code','tmaMarksAwarded','theoryMarksAwarded','practicalMarksAwarded','is_appear'], 'integer']
         ];
     }
 
@@ -628,24 +629,24 @@ class StudentSearch extends \common\models\Student
                 $query->andWhere('student.study_center_id =:studyCentreCode', [':studyCentreCode' => $this->study_center_id]);
             }
 
-            if (isset($this->tmaMarksAwarded)) {
-                if($this->tmaMarksAwarded == 0){
+            if (isset($this->tmaMarksAwarded) && in_array($this->tmaMarksAwarded, ['no', 'yes'])) {
+                if($this->tmaMarksAwarded == 'no'){
                     $query->andWhere('student_subject.tma_marks IS NULL');
                 }else{
                     $query->andWhere('student_subject.tma_marks IS NOT NULL');
                 }
             }
 
-            if (isset($this->theoryMarksAwarded)) {
-                if($this->theoryMarksAwarded == 0){
+            if (isset($this->theoryMarksAwarded) && in_array($this->theoryMarksAwarded, ['no', 'yes'])) {
+                if($this->theoryMarksAwarded == 'no'){
                     $query->andWhere('student_subject.theory_marks IS NULL');
                 }else{
                     $query->andWhere('student_subject.theory_marks IS NOT NULL');
                 }
             }
 
-            if (isset($this->practicalMarksAwarded)) {
-                if($this->practicalMarksAwarded == 0){
+            if (isset($this->practicalMarksAwarded) && in_array($this->practicalMarksAwarded, ['no', 'yes'])) {
+                if($this->practicalMarksAwarded == 'no'){
                     $query->andWhere('student_subject.practical_marks IS NULL');
                 }else{
                     $query->andWhere('student_subject.practical_marks IS NOT NULL');
