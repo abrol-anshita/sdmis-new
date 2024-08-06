@@ -118,7 +118,7 @@ $this->registerJs("AuthController.authenticate()");
                                     </div>
 
                                 <?php ActiveForm::end(); ?>
-                                <a href="/auth/non-functional" target="_blank" style="text-align: center;" class="show text__blue has-margin-top-20 text-center">Click here to see the list of AIs with Renewal Fees due</a>
+                                <a href="/auth/non-functional" target="_blank" rel="noopener noreferrer" style="text-align: center;" class="show text__blue has-margin-top-20 text-center">Click here to see the list of AIs with Renewal Fees due</a>
                             </div>
                         </div>
                     </div>

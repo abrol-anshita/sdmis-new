@@ -29,7 +29,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead"> Juan Carlos Romero Diaz</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_Ch-3.pdf" target="_blank" class="linkview">
+                                <a href="../dist/images/pdf/IJOS_Ch-3.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -44,7 +44,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">Cristina Rosamaria Cadena Figueroa, Julieta Flores Michel</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_Ch-5.pdf" target="_blank" class="linkview">
+                                <a href="../dist/images/pdf/IJOS_Ch-5.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -58,7 +58,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">Peter Kisusi Charles</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_Ch-9.pdf" target="_blank" class="linkview">
+                                <a href="../dist/images/pdf/IJOS_Ch-9.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -72,7 +72,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">Chrissi Nerantzi</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_Ch-13.pdf" target="_blank" class="linkview">
+                                <a href="../dist/images/pdf/IJOS_Ch-13.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -86,7 +86,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead"> Narendra D Deshmukh, Vinita A Shrouty</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_Ch-14.pdf" target="_blank" class="linkview">
+                                <a href="../dist/images/pdf/IJOS_Ch-14.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -100,7 +100,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">Syed Humayun Akhter, Md. Mizanoor Rahman</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_Ch-15.pdf" target="_blank" class="linkview">
+                                <a href="../dist/images/pdf/IJOS_Ch-15.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -114,7 +114,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">David Egbe Ola & Christian Udno Osiah</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_Ch-1.pdf" target="_blank" class="linkview">
+                                <a href="../dist/images/pdf/IJOS_Ch-1.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -129,7 +129,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">Kezia H. Mkwizu</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_Ch-19.pdf" target="_blank" class="linkview">
+                                <a href="../dist/images/pdf/IJOS_Ch-19.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -143,7 +143,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">Patricia Rayón Villela, Nelly Rigaud Téllez</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_Ch-21.pdf" target="_blank" class="linkview">
+                                <a href="../dist/images/pdf/IJOS_Ch-21.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>

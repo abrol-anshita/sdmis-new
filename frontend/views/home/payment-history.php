@@ -24,7 +24,7 @@ $this->title = 'Payment History';
                                                                         <td class="highlight">Ref. No. <strong><?= $paymentDetail['transaction_id'] ?></strong></td>
                                                                         <td class="highlight">Module:  <strong><?= $paymentDetail['module'] ?></strong></td>
                                                                         <td class="bg-info" colspan="1">
-                                                                            <a href="<?= \yii\helpers\Url::toRoute(['/home/payment-receipt', 'transactionId' => Yii::$app->security->hashData($paymentDetail['id'], Yii::$app->params['hashKey'])])?>" target="_blank">
+                                                                            <a href="<?= \yii\helpers\Url::toRoute(['/home/payment-receipt', 'transactionId' => Yii::$app->security->hashData($paymentDetail['id'], Yii::$app->params['hashKey'])])?>" target="_blank" rel="noopener noreferrer">
                                                                                 <span class="fa fa-print mr-1"></span>Print
                                                                             </a>
                                                                         </td>

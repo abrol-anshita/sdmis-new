@@ -20,7 +20,7 @@ $blockDate = common\models\BlockDate::findByAcademicYearCode($model->academic_ye
             || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasAdmissionApproverRole()
             || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole()
             || \Yii::$app->user->hasNepiaMakerRole() || \Yii::$app->user->hasNepiaCheckerRole()): ?>
-          <a class="icon text-success" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"><span class="fa fa-list"></span> Admin Comments</a>
+          <a class="icon text-success" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank" rel="noopener noreferrer"><span class="fa fa-list"></span> Admin Comments</a>
           <?php endif; ?>
       </div>
     </div>

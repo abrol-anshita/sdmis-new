@@ -71,22 +71,22 @@ $form = ActiveForm::begin([
                                         <div class="col-12 col-md-6">
                                                 <label>Profile Photo</label>
                                                 <?= $form->field($model, 'profile_media')->fileInput()->label(false) ?>
-                                                <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['url'] : "javascript:;" ?>" target="_blank"><?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['name']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['name'] : "" ?></a>
+                                                <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['url'] : "javascript:;" ?>" target="_blank" rel="noopener noreferrer"><?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['name']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['name'] : "" ?></a>
                                             </div>
                                             <div class="col-12 col-md-6">
                                                 <label>Aadhaar Photo</label>
                                                 <?= $form->field($model, 'aadhaar_media')->fileInput()->label(false) ?>
-                                                <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;" ?>" target="_blank"><?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['name']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['name'] : "" ?></a>
+                                                <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;" ?>" target="_blank" rel="noopener noreferrer"><?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['name']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['name'] : "" ?></a>
                                             </div>
                                             <div class="col-12 col-md-6">
                                                 <label>Highest Qualification Document</label>
                                                 <?= $form->field($model, 'document_media')->fileInput()->label(false) ?>
-                                                <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>" target="_blank"><?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['name']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['name'] : "" ?></a>
+                                                <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>" target="_blank" rel="noopener noreferrer"><?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['name']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['name'] : "" ?></a>
                                             </div>
                                             <div class="col-12 col-md-6">
                                                 <label>Employment Certificate / Experience Certificate</label>
                                                 <?= $form->field($model, 'employment_media')->fileInput()->label(false) ?>
-                                                <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?>" target="_blank"><?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['name']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['name'] : "" ?></a>
+                                                <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?>" target="_blank" rel="noopener noreferrer"><?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['name']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['name'] : "" ?></a>
                                             </div>
                                         </div>
                                     </div>

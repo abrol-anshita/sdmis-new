@@ -110,7 +110,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         ?>
                                         <tr>
                                             <td align="right"><?= $i++; ?></td>
-                                             <td><a target="_blank" style="color:#0000FF" href="/auth/districtwise-seats-allocated-and-utilized-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCenterCode=<?= $record['region']; ?>&streamCode=<?= $record['stream_code'];?>&blockCode=<?= $record['block_code']; ?>&academicYearCode=<?= $record['academic_year_code']; ?> "><?= $record['region']; ?></a></td>
+                                             <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/districtwise-seats-allocated-and-utilized-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCenterCode=<?= $record['region']; ?>&streamCode=<?= $record['stream_code'];?>&blockCode=<?= $record['block_code']; ?>&academicYearCode=<?= $record['academic_year_code']; ?> "><?= $record['region']; ?></a></td>
                                              <td><?= $record['academic_year_code']; ?></td>
                                              <?php
                                               //$block = \common\models\Block::getNameByCode($record['block_code']);

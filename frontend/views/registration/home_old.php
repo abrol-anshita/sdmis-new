@@ -119,8 +119,8 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 </div> 
                                 <h4>Important Section</h4>
                                 <div class="is__button--left">
-                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Important Insturctions</a>
-                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" rel="noopener noreferrer" class="button blue">Important Insturctions</a>
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" rel="noopener noreferrer" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                             </div>
                         </div> 
                     </div> 
@@ -193,7 +193,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 </div>
                                 <h4>Important Section</h4>
                                 <div class="is__button--left">
-                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" rel="noopener noreferrer" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                             </div>
                         </div>
                     </div>
@@ -341,8 +341,8 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 </div>
                                 <h4>For any query/clarification Please feel free to write to <?= \components\Helper::emailMasking('skp@nios.ac.in');?> or <?= \components\Helper::emailMasking('sap@nios.ac.in');?></h4> 
                                 <div class="is__button--left">
-                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
-                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" rel="noopener noreferrer" class="button blue">SoP for NEPIA</a>
+                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" rel="noopener noreferrer" class="button orange">Process Flow - NEPIA</a>
                                 </div>
                             </div>
                         </div>   
@@ -355,9 +355,9 @@ $this->registerJs('RegistrationController.createUpdate();');
                 </div>
                 <div class="stream-wrapper__links">
                     <a href="<?= \yii\helpers\Url::toRoute(['/registration/locate-study-center'])?>">Locate (AI) <span>(Study centre)</span></a>
-                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional <span>Centre</span></a>
+                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank" rel="noopener noreferrer">List of Regional <span>Centre</span></a>
                     <a href="<?= \yii\helpers\Url::toRoute(['/registration/check-admission-status'])?>">Check Admission <span>Status</span></a>
-                    <a class="ondemand_results" href="http://results.nios.ac.in" target="_blank">On Demand <span>Results</span></a>
+                    <a class="ondemand_results" href="http://results.nios.ac.in" target="_blank" rel="noopener noreferrer">On Demand <span>Results</span></a>
                 </div>
             </div>
         </div>
@@ -389,7 +389,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                             </li>
                                             <li>
                                                 <div class="count">2</div>
-                                                <div class="content">You can take Admission yourself on the Internet without involving any middle man and without paying any extra amount to such middle man. You can take up help of your friends or family members in filling the online application form. You may visit your nearest Accredited Institution (AI) (Study Centre)/ <a href="http://locator.csccloud.in/" target="_blank">CSC (Common Service Centre)/Facilitation centre</a> or NIOS Regional Centre for Online Registration.</div>
+                                                <div class="content">You can take Admission yourself on the Internet without involving any middle man and without paying any extra amount to such middle man. You can take up help of your friends or family members in filling the online application form. You may visit your nearest Accredited Institution (AI) (Study Centre)/ <a href="http://locator.csccloud.in/" target="_blank" rel="noopener noreferrer">CSC (Common Service Centre)/Facilitation centre</a> or NIOS Regional Centre for Online Registration.</div>
                                             </li>
                                             <li>
                                                 <div class="count">3</div>
@@ -411,11 +411,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion" style="">
                                     <div class="card-body">
                                         <div class="otherlinks__wrapper">
-                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
-                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
-                                            <a href="<?= Url::toRoute(['/home/fees']); ?>" target="_blank">Fees at a Glance</a> 
-                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a> 
-                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank">List of Regional Centre</a>
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus.pdf" target="_blank" rel="noopener noreferrer">Academic Course Prospectus 2018-19</a>
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank" rel="noopener noreferrer">Grouping of Subject at Sr. Sec. level</a>
+                                            <a href="<?= Url::toRoute(['/home/fees']); ?>" target="_blank" rel="noopener noreferrer">Fees at a Glance</a> 
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank" rel="noopener noreferrer">Procedure for Online Admission</a> 
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_RegionalOffices.pdf" target="_blank" rel="noopener noreferrer">List of Regional Centre</a>
                                     </div>
                                 </div>
                             </div>

@@ -27,47 +27,47 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <a href="javascript:;">Academic Prospectus</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2024Website.pdf" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2024Website.pdf" target="_blank" rel="noopener noreferrer"> 
                                                     2024-25
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Acad_Prospectus_2023-24_17Nov2023.pdf" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Acad_Prospectus_2023-24_17Nov2023.pdf" target="_blank" rel="noopener noreferrer"> 
                                                     2023-24
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Academic_Prospectus_2021_22.pdf" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Academic_Prospectus_2021_22.pdf" target="_blank" rel="noopener noreferrer"> 
                                                     2021-22
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Academic_Prospectus_2020_21.pdf" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/Academic_Prospectus_2020_21.pdf" target="_blank" rel="noopener noreferrer"> 
                                                     2020-21
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2019_2020.pdf" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2019_2020.pdf" target="_blank" rel="noopener noreferrer"> 
                                                     2019-20
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2018_2019.pdf" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2018_2019.pdf" target="_blank" rel="noopener noreferrer"> 
                                                     2018-19
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2017_2018.pdf" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2017_2018.pdf" target="_blank" rel="noopener noreferrer"> 
                                                     2017-18
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2016_2017.pdf" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2016_2017.pdf" target="_blank" rel="noopener noreferrer"> 
                                                     2016-17
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2015_2016.pdf" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus/AcademicProspectus-2015_2016.pdf" target="_blank" rel="noopener noreferrer"> 
                                                     2015-16
                                                 </a> 
                                             </li>
@@ -122,7 +122,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     </a>
                                                 </li> 
                                                 <li>
-                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank">
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" rel="noopener noreferrer">
                                                         Procedure of Admission
                                                     </a>
                                                 </li>
@@ -146,7 +146,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     </a>
                                                 </li>
                                                 <li>
-                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank">
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" rel="noopener noreferrer">
                                                         Procedure of Admission
                                                     </a>
                                                 </li>
@@ -323,7 +323,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     </ul>
                                                 </li> 
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['/home/jail']); ?>" target="_blank"> 
+                                                    <a href="<?= Url::toRoute(['/home/jail']); ?>" target="_blank" rel="noopener noreferrer"> 
                                                     JAIL
                                                     </a>
                                                    
@@ -492,7 +492,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </a>
                                         <ul class="sub-sub-menu"> 
                                             <!-- <li class="">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank" rel="noopener noreferrer"> 
                                                     Date Sheet
                                                 </a> 
                                             </li> -->
@@ -512,7 +512,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     <a href="<?= Url::toRoute(['/registration/exam-fa']); ?>"> Submit Exam Fee for Formative Assessment (FA)</a>
                                                 </li>
                                                 <li>
-                                                    <a href="<?= Url::toRoute(['/search/fa-hall-ticket']) ?>" target="_blank">
+                                                    <a href="<?= Url::toRoute(['/search/fa-hall-ticket']) ?>" target="_blank" rel="noopener noreferrer">
                                                     Download Formative Assessment Hall Ticket
                                                     </a>
                                                 </li> 
@@ -522,12 +522,12 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     </a> 
                                                 </li>
                                                <li>
-                                                    <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
+                                                    <a href="<?= Url::toRoute(['/search']) ?>" target="_blank" rel="noopener noreferrer">
                                                     Hall Ticket <?= \Yii::$app->params['public.exam.hallticketlabel'] ?> 
                                                     </a>
                                                 </li>  
                                                 <!-- <li>
-                                                    <a href="</?= Url::toRoute(['/search']) ?>" target="_blank">
+                                                    <a href="</?= Url::toRoute(['/search']) ?>" target="_blank" rel="noopener noreferrer">
                                                     Theory Hall Ticket (Public Exam - April/May 2023)
                                                     </a>
                                                 </li>  -->
@@ -552,18 +552,18 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
-                                                <a href="https://results.nios.ac.in/" target="_blank"> 
+                                                <a href="https://results.nios.ac.in/" target="_blank" rel="noopener noreferrer"> 
                                                     Check Result (April /May - 2024)
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="https://results.nios.ac.in/home/on-demand?type=2" target="_blank"> 
+                                                <a href="https://results.nios.ac.in/home/on-demand?type=2" target="_blank" rel="noopener noreferrer"> 
                                                     Previous Result
                                                 </a> 
                                             </li>
                                             
                                              <li class="">
-                                                <a href="<?= \Yii::$app->params['examPortalDomain'] ?>/auth/view-student-formative-assessment" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['examPortalDomain'] ?>/auth/view-student-formative-assessment" target="_blank" rel="noopener noreferrer"> 
                                                    View Assessment
                                                 </a> 
                                             </li>
@@ -583,7 +583,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </ul>
                                     </li>
                                     <li class="">
-                                        <a href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank"> Previous Year Question Papers</a> 
+                                        <a href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank" rel="noopener noreferrer"> Previous Year Question Papers</a> 
                                     </li>
                                 </ul>
                             </li>  
@@ -591,7 +591,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <a href="javascript:;"> Student Section</a>
                                 <ul class="sub-menu"> 
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/registration/existing-eservice-registration']); ?>" target="_blank"> 
+                                        <a href="<?= Url::toRoute(['/registration/existing-eservice-registration']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             Old Student Registration
                                         </a> 
                                     </li>
@@ -614,7 +614,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <a href="javascript:;">Study Centres</a>
                                 <ul class="sub-menu"> 
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank"> 
+                                        <a href="<?= Url::toRoute(['/registration/locate-study-center']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             Search 
                                         </a> 
                                     </li>
@@ -634,7 +634,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <a href="<?= Url::toRoute(['/registration/home-notifications']); ?>">Notifications</a>
                                 <!-- <ul class="sub-menu">  -->
                                     <!-- <li class="">
-                                        <a href="</?= Url::toRoute(['/home/headquarter']); ?>" target="_blank"> 
+                                        <a href="</?= Url::toRoute(['/home/headquarter']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             Headquarter
                                         </a> 
                                     </li> -->
@@ -645,14 +645,14 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <a href="javascript:;">Study Centres</a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
-                                                <a href="javascript:;" target="_blank"> 
+                                                <a href="javascript:;" target="_blank" rel="noopener noreferrer"> 
                                                     Search
                                                 </a> 
                                             </li>
                                         </ul>
                                     </li>-->
                                     <!-- <li class="">
-                                        <a href="</?= Url::toRoute(['/home/query-related']); ?>" target="_blank"> 
+                                        <a href="</?= Url::toRoute(['/home/query-related']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             For Books / Study Material
                                         </a> 
                                     </li>
@@ -664,22 +664,22 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <!-- </ul> -->
                             </li>
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/home/digital-library']); ?>" target="_blank"> 
+                                        <a href="<?= Url::toRoute(['/home/digital-library']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             Digital Library
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/home/video-gallery']); ?>" target="_blank"> 
+                                        <a href="<?= Url::toRoute(['/home/video-gallery']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             Course Video Gallery
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/home/lab-practical']); ?>" target="_blank"> 
+                                        <a href="<?= Url::toRoute(['/home/lab-practical']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             Lab Practicals
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/home/fees']); ?>" target="_blank"> 
+                                        <a href="<?= Url::toRoute(['/home/fees']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             Fee Related Queries
                                         </a> 
                                     </li>
@@ -689,17 +689,17 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </a> 
                                     </li> 
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/home/technical-support']); ?>" target="_blank"> 
+                                        <a href="<?= Url::toRoute(['/home/technical-support']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             Technical Support
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/home/faqs']); ?>" target="_blank"> 
+                                        <a href="<?= Url::toRoute(['/home/faqs']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             FAQ's
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/home/headquarter']); ?>" target="_blank"> 
+                                        <a href="<?= Url::toRoute(['/home/headquarter']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             Headquarter
                                         </a> 
                                     </li>
@@ -707,7 +707,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         <a href="<?= Url::toRoute(['/home/regional-center']); ?>">Regional Centres</a> 
                                     </li> 
                                     <li class="">
-                                        <a href="<?= Url::toRoute(['/home/query-related']); ?>" target="_blank"> 
+                                        <a href="<?= Url::toRoute(['/home/query-related']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             For Books / Study Material
                                         </a> 
                                     </li>
@@ -723,81 +723,81 @@ $this->registerJs('RegistrationController.createUpdate();');
                                 <a href="javascript:;">Reports</a>
                                 <ul class="sub-menu"> 
                                     <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/rc-wise-report" target="_blank"> 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/rc-wise-report" target="_blank" rel="noopener noreferrer"> 
                                             Admission Status
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-wise-medium-wise-admissions-report" target="_blank"> 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-wise-medium-wise-admissions-report" target="_blank" rel="noopener noreferrer"> 
                                             Subject And Medium Wise Admission Report
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/pcp-batch" target="_blank"> 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/pcp-batch" target="_blank" rel="noopener noreferrer"> 
                                             PCP Schedule
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/rc-wise-examination-report" target="_blank"> 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/rc-wise-examination-report" target="_blank" rel="noopener noreferrer"> 
                                             Examination Status
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/eservice-report" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/eservice-report" target="_blank" rel="noopener noreferrer"> 
                                             E-Services Status
                                         </a> 
                                     </li> 
                                     <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/study-centre-list" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/study-centre-list" target="_blank" rel="noopener noreferrer"> 
                                             Study Centre Counter List
                                         </a> 
                                     </li>
                                     <!-- <li class="">
-                                        <a href="</?= \Yii::$app->params['adminDomain'] ?>/auth/sc-wise-dril-down-report" target="_blank" > 
+                                        <a href="</?= \Yii::$app->params['adminDomain'] ?>/auth/sc-wise-dril-down-report" target="_blank" rel="noopener noreferrer"> 
                                             AI Wise Students
                                         </a> 
                                     </li> -->
                                     <li class="">
 
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/obe-centres-uploaded-datesheet-report" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/obe-centres-uploaded-datesheet-report" target="_blank" rel="noopener noreferrer"> 
                                             List For OBE Study Centres Datesheet Uploaded 
 
                                         </a> 
                                     </li>
                                     <!-- <li class="">
-                                        <a href="</?= \Yii::$app->params['adminDomain'] ?>/auth/ai-uploaded-pcp-schedule-rc-wise-report" target="_blank" > 
+                                        <a href="</?= \Yii::$app->params['adminDomain'] ?>/auth/ai-uploaded-pcp-schedule-rc-wise-report" target="_blank" rel="noopener noreferrer"> 
                                             Study Centres Uploaded PCP Schedule
                                         </a> 
                                     </li> -->
                                     <li class="">
 
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/rcwise-seats-allocated-and-utilized-report" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/rcwise-seats-allocated-and-utilized-report" target="_blank" rel="noopener noreferrer"> 
                                             RC Wise Seats Allocated and Utilized 
 
                                         </a> 
                                     </li>
 <!--                                    <li class="">
-                                        <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-tma-report" target="_blank" > 
+                                        <a href="https://sdmisadmin.nios.ac.in/auth/rc-wise-tma-report" target="_blank" rel="noopener noreferrer"> 
                                             TMA Submission Report
                                         </a> 
                                     </li>-->
                                     <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/tma-allocation-and-evaluation-status-report" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/tma-allocation-and-evaluation-status-report" target="_blank" rel="noopener noreferrer"> 
                                             TMA Allocation & Evaluation Status Report
                                         </a> 
                                     </li>
                                     <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-wise-number-of-students-report" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-wise-number-of-students-report" target="_blank" rel="noopener noreferrer"> 
                                             Subject Wise Number Of Students Report
                                         </a> 
                                     </li>
 <!--                                    <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-expert-wise-and-subject-wise-number-of-tma-allocated-and-evaluated" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-expert-wise-and-subject-wise-number-of-tma-allocated-and-evaluated" target="_blank" rel="noopener noreferrer"> 
                                             Subject Expert And Subject Wise TMA Allocation And Evaluation Report
                                         </a> 
                                     </li>-->
                                     <li class="">
-                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-expert-evaluated-tma-of-other-ai" target="_blank" > 
+                                        <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/subject-expert-evaluated-tma-of-other-ai" target="_blank" rel="noopener noreferrer"> 
                                             Subject Expert Evaluated TMA For Other AI Report
                                         </a> 
                                     </li>
@@ -807,17 +807,17 @@ $this->registerJs('RegistrationController.createUpdate();');
                                         </a>
                                         <ul class="sub-sub-menu"> 
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/age-wise-students" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/age-wise-students" target="_blank" rel="noopener noreferrer"> 
                                                     Enrollment by Age
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/social-category-wise-students" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/social-category-wise-students" target="_blank" rel="noopener noreferrer"> 
                                                     Enrollment by Social Category
                                                 </a> 
                                             </li>
                                             <li class="">
-                                                <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/disability-wise-students" target="_blank"> 
+                                                <a href="<?= \Yii::$app->params['adminDomain'] ?>/auth/disability-wise-students" target="_blank" rel="noopener noreferrer"> 
                                                     Enrollment by Disability
                                                 </a> 
                                             </li>

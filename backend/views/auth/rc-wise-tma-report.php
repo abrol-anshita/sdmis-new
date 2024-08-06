@@ -111,7 +111,7 @@ $this->registerJs("$(document).ready(function () {
                                     ?>
                                     <tr>
                                         <td align="right"><?= $count++; ?></td>
-                                        <td><a target="_blank" style="color:#0000FF" href="/auth/sc-wise-tma-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['regional_code'] ?>"><?= $record['regional_code']. "-" . $record['RCName']; ?></a></td>
+                                        <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/sc-wise-tma-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['regional_code'] ?>"><?= $record['regional_code']. "-" . $record['RCName']; ?></a></td>
                                         <td align="right"><?= $record['TotStudents']; ?></td>
                                         <td align="right"><?= $record['TotSubjects']; ?></td>
                                         

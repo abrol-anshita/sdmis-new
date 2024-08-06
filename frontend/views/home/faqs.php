@@ -35,7 +35,7 @@ Country.</td>
                                             </div>
                                             <div class="stream__data"> 
                                                 <div class="is__button--left">
-                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_Faqs.pdf" target="_blank" class="button blue">Click here to view all FAQ's</a>
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_Faqs.pdf" target="_blank" rel="noopener noreferrer" class="button blue">Click here to view all FAQ's</a>
                                                 </div>
                                             </div>
                                         </div>

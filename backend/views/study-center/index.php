@@ -321,27 +321,27 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'buttons' => [
                                                     'update' => function ($url, $model, $key) {
 //                                                       
-                                                       return '<li><a class="dropdown-item action-bars__link update"  href="' . yii\helpers\Url::toRoute(['study-center/save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-edit"></i> Update Details </a></li>'; 
+                                                       return '<li><a class="dropdown-item action-bars__link update"  href="' . yii\helpers\Url::toRoute(['study-center/save', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="fa fa-edit"></i> Update Details </a></li>'; 
                                                     },
                                                     'delete' => function ($url, $model, $key) {
 //                                                            
-                                                        return '<li><a class="dropdown-item action-bars__link delete deleteConfirmation " href="' . yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-trash"></i> Delete </a></li>';   
+                                                        return '<li><a class="dropdown-item action-bars__link delete deleteConfirmation " href="' . yii\helpers\Url::toRoute(['study-center/delete', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="fa fa-trash"></i> Delete </a></li>';   
                                                         },
                                                     'logs' => function ($url, $model, $key) {
 //                                                       
-                                                        return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/view', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> Status Logs </a></li>';   
+                                                        return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/view', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="fa fa-eye"></i> Status Logs </a></li>';   
                                                     },
                                                     'comment' => function ($url, $model, $key) {
 //                                                        
-                                                        return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/add-remark', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-comment"></i> Add Remark </a></li>';
+                                                        return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/add-remark', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="fa fa-comment"></i> Add Remark </a></li>';
                                                     },
                                                     'view' => function ($url, $model, $key) {
 //                                                        
-                                                        return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/remark', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> View Remark </a></li>';
+                                                        return '<li><a class="dropdown-item action-bars__link update" href="' . yii\helpers\Url::toRoute(['study-center/remark', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="fa fa-eye"></i> View Remark </a></li>';
                                                     },
                                                     'vocational-subjects' => function ($url, $model, $key) {
                                                       if($model->category == \common\models\StudyCenter::CATEGORY_OBE){
-                                                        return '<li><a class="dropdown-item action-bars__link update"  href="' . yii\helpers\Url::toRoute(['study-centre-subject/study-centre-subject-save', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-edit"></i> Vocational Subject Details </a></li>'; 
+                                                        return '<li><a class="dropdown-item action-bars__link update"  href="' . yii\helpers\Url::toRoute(['study-centre-subject/study-centre-subject-save', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="fa fa-edit"></i> Vocational Subject Details </a></li>'; 
                                                       }
                                                     },
                                                     

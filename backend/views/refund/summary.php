@@ -86,7 +86,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()){
-                                                        return '<a href="'.yii\helpers\Url::toRoute(['/student/view-details', 'guid' => $model->transaction->student->guid]).'" class="link-blue" target="_blank">'.strtoupper($model->transaction->student->name).'</a>';
+                                                        return '<a href="'.yii\helpers\Url::toRoute(['/student/view-details', 'guid' => $model->transaction->student->guid]).'" class="link-blue" target="_blank" rel="noopener noreferrer">'.strtoupper($model->transaction->student->name).'</a>';
                                                     }
                                                     return $model->transaction->student->name;
                                                 }

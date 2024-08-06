@@ -98,7 +98,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                 <?= $this->render('partials/_action-btn.php', ['model' => $model]) ?>
             <?php endif;?>
             <div class="fullwidth">
-                <a class="button blue pull-left small" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank"> <i class="fa fa-list" aria-hidden="true"></i> Admin Comments </a>
+                <a class="button blue pull-left small" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank" rel="noopener noreferrer"> <i class="fa fa-list" aria-hidden="true"></i> Admin Comments </a>
             </div>
             <div class="clearfix"></div>
             <div class="is__review-section--title has-margin-top-10"><span class="text">Basic Details </span>

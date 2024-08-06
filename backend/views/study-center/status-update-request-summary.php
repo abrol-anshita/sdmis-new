@@ -169,7 +169,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                         return '<li><a class="dropdown-item action-bars__link updateStatusRequestAction" href="javascript:void(0)" data-action="2" data-guid="' . $model->guid . '" data-newstatus="' .StudyCenterStatus::getStudyCenterStatusTitle($model->status). '" data-statusreason="'.$model->statusReason->name.'"><i class="fa fa-times"></i> Reject </a></li>'; 
                                                     },
                                                     'view' => function ($url, $model, $key) {
-                                                        return '<li><a class="dropdown-item action-bars__link view" href="' . yii\helpers\Url::toRoute(['study-center/view-status-update-request', 'guid' => $model->guid]) . '" target="_blank"><i class="fa fa-eye"></i> View </a></li>';
+                                                        return '<li><a class="dropdown-item action-bars__link view" href="' . yii\helpers\Url::toRoute(['study-center/view-status-update-request', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="fa fa-eye"></i> View </a></li>';
                                                     },
                                                 ],
                                                 'headerOptions' => [

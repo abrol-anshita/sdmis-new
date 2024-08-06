@@ -157,7 +157,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             <td><?= $record['RCName']; ?></td>
                                             <?php } ?>
                                             <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
-                                            <td><a target="_blank" style="color:#0000FF" href="/auth/subject-expert-name-report?<?= empty($queryString) ? '' : $queryString.'&' ?>studyCenterCode=<?= $record['AICode'] ?>"><?= $record['AIName']; ?></a></td>
+                                            <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/subject-expert-name-report?<?= empty($queryString) ? '' : $queryString.'&' ?>studyCenterCode=<?= $record['AICode'] ?>"><?= $record['AIName']; ?></a></td>
                                             <?php } ?>
                                             <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasDevRole()) { ?>
                                             <td><?= $record['DistName']; ?></td>

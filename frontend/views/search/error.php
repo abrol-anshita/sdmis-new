@@ -19,6 +19,6 @@ $this->title = 'Examination Notice';
         
     </div>
     <div class="error__theme__action">
-        <a href="<?=\Yii::$app->params['staticHttpPath'] ?>/dist/images/Notification_Exam-2.jpg" target="_blank"><i class="fa fa-home"></i>Click to view Official Notice</a>
+        <a href="<?=\Yii::$app->params['staticHttpPath'] ?>/dist/images/Notification_Exam-2.jpg" target="_blank" rel="noopener noreferrer"><i class="fa fa-home"></i>Click to view Official Notice</a>
     </div>
 </div>

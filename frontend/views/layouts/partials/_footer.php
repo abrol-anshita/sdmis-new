@@ -19,13 +19,13 @@ use yii\helpers\Url;
             <a href="<?= Yii::$app->homeUrl; ?>"><span class="fa fa-home"></span></a>
         </li>
         <li class="fb">
-            <a href="https://m.facebook.com/NIOSHQ" target="_blank"><span class="fa fa-facebook"></span></a>
+            <a href="https://m.facebook.com/NIOSHQ" target="_blank" rel="noopener noreferrer"><span class="fa fa-facebook"></span></a>
         </li>
          <li class="twi">
-            <a href="https://twitter.com/niostwit?s=09" target="_blank"><span class="fa fa-twitter"></span></a>
+            <a href="https://twitter.com/niostwit?s=09" target="_blank" rel="noopener noreferrer"><span class="fa fa-twitter"></span></a>
         </li>
          <li class="y-tube">
-            <a href="https://www.youtube.com/channel/UCXBn5q8Zv4Bz-LZXWWD7Jxw" target="_blank"><span class="fa fa-youtube"></span></a>
+            <a href="https://www.youtube.com/channel/UCXBn5q8Zv4Bz-LZXWWD7Jxw" target="_blank" rel="noopener noreferrer"><span class="fa fa-youtube"></span></a>
         </li> 
     </ul>
 </div>

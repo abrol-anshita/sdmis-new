@@ -114,7 +114,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
 
             <?php if ($model->status != common\models\StudentEservice::IS_NOT_PROCESS) : ?>
                 <li>
-                    <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank">
+                    <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>" target="_blank" rel="noopener noreferrer">
                         <i class="fa fa-comment"></i>&nbsp;&nbsp;Comments
                     </a>
                 </li>
@@ -174,7 +174,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             <?php endif; ?>
             <?php if ($existMastername) : ?>
                 <li>
-                    <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['/student/view-details', 'guid' => $existStudentModel['guid']]) ?>" target="_blank">
+                    <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['/student/view-details', 'guid' => $existStudentModel['guid']]) ?>" target="_blank" rel="noopener noreferrer">
                         <i class="fa fa-check"></i>&nbsp;&nbsp;View Existing Master Name Student
                     </a>
                 </li>
@@ -188,7 +188,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
 <a href="<?php echo isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $studentModel['guid']]) : 'javascript:void(0);'; ?>" class="btn btn-flat mb-3 btn-warning mb-3 text-light adm-u-pad19_14 small pull-right has-margin-right-10" data-guid='<?= $studentModel['guid'] ?>'> View Student Eservices</a>
 <?php if ($existMastername) : ?>
     <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudentEserviceApproverRole()) && $existStudentModel['pay_status'] !== Student::PAY_STATUS_UNPAID && $existStudentModel['application_status'] !== Student::APPLICATION_STATUS_APPROVED && empty($existStudentModel['enrollment_no']) && empty($existStudentModel['reference_no'])): ?>
-        <a href="<?= yii\helpers\Url::toRoute(['student/delete', 'guid' => $existStudentModel['guid']]); ?>" class="btn btn-flat mb-3 btn-primary mb-3 text-light adm-u-pad19_14  small pull-right has-margin-right-10 deleteConfirmation" data-guid='<?= $existStudentModel['guid'] ?>' target="_blank"> Delete Existing Student with Master Name</a>
+        <a href="<?= yii\helpers\Url::toRoute(['student/delete', 'guid' => $existStudentModel['guid']]); ?>" class="btn btn-flat mb-3 btn-primary mb-3 text-light adm-u-pad19_14  small pull-right has-margin-right-10 deleteConfirmation" data-guid='<?= $existStudentModel['guid'] ?>' target="_blank" rel="noopener noreferrer"> Delete Existing Student with Master Name</a>
     <?php endif; ?>
-    <a href="<?= yii\helpers\Url::toRoute([$actionUrl, 'guid' => $existStudentModel['guid']]); ?>" class="btn btn-flat mb-3 btn-primary mb-3 text-light adm-u-pad19_14  small pull-right has-margin-right-10" data-guid='<?= $existStudentModel['guid'] ?>' target="_blank"> View Existing Student with Master Name</a>    
+    <a href="<?= yii\helpers\Url::toRoute([$actionUrl, 'guid' => $existStudentModel['guid']]); ?>" class="btn btn-flat mb-3 btn-primary mb-3 text-light adm-u-pad19_14  small pull-right has-margin-right-10" data-guid='<?= $existStudentModel['guid'] ?>' target="_blank" rel="noopener noreferrer"> View Existing Student with Master Name</a>    
 <?php endif; ?>

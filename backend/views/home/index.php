@@ -63,22 +63,22 @@ else {
                                 <?php if (Yii::$app->user->isForeignStudyCenter() || Yii::$app->user->hasOoscManagerRole()): ?>
                                     <p class="text-center">
                                         Register Student For Stream 1
-                                        <a class="text__cyan" href="<?= Yii::$app->params['domain'] . '/auth/impersonate?guid=' . Yii::$app->user->identity->guid . '&studentguid=&streamCode=' . Stream::STREAM_1CODE ?>" target="_blank">Click Here</a> 
+                                        <a class="text__cyan" href="<?= Yii::$app->params['domain'] . '/auth/impersonate?guid=' . Yii::$app->user->identity->guid . '&studentguid=&streamCode=' . Stream::STREAM_1CODE ?>" target="_blank" rel="noopener noreferrer">Click Here</a> 
                                     </p>
                                     <p class="text-center">
                                         Register Student For Stream 2
-                                        <a class="text__cyan" href="<?= Yii::$app->params['domain'] . '/auth/impersonate?guid=' . Yii::$app->user->identity->guid . '&studentguid=&streamCode=' . Stream::STREAM_2CODE ?>" target="_blank">Click Here</a> 
+                                        <a class="text__cyan" href="<?= Yii::$app->params['domain'] . '/auth/impersonate?guid=' . Yii::$app->user->identity->guid . '&studentguid=&streamCode=' . Stream::STREAM_2CODE ?>" target="_blank" rel="noopener noreferrer">Click Here</a> 
                                     </p>
                                     <?php if (Yii::$app->user->hasOoscManagerRole()): ?>
                                         <p class="text-center">
                                             Register Student For Stream 5
-                                            <a class="text__cyan" href="<?= Yii::$app->params['domain'] . '/auth/impersonate?guid=' . Yii::$app->user->identity->guid . '&studentguid=&streamCode=' . Stream::STREAM_5CODE ?>" target="_blank">Click Here</a> 
+                                            <a class="text__cyan" href="<?= Yii::$app->params['domain'] . '/auth/impersonate?guid=' . Yii::$app->user->identity->guid . '&studentguid=&streamCode=' . Stream::STREAM_5CODE ?>" target="_blank" rel="noopener noreferrer">Click Here</a> 
                                         </p>
                                     <?php endif; ?>
                                 <?php endif; ?>
                                 <?php if($hasShortFee): ?>
                                     <p class="text-center">
-                                        <a class="text__cyan" href="<?= Url::toRoute(['modules/study-center/short-fee']) ?>" target="_blank">Pay Short Fee</a>
+                                        <a class="text__cyan" href="<?= Url::toRoute(['modules/study-center/short-fee']) ?>" target="_blank" rel="noopener noreferrer">Pay Short Fee</a>
                                     </p>
                                 <?php endif;?>    
                             <?php endif; ?>

@@ -31,20 +31,20 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                 
                 <div class="marquee__wrapper">
                     <!--                    <div class="marquee__wrapper-content">
-                        <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
+                        <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/all-india-datesheet-october-2018.pdf" target="_blank" rel="noopener noreferrer">Date Sheet for Secondary (Class-X)/Sr. Secondary (Class-XII) Examinations, October-November - 2018</a></marquee>
                                                             </div> 
                     <div class="marquee__wrapper-action">
-                        <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank">Voc. Examination Date Sheet</a> 
+                        <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/datesheet_oct_nov_2018_voc_28_08_18.pdf" target="_blank" rel="noopener noreferrer">Voc. Examination Date Sheet</a> 
                     </div>
                     <div class="marquee__wrapper-action">
-                        <a href="http://voc.nios.ac.in/search" target="_blank">Voc. Hall Ticket</a>  
+                        <a href="http://voc.nios.ac.in/search" target="_blank" rel="noopener noreferrer">Voc. Hall Ticket</a>  
                     </div>-->
 
                      <!-- <div class="marquee__wrapper-action">
-                        <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">Public Exam Hall Ticket (Theory & Practical) March-May-2019</a> 
+                        <a href="<?= Url::toRoute(['/search']) ?>" target="_blank" rel="noopener noreferrer">Public Exam Hall Ticket (Theory & Practical) March-May-2019</a> 
                     </div> -->
               <!--      <div class="marquee__wrapper-action">
-                        <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank">Date Sheet for Secondary/SR.Secondary Examinations, March-May-2019</a> 
+                        <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank" rel="noopener noreferrer">Date Sheet for Secondary/SR.Secondary Examinations, March-May-2019</a> 
                     </div> -->
                     <?php if (Yii::$app->student->isGuest) : ?>
                         <div class="quick__links">
@@ -63,7 +63,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
 
                             <div class="marquee-content">
                                 <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" scrolldelay="100">
-                                <a href="<?=$news['external_link']?>" target="_blank"><p class="text"><?=$news['name']?> <span class="textlink"></span> </p></a>
+                                <a href="<?=$news['external_link']?>" target="_blank" rel="noopener noreferrer"><p class="text"><?=$news['name']?> <span class="textlink"></span> </p></a>
                                 
                                 </marquee>
                             </div>
@@ -72,34 +72,34 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                 if(!empty($news['cdn_path'])):
                                     $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
                                     ?>
-                                    <a href="</?=$mediaUrl?>" target="_blank"></?=$news['name']?></a>
+                                    <a href="</?=$mediaUrl?>" target="_blank" rel="noopener noreferrer"></?=$news['name']?></a>
                                 </?php endif; ?>
                             </div> -->
                             <?php endforeach;?>
                             <!-- <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_DateExtension_Adm_TMA.pdf" target="_blank">Extension of last date for Admission and TMA submission</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_DateExtension_Adm_TMA.pdf" target="_blank" rel="noopener noreferrer">Extension of last date for Admission and TMA submission</a>
                             </div> -->
 <!--                            <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Exams Notification-19-5-21.pdf" target="_blank">Secondary</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Exams Notification-19-5-21.pdf" target="_blank" rel="noopener noreferrer">Secondary</a>
                             </div>
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_Class12_04Jun2021.pdf" target="_blank">Sr. Secondary</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_Class12_04Jun2021.pdf" target="_blank" rel="noopener noreferrer">Sr. Secondary</a>
                             </div>-->
                             <!-- <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification34_2021.pdf" target="_blank">Notification for Result Calculation for June 2021 Exams</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification34_2021.pdf" target="_blank" rel="noopener noreferrer">Notification for Result Calculation for June 2021 Exams</a>
                             </div>
 
                             <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification37_ODE2021.pdf" target="_blank">Notification for On-Demand Exams</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification37_ODE2021.pdf" target="_blank" rel="noopener noreferrer">Notification for On-Demand Exams</a>
                             </div> -->
                             <!-- <div class="quick__links-items item--main">
                                 <a href="<?= Url::toRoute(['/registration/tma']); ?>">Pay TMA Late Fee</a>
                             </div> -->
 <!--                           <div class="quick__links-items item--main">
-                                <a href="<?= Url::toRoute(['/registration/exam']); ?>" target="_blank">Pay Exam Fee June 2021</a>
+                                <a href="<?= Url::toRoute(['/registration/exam']); ?>" target="_blank" rel="noopener noreferrer">Pay Exam Fee June 2021</a>
                             </div>-->
 <!--                            <div class="quick__links-items item--main">
-                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Notification_Exams_Cancelled_Final_10072020.pdf" target="_blank">Exam Notice</a>
+                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Notification_Exams_Cancelled_Final_10072020.pdf" target="_blank" rel="noopener noreferrer">Exam Notice</a>
                             </div>-->
                         </div>
                     <?php endif; ?>
@@ -159,7 +159,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                             <div class="stream__data">
                                                 <p>After reading the instructions click on the "Register" button in the Stream 1 <?= $blockName; ?> section. This will display some other important instructions and a declaration. Read the instructions/declaration and then click on Proceed. The learner can click on Cancel button if he/she does not want to continue the process.</p>
                                                 <div class="is__button--left">
-                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1-nios-admission.pdf" target="_blank" rel="noopener noreferrer" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
                                                 </div>
                                             </div>
                                             <?php //$form = ActiveForm::begin(['id' => 'SelectStreamForm']); ?>
@@ -718,7 +718,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                 </div>
                                             </div>
                                             <div class="is__button--left mt-4">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/toc/toc.pdf" target="_blank" class="button orange">Details for Transfer of Credits</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/toc/toc.pdf" target="_blank" rel="noopener noreferrer" class="button orange">Details for Transfer of Credits</a>
                                             </div>
                                         </div>
                                     </div>
@@ -727,7 +727,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                             <h4>Dual Enrollment and Part Admission</h4>
                                             <p>Under this provision, if in case a learner is studying in a regular school, or has already passed Secondary/ Senior Secondary examination or any other higher course from any recognised Board/University, he/she may opt for upto four subjects of his/her choice, to update knowledge and educational qualifications. However, on passing, only the Marksheet will be issued and no other Certificate will be issued. The entry requirement for dual enrolment and part admission will be as per NIOS admission rules (Table-3 Entry Requirements).</p>
                                             <div class="is__button--left">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/subjects-available/subjects-available.pdf" target="_blank" class="button orange">Click here to see all Subjects Available</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/subjects-available/subjects-available.pdf" target="_blank" rel="noopener noreferrer" class="button orange">Click here to see all Subjects Available</a>
                                             </div>
                                             <h4>Instructions for online Admission to Secondary and Sr. Secondary courses in NIOS for the year <?= $academicYearCode. "-". (substr($academicYearCode, -2) + 1)?></h4>
                                             <ul class="listview__numerical">
@@ -745,7 +745,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                 </li>
                                             </ul>
                                             <div class="is__button--left">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" class="button blue">Click here to see all Important Insturctions</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/stream-1/block-1_Important_Instructions.pdf" target="_blank" rel="noopener noreferrer" class="button blue">Click here to see all Important Insturctions</a>
                                             </div>
                                         </div>
                                     </div>
@@ -778,8 +778,8 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                 <h4>On-line Admission for learners who want to appear under the On Demand Examination System (ODES) of NIOS for Secondary level (Stream-3)or Sr. Secondary level (Stream-4)</h4>
                                                 <p>Stream for On-line admission is open throughout the year for those learners who have already passed the Secondary Examination from the recognised Board and wish to take part admission in one subject or up to 4 subjects for updating their qualification, or learners who had appeared but could not clear, or who were eligible but could not appear in the Public Examination of the Secondary level from any recognised Board and want to appear through On Demand Examination System of NIOS for the Secondary level only and entry requirement of age, address proof as per table 3. The learners may upload the failed marksheet/Admit Card (Hall Ticket) alongwith relevant/supporting document and photograph on appropriate space available in the Online Admission Form for confirmation of the admission. The learners who had applied for Transfer of Credit (TOC) have to send original failed marksheet mentioning the Reference Number on the back of Mark Sheet to Online Cell, NIOS, Room No. 408, A-24-25, Institutional Area, Sector-62, NOIDA-201309, Uttar Pradesh. The Subjects available for appearing through ODES at Secondary level are Hindi (201), English (202), Sanskrit (209), Mathematics (211), Science & Technology (212), Social Science (213), Economics (214), Business Studies (215), Home Science (216), Psychology (222), Indian Culture & Heritage (223), Painting (225) and Data Entry Operations (229).</p>
                                                 <div class="is__button--left">
-                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
-                                                    <a href="/registration/exam-center-seats" target="_blank" class="button orange"><span>Click here to</span> View Seat Availability</a>
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/on-demand/ProcessFlow_On-Demand_2018.pdf" target="_blank" rel="noopener noreferrer" class="button orange"><span>Click here for</span> Procedure For Filling Online Application Form</a>
+                                                    <a href="/registration/exam-center-seats" target="_blank" rel="noopener noreferrer" class="button orange"><span>Click here to</span> View Seat Availability</a>
                                                 </div>
                                             </div>
                                             <?php // $form = ActiveForm::begin(['id' => 'ondemand']); ?>
@@ -826,7 +826,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                     </div>
                                     <div class="sub-content--area" id="sub23C">
                                         <div class="stream__data">
-                                            <a href="/registration/exam-center-seats" target="_blank" class="button orange"><span>Click here to</span> View Seat Availability</a>
+                                            <a href="/registration/exam-center-seats" target="_blank" rel="noopener noreferrer" class="button orange"><span>Click here to</span> View Seat Availability</a>
                                         </div>
                                     </div>
                                     <div class="sub-content--area" id="sub24C">
@@ -1264,7 +1264,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                 </div>
                                             </div>
                                             <div class="is__button--left mt-4">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/toc/toc.pdf" target="_blank" class="button orange">Details for Transfer of Credits</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/toc/toc.pdf" target="_blank" rel="noopener noreferrer" class="button orange">Details for Transfer of Credits</a>
                                             </div>
                                         </div>
                                     </div>
@@ -1308,7 +1308,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                     </table>
                                                 </div>
                                                 <div class="is__button--left">
-                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" class="button orange">Process Flow - NEPIA</a>
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/Process Flow - NEPIA.pdf" target="_blank" rel="noopener noreferrer" class="button orange">Process Flow - NEPIA</a>
                                                 </div>
                                             </div>
                                             <?php // $form = ActiveForm::begin(['id' => 'nepia']); ?>
@@ -1454,7 +1454,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                         <div class="stream__data">
                                             <h4>Standard Operating Procedures for NEPIA</h4>
                                             <div class="is__button--left">
-                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" class="button blue">SoP for NEPIA</a>
+                                                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/nepia/SOPNEPIA2018.pdf" target="_blank" rel="noopener noreferrer" class="button blue">SoP for NEPIA</a>
                                             </div>
                                         </div>
                                     </div>
@@ -1483,12 +1483,12 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                     <div class="sub-content--area first" id="sub41C">
                                         <h4 class="text-center">Related Links</h4>
                                         <div class="otherlinks__wrapper">
-                                            <a href="/registration/locate-study-center" target="_blank">Locate<span>(Study centre)</span></a>
-                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus.pdf" target="_blank">Academic Course Prospectus 2018-19</a>
-                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank">Grouping of Subject at Sr. Sec. level</a>
+                                            <a href="/registration/locate-study-center" target="_blank" rel="noopener noreferrer">Locate<span>(Study centre)</span></a>
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/academic_prospectus.pdf" target="_blank" rel="noopener noreferrer">Academic Course Prospectus 2018-19</a>
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/grouping-of-subject-at-sr-sec-level.pdf" target="_blank" rel="noopener noreferrer">Grouping of Subject at Sr. Sec. level</a>
                                             <a href="/home/fees" target="_blank">Fees at a Glance</a>
-                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank">Procedure for Online Admission</a>
-                                            <a href="<?= Url::toRoute(['/home/regional-center']) ?>" target="_blank">List of Regional Centre</a>
+                                            <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS-Admission.pdf" target="_blank" rel="noopener noreferrer">Procedure for Online Admission</a>
+                                            <a href="<?= Url::toRoute(['/home/regional-center']) ?>" target="_blank" rel="noopener noreferrer">List of Regional Centre</a>
                                             
                                             <?php // $form = ActiveForm::begin(['id' => 'jail']); ?>
                                             <input hidden="true" name="stream" value="1" type="text" />
@@ -1556,14 +1556,14 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                             <h5>Secondary Assignments - <?= $academicYearCode. "-". (substr($academicYearCode, -2) + 1)?></h5>
                                             <div class="stream__data">
                                                 <div class="is__button--left">
-                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_Secondary_Course_2018_19.pdf" target="_blank" class="button blue">Assignment of all the Subject of Secondary</a>
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_Secondary_Course_2018_19.pdf" target="_blank" rel="noopener noreferrer" class="button blue">Assignment of all the Subject of Secondary</a>
                                                 </div>
                                             </div>
                                             <br>
                                             <h5>Secondary Assignments - <?= $academicYearCode. "-". (substr($academicYearCode, -2) + 1)?></h5>
                                             <div class="stream__data">
                                                 <div class="is__button--left">
-                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_SR_Secondary_2018_19.pdf" target="_blank" class="button orange">Assignment of all the Subject of Senior Secondary</a>
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/tma/Tutor_Marked_Assignment_(TMA)_SR_Secondary_2018_19.pdf" target="_blank" rel="noopener noreferrer" class="button orange">Assignment of all the Subject of Senior Secondary</a>
                                                 </div>
                                             </div>
                                         </div>
@@ -1572,7 +1572,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                         <div class="stream__data">
                                             <h4>Fee related queries</h4>
                                             <div class="otherlinks__wrapper">
-                                                <a href="/home/fees" target="_blank">Fees at a Glance</a>
+                                                <a href="/home/fees" target="_blank" rel="noopener noreferrer">Fees at a Glance</a>
                                             </div>
                                             <h4>Fee Disclaimer</h4>
                                             <p>National Institute of Open Schooling (NIOS) will not entertain any online Chargeback.</p>
@@ -1582,7 +1582,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                         <div class="stream__data">
                                             <h4>Regional Centers</h4>
                                             <div class="otherlinks__wrapper">
-                                                <a href="<?= Url::toRoute(['/home/regional-center']) ?>" target="_blank">List of Regional Centre</a>
+                                                <a href="<?= Url::toRoute(['/home/regional-center']) ?>" target="_blank" rel="noopener noreferrer">List of Regional Centre</a>
                                             </div>
                                         </div>
                                     </div>
@@ -1590,7 +1590,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                         <div class="stream__data">
                                             <h4>Study Centers</h4>
                                             <div class="otherlinks__wrapper">
-                                                <a href="/registration/locate-study-center" target="_blank">Locate<span>(Study centre)</span></a>
+                                                <a href="/registration/locate-study-center" target="_blank" rel="noopener noreferrer">Locate<span>(Study centre)</span></a>
                                             </div>
                                         </div>
                                     </div>
@@ -1639,7 +1639,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                                 </li>
                                                 <li>
                                                     <div class="count">2</div>
-                                                    <div class="content">You can take Admission yourself on the Internet without involving any middle man and without paying any extra amount to such middle man. You can take up help of your friends or family members in filling the online application form. You may visit your nearest Accredited Institution (AI) (Study Centre)/ <a href="http://locator.csccloud.in/" target="_blank">CSC (Common Service Centre)/Facilitation centre</a> or NIOS Regional Centre for Online Registration.</div>
+                                                    <div class="content">You can take Admission yourself on the Internet without involving any middle man and without paying any extra amount to such middle man. You can take up help of your friends or family members in filling the online application form. You may visit your nearest Accredited Institution (AI) (Study Centre)/ <a href="http://locator.csccloud.in/" target="_blank" rel="noopener noreferrer">CSC (Common Service Centre)/Facilitation centre</a> or NIOS Regional Centre for Online Registration.</div>
                                                 </li>
                                                 <li>
                                                     <div class="count">3</div>
@@ -1670,7 +1670,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                             </div>
                                             <div class="stream__data">
                                                 <div class="is__button--left">
-                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_Faqs.pdf" target="_blank" class="button blue">Click here to view all FAQ's</a>
+                                                    <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/NIOS_Faqs.pdf" target="_blank" rel="noopener noreferrer" class="button blue">Click here to view all FAQ's</a>
                                                 </div>
                                             </div>
                                         </div>
@@ -1742,7 +1742,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
         <a href="/registration/existing-eservice-registration" class="letter">e-Services</a>
     </div>
     <div class="nd3 nds" data-toggle="tooltip" data-placement="top" data-original-title="Results">
-        <a href="https://results.nios.ac.in/" target="_blank" class="letter">Results</a>
+        <a href="https://results.nios.ac.in/" target="_blank" rel="noopener noreferrer" class="letter">Results</a>
     </div>
     <div class="nd1 nds" data-toggle="tooltip" data-placement="top" data-original-title="Admission Status">
         <a href="/registration/check-admission-status" class="letter">Adm. Status</a>

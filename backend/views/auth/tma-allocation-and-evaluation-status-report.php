@@ -118,7 +118,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     ?>
                                     <tr>
                                         <td align="right"><?= $count++; ?></td>
-                                        <td><a target="_blank" style="color:#0000FF" href="/auth/tma-allocation-and-evaluation-status-report-ai-wise?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['RCCode'] ?>"><?= $record['RCCode']. "-" . $record['RCName']; ?></a></td>
+                                        <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/tma-allocation-and-evaluation-status-report-ai-wise?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['RCCode'] ?>"><?= $record['RCCode']. "-" . $record['RCName']; ?></a></td>
                                         <td align="right"><?= $record['TotStudents_UploadedTMA']; ?></td>
                                         <td align="right"><?= $record['TotTMA_Uploaded']; ?></td>
                                         <td align="right"><?= $record['TotAllocatedSubjects']; ?></td>

@@ -13,7 +13,7 @@ $banners = common\models\MstBanner::getBannerDropdown();
         <div class="banner--item">
             <figure>
                 <?php if(!empty($banner['external_link'])): ?>
-                    <a href="<?= $banner['external_link']; ?>" target="_blank">
+                    <a href="<?= $banner['external_link']; ?>" target="_blank" rel="noopener noreferrer">
                         <img src="<?= Yii::$app->amazons3->getPrivateMediaUrl($banner['cdn_path']); ?>" class="img-fluid">
                     </a>
                 <?php else: ?>
