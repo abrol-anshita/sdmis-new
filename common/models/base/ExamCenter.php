@@ -28,7 +28,8 @@ use Yii;
  *
  * @property Country $countryCode
  * @property User $createdBy
- * @property District $stateCode
+ * @property State $stateCode
+ * @property District $districtCode
  * @property User $modifiedBy
  * @property Regional $regionalCode
  * @property ExamCenterCalendar[] $examCenterCalendars
@@ -61,7 +62,8 @@ class ExamCenter extends \yii\db\ActiveRecord
             [['code'], 'unique'],
             [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
-            [['state_code', 'district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['state_code' => 'state_code', 'district_code' => 'code']],
+            [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
+            [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
             [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
         ];
@@ -115,9 +117,13 @@ class ExamCenter extends \yii\db\ActiveRecord
      */
     public function getStateCode()
     {
-        return $this->hasOne(District::className(), ['state_code' => 'state_code', 'code' => 'district_code']);
+        return $this->hasOne(State::className(), ['code' => 'state_code']);
     }
-
+    
+    public function getDistrictCode()
+    {
+        return $this->hasOne(District::className(), ['code' => 'district_code']);
+    }
     /**
      * @return \yii\db\ActiveQuery
      */
