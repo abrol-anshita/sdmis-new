@@ -73,23 +73,16 @@ use common\models\Subject;
                             ],
                             [
                                 'attribute' => 'is_appear',
-                                'label' => 'Mark Attendance', 
+                                'label' => 'Mark If Absent', 
                                 'format' => 'raw',
                                 'value' => function ($model) {
-                                    return  '<div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2  p-2" style ="width:150px;">
-                                                <div class="form-grider cop-form design1 mb-0">
-                                                    <div class="cop-form--container">
-                                                        <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                                                            <select class="chzn-select markAttendance" data-subject-code="'. $model->subject_code .'" data-student-guid="'. $model->guid .'">
-                                                                <option value="">Select</option>
-                                                                <option value="'.StudentSubject::ABSENT_IN_THEORY .'">Absent in Theory</option>
-                                                                <option value="'.StudentSubject::ABSENT_IN_PRACTICAL .'">Absent in Practical</option>
-                                                                <option value="'.StudentSubject::ABSENT_IN_BOTH .'">Absent in Both</option>
-                                                            </select>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>';
+
+                                    $attendance = StudentSubject::getAgniveerAttendanceDropdowns();
+                                    if(Yii::$app->user->hasStudyCenterRole()){
+                                       return Html::dropDownList('is_appear', $model->is_appear, $attendance,['class' => 'markAttendance','data-subject-code' => $model->subject_code,'data-student-guid' => $model->guid,'prompt' => 'Select','style' => 'width: 150px;']) ;
+                                    }else{
+                                        return (isset($model->is_appear) && in_array($model->is_appear, [7, 8,9])) ? $attendance[$model->is_appear] : 'Not Absent';
+                                    }
                                 }
                                 
                             ],

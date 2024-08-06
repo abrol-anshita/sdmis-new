@@ -191,7 +191,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'tmaMarksAwarded', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])->dropDownList([0 => 'TMA Not Marked', 1 => 'TMA Marked',], ['class' => 'chzn-select', 'prompt' => 'Select TMA Marked']
+                        ])->dropDownList(['no' => 'TMA Not Marked', 'yes' => 'TMA Marked',], ['class' => 'chzn-select', 'prompt' => 'Select TMA Marked']
                         )->label(FALSE);
                     ?>
                 </div>
@@ -204,7 +204,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'theoryMarksAwarded', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])->dropDownList([0 => 'Theory Not Marked', 1 => 'Theory Marked',], ['class' => 'chzn-select', 'prompt' => 'Select Theory Marked']
+                        ])->dropDownList(['no' => 'Theory Not Marked', 'yes' => 'Theory Marked',], ['class' => 'chzn-select', 'prompt' => 'Select Theory Marked']
                         )->label(FALSE);
                     ?>
                 </div>
@@ -217,7 +217,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     <?=
                         $form->field($model, 'practicalMarksAwarded', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])->dropDownList([0 => 'Practical Not Marked', 1 => 'Practical Marked',], ['class' => 'chzn-select', 'prompt' => 'Select Practical Marked']
+                        ])->dropDownList(['no' => 'Practical Not Marked', 'yes' => 'Practical Marked',], ['class' => 'chzn-select', 'prompt' => 'Select Practical Marked']
                         )->label(FALSE);
                     ?>
                 </div>
