@@ -441,7 +441,7 @@ class Transaction extends BaseTransaction
         }
         $queryParams = [
             'selectCols' => ['transaction.*', 'student_fee.module', 'student_fee.other_details'],
-            'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED, self::TYPE_STATUS_PENDING],
+            'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED, self::TYPE_STATUS_PENDING, self::TYPE_STATUS_FOR_CREATED],
             'joinStudentFee' => 'innerJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'notType' => Transaction::PAYMENT_TYPE_OFFLINE
