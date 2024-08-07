@@ -72,6 +72,10 @@ class StudentSubject extends BaseStudentSubject
     
     const IS_TMA_ALLOCATED_YES = 1;
     const IS_TMA_ALLOCATED_NO = 0;
+
+    const ABSENT_IN_THEORY = 7;
+    const ABSENT_IN_PRACTICAL = 8;
+    const ABSENT_IN_BOTH = 9;
     
     public $total_students;
     public $total_teachers;
@@ -1195,5 +1199,14 @@ class StudentSubject extends BaseStudentSubject
         }
 
         return (true && !$marksError);
+    }
+
+    public static function getAgniveerAttendanceDropdowns()
+    {
+        return [
+            self::ABSENT_IN_THEORY => 'Absent in Theory',
+            self::ABSENT_IN_PRACTICAL => 'Absent in Practical',
+            self::ABSENT_IN_BOTH => 'Absent in Both',
+        ];
     }
 }

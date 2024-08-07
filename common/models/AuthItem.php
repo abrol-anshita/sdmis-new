@@ -257,6 +257,11 @@ class AuthItem extends BaseAuthItem
     const VIEW_STUDENT_VIDEO_SCREEN = 'VIEW_STUDENT_VIDEO_SCREEN';
     const APPROVE_REJECT_VIDEO = 'APPROVE_REJECT_VIDEO';
     const RE_REGISTER_STUDENT = 'RE_REGISTER_STUDENT';
+    const AGNIVEER_STUDENT = 'AGNIVEER_STUDENT';
+    const UPDATE_TMA_MARKS_AGNIVEER = 'UPDATE_TMA_MARKS_AGNIVEER';
+    const UPDATE_THEORY_MARKS_AGNIVEER = 'UPDATE_THEORY_MARKS_AGNIVEER';
+    const UPDATE_PRACTICAL_MARKS_AGNIVEER = 'UPDATE_PRACTICAL_MARKS_AGNIVEER';
+    const MARK_AGNIVEER_ATTENDANCE = 'MARK_AGNIVEER_ATTENDANCE';
 
     const STUDENT_CONNECTION = 'STUDENT_CONNECTION';
     const STUDENT_CONNECTION_VIEW = 'STUDENT_CONNECTION_VIEW';
@@ -1370,6 +1375,11 @@ class AuthItem extends BaseAuthItem
             self::SAVE_STUDY_CENTRE => 'Save Study Centre',
             self::STUDENT_DELETE_STUDY_CENTRE => 'Delete Study Centre',
             self::STUDENT_UNPAID_DELETE => 'Student Unpaid Delete',
+            self::AGNIVEER_STUDENT => 'Agniveer Students',
+            self::UPDATE_TMA_MARKS_AGNIVEER => 'Add TMA Marks (Agniveer)',
+            self::UPDATE_THEORY_MARKS_AGNIVEER => 'Add Theory Marks (Agniveer)',
+            self::UPDATE_PRACTICAL_MARKS_AGNIVEER => 'Add Practical Marks (Agniveer)',
+            self::MARK_AGNIVEER_ATTENDANCE => 'Mark Agniveer Attendance',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

@@ -41,6 +41,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 
     public function beforeAction($action)
     {
+        //$this->__responseTransaction('9feb775b8a50a1a053e2', 'success');exit;
         $this->enableCsrfValidation = FALSE;
         $parentAction = parent::beforeAction($action);
         if (!Yii::$app->student->isGuest) {
@@ -621,12 +622,18 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (empty($transactionModel)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
-
        // $transaction = \Yii::$app->db->beginTransaction();
 
         try {
 
             $transStatus = Transaction::TYPE_STATUS_PENDING;
+            if(isset($responseParams['unmappedstatus']) && !empty($responseParams['unmappedstatus'])){
+                $unmappedStatus = $responseParams['unmappedstatus'];
+                if(in_array($unmappedStatus, [Transaction::UNMAPPED_STATUS_1, Transaction::UNMAPPED_STATUS_2, Transaction::UNMAPPED_STATUS_3, Transaction::UNMAPPED_STATUS_4, Transaction::UNMAPPED_STATUS_5])
+                        && $status == Transaction::PAYMENT_FAILURE){
+                    $transStatus = Transaction::TYPE_STATUS_FAILED;
+                }
+            }
             if ($status == Transaction::PAYMENT_SUCCESS) {
                 $this->setSuccessMessage('Payment has been recieved successfully.');
                 $transStatus = Transaction::TYPE_STATUS_PAID;
@@ -634,7 +641,6 @@ class BasePaymentController extends \frontend\controllers\AppController
             } else {
                 $this->setErrorMessage('Payment declined by gateway due to cancelation or some error. please try again.');
             }
-
             
             $transactionModel->status = $transStatus;
             if ($this->integration == self::GATEWAY_PAYU) {
@@ -652,21 +658,29 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $transactionModel->gateway_id = !empty($responseParams['Unique_Ref_Number']) ? $responseParams['Unique_Ref_Number'] : NULL;
                 $transactionModel->failed_msg = !empty($responseParams['status']) ? $responseParams['status'] : NULL;
             }
+            $responseData = \yii\helpers\Json::encode($responseParams);
+            if (empty($responseData)) {
+                $responseData = serialize($responseParams);
+            }
+            $transactionModel->responseData = $responseData;
+//            echo "<pre>";
+//            print_r($transactionModel);exit;
             if ($transactionModel->save()) {
-                $logTransaction = \common\models\LogTransaction::findByTransactionId($transactionModel->id, [
-                    'type' => LogTransaction::TYPE_TRANSACTION,
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
-                 if ($logTransaction !== null) {
-                    $responseData = \yii\helpers\Json::encode($responseParams);
-                    if (empty($responseData)) {
-                        $responseData = serialize($responseParams);
-                    }
-                    $logTransaction->response_amount = $transactionModel->response_amount;
-                    $logTransaction->response = $responseData;
-                    $logTransaction->gateway_id = $transactionModel->gateway_id;
-                    $logTransaction->save();
-                }
+//                $logTransaction = \common\models\LogTransaction::findByTransactionId($transactionModel->id, [
+//                    'type' => LogTransaction::TYPE_TRANSACTION,
+//                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+//                ]);
+                 //if ($logTransaction !== null) {
+//                    $logTransaction = new LogTransaction();
+//                    $responseData = \yii\helpers\Json::encode($responseParams);
+//                    if (empty($responseData)) {
+//                        $responseData = serialize($responseParams);
+//                    }
+//                    $logTransaction->response_amount = $transactionModel->response_amount;
+//                    $logTransaction->response = $responseData;
+//                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+//                    $logTransaction->save();
+                //}
 
                // $transaction->commit()
 //                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
@@ -756,21 +770,26 @@ class BasePaymentController extends \frontend\controllers\AppController
             }
 
             $transactionModel->status = $transStatus;
+            $responseData = \yii\helpers\Json::encode($responseParams);
+            if (empty($responseData)) {
+                $responseData = serialize($responseParams);
+            }
+            $transactionModel->responseData = $responseData;
             if ($transactionModel->save()) {
-                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
-                    'type' => LogTransaction::TYPE_TRANSACTION,
-                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
-                 if ($logTransaction !== null) {
-                    $responseData = \yii\helpers\Json::encode($responseParams);
-                    if (empty($responseData)) {
-                        $responseData = serialize($responseParams);
-                    }
-                    $logTransaction->response_amount = $transactionModel->response_amount;
-                    $logTransaction->response = $responseData;
-                    $logTransaction->gateway_id = $transactionModel->gateway_id;
-                    $logTransaction->save();
-                }
+//                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
+//                    'type' => LogTransaction::TYPE_TRANSACTION,
+//                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+//                ]);
+//                 if ($logTransaction !== null) {
+//                    $responseData = \yii\helpers\Json::encode($responseParams);
+//                    if (empty($responseData)) {
+//                        $responseData = serialize($responseParams);
+//                    }
+//                    $logTransaction->response_amount = $transactionModel->response_amount;
+//                    $logTransaction->response = $responseData;
+//                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+//                    $logTransaction->save();
+//                }
 //                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
 //                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
 //                ]);
@@ -970,11 +989,6 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
         elseif ($this->appModule === StudentFee::MODULE_E_SERVICES) {
             $data = $this->getEserviceFeeData();
-//            $data = $eserviceData['fees'];
-//            if(!empty($eserviceData['inr'])){
-//                $data = $this->setParametersForInr($eserviceFee);
-//            }
-            //return $this->__initTransaction($eserviceData['student_fee_id'], $eserviceFee, $this->appModule, ['csc' => $csc,'accountSubHead' => $data['account_sub_head']]);
         }
         elseif ($this->appModule === StudentFee::MODULE_RESULT_CORRECTION) {
             $data = $this->getCorrectionFeeData();

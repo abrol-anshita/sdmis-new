@@ -4,7 +4,9 @@ use yii\helpers\Html;
 use common\models\Transaction;
 
 $this->registerJs('CommonStudentController.createUpdate();');
-$studentTransaction = Transaction::getAllSuccessfulTransaction($model->id);
+$studentTransaction = Transaction::getAllSuccessfulTransaction($model->id,[
+  'createdTransactions' => true 
+]);
 ?>
 
 <div class="u-generic__box design2">
