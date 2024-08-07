@@ -230,8 +230,14 @@ class BasePaymentController extends \backend\controllers\HomeController
         $transaction = \Yii::$app->db->beginTransaction();
 
         try {
-
-            $transStatus = BulkTransaction::TYPE_STATUS_FAILED;
+            $transStatus = Transaction::TYPE_STATUS_PENDING;
+            if(isset($responseParams['unmappedstatus']) && !empty($responseParams['unmappedstatus'])){
+                $unmappedStatus = $responseParams['unmappedstatus'];
+                if(in_array($unmappedStatus, [Transaction::UNMAPPED_STATUS_1, Transaction::UNMAPPED_STATUS_2, Transaction::UNMAPPED_STATUS_3, Transaction::UNMAPPED_STATUS_4, Transaction::UNMAPPED_STATUS_5])
+                        && $status == Transaction::PAYMENT_FAILURE){
+                    $transStatus = Transaction::TYPE_STATUS_FAILED;
+                }
+            }
             if ($status == BulkTransaction::PAYMENT_SUCCESS) {
                 $this->setSuccessMessage('Payment has been recieved successfully.');
                 $transStatus = BulkTransaction::TYPE_STATUS_PAID;

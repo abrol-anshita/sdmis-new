@@ -622,12 +622,18 @@ class BasePaymentController extends \frontend\controllers\AppController
         if (empty($transactionModel)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
-
        // $transaction = \Yii::$app->db->beginTransaction();
 
         try {
 
             $transStatus = Transaction::TYPE_STATUS_PENDING;
+            if(isset($responseParams['unmappedstatus']) && !empty($responseParams['unmappedstatus'])){
+                $unmappedStatus = $responseParams['unmappedstatus'];
+                if(in_array($unmappedStatus, [Transaction::UNMAPPED_STATUS_1, Transaction::UNMAPPED_STATUS_2, Transaction::UNMAPPED_STATUS_3, Transaction::UNMAPPED_STATUS_4, Transaction::UNMAPPED_STATUS_5])
+                        && $status == Transaction::PAYMENT_FAILURE){
+                    $transStatus = Transaction::TYPE_STATUS_FAILED;
+                }
+            }
             if ($status == Transaction::PAYMENT_SUCCESS) {
                 $this->setSuccessMessage('Payment has been recieved successfully.');
                 $transStatus = Transaction::TYPE_STATUS_PAID;
@@ -635,7 +641,6 @@ class BasePaymentController extends \frontend\controllers\AppController
             } else {
                 $this->setErrorMessage('Payment declined by gateway due to cancelation or some error. please try again.');
             }
-
             
             $transactionModel->status = $transStatus;
             if ($this->integration == self::GATEWAY_PAYU) {

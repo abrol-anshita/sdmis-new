@@ -25,6 +25,12 @@ class Transaction extends BaseTransaction
     const MODULE_FEE = 'FEE';
     const MODULE_REGISTRATION = 'REGISTRATION';
 
+    const UNMAPPED_STATUS_1 = 'userCancelled';
+    const UNMAPPED_STATUS_2 = 'bounced';
+    const UNMAPPED_STATUS_3 = 'dropped';
+    const UNMAPPED_STATUS_4 = 'failed';
+    const UNMAPPED_STATUS_5 = 'autoRefund';
+    
     const IS_NOT_PROCESS = 0;
     const IS_PROCESSED = 1;
     const IS_READY_TO_PROCESS = 2;
@@ -44,6 +50,7 @@ class Transaction extends BaseTransaction
 
     const PAYMENT_SUCCESS = 'success';
     const PAYMENT_FAILURE = 'failure';
+    const PAYMENT_PENDING = 'pending';
 
     const ICICI_SUCCESS_1 = 'Success';
     const ICICI_SUCCESS_2 = 'RIP';
@@ -888,35 +895,7 @@ class Transaction extends BaseTransaction
             $params['amt'] = $response['amt'];
             $params['response'] = $response;
             if (isset($response['status']) && $response['status'] == self::PAYMENT_SUCCESS) {
-
-//                $model = Transaction::findByParams(['transactionId' => $txnId]);
-//                if ($model === null) {
-//                    continue;
-//                }
-               
-               
-//                $updateAttr = [
-//                    'gateway_id' => $response['mihpayid'],
-//                    'response_amount' => $response['amt'],
-//                    'status' => self::TYPE_STATUS_PAID,
-//                    'is_processed' => self::IS_PROCESSED,
-//                    'is_consumed' => self::IS_CONSUMED_YES,
-//                ];
-//                
-//           
-//                Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
-                
                 $this->_updateSuccessfulTransaction($params);
-//                $transaction = Transaction::findOne(['id' => $model['id']]);
-//                $transaction->gateway_id = $response['mihpayid'];
-//                $transaction['response_amount'] =  $response['amt'];
-//                $transaction->status = self::TYPE_STATUS_PAID;
-//                $transaction->response = \yii\helpers\Json::encode($response);
-//                $transaction->is_processed = self::IS_PROCESSED;
-//                $transaction->is_consumed = self::IS_CONSUMED_YES;
-//               
-//                $transaction->save();
-
                 try {
                     self::processAfterTransaction($model['student_id'], $model['id']);
                 } catch (\Exception $ex) {
@@ -925,24 +904,12 @@ class Transaction extends BaseTransaction
                     continue;
                 }
             }
-            else {
-//                Transaction::updateAll([
-//                    'status' => self::TYPE_STATUS_FAILED,
-//                    'is_processed' => self::IS_PROCESSED,
-//                    'gateway_id' => !empty($response['mihpayid']) ? $response['mihpayid'] : null,
-//                ], 'transaction_id =:transactionId', [':transactionId' => $txnId]);
-                $params['status'] =  $response['status'] == self::PAYMENT_FAILURE ? self::TYPE_STATUS_FAILED : self::TYPE_STATUS_PENDING;
+            elseif (in_array($response['unmappedstatus'], [Transaction::UNMAPPED_STATUS_1, Transaction::UNMAPPED_STATUS_2, Transaction::UNMAPPED_STATUS_3, Transaction::UNMAPPED_STATUS_4, Transaction::UNMAPPED_STATUS_5])&& $response['status'] == self::PAYMENT_FAILURE) {
+                $params['status'] = self::TYPE_STATUS_FAILED;
                 $this->_updateFailedTransaction($params);
-//                $transaction = Transaction::findOne(['transaction_id' => $txnId]);
-//                $transaction->gateway_id = !empty($response['mihpayid']) ? $response['mihpayid'] : null;
-//                $transaction->response = \yii\helpers\Json::encode($response);
-//                $transaction->status =   $response['status'] == self::PAYMENT_FAILURE ? self::TYPE_STATUS_FAILED : self::TYPE_STATUS_PENDING;
-//                //$transaction->status =    self::TYPE_STATUS_PENDING;
-//                $transaction['response_amount'] =  $response['amt'];
-//                $transaction->is_processed = self::IS_PROCESSED;
-//                if(!$transaction->save()){
-//                    print_r($transaction->errors);exit;
-//                }
+            }else{
+                $params['status'] = Transaction::TYPE_STATUS_PENDING;
+                $this->_updatePendingTransaction($params);
             }
         }
 
@@ -1259,8 +1226,24 @@ class Transaction extends BaseTransaction
         $transaction = Transaction::findOne(['id' => $params['id']]);
         $transaction->gateway_id = !empty($params['gateway_id']) ? $params['gateway_id'] : null;
         $transaction->response = \yii\helpers\Json::encode($params['response']);
-        $transaction->status =   $params['status'] ;
+        $transaction->status = $parsms['status'] ;
         //$transaction->status =    self::TYPE_STATUS_PENDING;
+        $transaction['response_amount'] =  $params['amt'];
+        $transaction->is_processed = self::IS_PROCESSED;
+        if(!$transaction->save()){
+            print_r($transaction->errors);exit;
+        }
+    }
+    
+    private function _updatePendingTransaction($params){
+        if(empty($params) || empty($params['id']) || empty($params['amt']) || empty($params['response'])){
+            throw new \components\exceptions\AppException('Invalid Parameters');
+        }
+        $transaction = Transaction::findOne(['id' => $params['id']]);
+        $transaction->gateway_id = !empty($params['gateway_id']) ? $params['gateway_id'] : null;
+        $transaction->response = \yii\helpers\Json::encode($params['response']);
+       // $transaction->status =   $params['status'] ;
+        $transaction->status =    self::TYPE_STATUS_PENDING;
         $transaction['response_amount'] =  $params['amt'];
         $transaction->is_processed = self::IS_PROCESSED;
         if(!$transaction->save()){
