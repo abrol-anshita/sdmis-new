@@ -456,6 +456,10 @@ class Transaction extends BaseTransaction
         if (!empty($params['paidOnly']) && $params['paidOnly'] == true) {
             $queryParams['payStatus'] = self::TYPE_STATUS_PAID;
         }
+
+        if (!empty($params['createdTransactions']) && $params['createdTransactions'] == true) {
+            $queryParams['payStatus'] = [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED, self::TYPE_STATUS_PENDING, self::TYPE_STATUS_FOR_CREATED];
+        }
         $transactionData = self::findByStudentId($studentId, \yii\helpers\ArrayHelper::merge($queryParams, $params));
         foreach ($transactionData as $key => $value) {
             $studentFeeModel = StudentFee::findById($value['student_fees_id']);
