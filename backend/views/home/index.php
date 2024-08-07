@@ -175,7 +175,7 @@ else {
                                                 <div class="adm-c-counter__wrapper-item__count" style="font-size:16px">Accreditation Expiry Date: <?=date('d-M-Y',strtotime($studyCenterModel['accreditation_expiry_date']))?></div>
                                                 </aside>
                                             </div>
-                                            <?php if ($studyCenterModel['is_fee_required'] == 1 && date('Y-m-d', strtotime('+90 days')) > $studyCenterModel['accreditation_expiry_date']): ?>
+                                            <?php if ($studyCenterModel['is_active']==1 && $studyCenterModel['is_fee_required'] == 1 && date('Y-m-d', strtotime('+90 days')) > $studyCenterModel['accreditation_expiry_date']): ?>
                                             <div class="adm-c-counter__wrapper-item__bottom">
                                                 <aside class="adm-c-counter__wrapper-item__bottom-ls">
                                                     <a href="<?='/study-center/other-login?guid=' . $studyCenterModel['guid'].'&link=1'?>" class="adm-c-counter__wrapper-item__cat-txt" style="font-size: 16px; color: #2dad83">Click Here to Renew</a>
