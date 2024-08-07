@@ -441,13 +441,17 @@ class Transaction extends BaseTransaction
         }
         $queryParams = [
             'selectCols' => ['transaction.*', 'student_fee.module', 'student_fee.other_details'],
-            'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED, self::TYPE_STATUS_PENDING, self::TYPE_STATUS_FOR_CREATED],
+            'payStatus' => [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED, self::TYPE_STATUS_PENDING],
             'joinStudentFee' => 'innerJoin',
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
             'notType' => Transaction::PAYMENT_TYPE_OFFLINE
         ];
         if (!empty($params['paidOnly']) && $params['paidOnly'] == true) {
             $queryParams['payStatus'] = self::TYPE_STATUS_PAID;
+        }
+
+        if (!empty($params['createdTransactions']) && $params['createdTransactions'] == true) {
+            $queryParams['payStatus'] = [self::TYPE_STATUS_PAID, self::TYPE_STATUS_FAILED, self::TYPE_STATUS_PENDING, self::TYPE_STATUS_FOR_CREATED];
         }
         $transactionData = self::findByStudentId($studentId, \yii\helpers\ArrayHelper::merge($queryParams, $params));
         foreach ($transactionData as $key => $value) {
