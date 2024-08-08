@@ -58,12 +58,12 @@ else {
                             <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
 <!--                                <p class="text-center">
                                     Practical Award Entry
-                                    <a onclick="return confirm('Dear User, you will be redirected to the Exam Portal for further processing of Practical Awards. Kindly re-login on the exam portal.?');" class="text__cyan" href="https://examsadmin.nios.ac.in/auth/login" target="_blank">Click Here</a> 
+                                    <a onclick="return confirm('Dear User, you will be redirected to the Exam Portal for further processing of Practical Awards. Kindly re-login on the exam portal.?');" class="text__cyan" href="https://examsadmin.nios.ac.in/auth/login" target="_blank" rel="noopener noreferrer">Click Here</a> 
                                 </p>-->
                                
                                 <?php if($hasShortFee): ?>
                                     <p class="text-center">
-                                        <a class="text__cyan" href="<?= Url::toRoute(['modules/study-center/short-fee']) ?>" target="_blank">Pay Short Fee</a>
+                                        <a class="text__cyan" href="<?= Url::toRoute(['modules/study-center/short-fee']) ?>" target="_blank" rel="noopener noreferrer">Pay Short Fee</a>
                                     </p>
                                 <?php endif;?>    
                             <?php endif; ?>
