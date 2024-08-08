@@ -78,11 +78,11 @@
                     <h2 class="head">Important Section</h2>
                     <ul class="itemlist">
                         <li class="item">
-                            <a href=" https://nios.ac.in/student-information-section/prospectus.aspx" target="_blank"> 
+                            <a href=" https://nios.ac.in/student-information-section/prospectus.aspx" target="_blank" rel="noopener noreferrer"> 
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/prospectus-icon.png"/>
                                 </div>
-                                <p class="text"><a href=" https://nios.ac.in/student-information-section/prospectus.aspx" target="_blank">Prospectus</a></p>
+                                <p class="text"><a href=" https://nios.ac.in/student-information-section/prospectus.aspx" target="_blank" rel="noopener noreferrer">Prospectus</a></p>
                             </a>
                         </li>
                         <li class="item">
@@ -102,43 +102,43 @@
                             </a>
                         </li>
                         <li class="item">
-                            <a href="https://nios.ac.in/departmentsunits/academic/open-basic-education-(obe)/obesimen.aspx" target="_blank">  
+                            <a href="https://nios.ac.in/departmentsunits/academic/open-basic-education-(obe)/obesimen.aspx" target="_blank" rel="noopener noreferrer">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img4.png"/>
                                 </div>
-                                <p class="text"><a href="https://nios.ac.in/departmentsunits/academic/open-basic-education-(obe)/obesimen.aspx" target="_blank">Online Study Material</a></p>
+                                <p class="text"><a href="https://nios.ac.in/departmentsunits/academic/open-basic-education-(obe)/obesimen.aspx" target="_blank" rel="noopener noreferrer">Online Study Material</a></p>
                             </a>
                         </li>
                         <li class="item">
-                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">  
+                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank" rel="noopener noreferrer">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img5.png"/>
                                 </div>
-                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">Guidelines for Learners</a></p>
+                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank" rel="noopener noreferrer">Guidelines for Learners</a></p>
                             </a>
                         </li>
                         <li class="item">
-                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">  
+                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank" rel="noopener noreferrer">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img6.png"/>
                                 </div>
-                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">Advocacy Material</a> </p>
+                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank" rel="noopener noreferrer">Advocacy Material</a> </p>
                             </a>
                         </li>
                         <li class="item">
-                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">  
+                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank" rel="noopener noreferrer">  
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img7.png"/>
                                 </div>
-                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">GOI circular for Equivalence</a></p>
+                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank" rel="noopener noreferrer">GOI circular for Equivalence</a></p>
                             </a>
                         </li>
                         <li class="item">
-                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank"> 
+                            <a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank" rel="noopener noreferrer"> 
                                 <div class="imgwrap">
                                     <img class="u-img" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/obe/img8.png"/>
                                 </div>
-                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank">Notification/ Circular</a></p>
+                                <p class="text"><a href="https://nios.ac.in//departmentsunits/academic/open-basic-education-(obe).aspx" target="_blank" rel="noopener noreferrer">Notification/ Circular</a></p>
                             </a>
                         </li>
                     </ul>

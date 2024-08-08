@@ -41,7 +41,7 @@ include("includes/core/_global-header.php");
                         <h3 class="head">Prof. Saroj Sharma</h3>
                         <h3 class="subhead">Chairperson, National Institute of Open Schooling, </h3>
                         <p class="detail">A 24/25, Sector-62, NOIDA 201309 (UP), India</p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-prof-saroj-sharma.aspx" target="_blank">  https://www.nios.ac.in/about-us/staff-list/brief-profile-prof-saroj-sharma.aspx</a></p>
+                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-prof-saroj-sharma.aspx" target="_blank" rel="noopener noreferrer">  https://www.nios.ac.in/about-us/staff-list/brief-profile-prof-saroj-sharma.aspx</a></p>
                     </div>
                 </div>
                 <div class="c-martyrs__listitem-item">
@@ -51,7 +51,7 @@ include("includes/core/_global-header.php");
                         <h3 class="subhead">Professor</h3>
                         <p class="detail">Bangladesh Open University,Board Bazar, Gazipur-1705, Bangladesh </p>
                         <p class="detail">Email:sadia_afroze@yahoo.com </p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://bou.ac.bd/images/cv/os/cv_os_sadia.pdf" target="_blank"> https://bou.ac.bd/images/cv/os/<br>cv_os_sadia.pdf</a></p>
+                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://bou.ac.bd/images/cv/os/cv_os_sadia.pdf" target="_blank" rel="noopener noreferrer"> https://bou.ac.bd/images/cv/os/<br>cv_os_sadia.pdf</a></p>
                     </div>
                 </div>
                 <div class="c-martyrs__listitem-item">
@@ -65,7 +65,7 @@ include("includes/core/_global-header.php");
                                         Delhi - 110006, India
                         </p>
                         <p class="detail">Email:rcsharma@aud.ac.in </p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://aud.ac.in/faculty/dr-ramesh-chander-sharma-1" target="_blank"> https://aud.ac.in/faculty/dr-ramesh-chander-sharma-1 </a></p>
+                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://aud.ac.in/faculty/dr-ramesh-chander-sharma-1" target="_blank" rel="noopener noreferrer"> https://aud.ac.in/faculty/dr-ramesh-chander-sharma-1 </a></p>
                     </div>
                 </div>
                 <div class="c-martyrs__listitem-item">
@@ -76,7 +76,7 @@ include("includes/core/_global-header.php");
                         <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
                         </p>
                         <p class="detail">Email:diracad@nios.ac.in  </p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/director-academic.aspx" target="_blank"> https://www.nios.ac.in/about-us/staff-list/director-academic.aspx </a></p>
+                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/director-academic.aspx" target="_blank" rel="noopener noreferrer"> https://www.nios.ac.in/about-us/staff-list/director-academic.aspx </a></p>
                     </div>
                 </div>
                 <div class="c-martyrs__listitem-item">
@@ -98,7 +98,7 @@ include("includes/core/_global-header.php");
                         <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
                         </p>
                         <p class="detail">Email:sandhyakumar@nios.ac.in  </p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sandhya.aspx" target="_blank"> https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sandhya.aspx</a> </p>
+                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sandhya.aspx" target="_blank" rel="noopener noreferrer"> https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sandhya.aspx</a> </p>
                     </div>
                 </div>
                 <div class="c-martyrs__listitem-item">
@@ -109,7 +109,7 @@ include("includes/core/_global-header.php");
                         <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
                         </p>
                         <p class="detail">Email:bkrai@nios.ac.in </p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/bkrai.aspx" target="_blank"> https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/bkrai.aspx </a> </p>
+                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/bkrai.aspx" target="_blank" rel="noopener noreferrer"> https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/bkrai.aspx </a> </p>
                     </div>
                 </div> 
           <div class="c-martyrs__listitem-item">
@@ -129,7 +129,7 @@ include("includes/core/_global-header.php");
                         <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
                         </p>
                         <p class="detail">Email:sukantamahapatra@nios.ac.in </p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/> <a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sukanta.aspx" target="_blank">https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sukanta.aspx</a>   </p>
+                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/> <a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sukanta.aspx" target="_blank" rel="noopener noreferrer">https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sukanta.aspx</a>   </p>
                     </div>
                 </div>
                 <div class="c-martyrs__listitem-item">
@@ -140,7 +140,7 @@ include("includes/core/_global-header.php");
                         <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
                         </p>
                         <p class="detail">Email:anshul@nios.ac.in  </p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/anshulkharbanda.aspx" target="_blank"> https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/anshulkharbanda.aspx</a> </p>
+                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/anshulkharbanda.aspx" target="_blank" rel="noopener noreferrer"> https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/anshulkharbanda.aspx</a> </p>
                     </div>
                 </div>
                 <div class="c-martyrs__listitem-item">

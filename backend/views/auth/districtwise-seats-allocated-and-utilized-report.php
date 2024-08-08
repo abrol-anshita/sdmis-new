@@ -137,7 +137,7 @@ $this->registerJs("RegionalController.summary();");
                                         ?>
                                         <tr>
                                             <td align="right"><?= $i++; ?></td>
-                                             <td><a target="_blank" style="color:#0000FF" href="/auth/aiwise-seats-allocated-and-utilized-report?<?= empty($queryString) ? '' : $queryString ?>"><?= $record['region']; ?></a></td>
+                                             <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/aiwise-seats-allocated-and-utilized-report?<?= empty($queryString) ? '' : $queryString ?>"><?= $record['region']; ?></a></td>
                                              <td><?= $record['academic_year_code']; ?></td>
                                              <?php
                                               //$block = \common\models\Block::getNameByCode($record['block_code']);

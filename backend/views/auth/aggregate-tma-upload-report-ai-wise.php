@@ -133,7 +133,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             <td align="right"><?= $record['unallocated_students']; ?></td>
                                             <td align="right"><?= $record['allocated_students']; ?></td>
                                             <td align="right"><?= (int)$record['total_teachers']; ?></td>
-                                            <td><a target="_blank" style="color:#0000FF" href="/auth/student-and-subject-expert-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['RCCode'] ?>&studyCenterCode=<?= $record['AIId'] ?>"><i class="icon fa fa-eye"></i></a></td>
+                                            <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/student-and-subject-expert-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['RCCode'] ?>&studyCenterCode=<?= $record['AIId'] ?>"><i class="icon fa fa-eye"></i></a></td>
 
                                         </tr>
                                         <?php

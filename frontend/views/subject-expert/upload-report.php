@@ -62,12 +62,12 @@ $allowApproveDocument = TRUE;
                                                 <div class="col-12 col-md-6">
                                                     <label>Centre Inspection Report Document</label>
                                                     <?= $form->field($model, 'inspection_report')->fileInput()->label(false) ?>
-                                                    <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[CentreRegistrationDocument::TYPE_INSPECTION_REPORT]['url']) ? $documents[CentreRegistrationDocument::TYPE_INSPECTION_REPORT]['url'] : "javascript:;" ?>" target="_blank"><?= !empty($documents[CentreRegistrationDocument::TYPE_INSPECTION_REPORT]['name']) ? $documents[CentreRegistrationDocument::TYPE_INSPECTION_REPORT]['name'] : "" ?></a>
+                                                    <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[CentreRegistrationDocument::TYPE_INSPECTION_REPORT]['url']) ? $documents[CentreRegistrationDocument::TYPE_INSPECTION_REPORT]['url'] : "javascript:;" ?>" target="_blank" rel="noopener noreferrer"><?= !empty($documents[CentreRegistrationDocument::TYPE_INSPECTION_REPORT]['name']) ? $documents[CentreRegistrationDocument::TYPE_INSPECTION_REPORT]['name'] : "" ?></a>
                                                 </div>
                                                 <div class="col-12 col-md-6">
                                                     <label>Inspection Report Additional Document</label>
                                                     <?= $form->field($model, 'additional_document')->fileInput()->label(false) ?>
-                                                    <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[CentreRegistrationDocument::TYPE_INSPECTION_ADDITIONAL_DOCUMENT]['url']) ? $documents[CentreRegistrationDocument::TYPE_INSPECTION_ADDITIONAL_DOCUMENT]['url'] : "javascript:;" ?>" target="_blank"><?= !empty($documents[CentreRegistrationDocument::TYPE_INSPECTION_ADDITIONAL_DOCUMENT]['name']) ? $documents[CentreRegistrationDocument::TYPE_INSPECTION_ADDITIONAL_DOCUMENT]['name'] : "" ?></a>
+                                                    <a style="font-size:12px;color:#56bdea;" href="<?= !empty($documents[CentreRegistrationDocument::TYPE_INSPECTION_ADDITIONAL_DOCUMENT]['url']) ? $documents[CentreRegistrationDocument::TYPE_INSPECTION_ADDITIONAL_DOCUMENT]['url'] : "javascript:;" ?>" target="_blank" rel="noopener noreferrer"><?= !empty($documents[CentreRegistrationDocument::TYPE_INSPECTION_ADDITIONAL_DOCUMENT]['name']) ? $documents[CentreRegistrationDocument::TYPE_INSPECTION_ADDITIONAL_DOCUMENT]['name'] : "" ?></a>
                                                 </div>
                                                 <div class="col-12 col-md-6">
                                                     <?=
@@ -118,7 +118,7 @@ $allowApproveDocument = TRUE;
                                                                 <?= CentreRegistrationDocument::getStatusTypeName($doc['is_approved']) ?>
                                                             </td>
                                                             <td>
-                                                            <a href="<?= Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']) ?>" target="_blank">View</a>
+                                                            <a href="<?= Yii::$app->amazons3->getPrivateMediaUrl($doc['cdn_path']) ?>" target="_blank" rel="noopener noreferrer">View</a>
                                                             </td>
                                                         </tr>
                                                     <?php endforeach; ?>

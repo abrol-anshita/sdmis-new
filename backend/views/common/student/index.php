@@ -301,7 +301,7 @@
                                     'format' => 'raw', 
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) use($actionUrl){
-                                        return '<a target="_blank" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
+                                        return '<a target="_blank" rel="noopener noreferrer" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
                                     }
                                 ],
                                 [
@@ -508,19 +508,19 @@
                                         },
                                         'pcp-hall-ticket' => function ($url, $model, $key) {
                                             if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED){
-                                                return '<li><a  class="dropdown-item"  href="' . yii\helpers\Url::toRoute(['/modules/pcp-allocation/hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-address-card"></i>PCP Hall Ticket</a></li>';
+                                                return '<li><a  class="dropdown-item"  href="' . yii\helpers\Url::toRoute(['/modules/pcp-allocation/hall-ticket', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="icon fa fa-address-card"></i>PCP Hall Ticket</a></li>';
                                             }
                                             return '';
                                         },
                                         'hall-ticket' => function ($url, $model, $key) {
                                             if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED){
-                                                return '<li><a  class="dropdown-item"  href="' . yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-address-card"></i> Hall Ticket</a></li>';
+                                                return '<li><a  class="dropdown-item"  href="' . yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="icon fa fa-address-card"></i> Hall Ticket</a></li>';
                                             }
                                             return '';
                                         },
                                         'id-card' => function ($url, $model, $key) {
                                             if (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-                                                return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute(['id-card', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-address-card"></i> I Card</a></li>';
+                                                return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute(['id-card', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="icon fa fa-address-card"></i> I Card</a></li>';
                                             }
                                             return '';
                                         },

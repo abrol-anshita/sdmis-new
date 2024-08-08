@@ -14,7 +14,7 @@
                              during their stay in jails, it would certainly help them in earning their livelihood and bringing them into the mainstream of society after they are released from jails.</p>
                                 <p  class="spqem__contant-text"><span class="highlight">Registration of Jail Inmates in Secondary and Senior Secondary courses in NIOS can be done only through Jails accredited 
                                 by NIOS.</span></p>
-                             <p class="spqem__contant-text"><a target="_blank" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/spqem-detail-nios.pdf" class="pdf-detail"><span>Full Detial</span> <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf-icon.png" alt="SPQEM" width="20"> </a></p>
+                             <p class="spqem__contant-text"><a target="_blank" rel="noopener noreferrer" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/spqem-detail-nios.pdf" class="pdf-detail"><span>Full Detial</span> <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf-icon.png" alt="SPQEM" width="20"> </a></p>
                            </div>
                         </div>
                     </div>

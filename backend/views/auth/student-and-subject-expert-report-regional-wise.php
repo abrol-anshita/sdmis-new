@@ -134,7 +134,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         <tr>
                                             <td align="right"><?= $count++; ?></td>
 
-                                            <td><a target="_blank" style="color:#0000FF" href="/auth/student-and-subject-expert-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCenterCode=<?= $record['RCCode'] ?>"><?= $record['RCCode']. "-" . $record['RCName']; ?></a></td>
+                                            <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/student-and-subject-expert-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCenterCode=<?= $record['RCCode'] ?>"><?= $record['RCCode']. "-" . $record['RCName']; ?></a></td>
                                             <td><?= $record['SubCode']. "-" .$record['SubName']; ?></td>
                                             <td><?= $record['MedName']; ?></td>
                                             <td align="right"><?= $record['TotStudents']; ?></td>

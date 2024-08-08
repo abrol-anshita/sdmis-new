@@ -186,7 +186,7 @@ $this->registerJs('CropController.crop();');
                     </button>
                     <div class="dropdown-menu" x-placement="bottom-start" role="menu" data-guid="<?= $model->guid ?>"> 
                         <a class="dropdown-item" href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a> 
-                        <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a>
+                        <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank" rel="noopener noreferrer">User Activity</a>
 
                         <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
                             <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a>

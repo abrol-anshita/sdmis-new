@@ -158,7 +158,7 @@ $this->title = 'Dashboard';
                                         <span class="course-for"><?= common\models\Course::getNameByCode($studentModel->course_code) ?></span>
                                     </div>
                                     <div>
-                                        <a href="https://sdmis.nios.ac.in/registration/home-notifications" target="_blank"><strong><span class="new--highlighterV2">Notifications</span></strong></a>
+                                        <a href="https://sdmis.nios.ac.in/registration/home-notifications" target="_blank" rel="noopener noreferrer"><strong><span class="new--highlighterV2">Notifications</span></strong></a>
                                     </div>&emsp;&emsp;&emsp;&emsp;
                                     
                                     <div class="page__head-details">
@@ -171,7 +171,7 @@ $this->title = 'Dashboard';
                                     </div>
                                     <?php if ($studentModel->pay_status == Student::PAY_STATUS_PAID && !empty($studentModel->reference_no) && in_array($studentModel->course_code,[\common\models\Course::SECONDARY, \common\models\Course::SENIOR_SECONDARY])): ?>
                                     <!-- </?php if ($studentModel->vos_pay_status == Student::VOS_PAY_STATUS_PAID): ?>                            
-                                        <a style="margin-right:20%" class="btn btn-danger white--color btn-sm" href=" https://www.bleap.app?refId=</?=$studentModel->reference_no?>" target="_blank">Visit Virtual Open School</a>
+                                        <a style="margin-right:20%" class="btn btn-danger white--color btn-sm" href=" https://www.bleap.app?refId=</?=$studentModel->reference_no?>" target="_blank" rel="noopener noreferrer">Visit Virtual Open School</a>
                                     </?php else: ?>
                                         <button style="margin-right:20%" type="button" class="btn btn-danger white--color btn-sm" onclick="$('#checkStudentModal').modal('show');"> Visit Virtual Open School </button>
                                     </?php endif; ?> -->
@@ -273,7 +273,7 @@ $this->title = 'Dashboard';
                                             </ul>
                                             
                                             <?php if($studentModel->pay_status === 1): ?>
-                                                <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/home/payment-history']); ?>" target="_blank"><span class="fa fa-download"></span>Payment History</a>
+                                                <a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/home/payment-history']); ?>" target="_blank" rel="noopener noreferrer"><span class="fa fa-download"></span>Payment History</a>
                                             <?php endif; ?>
                                         </div>
                                     </div>
@@ -299,10 +299,10 @@ $this->title = 'Dashboard';
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
                                                 <?php if($studentModel->pay_status === \common\models\Student::PAY_STATUS_PAID && $studentModel->application_status === \common\models\Student::APPLICATION_STATUS_APPROVED && \common\models\StudentPreviousSubject::checkTocSubject()): ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/print-form'])?>" target="_blank">Admission Form</a></li>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/print-form'])?>" target="_blank" rel="noopener noreferrer">Admission Form</a></li>
                                                 <?php endif;  ?>
                                                 <?php if(in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]) && \common\models\Student::checkUnpaidShortFee($studentModel->id) && !empty($icardFlag)): ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/id-card'])?>" target="_blank">I Card</a></li>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/id-card'])?>" target="_blank" rel="noopener noreferrer">I Card</a></li>
                                                 <?php endif;  ?>
                                                 
 <!--                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/home/student-eservices'])?>">My E-Service Requests</a></li>-->
@@ -357,7 +357,7 @@ $this->title = 'Dashboard';
                                                     if(!empty($examFeePaid) && ($studentModel->block_code != $activeBlock['block_code'])):
                                                     ?>
                                                     <!-- <li>
-                                                        <a href="</?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank"><strong>Hall Ticket<span class="new--highlighterV2">New</span></strong></a>  
+                                                        <a href="</?= Url::toRoute(['/search/hall-ticket']) ?>" target="_blank" rel="noopener noreferrer"><strong>Hall Ticket<span class="new--highlighterV2">New</span></strong></a>  
                                                     </li> -->
                                                     <?php endif; ?>
 
@@ -368,8 +368,8 @@ $this->title = 'Dashboard';
                                                     ]); 
                                                     ?>
                                                     <?php if($examFeeStatusPaid): ?>
-                                                      <!--  <li><a href="<?php // \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan2021_India.pdf" target="_blank"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>
-                                                        <li><a href="<?php // \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan 2021_Overseas.pdf" target="_blank"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>-->
+                                                      <!--  <li><a href="<?php // \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan2021_India.pdf" target="_blank" rel="noopener noreferrer"><strong>Date Sheet (India)<span class="new--highlighterV2">New</span></strong></a></li>
+                                                        <li><a href="<?php // \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Date sheet Jan 2021_Overseas.pdf" target="_blank" rel="noopener noreferrer"><strong>Date Sheet (Overseas)<span class="new--highlighterV2">New</span></strong></a></li>-->
                                                     <?php endif;?>
                                                     <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)):  ?>
@@ -411,8 +411,8 @@ $this->title = 'Dashboard';
                                                 <!--Uncomment for normal ODE EXAM-->
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/exam-dates']) ?>"><span class="fa fa-link"></span>Confirm Dates / Re-Book Seats</a></li> 
                                                 <?php if(Student::isHallTicketEligible($studentModel->id)): ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank"><span class="fa fa-link"></span>Hall Ticket (On Demand)</a></li>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/practical-hall-ticket'])?>" target="_blank"><span class="fa fa-link"></span>Practical Hall Ticket (On Demand)</a></li>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/hall-ticket'])?>" target="_blank" rel="noopener noreferrer"><span class="fa fa-link"></span>Hall Ticket (On Demand)</a></li>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= yii\helpers\Url::toRoute(['/registration/practical-hall-ticket'])?>" target="_blank" rel="noopener noreferrer"><span class="fa fa-link"></span>Practical Hall Ticket (On Demand)</a></li>
                                                 <?php endif;  ?>
                                             </ul>
                                         </div>
@@ -425,10 +425,10 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://results.nios.ac.in/" target="_blank">Public Exam Results</a></li> 
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://results.nios.ac.in/" target="_blank">On Demand Exam Results</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://results.nios.ac.in/" target="_blank" rel="noopener noreferrer">Public Exam Results</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://results.nios.ac.in/" target="_blank" rel="noopener noreferrer">On Demand Exam Results</a></li> 
                                             </ul>
-                                            <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Marksheet</a>
+                                            <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank" rel="noopener noreferrer"><span class="fa fa-link"></span>Track Marksheet</a>
                                         </div>
                                     </div>
                                   <?php //print_r($studentModel);exit; ?>
@@ -532,9 +532,9 @@ $this->title = 'Dashboard';
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
                                                 <?php if(!empty($studentModel->pcp_centre_id)): ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= Url::toRoute(['/search/pcp-hall-ticket']) ?>" target="_blank"><span class="fa fa-eye"></span>Hall Ticket(PCP Batch)<span class="new--highlighterV2">New</span></a></li>
+                                                    <li><a class="counters__wrapper__main--tile__action--item" href="<?= Url::toRoute(['/search/pcp-hall-ticket']) ?>" target="_blank" rel="noopener noreferrer" rel="noopener noreferrer"><span class="fa fa-eye"></span>Hall Ticket(PCP Batch)<span class="new--highlighterV2">New</span></a></li>
                                                 <?php endif; ?>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?= yii\helpers\Url::toRoute(['/home/view-pcp-detail'])?>"><span class="fa fa-eye"></span>View</a></li> 
+                                                    <li><a class="counters__wrapper__main--tile__action--item" target="_blank" rel="noopener noreferrer" href="<?= yii\helpers\Url::toRoute(['/home/view-pcp-detail'])?>"><span class="fa fa-eye"></span>View</a></li> 
                                             </ul> 
                                         </div>
                                     </div>
@@ -549,16 +549,16 @@ $this->title = 'Dashboard';
                                                 <?php if(!empty($studentModel->tracking_no)): ?>
                                                     <li>Tracking Id- <?= $studentModel->tracking_no; ?></li>
                                                 <?php endif; ?>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://www.nios.ac.in/online-course-material.aspx" target="_blank">Download Study Material</a></li>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank">Sample Question Papers</a></li>
-                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/price-listV2.pdf" target="_blank">Book Price List</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://www.nios.ac.in/online-course-material.aspx" target="_blank" rel="noopener noreferrer">Download Study Material</a></li>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank" rel="noopener noreferrer">Sample Question Papers</a></li>
+                                                <li><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/price-listV2.pdf" target="_blank" rel="noopener noreferrer">Book Price List</a></li> 
                                                 <?php if(($studentModel->stream_code == Stream::STREAM_1CODE) && ($studentModel->is_books_received != Student::IS_BOOKS_RECEIVED_YES)): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item js-studentResponse" href="javascript:;"  data-toggle="modal" data-target="#myResponse">Submit Book Received Response</a></li> 
                                                 <?php endif; ?> 
                                                 
                                             </ul>
                                             <?php if($studentModel->stream_code == Stream::STREAM_1CODE): ?>
-                                                <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank"><span class="fa fa-link"></span>Track Here</a>
+                                                <a class="counters__wrapper__main--tile__action--item" href="https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx" target="_blank" rel="noopener noreferrer"><span class="fa fa-link"></span>Track Here</a>
                                             <?php endif; ?>
                                         </div>
                                     </div>
@@ -594,7 +594,7 @@ $this->title = 'Dashboard';
                                                     <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="/tma/index" ><span class="fa fa-book"></span>Upload TMA<span class="new--highlighterV2">New</span></a></li>  
                                                     <li class="secondary_course"><a class="counters__wrapper__main--tile__action--item" href="javascript:;" data-toggle="modal" data-target="#tmaStatus"><span class="fa fa-book"></span>TMA Status</a></li>
 <!--                                                    <li class="secondary_course">
-                                                        <form id="viewMyFaForm" action="<?=Yii::$app->params['examPortalDomain']?>/auth/view-student-formative-assessment" method="post" target="_blank">
+                                                        <form id="viewMyFaForm" action="<?=Yii::$app->params['examPortalDomain']?>/auth/view-student-formative-assessment" method="post" target="_blank" rel="noopener noreferrer">
                                                             <input type="hidden" name="enrollment_no" value="<?=$studentModel->enrollment_no?>">
                                                         </form>
                                                         <a class="counters__wrapper__main--tile__action--item" href="javascript:;" onclick="document.getElementById('viewMyFaForm').submit();"><span class="fa fa-book"></span>View My Fomative Assessment</a>
@@ -609,7 +609,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="https://swayam.gov.in/NIOS">Free Online Education</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" rel="noopener noreferrer" href="https://swayam.gov.in/NIOS">Free Online Education</a></li> 
                                             </ul> 
                                         </div>
                                         <div class="swyam--icon">
@@ -652,7 +652,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
-                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="https://nios.lsremote.in/">Click Here</a></li> 
+                                                <li><a class="counters__wrapper__main--tile__action--item" target="_blank" rel="noopener noreferrer" href="https://nios.lsremote.in/">Click Here</a></li> 
                                             </ul> 
                                         </div>
                                     </div>
@@ -691,7 +691,7 @@ $this->title = 'Dashboard';
                                             </div>
                                             <div class="counters__wrapper__main--tile__action">
                                                 <ul>
-                                                    <li><a class="counters__wrapper__main--tile__action--item" target="_blank" href="<?=yii\helpers\Url::toRoute(['/auth/edmingle-sso-login', 'redirect_url' => \Yii::$app->params['edmingle.redirectUrl']])?>">Click Here</a></li> 
+                                                    <li><a class="counters__wrapper__main--tile__action--item" target="_blank" rel="noopener noreferrer" href="<?=yii\helpers\Url::toRoute(['/auth/edmingle-sso-login', 'redirect_url' => \Yii::$app->params['edmingle.redirectUrl']])?>">Click Here</a></li> 
                                                 </ul> 
                                             </div>
                                         </div>
@@ -854,7 +854,7 @@ $this->title = 'Dashboard';
                                                         
                                             ?>
                                                 <li class="news-item">
-                                                    <a href="<?=$news['external_link']?>" target="_blank">
+                                                    <a href="<?=$news['external_link']?>" target="_blank" rel="noopener noreferrer">
                                                 <?php 
                                                     if(!empty($news['cdn_path'])):
                                                         $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
@@ -1040,7 +1040,7 @@ $this->title = 'Dashboard';
                                     <ul>
                                         <li>NIOS - Courses and Official Websites</li>
                                         <li>Duration 08:33 Minutes</li>
-                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/4sXRDxXwhJA" style="color:blue">https://youtu.be/4sXRDxXwhJA</a></li>
+                                        <li class="secondary_course"><a target="_blank" rel="noopener noreferrer" href ="https://youtu.be/4sXRDxXwhJA" style="color:blue">https://youtu.be/4sXRDxXwhJA</a></li>
                                     </ul>
                                 </td>
                             </tr>
@@ -1049,7 +1049,7 @@ $this->title = 'Dashboard';
                                     <ul>
                                         <li>NIOS - Admission Sessions </li>
                                         <li>Duration 04:59 Minutes</li>
-                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/UyQC-SweW0E" style="color:blue">https://youtu.be/UyQC-SweW0E</a></li>
+                                        <li class="secondary_course"><a target="_blank" rel="noopener noreferrer" href ="https://youtu.be/UyQC-SweW0E" style="color:blue">https://youtu.be/UyQC-SweW0E</a></li>
                                     </ul>
                                 </td>
                             </tr>
@@ -1058,7 +1058,7 @@ $this->title = 'Dashboard';
                                     <ul>
                                         <li>NIOS - Scheme of Admission </li>
                                         <li>Duration 19:14 Minutes</li>
-                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/NpNZ-BbiLag" style="color:blue">https://youtu.be/NpNZ-BbiLag</a></li>
+                                        <li class="secondary_course"><a target="_blank" rel="noopener noreferrer" href ="https://youtu.be/NpNZ-BbiLag" style="color:blue">https://youtu.be/NpNZ-BbiLag</a></li>
                                     </ul>
                                 </td>
                             </tr>
@@ -1068,7 +1068,7 @@ $this->title = 'Dashboard';
                                     <ul>
                                         <li>NIOS - Admisison Eligibility for Sec. and Sr. Sec. courses</li>
                                         <li>Duration 05:55 Minutes</li>
-                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/t-zPWbChjuQ" style="color:blue">https://youtu.be/t-zPWbChjuQ</a></li>
+                                        <li class="secondary_course"><a target="_blank" rel="noopener noreferrer" href ="https://youtu.be/t-zPWbChjuQ" style="color:blue">https://youtu.be/t-zPWbChjuQ</a></li>
                                     </ul>
                                 </td>
                             </tr>
@@ -1077,7 +1077,7 @@ $this->title = 'Dashboard';
                                     <ul>
                                         <li>NIOS - Admission Fee - Stream 1 </li>
                                         <li>Duration 05:09 Minutes</li>
-                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/kGd-2OBcdH4" style="color:blue">https://youtu.be/kGd-2OBcdH4</a></li>
+                                        <li class="secondary_course"><a target="_blank" rel="noopener noreferrer" href ="https://youtu.be/kGd-2OBcdH4" style="color:blue">https://youtu.be/kGd-2OBcdH4</a></li>
                                    </ul>
                                 </td>
                             </tr>
@@ -1086,7 +1086,7 @@ $this->title = 'Dashboard';
                                     <ul>
                                         <li>NIOS - Admission Fee - Stream 2, 3 and 4 </li>
                                         <li>Duration 10:48 Minutes</li>
-                                        <li class="secondary_course"><a target="_blank" href ="https://youtu.be/76a6J32Rlks" style="color:blue">https://youtu.be/76a6J32Rlks</a></li>
+                                        <li class="secondary_course"><a target="_blank" rel="noopener noreferrer" href ="https://youtu.be/76a6J32Rlks" style="color:blue">https://youtu.be/76a6J32Rlks</a></li>
                                     </ul>
                                 </td>
                             </tr>

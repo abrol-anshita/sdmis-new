@@ -33,7 +33,7 @@ $allNotifications = $dataProvider->query->all();
                                                         if ($notification->createdBy->role_id == \common\models\Role::ROLE_SUPERADMIN):
                                                     ?>
                                                     <li class="news-item">
-                                                        <a href="<?=$notification->external_link?>" target="_blank">
+                                                        <a href="<?=$notification->external_link?>" target="_blank" rel="noopener noreferrer">
                                                     <?php 
                                                         if(!empty($notification->media_id)):
                                                             $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($notification->media->cdn_path);
@@ -65,7 +65,7 @@ $allNotifications = $dataProvider->query->all();
                                                         if ($notification->createdBy->role_id == \common\models\Role::ROLE_REGIONALCENTER):
                                                     ?>
                                                     <li class="news-item">
-                                                        <a href="<?=$notification->external_link?>" target="_blank">
+                                                        <a href="<?=$notification->external_link?>" target="_blank" rel="noopener noreferrer">
                                                     <?php 
                                                         if(!empty($notification->media_id)):
                                                             $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($notification->media->cdn_path);
@@ -95,7 +95,7 @@ $allNotifications = $dataProvider->query->all();
                                                 <?php foreach($allNotifications as $notification): ?>
                                                     <?php if ($notification->createdBy->role_id == \common\models\Role::ROLE_STUDYCENTER):?>
                                                         <li class="news-item">
-                                                            <a href="<?=$notification->external_link?>" target="_blank">
+                                                            <a href="<?=$notification->external_link?>" target="_blank" rel="noopener noreferrer">
                                                         <?php 
                                                             if(!empty($notification->media_id)):
                                                                 $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($notification->media->cdn_path);

@@ -73,7 +73,7 @@ $actionDropdown = "<div class='cog-select'>"
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return '<a href="'.\yii\helpers\Url::toRoute(['ai/center-registration/view', 'guid' => $model->guid]).'" class="link-blue" target="_blank">'.$model->application_no.'</a>';
+                                                    return '<a href="'.\yii\helpers\Url::toRoute(['ai/center-registration/view', 'guid' => $model->guid]).'" class="link-blue" target="_blank" rel="noopener noreferrer">'.$model->application_no.'</a>';
                                                 }
                                             ],
                                             [

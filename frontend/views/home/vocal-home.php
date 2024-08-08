@@ -89,7 +89,7 @@
                         <div class="card">
                             <div class="card-header is__accordion__header">
                                 <h5>
-                                    <a href="https://codepen.io/sfi0zy/pen/KeMZEb" target="_blank" class="btn btn-link">
+                                    <a href="https://codepen.io/sfi0zy/pen/KeMZEb" target="_blank" rel="noopener noreferrer" class="btn btn-link">
                                         <span class="is__accordion__header--title">Click for the Advertisement</span>
                                     </a>
                                 </h5>
@@ -98,7 +98,7 @@
                         <div class="card">
                             <div class="card-header is__accordion__header">
                                 <h5>
-                                    <a href="https://codepen.io/sfi0zy/pen/KeMZEb" target="_blank" class="btn btn-link">
+                                    <a href="https://codepen.io/sfi0zy/pen/KeMZEb" target="_blank" rel="noopener noreferrer" class="btn btn-link">
                                         <span class="is__accordion__header--title">Click for the Admission form and Prospectus </span>
                                     </a>
                                 </h5>
@@ -107,7 +107,7 @@
                         <div class="card">
                             <div class="card-header is__accordion__header">
                                 <h5>
-                                    <a href="https://codepen.io/sfi0zy/pen/KeMZEb" target="_blank" class="btn btn-link">
+                                    <a href="https://codepen.io/sfi0zy/pen/KeMZEb" target="_blank" rel="noopener noreferrer" class="btn btn-link">
                                         <span class="is__accordion__header--title">Click for the Course Material  </span>
                                     </a>
                                 </h5>

@@ -25,7 +25,7 @@ $this->title = 'Notifications';
                                     <?php 
                                         if(!empty($news['external_link'])):
                                     ?>
-                                        <li class="c-natification__item"><a href="<?=$news['external_link']?>" target="_blank" class="link">
+                                        <li class="c-natification__item"><a href="<?=$news['external_link']?>" target="_blank" rel="noopener noreferrer" class="link">
 										<div class="icon">Icon</div>
 										<div class="date"><?= date('d-m-Y', $news['created_on']); ?></div>
 										<?=$news['name']?>
@@ -34,7 +34,7 @@ $this->title = 'Notifications';
                                             elseif(!empty($news['cdn_path'])):
                                                 $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
                                                 ?>
-										<li class="c-natification__item"><a href="<?=$mediaUrl?>" target="_blank" class="link">
+										<li class="c-natification__item"><a href="<?=$mediaUrl?>" target="_blank" rel="noopener noreferrer" class="link">
 										<div class="icon">Icon</div>
 										<div class="date"><?= date('d-m-Y', $news['created_on']); ?></div>
 										<?=$news['name']?>

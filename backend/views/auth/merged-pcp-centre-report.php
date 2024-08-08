@@ -113,7 +113,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                 <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                                 <td><?=  $record['RCName']; ?></td>
                                                 <?php } ?>
-                                                <td><a target="_blank" style="color:#0000FF" href="/auth/merged-pcp-centre-name-report?<?= empty($queryString) ? '' : $queryString.'&' ?>studyCenterCode=<?= $record['AICode'] ?>&courseCode=<?= $record['CCode'] ?>&aiName=<?= $record['AIName'] ?>"><?=  $record['AIName']; ?></a></td>
+                                                <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/merged-pcp-centre-name-report?<?= empty($queryString) ? '' : $queryString.'&' ?>studyCenterCode=<?= $record['AICode'] ?>&courseCode=<?= $record['CCode'] ?>&aiName=<?= $record['AIName'] ?>"><?=  $record['AIName']; ?></a></td>
                                                 <td><?= $record['CourseName']; ?></td>
                                                 <td align="right"><?= $record['MergedMappedCenter']; ?></td>
 

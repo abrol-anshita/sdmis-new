@@ -110,12 +110,12 @@ $this->registerJs('CommonStudentController.listing();');
                                         <tr>
                                             <td align="right"><?= $count++; ?></td>
 
-                                            <td><a target="_blank" style="color:#0000FF" href="/auth/aggregate-tma-upload-report-ai-wise?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['RCCode'] ?>"><?= $record['RCCode']. "-" . $record['RCName']; ?></a></td>
+                                            <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/aggregate-tma-upload-report-ai-wise?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['RCCode'] ?>"><?= $record['RCCode']. "-" . $record['RCName']; ?></a></td>
                                             <td align="right"><?= $record['TotStudents']; ?></td>
                                             <td align="right"><?= $record['unallocated_students']; ?></td>
                                             <td align="right"><?= $record['allocated_students']; ?></td>
                                             <td align="right"><?= (int)$record['total_teachers']; ?></td>
-                                            <td><a target="_blank" style="color:#0000FF" href="/auth/student-and-subject-expert-report-regional-wise?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['RCCode'] ?>"><i class="icon fa fa-eye"></i></a></td>
+                                            <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/student-and-subject-expert-report-regional-wise?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['RCCode'] ?>"><i class="icon fa fa-eye"></i></a></td>
 
                                         </tr>
                                         <?php

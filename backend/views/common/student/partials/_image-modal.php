@@ -6,7 +6,7 @@
             
         </div>
         <div class="modal-body">
-        <a href="" target="_blank">
+        <a href="" target="_blank" rel="noopener noreferrer">
                 <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/imgpsh_fullsize_anim.jpg" class="imagepreview" style="width: 100%;" > 
             </a>
         </div>

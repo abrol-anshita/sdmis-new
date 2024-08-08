@@ -13,7 +13,7 @@
                     <!-- <p>The fee applicable to join the Virtual Open School platform powered by BLEAP for NIOS shall be paid by the learner.</p> -->
                     <p>Learners interested to join NIOS Virtual Open School shall submit the consent before paying the registration fee</p>
                     <p>The Fee applicable to join NIOS Virtual Open School shall be paid by the learner on the Student Portal of NIOS.</p>
-                    <p><a href="https://sdmis.nios.ac.in" target="_blank">(https://sdmis.nios.ac.in)</a></p><br>
+                    <p><a href="https://sdmis.nios.ac.in" target="_blank" rel="noopener noreferrer">(https://sdmis.nios.ac.in)</a></p><br>
                     </div>
                     <div class="col-12 table-responsive">
                     <table class="table table-bordered table-lg">

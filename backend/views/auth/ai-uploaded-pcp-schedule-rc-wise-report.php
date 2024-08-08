@@ -71,7 +71,7 @@ $rcList = \common\models\Regional::getRegionalCenterDropdown();
                                         ?>
                                         <tr>
                                             <td align="right"><?= $i++; ?></td>
-                                            <td><a target="_blank" style="color:#0000FF" href="/auth/ai-uploaded-pcp-schedule-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCenterCode=<?= $record['RCCode'] ?>&courseCode=<?= $record['CourseCode'] ?>"><?= $record['RCCode']. "-" .$record['RCName']; ?></a></td>
+                                            <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/ai-uploaded-pcp-schedule-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCenterCode=<?= $record['RCCode'] ?>&courseCode=<?= $record['CourseCode'] ?>"><?= $record['RCCode']. "-" .$record['RCName']; ?></a></td>
                                             <td><?= $record['Course']; ?></td>
                                             <td><?= $record['TotalAI']; ?></td>
                                             <td><?= $record['Totalstudents']; ?></td>

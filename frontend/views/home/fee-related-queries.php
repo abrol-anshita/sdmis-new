@@ -17,7 +17,7 @@ $this->title = 'Fee Related Queries';
                                         <div class="stream__data"> 
                                             <h4>Fee related queries</h4> 
                                             <div class="otherlinks__wrapper">
-                                                <a href="/home/fees" target="_blank">Fees at a Glance</a> 
+                                                <a href="/home/fees" target="_blank" rel="noopener noreferrer">Fees at a Glance</a> 
                                             </div>
                                             <h4>Fee Disclaimer</h4>
                                             <p>National Institute of Open Schooling (NIOS) will not entertain any online Chargeback.</p>

@@ -61,7 +61,7 @@ $form = ActiveForm::begin([
             <div class="form-grider cop-form design1">
                <div class="cop-form--container">
                   <div class="cop-form__uploader design2 design2--auto">
-                     <a target="_blank" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['url'] : "javascript:;" ?>"  class="trash"><i class="icon fa fa-eye"></i></a>
+                     <a target="_blank" rel="noopener noreferrer" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['url'] : "javascript:;" ?>"  class="trash"><i class="icon fa fa-eye"></i></a>
                      <div class="cop-form__uploader--placeholder">
                         <?php if(!empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url'])): ?>
                         <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['url'] : "javascript:;" ?>">
@@ -69,7 +69,7 @@ $form = ActiveForm::begin([
                      </div>
                   </div>
                </div>
-               <div class="text mt-2"><a target="_blank"  href="<?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['url'] : "javascript:;" ?>"><?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['name']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['name'] : "" ?></a></div>
+               <div class="text mt-2"><a target="_blank" rel="noopener noreferrer"  href="<?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['url']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['url'] : "javascript:;" ?>"><?= !empty($documents[SubjectExpertDocument::TYPE_PHOTO]['name']) ? $documents[SubjectExpertDocument::TYPE_PHOTO]['name'] : "" ?></a></div>
             </div>
          </div>
       </div>
@@ -87,7 +87,7 @@ $form = ActiveForm::begin([
             <div class="form-grider cop-form design1">
                <div class="cop-form--container">
                   <div class="cop-form__uploader design2 design2--auto">
-                     <a target="_blank" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;" ?>"  class="trash"><i class="icon fa fa-eye"></i></a>
+                     <a target="_blank" rel="noopener noreferrer" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;" ?>"  class="trash"><i class="icon fa fa-eye"></i></a>
                      <div class="cop-form__uploader--placeholder">
                         <?php if(!empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url'])): ?>
                         <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;" ?>">
@@ -95,7 +95,7 @@ $form = ActiveForm::begin([
                      </div>
                   </div>
                </div>
-               <div class="text mt-2"><a target="_blank"  href="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;"?>">  <?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['name']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['name'] : "" ?></a></div>
+               <div class="text mt-2"><a target="_blank" rel="noopener noreferrer" href="<?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['url']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['url'] : "javascript:;"?>">  <?= !empty($documents[SubjectExpertDocument::TYPE_AADHAAR]['name']) ? $documents[SubjectExpertDocument::TYPE_AADHAAR]['name'] : "" ?></a></div>
             </div>
          </div>
       </div>
@@ -113,7 +113,7 @@ $form = ActiveForm::begin([
             <div class="form-grider cop-form design1">
                <div class="cop-form--container">
                   <div class="cop-form__uploader design2 design2--auto">
-                     <a target="_blank" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>"   class="trash"><i class="icon fa fa-eye"></i></a>
+                     <a target="_blank" rel="noopener noreferrer" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>"   class="trash"><i class="icon fa fa-eye"></i></a>
                      <div class="cop-form__uploader--placeholder">
                         <?php if(!empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'])): ?>
                         <img width="100%" src="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>">
@@ -121,7 +121,7 @@ $form = ActiveForm::begin([
                      </div>
                   </div>
                </div>
-               <div class="text mt-2"><a target="_blank"  href="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>">  <?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['name']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['name'] : "" ?></a></div>
+               <div class="text mt-2"><a target="_blank" rel="noopener noreferrer" href="<?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['url'] : "javascript:;" ?>">  <?= !empty($documents[SubjectExpertDocument::TYPE_DOCUMENT]['name']) ? $documents[SubjectExpertDocument::TYPE_DOCUMENT]['name'] : "" ?></a></div>
             </div>
          </div>
       </div>
@@ -139,7 +139,7 @@ $form = ActiveForm::begin([
             <div class="form-grider cop-form design1">
                <div class="cop-form--container">
                   <div class="cop-form__uploader design2 design2--auto">
-                     <a target="_blank" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?>" class="trash"><i class="icon fa fa-eye"></i></a>
+                     <a target="_blank" rel="noopener noreferrer" type="button" href="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?>" class="trash"><i class="icon fa fa-eye"></i></a>
                      <div class="cop-form__uploader--placeholder">
                         <?php if(!empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'])): ?>
                         <img width="100%" src="<?=$documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']?>">
@@ -147,7 +147,7 @@ $form = ActiveForm::begin([
                      </div>
                   </div>
                </div>
-               <div class="text mt-2"><a target="_blank"  href="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?> ">  <?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['name']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['name'] : "" ?></a></div>
+               <div class="text mt-2"><a target="_blank" rel="noopener noreferrer" href="<?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['url'] : "javascript:;" ?> ">  <?= !empty($documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['name']) ? $documents[SubjectExpertDocument::TYPE_EMPLOYMENT]['name'] : "" ?></a></div>
             </div>
          </div>
       </div>

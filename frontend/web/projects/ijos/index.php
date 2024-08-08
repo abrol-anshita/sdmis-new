@@ -63,7 +63,7 @@ include("includes/core/_global-header.php");
                                 
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/Pre Pages.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/Pre Pages.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -77,7 +77,7 @@ include("includes/core/_global-header.php");
                                
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/1. Paradigm Shift in Open Schooling-Open and Distance Learning (ODL)-Bringing Learning to People.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/1. Paradigm Shift in Open Schooling-Open and Distance Learning (ODL)-Bringing Learning to People.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -92,7 +92,7 @@ include("includes/core/_global-header.php");
                                 
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/2. Open Schooling for Systemic Resilience.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/2. Open Schooling for Systemic Resilience.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -107,7 +107,7 @@ include("includes/core/_global-header.php");
                                 
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/3. Learners Perceptions about Teaching Methods and Technological status in Bangladesh, India and Nepal - Policy Recommendations for Bangladesh Open University.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/3. Learners Perceptions about Teaching Methods and Technological status in Bangladesh, India and Nepal - Policy Recommendations for Bangladesh Open University.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -121,7 +121,7 @@ include("includes/core/_global-header.php");
                                
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/4. Handling Student Grievances in Distance Education - A Challenge or Opportunity.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/4. Handling Student Grievances in Distance Education - A Challenge or Opportunity.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -139,7 +139,7 @@ include("includes/core/_global-header.php");
                                 
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/5. Teachers Perceptions of the Effectiveness of Remote Learning Materials on Causing Self-Learning during the Covid 19 Lockdown in Uganda.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/5. Teachers Perceptions of the Effectiveness of Remote Learning Materials on Causing Self-Learning during the Covid 19 Lockdown in Uganda.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -153,7 +153,7 @@ include("includes/core/_global-header.php");
                                 
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/6. The Catalytic Role of Digital and Online Learning in the ODL institutions of Assam -The Case of GRC IGNOU and KKHSOU.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/6. The Catalytic Role of Digital and Online Learning in the ODL institutions of Assam -The Case of GRC IGNOU and KKHSOU.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -167,7 +167,7 @@ include("includes/core/_global-header.php");
                                 
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/7. The Transition from Face-to-Face (f2f) to RemoteProctoring Examination - Evidence from Bangladesh Open University (BOU).pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/7. The Transition from Face-to-Face (f2f) to RemoteProctoring Examination - Evidence from Bangladesh Open University (BOU).pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -181,7 +181,7 @@ include("includes/core/_global-header.php");
                                 
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/8. From Emergency Remote Teaching to HyFlex Teaching - Are Openness and Flexibility the New Normal.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/8. From Emergency Remote Teaching to HyFlex Teaching - Are Openness and Flexibility the New Normal.pdf" target="_blank" rel="noopener noreferrer" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -195,7 +195,7 @@ include("includes/core/_global-header.php");
                                 
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/9. Transforming Education with a Blended Learning Model to Overcome the Digital Divide.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/9. Transforming Education with a Blended Learning Model to Overcome the Digital Divide.pdf" target="_blank" rel="noopener noreferrer"class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -258,7 +258,7 @@ include("includes/core/_global-header.php");
                                 <div class="imgwrap">
                                     <img class="u-img" src="../dist/images/obe/prospectus-icon.png">
                                 </div>
-                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="review-policy.php" target="_blank">Review Policy</a></p>
+                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="review-policy.php" target="_blank" rel="noopener noreferrer">Review Policy</a></p>
                             
                         </li>
 
@@ -267,7 +267,7 @@ include("includes/core/_global-header.php");
                                 <div class="imgwrap">
                                     <img class="u-img" src="../dist/images/obe/img10.png">
                                 </div>
-                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="plagiarism-policy.php" target="_blank">Plagiarism Policy</a></p>
+                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="plagiarism-policy.php" target="_blank" rel="noopener noreferrer">Plagiarism Policy</a></p>
                             
                         </li>
                       
@@ -277,7 +277,7 @@ include("includes/core/_global-header.php");
                                 <div class="imgwrap">
                                     <img class="u-img" src="../dist/images/obe/img5.png">
                                 </div>
-                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="guidelines-authors.php" target="_blank">Guidelines for Authors</a></p>
+                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="guidelines-authors.php" target="_blank" rel="noopener noreferrer">Guidelines for Authors</a></p>
                             
                         </li>
                         <li class="item">
@@ -285,7 +285,7 @@ include("includes/core/_global-header.php");
                                 <div class="imgwrap">
                                     <img class="u-img" src="../dist/images/obe/img9.png">
                                 </div>
-                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="publishing-ethics.php" target="_blank">Publishing Ethics </a> </p>
+                            </a><p class="text"><a class="link" href="javascript:;"></a><a href="publishing-ethics.php" target="_blank" rel="noopener noreferrer">Publishing Ethics </a> </p>
                             
                         </li>
                     </ul>

@@ -54,7 +54,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    return '<a href="'.\yii\helpers\Url::toRoute(['exam-center/view', 'guid' => $model->guid]).'" class="link-blue" target="_blank">'.$model->code.'</a>';
+                                                    return '<a href="'.\yii\helpers\Url::toRoute(['exam-center/view', 'guid' => $model->guid]).'" class="link-blue" target="_blank" rel="noopener noreferrer">'.$model->code.'</a>';
                                                 }
                                             ],
                                             [

@@ -359,13 +359,13 @@ $this->registerJs('CommonStudentController.listing();');
                                         },
                                         'hall-ticket' => function ($url, $model, $key) {
                                             if($model->application_status == common\models\Student::APPLICATION_STATUS_APPROVED){
-                                                return '<li><a href="' . yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-ticket"></i> Hall Ticket</a></li>';
+                                                return '<li><a href="' . yii\helpers\Url::toRoute(['hall-ticket', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="icon fa fa-ticket"></i> Hall Ticket</a></li>';
                                             }
                                             return '';
                                         },
                                         'id-card' => function ($url, $model, $key) {
                                             if (in_array($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-                                                return '<li><a href="' . yii\helpers\Url::toRoute(['id-card', 'guid' => $model->guid]) . '" target="_blank"><i class="icon fa fa-address-card"></i> I Card</a></li>';
+                                                return '<li><a href="' . yii\helpers\Url::toRoute(['id-card', 'guid' => $model->guid]) . '" target="_blank" rel="noopener noreferrer"><i class="icon fa fa-address-card"></i> I Card</a></li>';
                                             }
                                             return '';
                                         },

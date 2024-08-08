@@ -236,7 +236,7 @@ $this->title = "Regional centre wise admission data status";
                                     ?>
                                     <tr>
                                         <td align="right"><?= $count++; ?></td>
-                                        <td><a target="_blank" style="color:#0000FF" href="/auth/sc-wise-dril-down-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['regionalCode'] ?>"><?= $record['regional']; ?></a></td>
+                                        <td><a target="_blank" rel="noopener noreferrer" style="color:#0000FF" href="/auth/sc-wise-dril-down-report?<?= empty($queryString) ? '' : $queryString.'&' ?>regionalCode=<?= $record['regionalCode'] ?>"><?= $record['regional']; ?></a></td>
                                         <td align="right"><?= $record['total']; ?></td>
                                         <td align="right"><?= $record['paid']; ?></td>
                                         <td align="right"><?= $record['unpaid']; ?></td>
