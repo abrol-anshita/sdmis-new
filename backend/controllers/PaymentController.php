@@ -146,6 +146,7 @@ class PaymentController extends HomeController
             'udf2' => $paymentMethod,
             // 'udf2' => $this->_studentModel->course_code,
             // 'udf3' => $this->_studentModel->father_name
+            'udf5' => Transaction::PORTAL_SDMIS
         ];
 
         $hash = $this->payuObj->hashSalt($requestedParams);
