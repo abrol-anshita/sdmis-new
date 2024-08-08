@@ -18,6 +18,8 @@ use common\models\StudentSubjectRecheck;
 use common\models\StudentSubject;
 use common\models\Subject;
 use common\models\Transaction;
+use components\AbcApi;
+use components\exceptions\AppException;
 use frontend\models\ExamFeeForm;
 use Yii;
 use yii\web\UploadedFile;
@@ -473,10 +475,12 @@ class HomeController extends AppController
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-
-        if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
-            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
+        if ($isFaExam != 1) {
+            Student::checkPublicExamEligibilty($studentModel);
         }
+//        if ($studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
+//            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
+//        }
 
         $studentId = $studentModel->id;
 //        $result = StudentRecheckSubject::getResult($studentModel->enrollment_no, true, false);
@@ -537,10 +541,15 @@ class HomeController extends AppController
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No student found!!');
         }
-
-        if ($isFaExam != 1 && $studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
-            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
+        
+        if ($isFaExam != 1) {
+            Student::checkPublicExamEligibilty($studentModel);
         }
+        
+        
+//        if ($isFaExam != 1 && $studentModel->is_exam_fee == Student::EXAM_FEE_BLOCKED) {
+//            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
+//        }
 
 //        if ($studentModel->is_exam_fee != Student::EXAM_FEE_RW) {
 //            throw new \components\exceptions\AppException('You are not eligible to pay exam fee');
@@ -624,10 +633,10 @@ class HomeController extends AppController
                 if (!empty($value)) {
                     
                     //check for vocational subjects are only for stream 1 students
-                    $courseGroupSubject = \common\models\CourseGroupSubject::getCode($value);
-                    if($studentModel->stream_code != \common\models\Stream::STREAM_1CODE && in_array($courseGroupSubject, [\common\models\CourseGroup::SEC_VOCATIONAL_GROUP, \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP])){
-                        throw new \components\exceptions\AppException('Invalid Subjects Selected');
-                    }
+                    // $courseGroupSubject = \common\models\CourseGroupSubject::getCode($value);
+                    // if($studentModel->stream_code != \common\models\Stream::STREAM_1CODE && in_array($courseGroupSubject, [\common\models\CourseGroup::SEC_VOCATIONAL_GROUP, \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP])){
+                    //     throw new \components\exceptions\AppException('Invalid Subjects Selected');
+                    // }
 
                     if (!isset($studentSubjects[$value])) {
                         throw new \components\exceptions\AppException('Please select from registred subjects.');
@@ -704,6 +713,8 @@ class HomeController extends AppController
         ]);
     }
 
+    
+   
     public function actionViewRecheckFee($guid, $feeId)
     {
 //        throw new \components\exceptions\AppException('Recheck/Re-evaluation process is Now Closed');
@@ -1203,8 +1214,13 @@ class HomeController extends AppController
             'isTma' => StudentSubject::IS_TMA_NO,
             'notToc' => true,
             'isVocational' => Subject::IS_VOCATIONAL_NO,
+            'inTmaReceived' => [StudentSubject::TMA_NOT_RECEIVE, null],
             'resultCount' => ModelCache::RETURN_ALL,
         ]);
+        
+        if(empty($studentSubjects)){
+            throw new \components\exceptions\AppException('Not Allowed To Pay Tma Late Fee.');
+        }
 
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
@@ -1597,6 +1613,48 @@ class HomeController extends AppController
         }
         return $this->render('check-student', [
                     'model' => $model
+        ]);
+    }
+
+    public function actionCreateAbcAparId($guid)
+    {
+        $model = new \frontend\models\CreateAbcAparIdForm();
+        $studentModel = Student::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if (empty($studentModel)) {
+            throw new AppException('Oops! not a valid student id');
+        }
+
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            $model->load($postParams);
+            if ($model->validate()) {
+                // echo '<pre>'; print_r($studentModel);die;
+                $params = ['studentModel' => $studentModel];
+                $abcApiObj = new AbcApi($params);
+                $abcApiObj->studentModel = $studentModel;
+                
+                // $abcApiObj->init($params);
+                if ($abcApiObj->createABCIDByAadhaar($postParams)) {
+                    // die('sss');
+                    $this->setSuccessMessage('ABC APAR ID created successfully.');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['home/dashboard']));
+                } else {
+                    // die('1ss');
+                    $this->setErrorMessage('Some error occurred while creating ABC/APAR Id: '. $abcApiObj->error);
+                }
+            } else {
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            }
+        } else {
+            $model->aadhaar_name = $studentModel->name;
+            $model->aadhaar_number = $studentModel->aadhaar_number;
+            $model->dob = date('d-m-Y', strtotime($studentModel->date_of_birth));
+            $model->gender = ($studentModel->gender == 'male' ? 'M' : 'F');
+            // $model->mobile = $studentModel->mobile_no; // auto-fill stopped as per request on 28-07-2024
+        }
+
+        return $this->render('create-abc-apar-id', [
+            'model' => $model
         ]);
     }
 

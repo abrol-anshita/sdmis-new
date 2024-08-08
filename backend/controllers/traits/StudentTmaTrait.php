@@ -607,11 +607,6 @@ trait StudentTmaTrait
 
     public function actionTmaMarks($guid, $subjectCode)
     {
-        // if (!Yii::$app->user->hasSubjectExpertRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
-        
-        // $studentModel = \common\models\Student::findByGuid($guid);
         if (!Yii::$app->user->can(AuthItem::STUDENT_TRAIT_TMA_MARKS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -642,25 +637,33 @@ trait StudentTmaTrait
         } else {
             $this->__validateAccess($studentModel);
         }
-
+        $result = \common\models\Tma::getTmaMarks($subjectCode);
+        $tmaMaxMarks = $result['tmaMaxMarks'];
+        
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
             if ($model->load($postData) && $model->validate() && $model->validateMarks($model)) {
                 
+                //check for valid weightage marks
+                $tmaWeightageMarks = \common\models\Tma::calculateWeightageMarks($model->tma_marks, $tmaMaxMarks, $result['weightageMarks']);
+                if(round($tmaWeightageMarks, 1) != $model->tma_weightage_marks)
+                {
+                    throw new \components\exceptions\AppException('Weightage Marks Invalid..!!');
+                }
+
                 $model->tma_q1_mark =  $model->tma_q1_mark;
                 $model->tma_q2_mark =  $model->tma_q2_mark;
                 $model->tma_q3_mark =  $model->tma_q3_mark;
                 $model->tma_q4_mark =  $model->tma_q4_mark;
                 $model->tma_q5_mark =  $model->tma_q5_mark;
-                $model->tma_q6_mark =   $model->tma_q6_mark;
-                $model->tma_marks =     $model->tma_marks;
+                $model->tma_q6_mark =  $model->tma_q6_mark;
+                $model->tma_marks   =  $model->tma_marks;
+                $model->tma_weightage_marks = $model->tma_weightage_marks;
                 $model->tma_comments = $model->tma_comments;
                 $model->tma_evaluation_date = date('Y-m-d');
-//                if(empty($model->tma_comments)){
-//                    throw new \components\exceptions\AppException('TMA Comments Required');
-//                }
+
                 $model->tma_evaluation_status = \common\models\StudentSubject::IS_TMA_EVALUATED_YES;
                 if($model->save()){
                     $loggingParams = [
@@ -673,8 +676,6 @@ trait StudentTmaTrait
                         'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
                         
                     ];
-                    //print_r($loggingParams);die;
-                    // \common\models\StudentSubjectTmaLog::saveLog($loggingParams);
                     (new \common\models\StudentSubjectTmaLog())->saveLog($loggingParams);
 
                     $this->setSuccessMessage('Tma Marks Saved Successfully.');
@@ -683,7 +684,10 @@ trait StudentTmaTrait
             
         }
         
-        return $this->render('tma-marks', ['model' => $model]);
+        return $this->render('tma-marks', [
+            'model' => $model,
+            'result' => $result,
+        ]);
                     
         
     }
@@ -1314,5 +1318,172 @@ trait StudentTmaTrait
             } 
         }
         return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
+
+    public function actionAddTmaMarks()
+    {
+        if (!Yii::$app->user->can(AuthItem::UPDATE_TMA_MARKS_AGNIVEER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['subjectCode']) || empty($postParams['subjectCode'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['tmaMarks']) || empty($postParams['tmaMarks'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $tmaMarks = $postParams['tmaMarks'];
+        if ($tmaMarks < 0 ) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Tma Marks cannnot be negative'));
+        }
+        
+        $studentGuid = $postParams['studentGuid'];
+        $subjectCode = $postParams['subjectCode'];
+        
+        $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $subjectCode
+        ];
+        $studentModel = \common\models\Student::findByGuid($studentGuid, $params);
+         
+        $studentSubject = \common\models\StudentSubject::findByStudentId($studentModel->id, $params);
+        if(!empty($studentSubject)){
+            $studentSubject->tma_marks = $tmaMarks;
+            $studentSubject->modified_by = Yii::$app->user->id;
+            $studentSubject->save();
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    public function actionAddTheoryMarks()
+    {
+        if (!Yii::$app->user->can(AuthItem::UPDATE_THEORY_MARKS_AGNIVEER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['subjectCode']) || empty($postParams['subjectCode'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['theoryMarks']) || empty($postParams['theoryMarks'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $theoryMarks = $postParams['theoryMarks'];
+        if ($theoryMarks < 0 ) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Theory Marks cannnot be negative'));
+        }
+        
+        $studentGuid = $postParams['studentGuid'];
+        $subjectCode = $postParams['subjectCode'];
+        
+        $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $subjectCode
+        ];
+        $studentModel = \common\models\Student::findByGuid($studentGuid, $params);
+         
+        $studentSubject = \common\models\StudentSubject::findByStudentId($studentModel->id, $params);
+        if(!empty($studentSubject)){
+            $studentSubject->theory_marks = $theoryMarks;
+            $studentSubject->modified_by = Yii::$app->user->id;
+            $studentSubject->save();
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    public function actionAddPracticalMarks()
+    {
+        if (!Yii::$app->user->can(AuthItem::UPDATE_PRACTICAL_MARKS_AGNIVEER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['subjectCode']) || empty($postParams['subjectCode'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['practicalMarks']) || empty($postParams['practicalMarks'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        $practicalMarks = $postParams['practicalMarks'];
+        if ($practicalMarks < 0 ) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Practical Marks cannnot be negative'));
+        }
+        
+        $studentGuid = $postParams['studentGuid'];
+        $subjectCode = $postParams['subjectCode'];
+        
+        $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $subjectCode
+        ];
+        $studentModel = \common\models\Student::findByGuid($studentGuid, $params);
+         
+        $studentSubject = \common\models\StudentSubject::findByStudentId($studentModel->id, $params);
+        if(!empty($studentSubject)){
+            $studentSubject->practical_marks = $practicalMarks;
+            $studentSubject->modified_by = Yii::$app->user->id;
+            $studentSubject->save();
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    public function actionMarkAgniveerAttendance()
+    {
+        if (!Yii::$app->user->can(AuthItem::MARK_AGNIVEER_ATTENDANCE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['subjectCode']) || empty($postParams['subjectCode'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['attendance']) || empty($postParams['attendance'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        $attendance = $postParams['attendance'];
+        $studentGuid = $postParams['studentGuid'];
+        $subjectCode = $postParams['subjectCode'];
+        
+        $params = [
+            'resultCount' => ModelCache::RETURN_ONE,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'subjectCode' => $subjectCode
+        ];
+
+        $studentModel = \common\models\Student::findByGuid($studentGuid, $params);
+         
+        $studentSubject = \common\models\StudentSubject::findByStudentId($studentModel->id, $params);
+        if(!empty($studentSubject)){
+
+            if($attendance == StudentSubject::ABSENT_IN_THEORY){
+                $studentSubject->theory_marks = NULL;
+            }else if($attendance == StudentSubject::ABSENT_IN_PRACTICAL){
+                $studentSubject->practical_marks = NULL;
+            }else if($attendance == StudentSubject::ABSENT_IN_BOTH){
+                $studentSubject->practical_marks = NULL;
+                $studentSubject->theory_marks = NULL;
+            }
+            $studentSubject->is_appear = $attendance;
+            $studentSubject->modified_by = Yii::$app->user->id;
+            $studentSubject->save();
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 }

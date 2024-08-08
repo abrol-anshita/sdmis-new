@@ -125,7 +125,19 @@ class PgWebhook extends BasePgWebhook
             $modelAQ->andWhere(['=', $tableName . '.created_on', $params['equalCreatedOn']]);
         }
 
+        if (isset($params['joinTransaction'])) {
+            $modelAQ->{$params['joinTransaction']}('transaction', 'transaction.transaction_id = pg_webhook.transaction_id');
+            if (isset($params['inPayStatus'])) {
+                $modelAQ->andWhere(['IN', 'transaction.status', $params['inPayStatus']]);
+            }
+    
+            if (isset($params['notPayStatus'])) {
+                $modelAQ->andWhere('transaction.status != :notPayStatus', [':notPayStatus' => $params['notPayStatus']]);
+            }
+        }
+
         $rawSql = $modelAQ->createCommand()->getRawSql();
+        // echo $rawSql;die;
         if ($rawSql == 'SELECT `pg_webhook`.* FROM `pg_webhook`') {
             throw new \components\exceptions\AppException('PgWebhook Model parameter empty case.');
         }
@@ -160,22 +172,28 @@ class PgWebhook extends BasePgWebhook
         $webhookResponses = self::findByParams([
                 'isProcessed' => self::IS_PROCESSED_NO,
                 'resultCount' => ModelCache::RETURN_ALL,
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'joinTransaction' => 'innerJoin',
+                'notPayStatus' => Transaction::TYPE_STATUS_PAID,
+                'limit' => 50
             ]
         );
 
         // print_r($webhookResponses);die;
 
         foreach ($webhookResponses as $webhookResponse) {
+            // echo $webhookResponse->id. ' ';
             if (!is_object($webhookResponse) || empty($webhookResponse->response)) {
                 $webhookResponse->is_processed = self::IS_PROCESSED_FAILED;
                 $webhookResponse->save(true, ['is_processed', 'modified_on']);
                 continue;
             }
             $pgResponse = json_decode($webhookResponse->response, true);
-            // print_r($pgResponse);die;
+            // print_r($webhookResponse);
+            // print_r($pgResponse);
             $status = '';
-            if (in_array($webhookResponse->pg_type, [Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC])) {
+            $responseTransactionId = '';
+            if (in_array($webhookResponse->pg_type, [Transaction::TYPE_PAYU, Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC])) {
                 $responseTransactionId = isset($pgResponse["txnid"]) ? $pgResponse["txnid"] : null;
                 $status = $pgResponse['status'];
             } elseif ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_CSC) {
@@ -197,11 +215,14 @@ class PgWebhook extends BasePgWebhook
             }
 
             $transactionModel = Transaction::findByTransactionId($responseTransactionId, [
-                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'notPayStatus' => Transaction::TYPE_STATUS_PAID
             ]);
+            // print_r($transactionModel);die;
 
             $bulkTransactionModel = BulkTransaction::findByTransactionId($responseTransactionId, [
-                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                'notPayStatus' => Transaction::TYPE_STATUS_PAID
             ]);
     
             if (empty($transactionModel) && empty($bulkTransactionModel)) {
@@ -210,6 +231,8 @@ class PgWebhook extends BasePgWebhook
                 $webhookResponse->save(true, ['is_processed', 'modified_on']);
                 continue;
             }
+
+            // print_r($transactionModel);die;
 
             if (!empty($transactionModel)) {
                 self::updateTransaction($webhookResponse, $transactionModel, $pgResponse, $status);
@@ -240,6 +263,13 @@ class PgWebhook extends BasePgWebhook
                 $transactionModel->response_amount = !empty($pgResponse['amount']) ? $pgResponse['amount'] : NULL;
                 $transactionModel->gateway_id = !empty($pgResponse['mihpayid']) ? $pgResponse['mihpayid'] : NULL;
                 $transactionModel->failed_msg = !empty($pgResponse['error_Message']) ? $pgResponse['error_Message'] : NULL;
+                if(isset($pgResponse['unmappedstatus']) && !empty($pgResponse['unmappedstatus'])){
+                    $unmappedStatus = $pgResponse['unmappedstatus'];
+                    if(in_array($unmappedStatus, [Transaction::UNMAPPED_STATUS_1, Transaction::UNMAPPED_STATUS_2, Transaction::UNMAPPED_STATUS_3, Transaction::UNMAPPED_STATUS_4, Transaction::UNMAPPED_STATUS_5])
+                            && $pgResponse['status'] == Transaction::PAYMENT_FAILURE){
+                        $transStatus = Transaction::TYPE_STATUS_FAILED;
+                    }
+                }
             }
             
             if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_CSC) {
@@ -270,19 +300,39 @@ class PgWebhook extends BasePgWebhook
                     $transStatus = Transaction::TYPE_STATUS_PENDING;
                 }
             }
+            $responseData = \yii\helpers\Json::encode($pgResponse);
+            if (empty($responseData)) {
+                $responseData = serialize($pgResponse);
+            }
+            $transactionModel->responseData = $responseData;
+            $transactionModel->response = $responseData;
             if ($transactionModel->save()) {
-                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                ]);
+//                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
+//                    'type' => LogTransaction::TYPE_TRANSACTION,
+//                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+//                ]);
+//                if ($logTransaction !== null) {
+//                    $responseData = \yii\helpers\Json::encode($pgResponse);
+//                    if (empty($responseData)) {
+//                        $responseData = serialize($pgResponse);
+//                    }
+//                    $logTransaction->response_amount = $transactionModel->response_amount;
+//                    $logTransaction->response = $responseData;
+//                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+//                    $logTransaction->save();
+//                }
+                // $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transactionModel->id, [
+                //             'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                // ]);
 
-                if ($transactionDetails !== null) {
-                    $responseData = \yii\helpers\Json::encode($pgResponse);
-                    if (empty($responseData)) {
-                        $responseData = serialize($pgResponse);
-                    }
-                    $transactionDetails->response_data = $responseData;
-                    $transactionDetails->save(true, ['response_data']);
-                }
+                // if ($transactionDetails !== null) {
+                //     $responseData = \yii\helpers\Json::encode($pgResponse);
+                //     if (empty($responseData)) {
+                //         $responseData = serialize($pgResponse);
+                //     }
+                //     $transactionDetails->response_data = $responseData;
+                //     $transactionDetails->save(true, ['response_data']);
+                // }
 
                 // $transaction->commit();
                 if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
@@ -334,6 +384,20 @@ class PgWebhook extends BasePgWebhook
             }
             
             if ($transactionModel->save()) {
+                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
+                    'type' => LogTransaction::TYPE_BULK_TRANSACTION,
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if ($logTransaction !== null) {
+                    $responseData = \yii\helpers\Json::encode($pgResponse);
+                    if (empty($responseData)) {
+                        $responseData = serialize($pgResponse);
+                    }
+                    $logTransaction->response_amount = $transactionModel->response_amount;
+                    $logTransaction->response = $responseData;
+                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+                    $logTransaction->save();
+                }
                 if ($transactionModel->status == BulkTransaction::TYPE_STATUS_PAID) {
                     //After Success Payment Perform some action
                     BulkTransaction::updateAfterPaymentSuccess($transactionModel);

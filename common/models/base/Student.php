@@ -20,6 +20,7 @@ use Yii;
  * @property int|null $study_center_id
  * @property string|null $identity_type
  * @property string|null $identity_no
+ * @property string|null $abc_apar_id
  * @property int $existing_learner
  * @property string|null $auth_key
  * @property string|null $api_auth_token
@@ -137,11 +138,13 @@ use Yii;
  *
  * @property AcademicYear $academicYearCode
  * @property ListType $annualFamilyIncome
+ * @property ApiLog[] $apiLogs
  * @property User $approvedBy
  * @property BeanstalkJob $beanstalkJob
  * @property BleapStudentLog[] $bleapStudentLogs
  * @property Block $blockCode
  * @property BulkTransactionDetail[] $bulkTransactionDetails
+ * @property Student[] $children
  * @property Course $courseCode
  * @property CscRefundTransaction[] $cscRefundTransactions
  * @property ListType $disability
@@ -167,6 +170,7 @@ use Yii;
  * @property Notification[] $notifications0
  * @property ListType $orphan
  * @property Student $parentChild
+ * @property Student[] $parents
  * @property PcpBatchStudent[] $pcpBatchStudents
  * @property PcpBatch[] $pcpBatches
  * @property StudyCenter $pcpCentre
@@ -196,17 +200,21 @@ use Yii;
  * @property StudentFreeExamSubject[] $studentFreeExamSubjects
  * @property StudentParentChild[] $studentParentChildren
  * @property StudentParentChild[] $studentParentChildren0
+ * @property StudentParentChild[] $studentParentChildren1
  * @property StudentPreviousSubject[] $studentPreviousSubjects
  * @property StudentRecheckSubject[] $studentRecheckSubjects
  * @property StudentResultCorrection[] $studentResultCorrections
  * @property StudentResultCorrection[] $studentResultCorrections0
  * @property StudentResult[] $studentResults
  * @property StudentStudyCenter[] $studentStudyCenters
+ * @property StudentSubjectRecheck[] $studentSubjectRechecks
  * @property StudentSubjectTmaLog[] $studentSubjectTmaLogs
  * @property StudentSubject[] $studentSubjects
  * @property StudentVideo[] $studentVideos
  * @property StudentWriter[] $studentWriters
  * @property Student[] $students
+ * @property Student[] $students0
+ * @property Student[] $students1
  * @property StudyCenter $studyCenter
  * @property Country $studyCenterCountry
  * @property District $studyCenterDistrict
@@ -240,9 +248,9 @@ class Student extends \yii\db\ActiveRecord
             [['guid'], 'string', 'max' => 40],
             [['reference_no', 'nta_application_no'], 'string', 'max' => 12],
             [['identity_type', 'identity_no', 'enrollment_no', 'dispatch_date'], 'string', 'max' => 50],
+            [['abc_apar_id', 'aadhaar_number', 'previous_roll_number', 'x_roll_number', 'device_type'], 'string', 'max' => 20],
             [['auth_key'], 'string', 'max' => 32],
             [['api_auth_token', 'password_hash', 'old_password1', 'old_password2', 'old_password3', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'guardian_name', 'other_docname', 'alternate_email', 'bleap_email'], 'string', 'max' => 255],
-            [['aadhaar_number', 'previous_roll_number', 'x_roll_number', 'device_type'], 'string', 'max' => 20],
             [['mobile_no'], 'string', 'max' => 10],
             [['application_for', 'previous_year_of_passing', 'book_status', 'post_office', 'tracking_no'], 'string', 'max' => 100],
             [['nearest_post_office'], 'string', 'max' => 700],
@@ -314,6 +322,7 @@ class Student extends \yii\db\ActiveRecord
             'study_center_id' => 'Study Center ID',
             'identity_type' => 'Identity Type',
             'identity_no' => 'Identity No',
+            'abc_apar_id' => 'Abc Apar ID',
             'existing_learner' => 'Existing Learner',
             'auth_key' => 'Auth Key',
             'api_auth_token' => 'Api Auth Token',
@@ -452,6 +461,16 @@ class Student extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[ApiLogs]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getApiLogs()
+    {
+        return $this->hasMany(ApiLog::className(), ['student_id' => 'id']);
+    }
+
+    /**
      * Gets query for [[ApprovedBy]].
      *
      * @return \yii\db\ActiveQuery
@@ -499,6 +518,16 @@ class Student extends \yii\db\ActiveRecord
     public function getBulkTransactionDetails()
     {
         return $this->hasMany(BulkTransactionDetail::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Children]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getChildren()
+    {
+        return $this->hasMany(Student::className(), ['id' => 'child_id'])->viaTable('student_parent_child', ['student_id' => 'id']);
     }
 
     /**
@@ -749,6 +778,16 @@ class Student extends \yii\db\ActiveRecord
     public function getParentChild()
     {
         return $this->hasOne(Student::className(), ['id' => 'parent_child_id']);
+    }
+
+    /**
+     * Gets query for [[Parents]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getParents()
+    {
+        return $this->hasMany(Student::className(), ['id' => 'parent_id'])->viaTable('student_parent_child', ['student_id' => 'id']);
     }
 
     /**
@@ -1038,6 +1077,16 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentParentChildren0()
     {
+        return $this->hasMany(StudentParentChild::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentParentChildren1]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentParentChildren1()
+    {
         return $this->hasMany(StudentParentChild::className(), ['parent_id' => 'id']);
     }
 
@@ -1102,6 +1151,16 @@ class Student extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[StudentSubjectRechecks]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentSubjectRechecks()
+    {
+        return $this->hasMany(StudentSubjectRecheck::className(), ['student_id' => 'id']);
+    }
+
+    /**
      * Gets query for [[StudentSubjectTmaLogs]].
      *
      * @return \yii\db\ActiveQuery
@@ -1149,6 +1208,26 @@ class Student extends \yii\db\ActiveRecord
     public function getStudents()
     {
         return $this->hasMany(Student::className(), ['parent_child_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Students0]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents0()
+    {
+        return $this->hasMany(Student::className(), ['id' => 'student_id'])->viaTable('student_parent_child', ['child_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Students1]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudents1()
+    {
+        return $this->hasMany(Student::className(), ['id' => 'student_id'])->viaTable('student_parent_child', ['parent_id' => 'id']);
     }
 
     /**

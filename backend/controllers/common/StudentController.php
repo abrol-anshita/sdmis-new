@@ -18,6 +18,7 @@ use common\models\StudentSubject;
 use common\models\Transaction;
 use yii\data\ActiveDataProvider;
 use common\models\AuthItem;
+use common\models\StudyCenter;
 
 /**
  * Description of StudentController
@@ -40,6 +41,7 @@ class StudentController extends \backend\controllers\AdminController
     protected $isNodal = FALSE;
     protected $recheckFeePaid = FALSE;
     protected $isSpecialCategory = '';
+    protected $agniveer = FALSE;
 
 
     use \backend\controllers\traits\StudentTrait;
@@ -186,9 +188,10 @@ class StudentController extends \backend\controllers\AdminController
             $model->recheckFeePaid = $this->recheckFeePaid;
             $model->verified_by = $this->verifierId;
             $model->approved_by = $this->approverId;
+            $model->agniveer = $this->agniveer;
             
             $requestParams = \Yii::$app->request->queryParams;
-            $requestParams['selectCols'] = array('student.id','student.guid','student.name','student.father_name','student.reference_no','enrollment_no',
+            $requestParams['selectCols'] = array('student.id','student.pay_status','student.guid','student.name','student.father_name','student.reference_no','enrollment_no',
                                                 'student.email','student.mobile_no','student.block_code','student.course_code','student.is_books_sent','student.created_on','student.is_special_category',
                                                 'student.stream_code','student.application_status','student.religion_id','student.medium_code','student.is_books_received','student.books_received_response_date','student.tracking_no','student.trade_id','student.identity_no','student.identity_type', 'student.trade_id');
             
@@ -208,11 +211,18 @@ class StudentController extends \backend\controllers\AdminController
             }
             //print_r($requestParams);die;
             $dataProvider = $model->search($requestParams); 
-            
-            return $this->render((!$this->approved ? 'index' : 'approved'), [
-                        'searchModel' => $model,
-                        'dataProvider' => $dataProvider
-            ]);
+
+            if($this->agniveer){
+                return $this->render('agniveer', [
+                    'searchModel' => $model,
+                    'dataProvider' => $dataProvider
+                ]);
+            }else{
+                return $this->render((!$this->approved ? 'index' : 'approved'), [
+                            'searchModel' => $model,
+                            'dataProvider' => $dataProvider
+                ]);
+            }
         }
         catch (\Exception $ex) { 
             throw new \components\exceptions\AppException($ex->getMessage());
@@ -2106,6 +2116,7 @@ class StudentController extends \backend\controllers\AdminController
     
     public function actionBulkPayment()
     {
+        // throw new \components\exceptions\AppException('Temporarily closed');
         if (!Yii::$app->user->can(AuthItem::BULK_PAYMENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -2115,7 +2126,19 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('You have not selected any students for bulk payment');
         }
         $students = explode(',', $postParams['students']);
-      // print_r($students);exit;
+        if (is_array($students) && count($students) > 0) {
+            $studentModels = Student::findByKeys(['selectCols' => ['id', 'academic_year_code', 'block_code', 'admission_type', 'pay_status'], 'inIds' => $students, 'resultCount' => ModelCache::RETURN_ALL]);
+            // echo '<pre>'; print_r($studentModels);die;
+            foreach($studentModels as $studentModel) {
+                if ($studentModel['pay_status'] != 1) {
+                    if($studentModel['admission_type'] == Student::ADMISSION_TYPE_DOMESTIC){
+                        \common\models\StudentFee::calculateStudentFees($studentModel['id']);
+                    }elseif($studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN){
+                        \common\models\StudentFee::calculateInternationalStudentFees($studentModel['id']);
+                    }
+                }
+            }
+        }
         return $this->render('bulk-payment', ['students' => $students]);
     }
 
@@ -2148,6 +2171,7 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionBulkPaymentExamFee()
     {
+        // throw new \components\exceptions\AppException('Temporarily closed');
         if (!Yii::$app->user->can(AuthItem::BULK_PAYMENT_EXAM_FEE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -2550,5 +2574,129 @@ class StudentController extends \backend\controllers\AdminController
      
     }
 
+    public function actionAgniveerStudents()
+    {
+        if (!Yii::$app->user->can(AuthItem::AGNIVEER_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        if (!Yii::$app->user->hasAdminRole()){
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            if(Yii::$app->user->hasStudyCenterRole()){
+                if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+
+                $studyCentreModal = StudyCenter::findById($userConnectionModel['study_center_id']);
+                if($studyCentreModal['study_center_type'] != StudyCenter::TYPE_AGNIVEER_ARMY){
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+        
+                $this->studyCenterId = $userConnectionModel['study_center_id'];
+            }
+
+            if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
+                if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+
+                $this->regionalCode = $userConnectionModel['regional_code'];
+            }
+        }
+        
+
+        $awardEntryFormat = Yii::$app->params['awardEntryAgniveer'];
+        $currentDate = date('Y-m-d');
+        if ($currentDate < $awardEntryFormat['entry']['startDate'] || $currentDate > $awardEntryFormat['entry']['endDate']) {
+          throw new \components\exceptions\AppException("Sorry, Award Entry(Agniveer) is Closed");
+        }
+        $this->agniveer = TRUE;
+        return $this->actionIndex();
+    }
+
+    public function actionExportAgniveerData()
+    {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        try {
+            if (!Yii::$app->user->hasAdminRole()){
+                $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+                if(Yii::$app->user->hasStudyCenterRole()){
+                    if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                    }
     
+                    $studyCentreModal = StudyCenter::findById($userConnectionModel['study_center_id']);
+                    if($studyCentreModal['study_center_type'] != StudyCenter::TYPE_AGNIVEER_ARMY){
+                        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                    }
+                    $this->studyCenterId = $userConnectionModel['study_center_id'];
+                }
+
+                if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
+                    if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                    }
+                    $this->regionalCode = $userConnectionModel['regional_code'];
+                }
+            }
+
+            $this->agniveer = TRUE;
+            $model = new \common\models\search\StudentSearch;
+            $model->agniveer = $this->agniveer;
+            $model->regional_code = $this->regionalCode;
+            $model->study_center_id = $this->studyCenterId;
+             
+            $searchParams = \Yii::$app->request->queryParams;
+            $studentData = $model->search($searchParams, TRUE);
+
+            $filename = "agniveer_student_assessment_" . time() . '.csv';
+            $headerFields = [
+                0 => 'SR NO.',
+                1 => 'NAME',
+                2 => 'ENROLLMENT NO',
+                3 => 'SUBJECT',
+                4 => 'MARK ATTENDANCE',
+                5 => 'TMA MAX MARKS',
+                6 => 'TMA MARKS',
+                7 => 'THEORY MAX MARKS',
+                8 => 'THEORY MARKS',
+                9 => 'PRACTICAL MAX MARKS',
+                10 => 'PRACTICAL MARKS',
+            ];
+           
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+
+            $output .= "\r\n";
+            if (!empty($studentData)) {
+                $count = 1;
+                foreach ($studentData as $data) {
+                    $output .= '"' . $count++ . '",';
+                    $output .= '"' . $data['name'] . '",';
+                    $output .= '"' . $data['enrollment_no'] . '",';
+                    $output .= '"' . $data['subject_code'].'-'.$data['subjectName'] . '",';
+                    $output .= '"' . $data['is_appear'] . '",';
+                    $output .= '"' . $data['tmaMaxMarks'] . '",';
+                    $output .= '"' . $data['tma_marks'] . '",';
+                    $output .= '"' . $data['theoryMaxMarks'] . '",';
+                    $output .= '"' . $data['theory_marks'] . '",';
+                    $output .= '"' . $data['practMaxMarks'] . '",';
+                    $output .= '"' . $data['practical_marks'] . '",';
+                    $output .= "\r\n";
+                }
+            }
+
+            $output .= "\r\n";
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+      
 }

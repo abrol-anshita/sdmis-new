@@ -70,6 +70,38 @@ var TransactionController = (function ($) {
 
             });
         },
+        checkOtherTransaction: function () {
+            $('.checkOtherTransactionStatus').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var transactionId = elem.data('id');
+                if (typeof transactionId === "undefined" || transactionId === "" || transactionId <= 0) {
+                    return;
+                }
+
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/other-transaction/check-status',
+                    dataType: 'json',
+                    data: {id: transactionId, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+
+            });
+        },
         viewTrans : function () {
             $('.checkPayment').on('click', function (e) {
                 e.preventDefault();
@@ -148,6 +180,7 @@ TransactionController.Summary = (function ($) {
         CommonStudentController.changeIsConsumed();
         TransactionController.checkTransaction();
         TransactionController.viewTrans();
+        TransactionController.checkOtherTransaction();
     };
     return {
         init: function () {

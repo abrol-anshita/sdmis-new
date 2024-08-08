@@ -43,7 +43,7 @@ $this->title = 'Exam Fee Receipt';
                                 <div class="col-12">
                                     <div class="logo__print d-none d-print-block">
                                         <figure>
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" alt="National Institute of Open Learning" class="img-responsive">
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main-2024-new.png" alt="National Institute of Open Learning" class="img-responsive">
                                         </figure>
                                         <p>A 24/25,INSTITUTIONAL AREA, SECTOR-62,NOIDA-201309,(U.P)</p>
                                     </div>
@@ -129,11 +129,7 @@ $this->title = 'Exam Fee Receipt';
                                                             <td><?= $transaction['transaction_id'] ?></td>  
                                                         <?php endif;?>
                                                     </tr>
-                                                    <tr>
-                                                        <td colspan = 2 >
-                                                            Kindly note that there should be minimum two year gap between passing 10th in Oct 2021 or April 2022 and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in 2021 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2023 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.
-                                                        </td>
-                                                    </tr>
+                                                   
                                                     <tr>
                                                         <td colspan = "2">
                                                             For queries related with exam fee, you may contact your Regional Centre. Visit https://sdmis.nios.ac.in/home/regional-center 

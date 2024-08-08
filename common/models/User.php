@@ -38,6 +38,8 @@ class User extends BaseUser implements IdentityInterface
     public $password;
     public $verifypassword;
 
+    const ADMIN_USER_ID = '1';
+
     /**
      * {@inheritdoc}
      */

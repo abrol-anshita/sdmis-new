@@ -38,6 +38,7 @@ class BulkTransaction extends BaseBulkTransaction
     
     public $schedulerJobError;
     public $prevData = null;
+    public $responseData = '';
     
     /**
      * @inheritdoc
@@ -84,6 +85,32 @@ class BulkTransaction extends BaseBulkTransaction
         ];
     }
     
+    public function afterSave($insert, $changedAttributes)
+    {
+        try {
+            if(!$insert) {
+                if(!empty($changedAttributes)) {
+                    $logTransaction = new \common\models\LogTransaction();
+                    $logTransaction->type = LogTransaction::TYPE_BULK_TRANSACTION;
+                    $logTransaction->gateway_id = (string)$this->gateway_id;
+                    $logTransaction->transaction_id = $this->id;
+                    $logTransaction->request = $changedAttributes['request'] ?? $this->request;
+                    $logTransaction->response_amount = $changedAttributes['response_amount'] ?? $this->response_amount;
+                    $logTransaction->status = $changedAttributes['status'] ?? $this->status;
+                    $logTransaction->response = $changedAttributes['responseData'] ?? $this->responseData;
+                    if(!$logTransaction->save()){
+                        return FALSE;
+                    }
+                }
+            }
+        }
+        catch (\Exception $ex) {
+            return FALSE;
+        }
+
+        return parent::afterSave($insert, $changedAttributes);
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -455,8 +482,8 @@ class BulkTransaction extends BaseBulkTransaction
                 'isProcessed' => self::IS_NOT_PROCESS,
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
-//                    self::TYPE_STATUS_PENDING,
-//                    self::TYPE_STATUS_FAILED,
+                    self::TYPE_STATUS_PENDING,
+                    self::TYPE_STATUS_FAILED,
 //                    self::TYPE_STATUS_FOR_APPROVAL
                 ],
                 'bankType' => $paymentGateway,
@@ -574,6 +601,7 @@ class BulkTransaction extends BaseBulkTransaction
         }
         
         try {
+            LogSchedular::saveLogScheduler($transactionIds, LogSchedular::TYPE_BULK_TRANSACTION);
             if ($paymentApi == \common\models\Transaction::PAYMENT_TYPE_BOI) {
                 $this->processBoiScheduler($transactionIds, $paymentApi);
             } else {

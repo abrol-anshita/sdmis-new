@@ -14,6 +14,7 @@ use common\models\location\Country;
 use components\Helper;
 use Exception;
 use common\models\Course;
+use common\models\CourseGroup;
 use common\models\ListType;
 
 /**
@@ -89,6 +90,7 @@ class RegistrationForm extends \yii\base\Model
     public $x_board;
     public $x_certificate;
     public $approval_letter_from_force;
+    public $agniveer_batch_id;
     //Step 3
     public $disadvanteged_group;
     public $mother_tongue;
@@ -232,6 +234,7 @@ class RegistrationForm extends \yii\base\Model
     {
         return [
             [['email', 'name', 'father_name', 'mother_name'], 'filter', 'filter' => 'trim'],
+            [['name', 'father_name', 'mother_name'], 'string', 'max' => 75],
             [['state_code', 'course_code', 'identity_type', 'stream_code', 'identity_no'], 'required', 'on' => self::SCENARIO_FIRST_STEP],
             //            ['study_center_country', 'required', 'when' => function ($model) {
             //                    return $model->stream_code == Stream::STREAM_1CODE;
@@ -291,11 +294,11 @@ class RegistrationForm extends \yii\base\Model
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'aadhar';
                 }", 'message' => 'Please enter valid Aadhaar'],
-            [['identity_no'],'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
+            [['identity_no'],'match', 'pattern' => '/^N3\d{6}[A-Z]$/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_navy';
             }, 'whenClient' => "function (attribute, value) {
                     return $('#registrationform-identity_type').val() === 'angiveer_id_navy';
-                }", 'message' => 'Please enter valid Agniveer Id'],
+                }", 'message' => 'Identity No. is invalid . It  should start with N3 followed by six digits and end with Uppercase letter.'],
             [['identity_no'], 'match', 'pattern' => '/^([6]\d{6})$/', 'when' => function ($model) {
                 return $model->identity_type == 'angiveer_id_airforce';
             }, 'whenClient' => "function (attribute, value) {
@@ -319,6 +322,11 @@ class RegistrationForm extends \yii\base\Model
                 }, 'whenClient' => "function (attribute, value) {
                 return $('#registrationform-previous_qualification').val() == '122';
                 }", 'on' => self::SCENARIO_SECOND_STEP
+            ],
+            [
+                'agniveer_batch_id', 'required', 'when' => function ($model) {
+                    return (in_array($model->is_special_category,[ Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY]));
+                }, 'message' => 'Please select Batch Number', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [
                 'trade_id', 'required', 'when' => function ($model) {
@@ -365,7 +373,7 @@ class RegistrationForm extends \yii\base\Model
                 }", 'message' => 'Mobile No is invalid', 'on' => self::SCENARIO_SECOND_STEP
             ],
             [['aadhaar_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/'],
-            [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[^-\s][a-zA-Z_\s-]+$/', 'when' => function($model) {
+            [['name', 'father_name', 'mother_name'], 'match', 'pattern' => '/^[a-zA-Z][a-zA-Z ]+$/', 'when' => function($model) {
                 return $model->is_api != 1;
             }],
             [['permanent_house_no', 'permanent_street', 'permanent_village', 'correspondence_house_no', 'correspondence_street', 'correspondence_village'], 'string', 'max' => 255],
@@ -606,7 +614,7 @@ class RegistrationForm extends \yii\base\Model
             'mobile_no', 'gender', 'aadhaar_no', 'permanent_house_no', 'permanent_street', 'permanent_village', 'permanent_state', 'permanent_district', 'permanent_pin_code', 'permanent_telephone_code', 'permanent_telephone_no',
             'correspondence_house_no', 'correspondence_street', 'correspondence_village', 'correspondence_state', 'correspondence_district', 'correspondence_pin_code', 'correspondence_telephone_code', 'correspondence_telephone_no',
             'category', 'disability', 'ex_serviceman', 'orphan', 'study_medium', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'email_verified', 'mobile_verified', 'same_as_permanent_address',
-            'x_passing_year', 'x_passing_month', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id', 'parent_child_id','is_special_category'
+            'x_passing_year', 'x_passing_month', 'x_roll_number', 'x_board', 'pursuing_pilot_licence', 'is_army_ward', 'guardian_name', 'is_self_certificate', 'declaration', 'form_step', 'enrolment_no', 'trade_id', 'parent_child_id','is_special_category', 'agniveer_batch_id',
         ];
         $scenarios[self::SCENARIO_EXISTING_LEARNER] = [
             'state_code', 'course_code', 'identity_type', 'associated_program', 'identity_no', 'stream_code', 'block_code', 'existing_learner', 'enrolment_no', 'name', 'father_name', 'mother_name', 'date_of_birth', 'email',
@@ -1270,6 +1278,12 @@ class RegistrationForm extends \yii\base\Model
             //                $this->mobile_no = '1111111111';
             //                $this->email = $this->mobile_no.'@nios.ac.in';
             // 
+
+            // clearing double spaces
+            $this->name = preg_replace('/[ ]{2,}/',' ',$this->name);
+            $this->father_name = preg_replace('/[ ]{2,}/',' ',$this->father_name);
+            $this->mother_name = preg_replace('/[ ]{2,}/',' ',$this->mother_name);
+
             $student->stream_code = $this->stream_code;
             $student->block_code = $this->block_code;
             $student->course_code = $this->course_code;    
@@ -1484,6 +1498,11 @@ class RegistrationForm extends \yii\base\Model
         $result = $student->save();
         if ($result) {
             $this->postAddressDetails($student->id);
+
+            if(in_array($student->is_special_category, [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE])){
+                $this->postAgniveerBatchId($student->id);
+            }
+            
         } else {
             $this->addError('error', \components\Helper::convertModelErrorsToString($student->getErrors()));
             return false;
@@ -1494,11 +1513,37 @@ class RegistrationForm extends \yii\base\Model
             }
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
             if (!$this->is_api) {
-                return Yii::$app->student->login($student, 3600 * 60 * 60);
+                return (new \frontend\models\LoginForm())->loginWithStudentModel($student);
+                // return Yii::$app->student->login($student, 3600 * 60 * 60);
             }
             return $student;
         }
         return true;
+    }
+
+    public function postAgniveerBatchId($studentId)
+    {
+        $studentProfile = \common\models\StudentProfile::findByStudentId($studentId, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if(!empty($studentProfile)){
+            $studentProfile->agniveer_batch_id = $this->agniveer_batch_id;
+            $studentProfile->save(true, ['agniveer_batch_id',  'modified_on']);
+        }
+        
+    }
+
+    public function loadAgniveerBatchId($studentId)
+    {
+        $studentProfile = \common\models\StudentProfile::findByStudentId($studentId, [
+            'isNotNullAgniveerBatchId' => true,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        if (!empty($studentProfile)) {
+            $this->agniveer_batch_id = $studentProfile->agniveer_batch_id;
+        }
     }
 
     public function postBasicDetailsExam()
@@ -1625,7 +1670,8 @@ class RegistrationForm extends \yii\base\Model
             self::AddAddress($student->enrollment_no);
             self::AddTmaSubject($student->enrollment_no);
             Yii::$app->email->sendRegistrationSuccessEmail($student->id, $password);
-            return Yii::$app->student->login($student, 3600 * 60 * 60);
+            return (new \frontend\models\LoginForm())->loginWithStudentModel($student);
+            // return Yii::$app->student->login($student, 3600 * 60 * 60);
         }
         return true;
     }
@@ -2328,6 +2374,7 @@ class RegistrationForm extends \yii\base\Model
         }
         if (!empty($this->subjects)) {
             foreach ($this->subjects as $courseGroupId => $subjects) {
+                $courseGroupModal = CourseGroup::findById($courseGroupId);
                 // if (empty($subjects)) {
                 //     // if ((($courseGroupId  == \common\models\CourseGroup::SEC_VOCATIONAL_GROUP) || ($courseGroupId  == \common\models\CourseGroup::SR_SEC_VOCATIONAL_GROUP)) && ($studentModel->part_admission == Student::IS_PART_ADMISSION_NO) && $courseModel['maximum_subjects'] > 5) {
                 //     //     $this->addError("subjects[$courseGroupId]", 'Vocational subject is required.');
@@ -2356,17 +2403,17 @@ class RegistrationForm extends \yii\base\Model
                 }
                 if($studentModel->course_code == \common\models\Course::OBE_LEVEL_A || $studentModel->course_code == \common\models\Course::OBE_LEVEL_B) {
                     if(in_array($courseGroupId, [\common\models\CourseGroup::LEVEL_A_ACADEMIC, \common\models\CourseGroup::LEVEL_B_ACADEMIC])){
-                        if(count($subjects) < 2){
+                        if(empty($subjects) || (count($subjects) < $courseGroupModal['min_limit'])){
                             throw new \components\exceptions\AppException('2 Academic subjects are required.');
                         }
                     }
                     if(in_array($courseGroupId, [\common\models\CourseGroup::LEVEL_A_LANGUAGE, \common\models\CourseGroup::LEVEL_B_LANGUAGE])){
-                        if(empty($subjects)){
+                        if(empty($subjects) || (count($subjects) < $courseGroupModal['min_limit'])){
                             throw new \components\exceptions\AppException('1 Language subject is required.');
                         }
                     }
                     if(in_array($courseGroupId, [\common\models\CourseGroup::LEVEL_A_PRE_VOCATIONAL, \common\models\CourseGroup::LEVEL_B_PRE_VOCATIONAL])){
-                        if(empty($subjects)){
+                        if(empty($subjects) || (count($subjects) < $courseGroupModal['min_limit'])){
                             throw new \components\exceptions\AppException('1 Pre-Vocational subject is required.');
                         }
                     }
@@ -2374,17 +2421,17 @@ class RegistrationForm extends \yii\base\Model
                 }
                 if($studentModel->course_code == \common\models\Course::OBE_LEVEL_C ) {
                     if($courseGroupId == \common\models\CourseGroup::LEVEL_C_LANGUAGE){
-                        if(empty($subjects)){
+                        if(empty($subjects) || (count($subjects) < $courseGroupModal['min_limit'])){
                             throw new \components\exceptions\AppException('1 Language subject is required.');
                         }
                     }
                     if($courseGroupId == \common\models\CourseGroup::LEVEL_C_ACADEMIC){
-                        if(count($subjects) < 3){
+                        if(empty($subjects) || (count($subjects) < $courseGroupModal['min_limit'])){
                             throw new \components\exceptions\AppException('3 Academic subjects are required.');
                         }
                     }
                     if($courseGroupId == \common\models\CourseGroup::LEVEL_C_PRE_VOCATIONAL){
-                        if(empty($subjects)){
+                        if(empty($subjects) || (count($subjects) < $courseGroupModal['min_limit'])){
                             throw new \components\exceptions\AppException('1 Pre-Vocational subject is required.');
                         }
                     }
@@ -2561,9 +2608,12 @@ class RegistrationForm extends \yii\base\Model
         if (empty($studentAddress)) {
             throw new \components\exceptions\AppException('Please fill the address details');
         }
-        $stateModel = State::findByCode($studentAddress['correspondenceAddress']['state_code']);
+
+        !empty($studentAddress['correspondenceAddress']) ? $stateCode = $studentAddress['correspondenceAddress']['state_code'] : $stateCode = $studentAddress['permanentAddress']['state_code'];
+        
+        $stateModel = State::findByCode($stateCode);
         $this->study_center_country = !empty($stateModel) ? $stateModel['country_code'] : NULL;
-        $this->study_center_state = !empty($studentModel['study_center_state']) ? $studentModel['study_center_state'] : $studentAddress['correspondenceAddress']['state_code'];
+        $this->study_center_state = !empty($studentModel['study_center_state']) ? $studentModel['study_center_state'] : $stateCode;
         $this->study_center_district = $studentModel['study_center_district'];
     }
 

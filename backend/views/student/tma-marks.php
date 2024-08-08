@@ -9,6 +9,7 @@ $this->title = 'TMA Marking';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Listing', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 
+$tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_code);
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="row">
@@ -75,6 +76,14 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
     if(Yii::$app->user->hasSubjectExpertRole() && $model->tma_evaluation_status == \common\models\StudentSubject::IS_TMA_EVALUATED_NO){
         $readonly = false; $openDefault = false;
     }
+    
+    $maxMarksVal1 = !empty($tmaDetailModel) ? $tmaDetailModel[1] : null;
+    $maxMarksVal2 = !empty($tmaDetailModel) ? $tmaDetailModel[2] : null;
+    $maxMarksVal3 = !empty($tmaDetailModel) ? $tmaDetailModel[3] : null;
+    $maxMarksVal4 = !empty($tmaDetailModel) ? $tmaDetailModel[4] : null;
+    $maxMarksVal5 = !empty($tmaDetailModel) ? $tmaDetailModel[5] : null;
+    $maxMarksVal6 = !empty($tmaDetailModel) ? $tmaDetailModel[6] : null;
+    
 ?>
 <div class="row">
     <div class="checkbox pull-left field-RememberMe">
@@ -88,11 +97,11 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
         </label>
     </div>
 </div>
-<div class="js-tmaMarkingContainer <?=$openDefault ? '' : 'hide' ?> " data-max-marks=<?= $model->subjectCode->tma_max_marks;?>>
+<div class="js-tmaMarkingContainer <?=$openDefault ? '' : 'hide' ?> " data-max-marks=<?= $result['tmaMaxMarks'];?>>
 <div class="row">
     <div class="checkbox pull-left field-RememberMe">
         <label>
-            <span for="RememberMe">Note : (Total Marks Cannot Be Greater Than Max Marks - <?= $model->subjectCode->tma_max_marks;?>)</span>
+            <span for="RememberMe">Note : (Total Marks Cannot Be Greater Than Max Marks - <?= $result['tmaMaxMarks'];?>)</span>
         </label>
     </div>
 </div>
@@ -101,30 +110,33 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
             <?=
             $form->field($model, 'tma_q1_mark')->textInput([
                 'type' => 'number',
+                'data-max-quest-marks' => $maxMarksVal1,
                 'readonly' => $readonly,
                 'class' => 'c9n-ippt js-calc',
-                'placeholder' => 'Tma Question 1'
-            ]);
+                'placeholder' => 'Tma Question 1' 
+            ])->label('Tma Q1 Marks (Max: '.$maxMarksVal1 .')');
             ?>
         </div>
         <div class="col-md-4 col-sm-4 col-xs-12">
             <?=
                 $form->field($model, 'tma_q2_mark')->textInput([
                     'type' => 'number',
+                    'data-max-quest-marks' => $maxMarksVal2,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
                     'placeholder' => 'Tma Question 2'
-                ]);
+                ])->label('Tma Q2 Marks (Max: '.$maxMarksVal2 .')');
             ?>
         </div>
         <div class="col-md-4 col-sm-4 col-xs-12">
             <?=
                 $form->field($model, 'tma_q3_mark')->textInput([
                     'type' => 'number',
+                    'data-max-quest-marks' => $maxMarksVal3,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
                     'placeholder' => 'Tma Question 3'
-                ]);
+                ])->label('Tma Q3 Marks (Max: '.$maxMarksVal3 .')');
             ?>
         </div>
     </div>
@@ -133,30 +145,33 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
             <?=
             $form->field($model, 'tma_q4_mark')->textInput([
                 'type' => 'number',
+                'data-max-quest-marks' => $maxMarksVal4,
                 'readonly' => $readonly,
                 'class' => 'c9n-ippt js-calc',
                 'placeholder' => 'Tma Question 4'
-            ]);
+            ])->label('Tma Q4 Marks (Max: '.$maxMarksVal4 .')');
             ?>
         </div>
         <div class="col-md-4 col-sm-4 col-xs-12">
             <?=
                 $form->field($model, 'tma_q5_mark')->textInput([
                     'type' => 'number',
+                    'data-max-quest-marks' => $maxMarksVal5,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
                     'placeholder' => 'Tma Question 5'
-                ]);
+                ])->label('Tma Q5 Marks (Max: '.$maxMarksVal5 .')');
             ?>
         </div>
         <div class="col-md-4 col-sm-4 col-xs-12">
             <?=
                 $form->field($model, 'tma_q6_mark')->textInput([
                     'type' => 'number',
+                    'data-max-quest-marks' => $maxMarksVal6,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
                     'placeholder' => 'Tma Question 6'
-                ]);
+                ])->label('Tma Q6 Marks (Max: '.$maxMarksVal6 .')');
             ?>
         </div>
     </div>
@@ -171,7 +186,18 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                 ])->label("Tma Total Marks");
             ?>
         </div>
-        
+        <div class="col-md-4 col-sm-4 col-xs-12">
+            <?=
+                $form->field($model, 'tma_weightage_marks')->textInput([
+                    'type' => 'number',
+                    'readonly' => true,
+                    'class' => 'c9n-ippt js-weightageMarks',
+                    'data-sub-max-marks' => $result['tmaMaxMarks'],
+                    'data-weightage-marks' => $result['weightageMarks'],
+                    'placeholder' => 'Tma Weightage Marks',
+                ])->label("Tma Weightage Marks");
+            ?>
+        </div>
         <div class="col-md-4 col-sm-4 col-xs-12">
             <?=
                 $form->field($model, 'tma_comments')->textArea([

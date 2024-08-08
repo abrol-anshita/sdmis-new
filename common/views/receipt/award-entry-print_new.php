@@ -186,7 +186,7 @@ tfoot {
         <tr>
           <td valign="top"><table style="width: 100%;">
               <tr>
-                <td style="text-align: center;    width: 100%"><img src="https://examsadmin.nios.ac.in/static/dist/pdf/images/nios-logo-hall-ticket.png"  /></td>
+                <td style="text-align: center;    width: 100%"><img src="https://examsadmin.nios.ac.in/static/dist/pdf/images/nios-logo-hall-ticket-2024.png"  /></td>
               </tr>
             </table>
             <table width="100%" cellspacing="0" cellpadding="0" style="width:100%">

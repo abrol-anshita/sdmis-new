@@ -48,7 +48,7 @@ class StudyCenterSeatController extends AdminController
         if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_SEAT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $studyCenterModel = $this->findByModel($studyCenterId);
+        $studyCenterModel = $this->findByModel($studyCenterId, null);
         $searchModel = new \common\models\search\StudyCenterSeatSearch;
         $searchModel->study_center_id = $studyCenterId;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);

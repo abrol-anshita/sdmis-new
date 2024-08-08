@@ -453,6 +453,15 @@ var RegistrationController = (function ($) {
                 return false;
             } 
             return true; 
+        },
+        examCenterInstructions : function(){
+            $('.js-exam-center-instructions').off('click').on('click', function (e){
+                e.preventDefault();
+                $('#examCenterInstructions').modal('show');
+            });
+            if($('#instruction-pop').length){
+                $('.js-exam-center-instructions').trigger('click');
+            }
         }
     };
 }(jQuery));
@@ -573,7 +582,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $("#registrationform-declaration").val(value ? 1 : '');
         });
         
-        $('#registrationform-aadhaar_no').on('blur', function(){
+        $('#registrationform-aadhaar_no,#aadhaar_number').on('blur', function(){
             var uid = $(this).val();
             if(!uid){
                 return false;
@@ -585,7 +594,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var result = RegistrationController.validateAadhaar(uid);
             if(result === false){
                 bootbox.alert('Aadhaar No- '+ uid +' is not invalid.');
-                $('#registrationform-aadhaar_no').val('');
+                $('#registrationform-aadhaar_no,#aadhaar_number').val('');
             }
         });
 
@@ -706,7 +715,7 @@ RegistrationController.CreateUpdate = (function ($) {
         $('.js-identity_no').on('blur', function(e){
             e.preventDefault();
             var identityType = $('#registrationform-identity_type').val();
-            if((identityType === 'angiveer_id_airforce') || (identityType === 'angiveer_id_navy') ){
+            if((identityType === 'angiveer_id_airforce') ){
                 var identityNumber = $('.js-identity_no').val();
                 if (identityNumber.length != 7) {
                     bootbox.alert('Identity No. is not invalid.');
@@ -1024,9 +1033,13 @@ RegistrationController.CreateUpdate = (function ($) {
         
         function getCalendar(options) {
             var examCenter = $('#bookexamdate-exam_center').val();
+            var subjectCode = $('#bookexamdate-subject_code').val();
             var params = {
-                examCenterId: examCenter
+                examCenterId: examCenter,
             };
+            if(typeof subjectCode != 'undefined' && subjectCode != ''){
+                Object.assign(params, {subjectCode: subjectCode});
+            }
             Object.assign(params, options);
             $.ajax({
                 url: 'get-exam-center-calendar',
@@ -1035,6 +1048,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 success: function (data) {
                     if (data.status == 1) {
                         $('.bookdate-calendar__view').html(data.calendar);
+                        RegistrationController.examCenterInstructions();
                     }
                 }
             });
@@ -1055,6 +1069,7 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         $('#bookexamdate-exam_center').trigger('change');
         var date;
+        // This one on book/rebook on demand
         $('.bookdate-calendar__view').on('click', '.show__subject', function () {
             date = $(this).data('date');
             var subject = $('#bookexamdate-subject_code').val();
@@ -1073,8 +1088,10 @@ RegistrationController.CreateUpdate = (function ($) {
                         if (data.status == 1) {
                             
                             if (data.type == 'RE_APPEAR') {
+                                $('#bookexamdate-date').val(date);
                                 $('#selectDatePaymentMethod').html(data.modal);
                                 $('#subjectModal').modal();
+                                RegistrationController.examCenterInstructions();
                             }
                             if (data.type == 'confirmed') {
                                 alert(data.message);
@@ -1108,12 +1125,28 @@ RegistrationController.CreateUpdate = (function ($) {
         });
     }
     function nameHint() {
+        // use of getTextValue() [plugin function] - it gets text from element and trims it before returning
         $('#registrationform-name').on('change', function () {
             var name = $('#registrationform-name').getTextValue();
             name = name.split(" ");
             $('#first-name').text(name[0]);
             $('#middle-name').text(name[1]);
             $('#last-name').text(name.splice(2).join(' '));
+        });
+
+        $('#registrationform-name').on('blur', function () {
+            var name = $('#registrationform-name').getTextValue();
+            var motherName = $('#registrationform-mother_name').getTextValue();
+            var fatherName = $('#registrationform-father_name').getTextValue();
+
+            if(fatherName && fatherName.toLowerCase() == $(this).getTextValue().toLowerCase()){
+                alert('Name can not be same as Father\'s name');
+                $(this).val('');
+            }
+            if(motherName && motherName.toLowerCase() == $(this).getTextValue().toLowerCase()){
+                alert('Name can not be same as Mother\'s Name');
+                $(this).val('');
+            }
         });
 
         $('#registrationform-father_name').on('change', function () {
@@ -2326,7 +2359,12 @@ RegistrationController.CreateUpdate = (function ($) {
                     if (data.status == 1) {
                         $('.calendar__view').html(data.calendar);
                         $('.selected__exam__dates').html(data.selectedExamDates);
+                    } else {
+                        alert('No Dates available for this Exam Center. Please Select anohter.')
+                        $('.calendar__view').html('');
+                        $('.selected__exam__dates').html('');
                     }
+                    RegistrationController.examCenterInstructions();
                 }
             });
         }
@@ -2348,10 +2386,16 @@ RegistrationController.CreateUpdate = (function ($) {
         var date;
         $('.calendar__view').on('click', '.show__subject', function () {
             date = $(this).data('date');
+            date = $(this).data('date');
+            var examCenterId = $('#registrationform-exam_center').val();
             $.ajax({
                 url: 'get-main-subject',
                 method: 'post',
-                data: {},
+                data: {
+                    date:date,
+                    examCenterId:examCenterId,
+                    _csrf: yii.getCsrfToken()
+                },
                 success: function (data) {
                     if (data.status == 1) {
                         $('#subjectModalId').html(data.modal);
@@ -2364,6 +2408,7 @@ RegistrationController.CreateUpdate = (function ($) {
             });
         });
 
+        // This one works on registration 
         $('#subjectModalId').on('click', '#submitSubjectModal', function () {
             var subject = $('#studentMainSubject').val();
             var centerId = $('#registrationform-exam_center').val();

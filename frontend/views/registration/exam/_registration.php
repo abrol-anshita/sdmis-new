@@ -100,10 +100,11 @@ $form = ActiveForm::begin([
                                                 <div class="page__head-detail">
                                                     <span>Eligibility and important points:</span></br></br>
                                                     <ul class="list__card">
-                                                        <li class="news-item"><a href="counters__wrapper__main--tile__action--item">1. Formative Assessment is applicable only for the leaners of Stream 1.</a></li>
-                                                        <li class="news-item"><a href="counters__wrapper__main--tile__action--item">2. The fee per subject having practical component shall be submitted only by the learners of Stream 1 if the leaner was not able to appear in the 5 mandatory PCP for getting the Formative Assessment (FA) marks.</a></li>
-                                                        <li class="news-item"><a href="counters__wrapper__main--tile__action--item">3. The Formative Assessment (FA) is applicable only in the practical subjects opted by the learner to study in NIOS.</a></li>
-                                                        <li class="news-item"><a href="counters__wrapper__main--tile__action--item">4. The learner shall pay the exam fee for FA only if they have not been awarded the FA marks. Improvement in FA marks is not allowed hence if the FA marks are already awarded, the learner will not be awarded the FA marks again.</a></li>
+                                                        <li class="news-item">1. Formative Assessment is applicable only for the leaners of Stream 1.</li>
+                                                        <!-- <li class="news-item">2. The fee per subject having practical component shall be submitted only by the learners of Stream 1 if the leaner was not able to appear in the 5 mandatory PCP for getting the Formative Assessment (FA) marks.</li> -->
+                                                        <li class="news-item">2. Students registered for Stream 1 Block 1 of 2023 and prior (not prior to Stream 1 Block 2 of 2019) whose FA is not awarded are eligible to submit FA exam fee.</li>
+                                                        <li class="news-item">3. The Formative Assessment (FA) is applicable only in the practical subjects opted by the learner to study in NIOS.</li>
+                                                        <li class="news-item">4. The learner shall pay the exam fee for FA only if they have not been awarded the FA marks. Improvement in FA marks is not allowed hence if the FA marks are already awarded, the learner will not be awarded the FA marks again.</li>
                                                     </ul>
                                                 </div>
                                         </div>
@@ -114,7 +115,7 @@ $form = ActiveForm::begin([
                                                     <span>Dear Learners of Senior Secondary Course (Class 12th),</span></br></br>
 
 <span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence,
-    it is the responsibility of the learners (who have passed class 10th in October 2022 or April 2023 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2024 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
+    it is the responsibility of the learners (who have passed class 10th after October 2022 (April 2023, Oct 2023 or April 2024) and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in October-November 2024 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
                                                 </div> 
                                             </div> 
 <!--                                            <div class="page__head m-0 mb-4"> 
@@ -123,7 +124,7 @@ $form = ActiveForm::begin([
                                                 </div> 
                                             </div> -->
                                             <div class="data--table">
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFeeSchedule_04June2024.png" class="img-fluid">
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFeeSchedule_02July2024.png" class="img-fluid">
                                                
 <!--                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>  
@@ -193,13 +194,13 @@ for April 2023 and unsuccessful eligible learners of previous examinations  </td
                                                         </tr> 
                                                         <tr>
                                                             <td>Secondary</td>
-                                                            <td>300</td>
-                                                            <td>Not Applicable</td> 
+                                                            <td>400</td>
+                                                            <td>1000</td> 
                                                         </tr> 
                                                         <tr>
                                                             <td>Sr. Secondary</td> 
-                                                            <td>300</td>
-                                                            <td>800</td>
+                                                            <td>400</td>
+                                                            <td>1000</td>
                                                         </tr>   
                                                     </tbody>
                                                 </table>
@@ -218,13 +219,13 @@ for April 2023 and unsuccessful eligible learners of previous examinations  </td
                                                     </tr> 
                                                     <tr>
                                                         <td>Secondary</td>
-                                                        <td>300</td>
-                                                        <td>Not Applicable</td> 
+                                                        <td>400</td>
+                                                        <td>1200</td> 
                                                     </tr> 
                                                     <tr>
                                                         <td>Sr. Secondary</td> 
-                                                        <td>300</td>
-                                                        <td>1000</td>
+                                                        <td>400</td>
+                                                        <td>1200</td>
                                                     </tr>   
                                                 </tbody>
                                             </table>

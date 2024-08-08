@@ -25,6 +25,7 @@ use Yii;
  * @property int|null $modified_on
  * @property int|null $created_by
  * @property int|null $modified_by
+ * @property string|null $dba_comments
  *
  * @property BeanstalkJob $beanstalkJob
  * @property BulkTransactionDetail[] $bulkTransactionDetails
@@ -54,6 +55,7 @@ class BulkTransaction extends \yii\db\ActiveRecord
             [['gateway_id'], 'string', 'max' => 20],
             [['bank_type', 'type'], 'string', 'max' => 10],
             [['status'], 'string', 'max' => 50],
+            [['dba_comments'], 'string', 'max' => 255],
             [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
             [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
@@ -84,6 +86,7 @@ class BulkTransaction extends \yii\db\ActiveRecord
             'modified_on' => 'Modified On',
             'created_by' => 'Created By',
             'modified_by' => 'Modified By',
+            'dba_comments' => 'Dba Comments',
         ];
     }
 

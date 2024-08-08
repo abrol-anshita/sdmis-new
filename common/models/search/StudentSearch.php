@@ -8,6 +8,7 @@ use common\models\Student;
 use yii\data\ActiveDataProvider;
 use common\models\DeletedPaidStudent;
 use common\models\StudentStudyCenter;
+use common\models\Stream;
 
 /**
  * Description of StudentSearch
@@ -64,6 +65,12 @@ class StudentSearch extends \common\models\Student
     public $is_deleted;
     public $religion_id;
     public $is_special_category;
+    public $trade_id;
+    public $subject_code;
+    public $tmaMarksAwarded;
+    public $theoryMarksAwarded;
+    public $practicalMarksAwarded;
+    public $is_appear;
     
     public $paid = FALSE;    
     public $approved = FALSE;
@@ -73,6 +80,7 @@ class StudentSearch extends \common\models\Student
     public $recheckFeePaid = FALSE;
     public $ooscUnpaid = FALSE;
     public $vos_pay_status = FALSE;
+    public $agniveer = FALSE;
 
     public $page_size;
     
@@ -109,7 +117,7 @@ class StudentSearch extends \common\models\Student
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'is_deleted', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
-                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category','page_size'], 'integer']
+                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category','page_size','trade_id','subject_code','tmaMarksAwarded','theoryMarksAwarded','practicalMarksAwarded','is_appear'], 'integer']
         ];
     }
 
@@ -253,7 +261,7 @@ class StudentSearch extends \common\models\Student
         }
         
         if ($this->approved) {
-                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+            $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
         }
         if (!empty($this->admission_type) && $this->admission_type == self::IS_SPQEM) {
                 $query->andWhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SPQEM]);
@@ -417,8 +425,12 @@ class StudentSearch extends \common\models\Student
         }
 
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);
+            $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+            $query->andFilterWhere(['or',
+                ['student.stream_code' => Stream::STREAM_1CODE],
+                ['student.stream_code' => Stream::STREAM_2CODE],
+                ['student.stream_code' => Stream::STREAM_5CODE]
+            ]);
 
           //  $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andFilterWhere(['student.existing_learner' => Student::IS_EXISTING_LEARNER_NO]);
@@ -428,10 +440,10 @@ class StudentSearch extends \common\models\Student
             }
             
             if ($this->approved) {
-                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+                $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
             else {
-                $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
           
         }
@@ -440,34 +452,40 @@ class StudentSearch extends \common\models\Student
         }
 
         if (Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_3CODE, \common\models\Stream::STREAM_4CODE]]);
+            $query->andFilterWhere(['or',
+                ['student.stream_code' => Stream::STREAM_3CODE],
+                ['student.stream_code' => Stream::STREAM_4CODE]
+            ]);
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andFilterWhere(['student.existing_learner' => Student::IS_EXISTING_LEARNER_NO]);
             
             if ($this->approved) {
-                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+                $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
             else {
-                $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }  
         }
         
         if (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
-            $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE]]);
+            $query->andFilterWhere(['or',
+                ['student.stream_code' => Stream::STREAM_1CODE],
+                ['student.stream_code' => Stream::STREAM_2CODE]
+            ]);
             $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andFilterWhere(['student.is_nepia' => Student::IS_NEPIA_YES]);
             $query->andFilterWhere(['student.existing_learner' => Student::IS_EXISTING_LEARNER_NO]);
             
             if ($this->approved) {
-                $query->andWhere(['IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+                $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
             else {
-                $query->andWhere(['NOT IN', 'student.application_status', [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED]]);
+                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }  
         }
     
         if (Yii::$app->user->hasTocManagerRole() && !empty($this->regional_code)) {
-            $query->andWhere('student.regional_code =:regionalCode AND student.regional_code IS NOT NULL', [':regionalCode' => $this->regional_code]);
+            $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
         }
         
         if (Yii::$app->user->hasOnDemandMakerRole() 
@@ -489,7 +507,7 @@ class StudentSearch extends \common\models\Student
             }
         }
         
-        if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) {
+        if ((Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasNodalCenterRole()) && !$this->agniveer) {
             if(!empty($this->unpaid) && Yii::$app->user->hasStudyCenterRole()){
                 $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_UNPAID]);
             }else{
@@ -514,12 +532,20 @@ class StudentSearch extends \common\models\Student
             }
             else {
                 if(!empty($this->unpaid) && Yii::$app->user->hasStudyCenterRole()){
-                    $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);
+                    $query->andFilterWhere(['or',
+                        ['student.stream_code' => Stream::STREAM_1CODE],
+                        ['student.stream_code' => Stream::STREAM_2CODE],
+                        ['student.stream_code' => Stream::STREAM_5CODE]
+                    ]);
                     $query->innerJoin('student_study_center', 'student_study_center.student_id = student.id');
                     $query->andWhere('student_study_center.study_center_id =:studyCenterId', [':studyCenterId' => $this->study_center_id]);
                     $query->andWhere('student_study_center.perference =:perference', [':perference' => StudentStudyCenter::PREFERENCE_1]);
                 }else{
-                    $query->andWhere(['IN', 'student.stream_code', [\common\models\Stream::STREAM_1CODE, \common\models\Stream::STREAM_2CODE, \common\models\Stream::STREAM_5CODE]]);
+                    $query->andFilterWhere(['or',
+                        ['student.stream_code' => Stream::STREAM_1CODE],
+                        ['student.stream_code' => Stream::STREAM_2CODE],
+                        ['student.stream_code' => Stream::STREAM_5CODE]
+                    ]);
                     $query->andFilterWhere(['student.study_center_id' => $this->study_center_id]);
                 }
             }
@@ -581,7 +607,74 @@ class StudentSearch extends \common\models\Student
             $query->andWhere('student.is_deleted = :isDeleted', [':isDeleted' => $this->is_deleted ]); 
         }
 
-      // echo $query->createCommand()->getRawSql();die;
+        if ($this->agniveer) {
+            $selectParams = [
+                
+                'student.guid',
+                'student.name',
+                'enrollment_no',
+                'student.email',
+                'student.created_on',
+                'student_subject.subject_code', 
+                'student_subject.tma_marks',
+                'student_subject.theory_marks',
+                'student_subject.practical_marks',
+                'subject.name subjectName',
+                'subject.tma_max_marks tmaMaxMarks',
+                'subject.theory_max_marks theoryMaxMarks',
+                'subject.practical_max_marks practMaxMarks',
+                'subject.is_practical',
+                'subject.is_vocational',
+                'student_subject.is_appear',
+            ];
+
+            $query->select($selectParams);
+            $query->innerJoin('student_subject', 'student_subject.student_id = student.id');
+            $query->innerJoin('subject', 'subject.code = student_subject.subject_code');
+            $query->andWhere(['IN', 'student.is_special_category', [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY]]);
+            $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
+
+            $query->andFilterWhere([
+                'student.trade_id' => $this->trade_id,
+                'student.study_center_id' => $this->study_center_id,
+                'student_subject.subject_code' => $this->subject_code,
+            ]);
+
+            if (!empty($this->regional_code)) {
+                $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $this->regional_code]);
+            }
+            if (!empty($this->study_center_id)) {
+                $query->andWhere('student.study_center_id =:studyCentreCode', [':studyCentreCode' => $this->study_center_id]);
+            }
+
+            if (isset($this->tmaMarksAwarded) && in_array($this->tmaMarksAwarded, ['no', 'yes'])) {
+                if($this->tmaMarksAwarded == 'no'){
+                    $query->andWhere('student_subject.tma_marks IS NULL');
+                }else{
+                    $query->andWhere('student_subject.tma_marks IS NOT NULL');
+                }
+            }
+
+            if (isset($this->theoryMarksAwarded) && in_array($this->theoryMarksAwarded, ['no', 'yes'])) {
+                if($this->theoryMarksAwarded == 'no'){
+                    $query->andWhere('student_subject.theory_marks IS NULL');
+                }else{
+                    $query->andWhere('student_subject.theory_marks IS NOT NULL');
+                }
+            }
+
+            if (isset($this->practicalMarksAwarded) && in_array($this->practicalMarksAwarded, ['no', 'yes'])) {
+                if($this->practicalMarksAwarded == 'no'){
+                    $query->andWhere('student_subject.practical_marks IS NULL');
+                }else{
+                    $query->andWhere('student_subject.practical_marks IS NOT NULL');
+                }
+            }
+            
+        }
+
+        // echo $query->createCommand()->getRawSql();die;
 
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();

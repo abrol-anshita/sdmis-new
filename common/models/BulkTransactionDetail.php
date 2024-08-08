@@ -39,6 +39,17 @@ class BulkTransactionDetail extends BaseBulkTransactionDetail
             $modelAQ->select($tableName . '.*');
         }
 
+        if (isset($params['joinBulkTransaction'])) {
+            $modelAQ->{$params['joinBulkTransaction']}('bulk_transaction', 'bulk_transaction.id = bulk_transaction_detail.bulk_transaction_id');
+            if (isset($params['payStatus'])) {
+                if (is_array($params['payStatus'])) {
+                    $modelAQ->andWhere(['in', 'bulk_transaction.status', $params['payStatus']]);
+                } else {
+                    $modelAQ->andWhere('bulk_transaction.status =:payStatus', [':payStatus' => $params['payStatus']]);
+                }
+            }
+        }
+
         if (isset($params['id'])) {
             $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
@@ -54,6 +65,8 @@ class BulkTransactionDetail extends BaseBulkTransactionDetail
         if (isset($params['studentFeeId'])) {
             $modelAQ->andWhere($tableName . '.student_fee_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
         }
+
+        // echo $modelAQ->createCommand()->getRawSql();die;
         
         if (isset($params['bulkTransactionId'])) {
             $modelAQ->andWhere($tableName . '.bulk_transaction_id =:bulkTransactionId', [':bulkTransactionId' => $params['bulkTransactionId']]);

@@ -1,11 +1,11 @@
 <?php
 use yii\helpers\Html;
 use yii\widgets\LinkPager;
-$queryParam = Yii::$app->request->queryParams;
+$queryParams = Yii::$app->request->queryParams;
 $queryString = "";
 use yii\helpers\Url;
 
-foreach ($queryParam as $key => $value) {
+foreach ($queryParams as $key => $value) {
     $queryString .= $key . "=" . $value . "&";
 }
 $queryString =  substr($queryString, 0, -1);
@@ -39,7 +39,7 @@ $this->registerJs('CommonStudentController.listing();');
                     <div class="filters-wrapper  adm-u-pad7_10">
                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/subject-expert-subject-and-medium-wise']) ?>" method="get" id="subject-wise-report">
                             <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">   
-                                <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                     <div class="form-grider design1">
                                         <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
                                             <div class="form-group">
@@ -53,7 +53,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         </div>
                                     </div>
                                 <?php } ?>
-                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                     <div class="form-grider design1">
                                         <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                             <div class="form-group">
@@ -121,14 +121,14 @@ $this->registerJs('CommonStudentController.listing();');
                             <thead>
                                 <tr>
                                     <th>SR NO.</th>
-                                    <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                    <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                         <th>REGIONAL CENTRE</th>
                                     <?php } ?>
 
-                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                         <th>AI NAME</th>
                                     <?php } ?>
-                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) { ?>
+                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasDevRole()) { ?>
                                     <th>DISTRICT NAME</th>
                                     <th>STATE NAME</th>
                                     <?php } ?>
@@ -136,7 +136,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     <th>TOTAL SUBJECT EXPERTS</th>
                                     <th>SUBJECTS NAME</th>
                                     <th>SUBJECTS MEDIUM NAME</th>
-                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) { ?>
+                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasDevRole()) { ?>
                                     <th>AI STATUS</th>
                                     <?php } ?>
                                 </tr>
@@ -153,20 +153,20 @@ $this->registerJs('CommonStudentController.listing();');
                                         ?>
                                         <tr>
                                             <td align="right"><?= $count++; ?></td>
-                                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                            <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                             <td><?= $record['RCName']; ?></td>
                                             <?php } ?>
-                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
                                             <td><a target="_blank" style="color:#0000FF" href="/auth/subject-expert-name-report?<?= empty($queryString) ? '' : $queryString.'&' ?>studyCenterCode=<?= $record['AICode'] ?>"><?= $record['AIName']; ?></a></td>
                                             <?php } ?>
-                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) { ?>
+                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasDevRole()) { ?>
                                             <td><?= $record['DistName']; ?></td>
                                             <td><?= $record['StateName']; ?></td>
                                             <?php } ?>
                                             <td align="right"><?= $record['TotSubExpert']; ?></td>
                                             <td><?= $record['Subjects']; ?></td>
                                             <td><?= $record['SubMedium']; ?></td>
-                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) { ?>
+                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasDevRole()) { ?>
                                             <td><?= $record['AIStatus']; ?></td>
                                             <?php } ?>
                                         </tr>

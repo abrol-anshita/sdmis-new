@@ -11,7 +11,7 @@ $this->title = 'Result';
                 <div class="exam-wrapper__container">
                     <div class="exam-wrapper--heading">
                         <span class="logo">
-                            <img src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo.png" alt="NIOS logo" class="img-responsive" />
+                            <img src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/images/logo-2024.png" alt="NIOS logo" class="img-responsive" />
                         </span>
                         ACADEMIC EXAMINATION RESULT
                     </div>

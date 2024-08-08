@@ -123,16 +123,16 @@ use yii\helpers\Url;
                     </div>
                 </div> -->
               <a href="javascript:;" class="js-view-english-file">
-                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Point_to_remember_to_appear_in_the_public_examination_of_Oct_Nov_2024.jpg" title="" style="width: 800px;height: 850px;" >
+                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Eligibility_Conditions_to_appear_in_public_exam_Oct_Nov2024_02072024_Eng.jpg" title="" style="width: 800px;height: 900px;" >
               </a>
               <a href="javascript:;" class="js-view-hindi-file hide">
-                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Points_to_remember_to_appear_in_the_public_examination_of_Oct_Nov_2024_Hindi.jpg" title="" style="width: 800px;height: 850px;" >
+                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Eligibility_Conditions_to_appear_in_public_exam_Oct_Nov2024_02072024_Hindi.jpg" title="" style="width: 800px;height: 900px;" >
               </a>
             </div>
             
             <div class="modal-header" style="padding: 27px;"> 
                 <label>
-                    <input id="declaration" class="js-readInstructions" name="inst_read_checkbox" value="1" type="checkbox">
+                    <input id="declaration" class="js-readInstructions" name="inst_read_checkbox" value="1" type="checkbox" autocomplete="off">
                     <span for="RememberMe">By clicking here, I state that I have read and understood the criteria.</span>
                 </label>
             </div>

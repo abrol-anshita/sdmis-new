@@ -48,6 +48,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                       <th>TMA Allocation Status</th>
                       <th>TMA Evaluation Status</th>
                       <th>TMA Marks</th>
+                      <th>TMA Weightage Marks</th>
                       <th>TMA File</th>
                     
                     <?php endif; ?>
@@ -136,6 +137,10 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                             </td>
                             <td>
                                 <?= !empty($subject->tma_marks) ? $subject->tma_marks : '-'; ?>
+                                
+                            </td>
+                            <td>
+                                <?= !empty($subject->tma_weightage_marks) ? round($subject->tma_weightage_marks, 1) : '-'; ?>
                                 
                             </td>
                             <td>

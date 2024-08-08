@@ -271,7 +271,7 @@ class StudentEservice extends BaseStudentEservice
                         self::sendReceiptEmail($studentEserviceId, $eserviceId);
                     }
                 }
-                catch (Exception $ex) {
+                catch (\Exception $ex) {
                     return false;
                 }
             }
@@ -978,13 +978,13 @@ class StudentEservice extends BaseStudentEservice
 
         if ($params['eserviceId'] == Eservice::GENDER_CHANGE) {
             $studentModel->gender = $params['updatedDetails'];
-            $studentModel->modified_by = Yii::$app->user->id;
+            $studentModel->modified_by = User::ADMIN_USER_ID;
             $studentModel->save();
         }
 
         if ($params['eserviceId'] == Eservice::RELIGION_CHANGE) {
             $studentModel->religion_id = $params['updatedDetails'];
-            $studentModel->modified_by = Yii::$app->user->id;
+            $studentModel->modified_by = User::ADMIN_USER_ID;
             $studentModel->save();
         }
 
@@ -993,13 +993,13 @@ class StudentEservice extends BaseStudentEservice
         }
 
         if ($params['eserviceId'] == Eservice::CHANGE_MOBILE_NUMBER) {
-            $mobileType = $params['comments'];
+            //$mobileType = $params['comments'];
             StudentEservice::checkMobileValidation($params['updatedDetails']);
             $oldMobile = $studentModel->mobile_no;
             $newMobile = $params['updatedDetails'];
             $studentModel->mobile_no = $newMobile;
             $studentModel->alternate_mobile = $oldMobile;
-            $studentModel->modified_by = Yii::$app->user->id;
+            $studentModel->modified_by = User::ADMIN_USER_ID;
             $studentModel->save();
         }
     }

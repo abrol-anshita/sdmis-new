@@ -66,7 +66,7 @@ if ($type == Student::TMA_REGISRTATION) {
                                 <div class="col-12">
                                     <div class="logo__print d-none d-print-block">
                                         <figure>
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main.png" alt="National Institute of Open Learning" class="img-responsive">
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/nios-logo-main-2024.png" alt="National Institute of Open Learning" class="img-responsive">
                                         </figure>
                                         <p>A 24/25,INSTITUTIONAL AREA, SECTOR-62,NOIDA-201309,(U.P)</p>
                                     </div>
@@ -179,7 +179,7 @@ if ($type == Student::TMA_REGISRTATION) {
                                                     <?php if ($type == Student::EXAM_REGISRTATION): ?>
                                                         <tr>
                                                             <td colspan="2">
-                                                                <strong>NOTE:</strong> Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th in Oct 2022 or April 2023 and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2024 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.
+                                                                <strong>NOTE:</strong> Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th after Oct 2022 (April 2023, Oct 2023 or April 2024) and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in Oct-Nov 2024 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.
                                                             </td>
                                                         </tr>
                                                     <?php endif; ?>

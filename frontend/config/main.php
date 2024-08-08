@@ -25,7 +25,8 @@ return [
           \Yii::$app->catchAll = [
                 'maintenance/index',
             ];  
-       }   
+        }   
+        (new \components\behaviors\LoginBehavior())->validateStudentSession();
     },
     'components' => [
          'request' => [
@@ -44,12 +45,6 @@ return [
                     'levels' => ['error', 'warning'],
                 ],
             ],
-        ],
-        'user' => [
-            'class' => 'common\components\User',
-            'identityClass' => 'common\models\User',
-            'enableAutoLogin' => false,
-            'loginUrl' => ['admin/auth/login'],
         ],
         'errorHandler' => [
             'errorAction' => 'app/error',

@@ -14,10 +14,11 @@ if(!empty($type) && $type == Student::PE_RECHECK_REGISRTATION){
 }
 $admissionType = $studentModel->admission_type;
 $this->registerJs('RegistrationController.createUpdate();');
+$action = '/payment/payu/recheck';
 ?>
 <?php
 $form = ActiveForm::begin([
-            'action' => ['/payment/payu/recheck'],
+            'action' => [$action],
             'id' => 'PayRecheckFeeForm',
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
@@ -126,6 +127,17 @@ $form = ActiveForm::begin([
                                                     </li>
                                                 </ul>
                                             </div>
+                                            <div class="row">
+                                                <div class="col-12"> 
+                                                    <div class="is__button__container is__button__container--right"> 
+                                                        <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Pay in USD</button>
+                                                        <a href="javascript:;" class="button button--right-res-full button--small button--radius blue" data-toggle="modal" data-target="#inrPaymentRecheckModal">
+                                                            Pay in INR
+                                                        </a>                                          
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
                                         <?php else: ?>
                                             <div class="is__review-section">
                                                 <div class="is__review-section--title"><span class="text">Payment Gateways</span></div> 
@@ -170,18 +182,19 @@ $form = ActiveForm::begin([
                                                     </li>-->
                                                 </ul>
                                             </div>
-                                        <?php endif; ?>
-                                        <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
-                                        <?php if(!empty($feeId)): ?>
-                                            <input type="hidden" id="feeId" name="feeId" value="<?= $feeId; ?>">
-                                        <?php endif; ?>
-                                        <div class="row">
+                                            <div class="row">
                                             <div class="col-12"> 
                                                 <div class="is__button__container is__button__container--right">
                                                     <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Make Payment</button>                                            
                                                 </div>
                                             </div>
-                                        </div> 
+                                        </div>
+                                        <?php endif; ?>
+                                        <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
+                                        <?php if(!empty($feeId)): ?>
+                                            <input type="hidden" id="feeId" name="feeId" value="<?= $feeId; ?>">
+                                        <?php endif; ?>
+                                         
                                     </div> 
                                 </div>
                             </div>
@@ -193,3 +206,14 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <?php ActiveForm::end(); ?>
+
+<?php
+if ($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN) {
+    echo $this->render('_inr_payment_recheck_modal.php', [
+        'action' => $action,
+        // 'feeDetails' => $fee,
+        'studentFeeModel' => $studentFeeModel,
+        'studentModel' => $studentModel
+    ]);
+}
+?>

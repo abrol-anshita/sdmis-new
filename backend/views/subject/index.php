@@ -57,7 +57,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($data) {
-                                    return (isset($data->course->name)) ? $data->course->name : '';
+                                    return (isset($data->courseCode->name)) ? $data->courseCode->name : '';
                                 }
                             ],
                             [

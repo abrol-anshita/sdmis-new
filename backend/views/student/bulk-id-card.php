@@ -93,7 +93,7 @@ size:portrait;
                 <tr>
                   <td width="100%" style="width:100%; height:53px; background:#f3f3f3;"><table style="width:100%;" cellspacing="0" cellpadding="0">
                       <tr>
-                        <td style="width: 15%;" valign="middle" height="53" align="center"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo.png" /></td>
+                        <td style="width: 15%;" valign="middle" height="53" align="center"><img align="center" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/nios-logo-2024.png" /></td>
                         <td style="width: 70%;" valign="middle" height="53" align="left"><div style="color:#32327f; font-size:10pt; text-align:center; font-weight:bold;">National Institute of Open Schooling</div>
                             <div style="color:#d92600; font-size:8.5pt; text-align:center; font-weight:bold;">
                                 Academic Year <?= (isset($model['detail']['academic_year_code'])) ? $model['detail']['academic_year_code'] : '' ?>
@@ -225,12 +225,12 @@ size:portrait;
                               
                                 <tr>
                                     <td align="center" style="font-size:8pt; padding-top:1.2mm;  padding-bottom:2px; font-weight:bold; color:#000;">
-                                        <img class="sign" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/RachnaBhatia_Signature.jpg">
+                                        <img class="sign" src="<?= Yii::$app->params['staticHttpPath']?>/dist/pdf/images/i-card-sign-2024.jpg">
                                     </td>
                                 </tr>
                               
                               <tr>
-                                <td align="center" style="font-size:8pt;  padding-bottom:2px; font-weight:bold; color:#000;">DD (SSS)</td>
+                                <td align="center" style="font-size:8pt;  padding-bottom:2px; font-weight:bold; color:#000;">AD (SSS)</td>
                               </tr>
                               
                             </table>

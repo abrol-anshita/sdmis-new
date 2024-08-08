@@ -286,6 +286,10 @@ class ResultBasket extends BaseResultBasket
                     throw new \components\exceptions\AppException("Exam Year cannot be empty.");
                 }
 
+                if ($examYear < 2000) {
+                    throw new \components\exceptions\AppException("Exam Year is invalid.");
+                }
+
                 if (empty($examMonth)) {
                     throw new \components\exceptions\AppException("Exam Month cannot be empty.");
                 }

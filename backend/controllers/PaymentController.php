@@ -6,6 +6,7 @@ use common\models\AccountHead;
 use common\models\BulkTransaction;
 use common\models\BulkTransactionDetail;
 use common\models\caching\ModelCache;
+use common\models\LogTransaction;
 use common\models\OtherFee;
 use common\models\OtherTransaction;
 use common\models\StudentFee;
@@ -38,6 +39,7 @@ class PaymentController extends HomeController
     protected $students = null;
     protected $studentFeeIds = null;
     protected $studyCentreId = null;
+    protected $logTransactionId = null;
     private $obj;
     private $sessionKey = '_payment';
 
@@ -144,6 +146,7 @@ class PaymentController extends HomeController
             'udf2' => $paymentMethod,
             // 'udf2' => $this->_studentModel->course_code,
             // 'udf3' => $this->_studentModel->father_name
+            'udf5' => Transaction::PORTAL_SDMIS
         ];
 
         $hash = $this->payuObj->hashSalt($requestedParams);
@@ -170,7 +173,7 @@ class PaymentController extends HomeController
         }
 
         // Yii::$app->session->set($orderId, $transactionId);
-
+        $this->_saveLogTransaction($transactionId, $requestedParams, LogTransaction::TYPE_OTHER_TRANSACTION);
         return $this->renderPartial('payu-redirect', [
             'action' => Yii::$app->params['payu']['url'] . '/_payment',
             'paramList' => $requestedParams,
@@ -374,7 +377,7 @@ class PaymentController extends HomeController
                     'paymentApi' => $type,
                 ]);
 
-                Transaction::updateAll([
+                OtherTransaction::updateAll([
                     'is_processed' => Transaction::IS_READY_TO_PROCESS,
                     'beanstalk_job_id' => $beanstalkJobId], 'id IN(' . implode(',', $ids) . ')');
             }
@@ -498,7 +501,7 @@ class PaymentController extends HomeController
                 'udf1' => $this->_userModel->role_id,
                 'udf2' => implode(',', $this->students),
                 'udf3' => $this->paymentMethod,
-                'udf8' => Transaction::PORTAL_SDMIS
+                'udf5' => Transaction::PORTAL_SDMIS
             ];
         }
 
@@ -517,10 +520,10 @@ class PaymentController extends HomeController
                 "udf3" => $this->paymentMethod,
                 // "udf3" => "",
                 "udf4" => "",
-                "udf5" => "",
+                "udf5" => Transaction::PORTAL_SDMIS,
                 "udf6" => $this->appModule,
                 "udf7" => $this->paymentMethod,
-                "udf8" => Transaction::PORTAL_SDMIS,
+                "udf8" => "",
                 "udf9" => "",
                 "udf10" => "",
                 "udf11" => "",
@@ -577,7 +580,7 @@ class PaymentController extends HomeController
             $requestedParams['hash'] = $hash;
             $requestedParams['surl'] = Yii::$app->params['rootHttpPath'] . '/payment/bulk-payment-success';
             $requestedParams['furl'] = Yii::$app->params['rootHttpPath'] . '/payment/bulk-payment-failed';
-
+            $this->_saveLogTransaction($transactionId, $requestedParams, LogTransaction::TYPE_BULK_TRANSACTION);
             return $this->renderPartial('payu-redirect', [
                 'action' => Yii::$app->params['payu']['url'],
                 'paramList' => $requestedParams,
@@ -587,12 +590,29 @@ class PaymentController extends HomeController
         if ($this->integration === self::GATEWAY_SABPAISA) {
             $this->payuObj->set_params($requestedParams);
             $encData = $this->payuObj->get_parameter_string();
+            $this->_saveLogTransaction($transactionId, $requestedParams, LogTransaction::TYPE_BULK_TRANSACTION);
             return $this->renderPartial('sab-paisa-redirect', [
                 'encData' => $encData,
                 'clientCode' => Yii::$app->params['sabpaisa'][$this->paymentMethod]['clientCode'],
                 'action' => Yii::$app->params['sabpaisa']['url']
             ]);
         }
+    }
+
+    /**
+     * 
+     * @param type $transactionId
+     * @param type $requestedParams
+     * save requested data into log_transaction table
+     */
+    private function _saveLogTransaction($transactionId, $requestedParams, $type = null){
+        $logParams = [
+            'type' => $type,
+            'transaction_id' => $transactionId,
+            'status' => Transaction::TYPE_STATUS_FOR_CREATED,
+            'request' => \yii\helpers\Json::encode($requestedParams)
+        ];
+       $this->logTransactionId = (new \common\models\LogTransaction)->createLogTransaction($logParams);
     }
 
     public function actionBulkPaymentSuccess()
@@ -745,6 +765,20 @@ class PaymentController extends HomeController
                 $transactionModel->response = \yii\helpers\Json::encode($responseParams);
             }
             if ($transactionModel->save()) {
+                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
+                    'type' => LogTransaction::TYPE_BULK_TRANSACTION,
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if ($logTransaction !== null) {
+                    $responseData = \yii\helpers\Json::encode($responseParams);
+                    if (empty($responseData)) {
+                        $responseData = serialize($responseParams);
+                    }
+                    $logTransaction->response_amount = $transactionModel->response_amount;
+                    $logTransaction->response = $responseData;
+                    $logTransaction->gateway_id = $transactionModel->gateway_id;
+                    $logTransaction->save();
+                }
                 // $transaction->commit();
                 if ($transactionModel->status == BulkTransaction::TYPE_STATUS_PAID) {
                     //After Success Payment Perform some action
