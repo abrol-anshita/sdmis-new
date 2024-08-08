@@ -60,6 +60,8 @@ class Transaction extends BaseTransaction
     const BOI_STATUS_SUCCESS_CODE = '0000';
     const BOI_STATUS_FAILED = 'FAILED';
     const BOI_STATUS_FAILED_CODE = '0300';
+    const BOI_STATUS_ABORTED = 'FAILED';
+    const BOI_STATUS_ABORTED_CODE = '0200';
     const BOI_STATUS_CHALLAN_GENERATED = 'CHALLAN_GENERATED';
     const BOI_STATUS_CHALLAN_INITIATED = 'CHALLAN_INITIATED';
 
@@ -1146,7 +1148,7 @@ class Transaction extends BaseTransaction
         foreach ($pendingTransactionIds as $key => $pendingTransactionId) {
             $response = $Obj->retrieveTransactionDetail($pendingTransactionId);
             // empty BOI response
-            if (empty($response)) {
+            if (empty($response) || !isset($response['clientTxnId']) || empty($response['clientTxnId'])) {
                 Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
                 continue;
             }
@@ -1154,15 +1156,15 @@ class Transaction extends BaseTransaction
                 $Obj->acknowledgePayment($pendingTransactionId);
             }
             
-            
             $model = Transaction::findByParams(['transactionId' => $response['clientTxnId']]);
             if ($model === null) {
                 continue;
             }
+
             $params = array();
             $params['id'] =  $model['id'];
             $params['gateway_id'] = !empty($response['sabpaisaTxnId']) ? $response['sabpaisaTxnId'] : null;
-            $params['amt'] = $response['amount'];
+            $params['amt'] = is_numeric($response['amount'])?$response['amount']:null;
             $params['response'] = $response;
             if (isset($response['statusCode']) && $response['statusCode'] == self::BOI_STATUS_SUCCESS_CODE && isset($response['status']) && $response['status'] == self::BOI_STATUS_SUCCESS) {
 //                $model = Transaction::findByParams(['transactionId' => $response['clientTxnId']]);
@@ -1215,7 +1217,7 @@ class Transaction extends BaseTransaction
         }
         $transaction = Transaction::findOne(['id' => $params['id']]);
         $transaction->gateway_id = $params['gateway_id'];
-        $transaction['response_amount'] =  $params['amt'];
+        $transaction['response_amount'] = is_numeric($params['amt'])?$params['amt']:null;
         $transaction->status = self::TYPE_STATUS_PAID;
         $transaction->response = \yii\helpers\Json::encode($params['response']);
         $transaction->is_processed = self::IS_PROCESSED;
@@ -1230,12 +1232,12 @@ class Transaction extends BaseTransaction
         $transaction = Transaction::findOne(['id' => $params['id']]);
         $transaction->gateway_id = !empty($params['gateway_id']) ? $params['gateway_id'] : null;
         $transaction->response = \yii\helpers\Json::encode($params['response']);
-        $transaction->status = $parsms['status'] ;
+        $transaction->status = $params['status'] ;
         //$transaction->status =    self::TYPE_STATUS_PENDING;
-        $transaction['response_amount'] =  $params['amt'];
+        $transaction['response_amount'] = is_numeric($params['amt'])? $params['amt']: null;
         $transaction->is_processed = self::IS_PROCESSED;
         if(!$transaction->save()){
-            print_r($transaction->errors);exit;
+            print_r($transaction->errors);
         }
     }
     
@@ -1248,10 +1250,10 @@ class Transaction extends BaseTransaction
         $transaction->response = \yii\helpers\Json::encode($params['response']);
        // $transaction->status =   $params['status'] ;
         $transaction->status =    self::TYPE_STATUS_PENDING;
-        $transaction['response_amount'] =  $params['amt'];
+        $transaction['response_amount'] = is_numeric($params['amt'])?$params['amt']:null;
         $transaction->is_processed = self::IS_PROCESSED;
         if(!$transaction->save()){
-            print_r($transaction->errors);exit;
+            print_r($transaction->errors);
         }
     }
 
