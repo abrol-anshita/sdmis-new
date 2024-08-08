@@ -466,16 +466,17 @@ class EserviceController extends AppController
             if (empty($postData['new_details']) || empty($postData['eservice_id'])) {
                 throw new \components\exceptions\AppException('Invalid Args !!');
             }
+            $eserviceId = Security::cryptoAesDecrypt($postData['eservice_id'], Yii::$app->params['hashKey']);
             
-            if($postData['eservice_id'] == Eservice::SOCIAL_CATEGORY_CHANGE){
+            if($eserviceId == Eservice::SOCIAL_CATEGORY_CHANGE){
                 $differenceFees = \common\models\StudentEservice::getCategoryChangeFees(Yii::$app->student->identity->id, $postData['new_details']);
             }
             
-            if($postData['eservice_id'] == Eservice::DISABILITY_CHANGE){
+            if($eserviceId == Eservice::DISABILITY_CHANGE){
                 $differenceFees = \common\models\StudentEservice::getDisabilityChangeFees(Yii::$app->student->identity->id, $postData['new_details']);
             }
             
-            if($postData['eservice_id'] == Eservice::GENDER_CHANGE){
+            if($eserviceId == Eservice::GENDER_CHANGE){
                 $differenceFees = \common\models\StudentEservice::getGenderChangeFees(Yii::$app->student->identity->id, $postData['new_details']);
             }
             $data = [];
@@ -1289,8 +1290,13 @@ class EserviceController extends AppController
         ]);
     }
 
-    public function actionGetTmaSubject(){
-        $subjectCode = Yii::$app->request->post('subjectCode');
+    public function actionGetTmaSubject()
+    {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        $encsubjectCode = Yii::$app->request->post('subjectCode');
+        $subjectCode = Security::cryptoAesDecrypt($encsubjectCode, Yii::$app->params['hashKey']);
 
         $data = \common\models\StudentSubject::getDocuments(Yii::$app->student->identity->id, ['subjectCode' => $subjectCode ]);
         
@@ -3025,7 +3031,8 @@ class EserviceController extends AppController
     public function actionGetTmaData()
     {
         if (Yii::$app->request->isAjax) {
-            $subjectCode = Yii::$app->request->post('subjectCode');
+            $encsubjectCode = Yii::$app->request->post('subjectCode');
+            $subjectCode = Security::cryptoAesDecrypt($encsubjectCode, Yii::$app->params['hashKey']);
             if (empty($subjectCode)) {
                 throw new \components\exceptions\AppException('Subject not found');
             }

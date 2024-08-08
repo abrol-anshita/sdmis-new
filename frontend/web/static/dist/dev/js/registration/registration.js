@@ -219,16 +219,17 @@ var RegistrationController = (function ($) {
         getSubject: function() {
             $('.course_code').on('change', function (){
                 var elem = $(this);
-                var courseCode = elem.val();
+                var courseCode = (elem.val()).toString();
                 
                 if (typeof courseCode === "undefined" || courseCode === "") {
                     return;
                 }
+                var encryptedcourseCode = CryptoJS.AES.encrypt(courseCode, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/api/get-subject',
                     dataType: 'json',
-                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    data: {courseCode: encryptedcourseCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.subject_code').html(data.template);
@@ -251,15 +252,16 @@ var RegistrationController = (function ($) {
         getLabSubject: function() {
             $('.course_code').on('change', function (){
                 var elem = $(this);
-                var courseCode = elem.val();
+                var courseCode = (elem.val()).toString();
                 if (typeof courseCode === "undefined" || courseCode === "") {
                     return;
                 }
+                var encryptedcourseCode = CryptoJS.AES.encrypt(courseCode, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/api/get-lab-subject',
                     dataType: 'json',
-                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    data: {courseCode: encryptedcourseCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.subject_code').html(data.template);
@@ -287,6 +289,7 @@ var RegistrationController = (function ($) {
                 if (typeof guid === "undefined" || guid === "") {
                     return;
                 }
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 bootbox.confirm({
                     title: "Confirm",
                     message: "Are you sure you want to delete your study centres ?",
@@ -307,7 +310,7 @@ var RegistrationController = (function ($) {
                                 type: 'POST',
                                 url: baseHttpPath + '/registration/delete-study-center',
                                 dataType: 'json',
-                                data: {guid: guid, _csrf: yii.getCsrfToken()},
+                                data: {guid: encryptedguid, _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                         window.location = window.location;
@@ -324,17 +327,17 @@ var RegistrationController = (function ($) {
             $('.country').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var countrycode = elem.val();
+                var countrycode = (elem.val()).toString();
                 if (countrycode === "") {
                     $(".district,.state").val('');
                     $(".district,.state").trigger("chosen:updated");
                     return;
                 }
-
+                var encryptedcountrycode = CryptoJS.AES.encrypt(countrycode, encriptionKey).toString();
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/loc/get-state',
                     dataType: 'json',
-                    data: {countrycode: countrycode, _csrf: yii.getCsrfToken()},
+                    data: {countrycode: encryptedcountrycode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.state').html(data.template);
@@ -357,17 +360,17 @@ var RegistrationController = (function ($) {
             $('.state').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var statecode = elem.val();
+                var statecode = (elem.val()).toString();
                 if (statecode === "") {
                     $(".district").val('');
                     $(".district").trigger("chosen:updated");
                     return;
                 }
-
+                var encryptedstatecode = CryptoJS.AES.encrypt(statecode, encriptionKey).toString();
                 $.ajax({type: 'post',
                     url: baseHttpPath + '/loc/get-district',
                     dataType: 'json',
-                    data: {statecode: statecode, _csrf: yii.getCsrfToken()},
+                    data: {statecode: encryptedstatecode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $(".district").html(data.template);
@@ -746,7 +749,7 @@ RegistrationController.CreateUpdate = (function ($) {
             var form = $(this);
             var existingLearner = $('#registrationform-existing_learner').val();
             var enrollmentNo = $('#registrationform-enrolment_no').val();
-            var courseCode = $('#registrationform-course_code').val();
+            var courseCode = ($('#registrationform-course_code').val()).toString();
             var result = false;
             if(!courseCode || !$('#registrationform-identity_no').val()){
                 bootbox.alert('Please fill the details properly.');
@@ -761,11 +764,12 @@ RegistrationController.CreateUpdate = (function ($) {
                     bootbox.alert('Please select a course.');
                     return;
                 }
-                
+                var encryptedenrollmentNo = CryptoJS.AES.encrypt(enrollmentNo, encriptionKey).toString();
+                var encryptedcourseCode = CryptoJS.AES.encrypt(courseCode, encriptionKey).toString();
                 $.ajax({
                     url: 'check-existing-student',
                     method: 'post',
-                    data: {enrollmentNo: enrollmentNo, courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    data: {enrollmentNo: encryptedenrollmentNo, courseCode: encryptedcourseCode, _csrf: yii.getCsrfToken()},
                     success: function(data){
                         if(data.status == 1){
                             result = true;
@@ -898,7 +902,7 @@ RegistrationController.CreateUpdate = (function ($) {
     function locateStudyCenter()
     {
         $('#locatestudycenter-country_code').on('change', function () {
-            var country = $(this).val();
+            var country = ($(this).val()).toString();
             var state = $('#locatestudycenter-state_code').val();
             if (!country) {
                 $('#locatestudycenter-state_code').html('');
@@ -908,11 +912,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#locatestudycenter-district_code').trigger('chosen:updated');
                 return false;
             }
-            
+            var encryptedcountry = CryptoJS.AES.encrypt(country, encriptionKey).toString();
             $.ajax({
                 url: 'get-state',
                 method: 'post',
-                data: {country: country, showStudyCenter: 1, _csrf: yii.getCsrfToken()},
+                data: {country: encryptedcountry, showStudyCenter: 1, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#locatestudycenter-state_code').html(data);
                     if(state){
@@ -926,7 +930,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $('#locatestudycenter-country_code').trigger('change');
         }
         $('#locatestudycenter-state_code').on('change', function () {
-            var state = $(this).val();
+            var state = ($(this).val()).toString();
             var regional = $('#locatestudycenter-regional_code').val();
             var district = $('#locatestudycenter-district_code').val();
             if (!state) {
@@ -936,10 +940,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#locatestudycenter-district_code').trigger('chosen:updated');
                 return false;
             }
+            var encryptedstate = CryptoJS.AES.encrypt(state, encriptionKey).toString();
             $.ajax({
                 url: 'get-regional',
                 method: 'post',
-                data: {state: state, _csrf: yii.getCsrfToken()},
+                data: {state: encryptedstate, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#locatestudycenter-regional_code').html(data);
                     if(regional){
@@ -951,7 +956,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'get-district',
                 method: 'post',
-                data: {state: state, _csrf: yii.getCsrfToken()},
+                data: {state: encryptedstate, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#locatestudycenter-district_code').html(data);
                     if(district){
@@ -969,7 +974,7 @@ RegistrationController.CreateUpdate = (function ($) {
     function chooseExamDate() {
         
         $('#bookexamdate-exam_center_country').on('change', function () {
-            var country = $(this).val();
+            var country = ($(this).val()).toString();
             if (!country) {
                 $('#bookexamdate-exam_center_state').html('');
                 $('#bookexamdate-exam_center_state').trigger('chosen:updated');
@@ -981,10 +986,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#bookexamdate-exam_center').trigger('chosen:updated');
                 return false;
             }
+            var encryptedcountry = CryptoJS.AES.encrypt(country, encriptionKey).toString();
             $.ajax({
                 url: 'get-state',
                 method: 'post',
-                data: {country: country, _csrf: yii.getCsrfToken()},
+                data: {country: encryptedcountry, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#bookexamdate-exam_center_state').html(data);
                     $('#bookexamdate-exam_center_state').trigger('chosen:updated');
@@ -993,7 +999,7 @@ RegistrationController.CreateUpdate = (function ($) {
         });
 
         $('#bookexamdate-exam_center_state').on('change', function () {
-            var state = $(this).val();
+            var state = ($(this).val()).toString();
             if (!state) {
                 $('#bookexamdate-exam_center_district').html('');
                 $('#bookexamdate-exam_center_district').trigger('chosen:updated');
@@ -1002,10 +1008,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#bookexamdate-exam_center').trigger('chosen:updated');
                 return false;
             }
+            var encryptedstate = CryptoJS.AES.encrypt(state, encriptionKey).toString();
             $.ajax({
                 url: 'get-district',
                 method: 'post',
-                data: {state: state, _csrf: yii.getCsrfToken()},
+                data: {state: encryptedstate, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#bookexamdate-exam_center_district').html(data);
                     $('#bookexamdate-exam_center_district').trigger('chosen:updated');
@@ -1014,16 +1021,17 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         
         $('#bookexamdate-exam_center_district').on('change', function () {
-            var district = $(this).val();
+            var district = ($(this).val()).toString();
             if (!district) {
                 $('#bookexamdate-exam_center').html('');
                 $('#bookexamdate-exam_center').trigger('chosen:updated');
                 return false;
             }
+            var encrypteddistrict = CryptoJS.AES.encrypt(district, encriptionKey).toString();
             $.ajax({
                 url: 'get-exam-center',
                 method: 'post',
-                data: {district: district, _csrf: yii.getCsrfToken()},
+                data: {district: encrypteddistrict, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#bookexamdate-exam_center').html(data);
                     $('#bookexamdate-exam_center').trigger('chosen:updated');
@@ -1273,16 +1281,17 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         
         $('#registrationform-permanent_pin_code').on('change', function(){
-            var  stateCode = $('#registrationform-permanent_state').val();
+            var  stateCode = ($('#registrationform-permanent_state').val()).toString();
             var elem = $(this);
             var pincode = elem.val();
             if(!pincode){
                 return;
             }
+            var encryptedstateCode = CryptoJS.AES.encrypt(stateCode, encriptionKey).toString();
             $.ajax({
                url: 'get-pincode',
                method: 'post',
-               data: {stateCode: stateCode, _csrf: yii.getCsrfToken()},
+               data: {stateCode: encryptedstateCode, _csrf: yii.getCsrfToken()},
                success: function(data){
                    if(data){
                         var array = data.split(",");
@@ -1304,16 +1313,17 @@ RegistrationController.CreateUpdate = (function ($) {
         $('#registrationform-permanent_pin_code').trigger('change');
         
         $('#registrationform-correspondence_pin_code').on('change', function(){
-            var  stateCode = $('#registrationform-correspondence_state').val();
+            var  stateCode = ($('#registrationform-correspondence_state').val()).toString();
             var elem = $(this);
             var pincode = elem.val();
             if(!pincode){
                 return;
             }
+            var encryptedstateCode = CryptoJS.AES.encrypt(stateCode, encriptionKey).toString();
             $.ajax({
                url: 'get-pincode',
                method: 'post',
-               data: {stateCode: stateCode, _csrf: yii.getCsrfToken()},
+               data: {stateCode: encryptedstateCode, _csrf: yii.getCsrfToken()},
                success: function(data){
                    if(data){
                         var array = data.split(",");
@@ -1335,13 +1345,14 @@ RegistrationController.CreateUpdate = (function ($) {
         $('#registrationform-correspondence_pin_code').trigger('change');
         
         $('#registrationform-correspondence_state').on('change', function(){
-            var corresState = $('#registrationform-correspondence_state').val();
+            var corresState = ($('#registrationform-correspondence_state').val()).toString();
             $('#registrationform-correspondence_pin_code').val('');
+            var encryptedcorresState = CryptoJS.AES.encrypt(corresState, encriptionKey).toString();
             if (corresState) {
                 $.ajax({
                     url: 'get-district',
                     method: 'post',
-                    data: {state: corresState, _csrf: yii.getCsrfToken()},
+                    data: {state: encryptedcorresState, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         $("select#registrationform-correspondence_district").html(data);
                         $("#registrationform-correspondence_district").trigger("chosen:updated");
@@ -1350,13 +1361,14 @@ RegistrationController.CreateUpdate = (function ($) {
             } 
         });
         $('#registrationform-permanent_state').on('change', function(){
-            var permanentState = $('#registrationform-permanent_state').val();
+            var permanentState = ($('#registrationform-permanent_state').val()).toString();
             $('#registrationform-permanent_pin_code').val('');
+            var encryptedpermanentState = CryptoJS.AES.encrypt(permanentState, encriptionKey).toString();
             if (permanentState) {
                 $.ajax({
                     url: 'get-district',
                     method: 'post',
-                    data: {state: permanentState, _csrf: yii.getCsrfToken()},
+                    data: {state: encryptedpermanentState, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         $("select#registrationform-permanent_district").html(data);
                         $("#registrationform-permanent_district").trigger("chosen:updated");
@@ -1499,13 +1511,14 @@ RegistrationController.CreateUpdate = (function ($) {
     };
     
     function getDistrict() {
-        var state = $('#registrationform-permanent_state').val();
+        var state = ($('#registrationform-permanent_state').val()).toString();
         var district = $('#registrationform-permanent_district').val();
+        var encryptedstate = CryptoJS.AES.encrypt(state, encriptionKey).toString();
         if (state && !district) {
             $.ajax({
                 url: 'get-district',
                 method: 'post',
-                data: {state: state, _csrf: yii.getCsrfToken()},
+                data: {state: encryptedstate, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $("select#registrationform-permanent_district").html(data);
                     $("#registrationform-permanent_district").trigger("chosen:updated");
@@ -1842,7 +1855,7 @@ RegistrationController.CreateUpdate = (function ($) {
         var eligibleForToc;
         var isToc = $('#registrationform-is_toc').val();
         $('#registrationform-previous_passing_year').on('change', function () {
-            var boardVal = $('#registrationform-previous_board').val();
+            var boardVal = ($('#registrationform-previous_board').val()).toString();
             var passingYear = $('#registrationform-previous_passing_year').val();
             if (!passingYear) {
                 return false;
@@ -1860,10 +1873,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 $("#registrationform-previous_passing_year").trigger("chosen:updated");
                 return false;
             }
+            var encryptedboardVal = CryptoJS.AES.encrypt(boardVal, encriptionKey).toString();
             $.ajax({
                 url: 'get-board-detail',
                 method: 'post',
-                data: {board: boardVal, _csrf: yii.getCsrfToken()},
+                data: {board: encryptedboardVal, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.status == "1") {
                         board = data.boardDetail;
@@ -2119,10 +2133,12 @@ RegistrationController.CreateUpdate = (function ($) {
 //        });
         function checkSubject(subjectCode) {
             var result = "";
+            var subject = (subjectCode).toString();
+            var encryptedsubjectCode = CryptoJS.AES.encrypt(subject, encriptionKey).toString();
             $.ajax({
                 url:'check-subject',
                 method: 'post',
-                data: {subjectCode: subjectCode, _csrf: yii.getCsrfToken()},
+                data: {subjectCode: encryptedsubjectCode, _csrf: yii.getCsrfToken()},
                 async: false,  
                 success:function(data) {
                     if(data.status === 1){
@@ -2286,7 +2302,7 @@ RegistrationController.CreateUpdate = (function ($) {
    
     function getExamCenterData() {
         $('#registrationform-exam_center_country').on('change', function () {
-            var country = $(this).val();
+            var country = ($(this).val()).toString();
             if (!country) {
                 $('#registrationform-exam_center_state').html('');
                 $('#registrationform-exam_center_state').trigger('chosen:updated');
@@ -2298,10 +2314,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#registrationform-exam_center').trigger('chosen:updated');
                 return false;
             }
+            var encryptedcountry = CryptoJS.AES.encrypt(country, encriptionKey).toString();
             $.ajax({
                 url: 'get-state',
                 method: 'post',
-                data: {country: country, _csrf: yii.getCsrfToken()},
+                data: {country: encryptedcountry, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#registrationform-exam_center_state').html(data);
                     $('#registrationform-exam_center_state').trigger('chosen:updated');
@@ -2310,7 +2327,7 @@ RegistrationController.CreateUpdate = (function ($) {
         });
 
         $('#registrationform-exam_center_state').on('change', function () {
-            var state = $(this).val();
+            var state = ($(this).val()).toString();
             if (!state) {
                 $('#registrationform-exam_center_district').html('');
                 $('#registrationform-exam_center_district').trigger('chosen:updated');
@@ -2319,10 +2336,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#registrationform-exam_center').trigger('chosen:updated');
                 return false;
             }
+            var encryptedstate = CryptoJS.AES.encrypt(state, encriptionKey).toString();
             $.ajax({
                 url: 'get-district-for-calendar',
                 method: 'post',
-                data: {state: state, _csrf: yii.getCsrfToken()},
+                data: {state: encryptedstate, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#registrationform-exam_center_district').html(data);
                     $('#registrationform-exam_center_district').trigger('chosen:updated');
@@ -2331,16 +2349,17 @@ RegistrationController.CreateUpdate = (function ($) {
         });
 
         $('#registrationform-exam_center_district').on('change', function () {
-            var district = $(this).val();
+            var district = ($(this).val()).toString();
             if (!district) {
                 $('#registrationform-exam_center').html('');
                 $('#registrationform-exam_center').trigger('chosen:updated');
                 return false;
             }
+            var encrypteddistrict = CryptoJS.AES.encrypt(district, encriptionKey).toString();
             $.ajax({
                 url: 'get-exam-center',
                 method: 'post',
-                data: {district: district, _csrf: yii.getCsrfToken()},
+                data: {district: encrypteddistrict, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#registrationform-exam_center').html(data);
                     $('#registrationform-exam_center').trigger('chosen:updated');
@@ -2390,13 +2409,14 @@ RegistrationController.CreateUpdate = (function ($) {
         $('.calendar__view').on('click', '.show__subject', function () {
             date = $(this).data('date');
             date = $(this).data('date');
-            var examCenterId = $('#registrationform-exam_center').val();
+            var examCenterId = ($('#registrationform-exam_center').val()).toString();
+            var encryptedexamCenterId = CryptoJS.AES.encrypt(examCenterId, encriptionKey).toString();
             $.ajax({
                 url: 'get-main-subject',
                 method: 'post',
                 data: {
                     date:date,
-                    examCenterId:examCenterId,
+                    examCenterId:encryptedexamCenterId,
                     _csrf: yii.getCsrfToken()
                 },
                 success: function (data) {
@@ -2413,15 +2433,17 @@ RegistrationController.CreateUpdate = (function ($) {
 
         // This one works on registration 
         $('#subjectModalId').on('click', '#submitSubjectModal', function () {
-            var subject = $('#studentMainSubject').val();
-            var centerId = $('#registrationform-exam_center').val();
+            var subject = ($('#studentMainSubject').val()).toString();
+            var centerId = ($('#registrationform-exam_center').val()).toString();
             if (!subject || !centerId || !date) {
                 return false;
             }
+            var encryptedcenterId = CryptoJS.AES.encrypt(centerId, encriptionKey).toString();
+            var encryptedsubject = CryptoJS.AES.encrypt(subject, encriptionKey).toString();
             $.ajax({
                 url: 'submit-main-subject',
                 method: 'post',
-                data: {subjectCode: subject, centerId: centerId, date: date, _csrf: yii.getCsrfToken()},
+                data: {subjectCode: encryptedsubject, centerId: encryptedcenterId, date: date, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.status == 1) {
                         $('#subjectModal').modal('hide');
@@ -2495,7 +2517,7 @@ RegistrationController.CreateUpdate = (function ($) {
     }
     function getStudyCenterData() {
         $('#registrationform-study_center_country').on('change', function () {
-            var country = $(this).val();
+            var country = ($(this).val()).toString();
             var showStudyCenter = 0;
             if($(this).hasClass('showStudyCenter')){
                 showStudyCenter = 1; 
@@ -2508,10 +2530,11 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#registrationform-study_center_district').trigger('chosen:updated');
                 return false;
             }
+            var encryptedcountry = CryptoJS.AES.encrypt(country, encriptionKey).toString();
             $.ajax({
                 url: 'get-state',
                 method: 'post',
-                data: {country: country, showStudyCenter: showStudyCenter, _csrf: yii.getCsrfToken()},
+                data: {country: encryptedcountry, showStudyCenter: showStudyCenter, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#registrationform-study_center_state').html(data);
                     $('#registrationform-study_center_state').trigger('chosen:updated');
@@ -2523,17 +2546,18 @@ RegistrationController.CreateUpdate = (function ($) {
         });
 
         $('#registrationform-study_center_state').on('change', function () {
-            var state = $(this).val();
+            var state = ($(this).val()).toString();
             if (!state) {
                 $('#registrationform-study_center_district').html('');
                 $('#registrationform-study_center_district').trigger('chosen:updated');
                 return false;
             }
             var district = $('#registrationform-study_center_district').val();
+            var encryptedstate = CryptoJS.AES.encrypt(state, encriptionKey).toString();
             $.ajax({
                 url: 'get-district',
                 method: 'post',
-                data: {state: state, _csrf: yii.getCsrfToken()},
+                data: {state: encryptedstate, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     $('select#registrationform-study_center_district').html(data);
                     if(district){
@@ -2545,12 +2569,13 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         $('#registrationform-study_center_state').trigger('change');
         function getStudyCenter(options) {
-            var district = $('#registrationform-study_center_district').val();
+            var district = ($('#registrationform-study_center_district').val()).toString();
             if (!district) {
                 return false;
             }
+            var encrypteddistrict = CryptoJS.AES.encrypt(district, encriptionKey).toString();
             var params = {
-                district: district,
+                district: encrypteddistrict,
                 _csrf: yii.getCsrfToken()
             }
             Object.assign(params, options);
@@ -2621,16 +2646,17 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         $('#registrationform-study_center_district').trigger('change');
         $('#studyCenterList').on('click', '.select_center_preference', function () {
-            var code = $(this).data('code');
+            var code = ($(this).data('code')).toString();
             var pref = $(this).data('pref');
             var id = $(this).data('id');
+            var encryptedcode = CryptoJS.AES.encrypt(code, encriptionKey).toString();
             if ($(this).hasClass('active')) {
                 var result = confirm('Are you sure you want to De-Select this preference !!');
                 if (result) {
                     $.ajax({
                         url: 'remove-study-center',
                         method: 'post',
-                        data: {code: code, pref: pref, _csrf: yii.getCsrfToken()},
+                        data: {code: encryptedcode, pref: pref, _csrf: yii.getCsrfToken()},
                         success: function (data) {
                             if (data.status == 1) {
                                 alert(data.message);
@@ -2660,7 +2686,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $.ajax({
                 url: 'submit-study-center',
                 method: 'post',
-                data: {code: code, pref: pref, _csrf: yii.getCsrfToken()},
+                data: {code: encryptedcode, pref: pref, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.status == 1) {
                         alert(data.message);
