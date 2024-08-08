@@ -273,10 +273,10 @@ class UserController extends AdminController
 
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
-            //print_r($postParams);die;
-            if (!empty($postParams['UserForm']['new_password'])) {
-                $postParams['UserForm']['new_password'] = Security::cryptoAesDecrypt($postParams['UserForm']['new_password'], Yii::$app->params['hashKey']);
-                $postParams['UserForm']['confirm_new_password'] = Security::cryptoAesDecrypt($postParams['UserForm']['confirm_new_password'], Yii::$app->params['hashKey']);
+            //echo "<pre>";print_r($postParams);die;
+            if (!empty($postParams['ResetSubjectExpertPassword']['new_password'])) {
+                $postParams['ResetSubjectExpertPassword']['new_password'] = Security::cryptoAesDecrypt($postParams['ResetSubjectExpertPassword']['new_password'], Yii::$app->params['hashKey']);
+                $postParams['ResetSubjectExpertPassword']['confirm_new_password'] = Security::cryptoAesDecrypt($postParams['ResetSubjectExpertPassword']['confirm_new_password'], Yii::$app->params['hashKey']);
             }
             
             if ($model->load($postParams) && $model->validate() && $model->save()) {

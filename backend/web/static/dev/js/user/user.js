@@ -37,13 +37,13 @@ var UserController = (function ($) {
         seEncrypt: function() {
             
             $('#userForm').on('beforeSubmit', function(e){
-                var password = $('#userform-new_password').val();
-                var verifyPassword = $('#userform-confirm_new_password').val();
+                var password = $('#resetsubjectexpertpassword-new_password').val();
+                var verifyPassword = $('#resetsubjectexpertpassword-confirm_new_password').val();
                 var encryptedPassword = CryptoJS.AES.encrypt(password, encriptionKey).toString();
                 var encryptedVerifyPassword = CryptoJS.AES.encrypt(verifyPassword, encriptionKey).toString();
                 
-                $('#userform-confirm_new_password').val(encryptedVerifyPassword);
-                $('#userform-password').val(encryptedPassword);
+                $('#resetsubjectexpertpassword-confirm_new_password').val(encryptedVerifyPassword);
+                $('#resetsubjectexpertpassword-new_password').val(encryptedPassword);
                 
                 return true;
             });
