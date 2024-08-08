@@ -663,6 +663,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $responseData = serialize($responseParams);
             }
             $transactionModel->responseData = $responseData;
+            $transactionModel->response = $responseData;
 //            echo "<pre>";
 //            print_r($transactionModel);exit;
             if ($transactionModel->save()) {
@@ -775,6 +776,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $responseData = serialize($responseParams);
             }
             $transactionModel->responseData = $responseData;
+            $transactionModel->response = $responseData;
             if ($transactionModel->save()) {
 //                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
 //                    'type' => LogTransaction::TYPE_TRANSACTION,
