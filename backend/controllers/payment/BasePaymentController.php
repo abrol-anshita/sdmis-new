@@ -257,6 +257,7 @@ class BasePaymentController extends \backend\controllers\HomeController
                 $responseData = serialize($responseParams);
             }
             $transactionModel->responseData = $responseData;
+            $transactionModel->response = $responseData;
             if ($transactionModel->save()) {
 //                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
 //                    'type' => LogTransaction::TYPE_BULK_TRANSACTION,

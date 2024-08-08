@@ -263,6 +263,13 @@ class PgWebhook extends BasePgWebhook
                 $transactionModel->response_amount = !empty($pgResponse['amount']) ? $pgResponse['amount'] : NULL;
                 $transactionModel->gateway_id = !empty($pgResponse['mihpayid']) ? $pgResponse['mihpayid'] : NULL;
                 $transactionModel->failed_msg = !empty($pgResponse['error_Message']) ? $pgResponse['error_Message'] : NULL;
+                if(isset($pgResponse['unmappedstatus']) && !empty($pgResponse['unmappedstatus'])){
+                    $unmappedStatus = $pgResponse['unmappedstatus'];
+                    if(in_array($unmappedStatus, [Transaction::UNMAPPED_STATUS_1, Transaction::UNMAPPED_STATUS_2, Transaction::UNMAPPED_STATUS_3, Transaction::UNMAPPED_STATUS_4, Transaction::UNMAPPED_STATUS_5])
+                            && $pgResponse['status'] == Transaction::PAYMENT_FAILURE){
+                        $transStatus = Transaction::TYPE_STATUS_FAILED;
+                    }
+                }
             }
             
             if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_CSC) {
@@ -297,7 +304,8 @@ class PgWebhook extends BasePgWebhook
             if (empty($responseData)) {
                 $responseData = serialize($pgResponse);
             }
-            $$transactionModel->responseData = $responseData;
+            $transactionModel->responseData = $responseData;
+            $transactionModel->response = $responseData;
             if ($transactionModel->save()) {
 //                $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
 //                    'type' => LogTransaction::TYPE_TRANSACTION,

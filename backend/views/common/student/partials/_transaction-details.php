@@ -55,7 +55,7 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id,[
             <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
             <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
             <td><?=
-                                    $value['status'] == Transaction::TYPE_STATUS_FAILED || $value['status'] == Transaction::TYPE_STATUS_PENDING  ?
+                                    $value['status'] == Transaction::TYPE_STATUS_FAILED || $value['status'] == Transaction::TYPE_STATUS_PENDING || $value['status'] == Transaction::TYPE_STATUS_FOR_CREATED  ?
                                             Html::a('<i class="fa fa-reply"></i>', ['student/schedule', 
                                                 'transactionId' => $value['transaction_id']], [
                                                 'title' => Yii::t('yii', 'Update Transaction'),
