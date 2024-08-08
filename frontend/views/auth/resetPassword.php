@@ -8,6 +8,7 @@ use yii\bootstrap\ActiveForm;
 
 $this->title = 'Reset Password';
 $this->params['breadcrumbs'][] = $this->title;
+$this->registerJs("AuthController.resetpasswordencrypt();");
 ?>
 <?= $this->render('@common/views/google-re-captcha/google-re-captcha.php') ?>
 <?php $form = ActiveForm::begin([

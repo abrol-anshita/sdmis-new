@@ -41,6 +41,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Regional center name'
         ])->label('Regional center name');
     ?>
@@ -54,7 +55,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            
+            'maxlength' => true,
             'placeholder' => 'Regional code'
         ])->label('Regional code');
     ?>
@@ -99,6 +100,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Address'
         ])->label('Address');
     ?>
@@ -113,6 +115,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Mobile Number'
         ])->label('Mobile Number');
     ?>
@@ -127,6 +130,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Phone number'
         ])->label('Phone number');
     ?>
@@ -141,6 +145,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Fax number'
         ])->label('Fax number');
     ?>
@@ -155,6 +160,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Email'
         ])->label('Email');
     ?>
@@ -169,6 +175,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Other email'
         ])->label('Other email');
     ?>
@@ -195,6 +202,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Name of the Head'
         ])->label('Name of the Head');
     ?>
@@ -209,6 +217,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Designation'
         ])->label('Designation');
     ?>
@@ -222,6 +231,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'Area Name'
         ])->label('Area Name');
     ?>
@@ -235,6 +245,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
+            'maxlength' => true,
             'placeholder' => 'States Covered'
         ])->label('States Covered');
     ?>
