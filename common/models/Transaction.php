@@ -267,8 +267,17 @@ class Transaction extends BaseTransaction
         if (isset($params['equalCreatedOn'])) {
             $modelAQ->andWhere(['=', $tableName . '.created_on', $params['equalCreatedOn']]);
         }
+        
         if (isset($params['isProcessed'])) {
             $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
+        }
+        
+        if(isset($params['runScheduler'])){
+            $modelAQ->andWhere(['or',
+                [$tableName.'.is_processed' => Transaction::IS_NOT_PROCESS],
+                [$tableName.'.is_processed' => Transaction::IS_PROCESSED],
+               
+            ]);
         }
 
         if (isset($params['notRecheckProcessed'])) {
@@ -287,7 +296,7 @@ class Transaction extends BaseTransaction
         if ($rawSql == 'SELECT `transaction`.* FROM `transaction`') {
             throw new \components\exceptions\AppException('Transaction Model parameter empty case.');
         }
-
+        //print_r($rawSql);exit;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
 
     }
@@ -560,20 +569,21 @@ class Transaction extends BaseTransaction
 //        return TRUE;
 //    }
 
-    public function createSchedulerJob($paymentGateway)
+    public  function createSchedulerJob($paymentGateway)
     {
         try {
             $params = [
                 'selectCols' => 'transaction.id',
-                'isProcessed' => self::IS_NOT_PROCESS,
+                //'isProcessed' => self::IS_NOT_PROCESS,
                 //  'notRecheckProcessed' => self::IS_PROCESSED_RECHECK,
+                'runScheduler' => true,
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
                     self::TYPE_STATUS_PENDING,
                   //  self::TYPE_STATUS_FAILED,
 //                    self::TYPE_STATUS_FOR_APPROVAL
                 ],
-                'type' => $paymentGateway,
+               // 'type' => $paymentGateway,
                 'joinStudentFee' => 'innerJoin',
                 'inModule' => [
                     StudentFee::MODULE_REGISTRATION,
@@ -586,7 +596,7 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_E_SERVICES,
                     StudentFee::MODULE_RESULT_CORRECTION
                 ],
-                'limit' => self::LIMIT,
+            //    'limit' => self::LIMIT,
                 'orderBy' => [
                     'id' => SORT_DESC,
                 ],
@@ -599,7 +609,6 @@ class Transaction extends BaseTransaction
             if ($transactionModel == null) {
                 return false;
             }
-
             foreach ($transactionModel as $transaction) {
 
                 $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
