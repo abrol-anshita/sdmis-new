@@ -15,6 +15,7 @@ use common\models\StudentSubjectTmaLog;
 use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
 use common\models\AuthItem;
+use components\Security;
 
 /**
  *
@@ -174,11 +175,18 @@ trait StudentTmaTrait
         if (!Yii::$app->user->can(AuthItem::STUDENT_IS_TMA_CHECKED)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $this->_checkTMAEntry();
         try {
             $postParams = Yii::$app->request->post();
-            $studentGuid = isset($postParams['guid']) ? $postParams['guid'] : null;
-            $subjectCode = isset($postParams['subjectCode']) ? $postParams['subjectCode'] : null;
+
+            $encguid = Security::cryptoAesDecrypt($postParams['guid'], Yii::$app->params['hashKey']);
+            $encsubjectCode = Security::cryptoAesDecrypt($postParams['subjectCode'], Yii::$app->params['hashKey']);
+
+            $studentGuid = isset($encguid) ? $encguid : null;
+            $subjectCode = isset($encsubjectCode) ? $encsubjectCode : null;
 
             if( empty($studentGuid) || empty($subjectCode) ){
                 throw new \components\exceptions\AppException("Invalid Request.");
@@ -213,6 +221,10 @@ trait StudentTmaTrait
         if (!Yii::$app->user->can(AuthItem::STUDENT_UPDATE_TMA_MARKS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        
         // Stopping TMA Entry for AIs for the time being
         $this->_checkTMAEntry();
         $postParams = Yii::$app->request->post();
@@ -225,13 +237,13 @@ trait StudentTmaTrait
         if (!isset($postParams['tmaMarks']) || empty($postParams['tmaMarks'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-        $tmaMarks = $postParams['tmaMarks'];
+        $tmaMarks = Security::cryptoAesDecrypt($postParams['tmaMarks'], Yii::$app->params['hashKey']);
         if ($tmaMarks < 0 ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'Marks cannnot be negative'));
         }
         
-        $studentId = $postParams['studentId'];
-        $subjectCode = $postParams['subjectCode'];
+        $studentId = Security::cryptoAesDecrypt($postParams['studentId'], Yii::$app->params['hashKey']);
+        $subjectCode = Security::cryptoAesDecrypt($postParams['subjectCode'], Yii::$app->params['hashKey']);
         
         $params = [
             'resultCount' => ModelCache::RETURN_ONE,
@@ -1105,6 +1117,9 @@ trait StudentTmaTrait
      */
     public function actionGetSubjectExpertData()
     {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         $postParams = Yii::$app->request->post();
         if (empty($postParams['regionalCode']) && empty($postParams['studyCentreId'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
@@ -1115,16 +1130,16 @@ trait StudentTmaTrait
         }
 
         if(isset($postParams['regionalCode']) && !empty($postParams['regionalCode'])){
-             $params['regionalCode'] = $postParams['regionalCode'];
+             $params['regionalCode'] = Security::cryptoAesDecrypt($postParams['regionalCode'], Yii::$app->params['hashKey']);
         }
        
         if(isset($postParams['studyCentreId']) && !empty($postParams['studyCentreId'])){
-            $params['studyCentreId'] = $postParams['studyCentreId'];
+            $params['studyCentreId'] = Security::cryptoAesDecrypt($postParams['studyCentreId'], Yii::$app->params['hashKey']);
         }
         
         $params['joinWithSubjectExpert'] = 'innerJoin';
-        $params['subjectCode'] = $postParams['subjectCode'];
-        $params['mediumCode'] = $postParams['mediumCode'];
+        $params['subjectCode'] = Security::cryptoAesDecrypt($postParams['subjectCode'], Yii::$app->params['hashKey']);
+        $params['mediumCode'] = Security::cryptoAesDecrypt($postParams['mediumCode'], Yii::$app->params['hashKey']);
         $params['selectCols'] = [
             new \yii\db\Expression('DISTINCT subject_expert_detail.subject_expert_id as subject_expert_id'), 
             'subject_expert_detail.id',

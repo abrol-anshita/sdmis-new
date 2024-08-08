@@ -7,9 +7,9 @@ var SummativeAssessmentController = (function($) {
         },
         getStudyCenterSubject: function() {
             $('#courseCode').on('change', function (){
-                var studyCentre = $('#studyCentreId').val();
+                var studyCentre = ($('#studyCentreId').val()).toString();
                 var elem = $(this);
-                var courseCode = elem.val();
+                var courseCode = (elem.val()).toString();
                 if(studyCentre == ""){
                     bootbox.alert("Invalid StudyCentre", function(){
                         elem.val('');
@@ -21,12 +21,15 @@ var SummativeAssessmentController = (function($) {
                     bootbox.alert("Invalid Course");
                     return;
                 }
-                var assessmenttype = $('#assessmentType').val();
+                var assessmenttype = ($('#assessmentType').val()).toString();
+                var encryptedCourseCode = CryptoJS.AES.encrypt(courseCode, encriptionKey).toString();
+                var encryptedAssessmenttype = CryptoJS.AES.encrypt(assessmenttype, encriptionKey).toString();
+                var encryptedStudyCentre = CryptoJS.AES.encrypt(studyCentre, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/summative-assessment/get-exam-centre-subject',
                     dataType: 'json',
-                    data: {examCentreCode: studyCentre,courseCode: courseCode,assessmenttype: assessmenttype},
+                    data: {examCentreCode: encryptedStudyCentre,courseCode: encryptedCourseCode,assessmenttype: encryptedAssessmenttype, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('#subjectCode').html(data.template);
@@ -61,13 +64,16 @@ SummativeAssessmentController.Summary = (function($) {
         
         $('#regionalCode').on('change',function(){
             var elem = $(this);
-            var regionalCode = elem.val();
-            var assessmenttype = $('#assessmentType').val();
+            var regionalCode = (elem.val()).toString();
+            var assessmenttype = ($('#assessmentType').val()).toString();
+
+            var encryptedRegionalCode = CryptoJS.AES.encrypt(regionalCode, encriptionKey).toString();
+            var encryptedAssessmenttype = CryptoJS.AES.encrypt(assessmenttype, encriptionKey).toString();
             $.ajax({
                 type: 'POST',
                 url: baseHttpPath + '/summative-assessment/get-study-centre-by-regional-code',
                 dataType: 'json',
-                data: {regionalcode: regionalCode,assessmenttype: assessmenttype},
+                data: {regionalcode: encryptedRegionalCode,assessmenttype: encryptedAssessmenttype, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
                         $('#studyCentreId').html(data.template);
@@ -123,10 +129,16 @@ SummativeAssessmentController.Summary = (function($) {
         });
         
         function saveSummativeRecord(guid,sumMarks,attendanceType,examinerId){
+            var sumMarksData = (sumMarks).toString();
+            var examinerIdData = (examinerId).toString();
+            var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+            var encryptedSumMarks = CryptoJS.AES.encrypt(sumMarksData, encriptionKey).toString();
+            var encryptedAttendanceType = CryptoJS.AES.encrypt(attendanceType, encriptionKey).toString();
+            var encryptedExaminerId = CryptoJS.AES.encrypt(examinerIdData, encriptionKey).toString();
             $.ajax({type: 'post',
                 url: baseHttpPath + '/summative-assessment/update',
                 dataType: 'json',
-                data: {guid:guid,sumMarks:sumMarks,attendanceType:attendanceType,examinerId:examinerId},
+                data: {guid:encryptedguid,sumMarks:encryptedSumMarks,attendanceType:encryptedAttendanceType,examinerId:encryptedExaminerId, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
                         if (data.attendanceType == 'Absent') {

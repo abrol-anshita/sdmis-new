@@ -122,7 +122,7 @@ var ExamFeeController = (function ($) {
                 $.ajax({
                     url: 'check-student-data',
                     method: 'post',
-                    data: {email: email, mobile: mobile},
+                    data: {email: email, mobile: mobile, _csrf: yii.getCsrfToken()},
                     success: function(data){
                         if(data.existEmail == 1){
                             existStudentEmail = true;
@@ -145,7 +145,7 @@ var ExamFeeController = (function ($) {
                 $.ajax({
                     url: 'send-otp',
                     method: 'post',
-                    data: {name: name, email: email, mobile: mobile},
+                    data: {name: name, email: email, mobile: mobile, _csrf: yii.getCsrfToken()},
                     success: function (data) {
                         if (data.status == 1) {
                             genrerateOTPCounter = genrerateOTPCounter + 1;
@@ -191,7 +191,8 @@ var ExamFeeController = (function ($) {
                         emailOtp: CryptoJS.AES.encrypt(emailOtp, encriptionKey).toString(), 
                         emailOtpId: CryptoJS.AES.encrypt(emailOtpId, encriptionKey).toString(),
                         mobileOtp: CryptoJS.AES.encrypt(mobileOtp, encriptionKey).toString(),
-                        mobileOtpId: CryptoJS.AES.encrypt(mobileOtpId, encriptionKey).toString()
+                        mobileOtpId: CryptoJS.AES.encrypt(mobileOtpId, encriptionKey).toString(),
+                        _csrf: yii.getCsrfToken()
                     },
                     success: function (data) {
                         if (data.emailValidated == 1) {

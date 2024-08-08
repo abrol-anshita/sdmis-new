@@ -10,6 +10,7 @@ use common\models\ExistingStudent;
 use common\models\ExistingStudentSubject;
 use common\models\ExistingStudentSubjectTmaLog;
 use common\models\caching\ModelCache;
+use components\Security;
 
 /**
  * Description of ExistingStudentController
@@ -137,6 +138,9 @@ class ExistingStudentController extends AdminController
         if (!Yii::$app->user->can(AuthItem::EXISTING_STUDENT_UPDATE_TMA_MARKS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
         // Stopping TMA Entry for AIs for the time being
         $this->_checkTMAEntry();
         $postParams = Yii::$app->request->post();
@@ -149,13 +153,13 @@ class ExistingStudentController extends AdminController
         if (!isset($postParams['tmaMarks']) || empty($postParams['tmaMarks'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-        $tmaMarks = $postParams['tmaMarks'];
+        $tmaMarks = Security::cryptoAesDecrypt($postParams['tmaMarks'], Yii::$app->params['hashKey']);
         if ($tmaMarks < 0 ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'Marks cannnot be negative'));
         }
         
-        $studentId = $postParams['studentId'];
-        $subjectCode = $postParams['subjectCode'];
+        $studentId = Security::cryptoAesDecrypt($postParams['studentId'], Yii::$app->params['hashKey']);
+        $subjectCode = Security::cryptoAesDecrypt($postParams['subjectCode'], Yii::$app->params['hashKey']);
         
         $params = [
             'resultCount' => ModelCache::RETURN_ONE,

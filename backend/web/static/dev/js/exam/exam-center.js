@@ -196,20 +196,22 @@ var ExamCenterController = (function ($) {
 
             $(".course").on('change', function (e){
                 e.preventDefault();
-                var code = $(".examCentreCode").val();
-                var streamCode = $(this).val();
+                var code = ($(".examCentreCode").val()).toString();
+                var streamCode = ($(this).val()).toString();
                 if(code === ''){
                     alert('Please Login As a Exam Centre');
                 }
                 if(streamCode === ''){
                     alert("please Select the Course");
                 }
+                var encryptedcode = CryptoJS.AES.encrypt(code, encriptionKey).toString();
+                var encryptedstreamCode = CryptoJS.AES.encrypt(streamCode, encriptionKey).toString();
                 $.ajax({
                     type : 'post',
                     url: baseHttpPath + '/modules/exam-center/get-stream-subject',
                     // url: "http://backend.nios.com/modules/exam-center/get-stream-subject",
                     dataType: 'json',
-                    data: {code: code, streamCode: streamCode, _csrf: yii.getCsrfToken()},
+                    data: {code: encryptedcode, streamCode: encryptedstreamCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.subject').html(data.template);
@@ -235,12 +237,16 @@ var ExamCenterController = (function ($) {
                 var code = $(".examCentreCode").val();
                 var streamCode = $('.course').val();
                 var subjectCode = $(this).val();
+
+                var encryptedcode = CryptoJS.AES.encrypt(code, encriptionKey).toString();
+                var encryptedstreamCode = CryptoJS.AES.encrypt(streamCode, encriptionKey).toString();
+                var encryptedsubjectCode = CryptoJS.AES.encrypt(subjectCode, encriptionKey).toString();
                 $.ajax({
                     type : 'post',
                     url: baseHttpPath + '/modules/exam-center/get-practical-student-data',
                     // url: "http://backend.nios.com/modules/exam-center/get-practical-student-data",
                     dataType: 'json',
-                    data: {code: code, subjectCode: subjectCode, streamCode: streamCode,_csrf: yii.getCsrfToken()},
+                    data: {code: encryptedcode, subjectCode: encryptedsubjectCode, streamCode: encryptedstreamCode,_csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.practicalCentre').html(data.practicalCentre);

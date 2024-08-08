@@ -70,7 +70,7 @@ ResultCorrectionController.CreateUpdate = (function ($) {
                 $.ajax({
                     url: 'change-fees',
                     method: 'post',
-                    data: {new_details: detail_id, eservice_id : eservice_id},
+                    data: {new_details: detail_id, eservice_id : eservice_id, _csrf: yii.getCsrfToken()},
                     success: function(data){
                         if(data.differenceFees > 0){
                             $(".change-fee").show();
@@ -163,7 +163,7 @@ ResultCorrectionController.CreateUpdate = (function ($) {
             $.ajax({
                 url: '/result-correction/validate-otp',
                 method: 'post',
-                data: {mobileOtp: mobileOtp, mobileOtpId: mobileOtpId, emailOtp: emailOtp, emailOtpId: emailOtpId},
+                data: {mobileOtp: mobileOtp, mobileOtpId: mobileOtpId, emailOtp: emailOtp, emailOtpId: emailOtpId, _csrf: yii.getCsrfToken()},
                 success: function (data) {
                     if (data.mobileValidated == 1) {
                         $('#mobileOtp').closest('div.form-group').addClass('disabled');

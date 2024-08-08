@@ -1,6 +1,7 @@
 <?php
 
 namespace backend\controllers\exam;
+use components\Security;
 
 use Yii;
 
@@ -84,12 +85,17 @@ class AttendanceSheetController extends \backend\controllers\AdminController
 
     public function actionGetStudyCenter()
     {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        
         $postParams = Yii::$app->request->post();
         if (empty($postParams) || empty($postParams['regionalCenterCode'])) {
             return \components\Helper::outputJsonResponse(['success' => 0]);
         }
+        $regionalCenterCode = Security::cryptoAesDecrypt($postParams['regionalCenterCode'], Yii::$app->params['hashKey']);
         $studyCenters = \common\models\StudyCenter::getStudyCenterDropdown([
-                    'regionalCenterCode' => $postParams['regionalCenterCode'],
+                    'regionalCenterCode' => $regionalCenterCode,
                     'isPracticalCenter' => true
         ]);
 

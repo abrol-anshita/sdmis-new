@@ -1,6 +1,7 @@
 <?php
 
 namespace backend\controllers\common;
+use components\Security;
 
 use Yii;
 
@@ -25,7 +26,12 @@ class DropdownListController extends \backend\controllers\AdminController
     
     public function actionGetSubject()
     {
-        $courseCode = Yii::$app->request->post('courseCode');
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
+        $enccourseCode = Yii::$app->request->post('courseCode');
+        $courseCode = Security::cryptoAesDecrypt($enccourseCode, Yii::$app->params['hashKey']);
         if (empty($courseCode)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
@@ -41,9 +47,14 @@ class DropdownListController extends \backend\controllers\AdminController
         
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
+
     public function actionGetLabSubject()
     {
-        $courseCode = Yii::$app->request->post('courseCode');
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        $enccourseCode = Yii::$app->request->post('courseCode');
+        $courseCode = Security::cryptoAesDecrypt($enccourseCode, Yii::$app->params['hashKey']);
         if (empty($courseCode)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }

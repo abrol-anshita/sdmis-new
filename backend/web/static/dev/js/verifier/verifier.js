@@ -17,6 +17,8 @@ var VerifierController = (function ($) {
                 if (typeof url === 'undefined' || url === '') {
                     url = 'student';
                 }
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+
                 message = "Do you really want to "+ term +" ?";
                 
                 message += '<div class="form-group has-margin-top-20">'+
@@ -43,7 +45,7 @@ var VerifierController = (function ($) {
                                 type: 'POST',
                                 url: baseHttpPath + '/'+url+'/verify-admission',
                                 dataType: 'json',
-                                data: {studentGuid: guid, message: message,  _csrf: yii.getCsrfToken()},
+                                data: {studentGuid: encryptedguid, message: message,  _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                       window.location = window.location;
@@ -84,12 +86,13 @@ var VerifierController = (function ($) {
                 }else if(elem.hasClass('provisionalConfirmAdmission')){
                     message = "Do you really want to provisionally confirm this admission ?";
                 }
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 // Show Enrollment Number and Study Center Information
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/' + url + '/allocate-center',
                     dataType: 'json',
-                    data: {studentGuid: guid, _csrf: yii.getCsrfToken()},
+                    data: {studentGuid: encryptedguid, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             
@@ -126,7 +129,7 @@ var VerifierController = (function ($) {
                                             type: 'POST',
                                             url: baseHttpPath + '/' + url + '/verify-admission',
                                             dataType: 'json',
-                                            data: {studentGuid: guid, message: message, status: status,  _csrf: yii.getCsrfToken()},
+                                            data: {studentGuid: encryptedguid, message: message, status: status,  _csrf: yii.getCsrfToken()},
                                             success: function (data, textStatus, jqXHR) {
                                                 if (data.success == "1") {
                                                     window.location = window.location;
@@ -174,7 +177,7 @@ var VerifierController = (function ($) {
                 if (typeof url === 'undefined' || url === '') {
                     return;
                 }
-              
+                var encryptedguid = CryptoJS.AES.encrypt(studentGuid, encriptionKey).toString();
                 bootbox.confirm({
                     title: "Confirm",
                     message: "Do you really want to re approve this document?",
@@ -195,7 +198,7 @@ var VerifierController = (function ($) {
                                 type: 'POST',
                                 url: baseHttpPath + '/' + url + '/document',
                                 dataType: 'json',
-                                data: {studentGuid: studentGuid, mediaId: mid, approved: 1,   _csrf: yii.getCsrfToken()},
+                                data: {studentGuid: encryptedguid, mediaId: mid, approved: 1,   _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                             elem.next('.reject').remove();
@@ -234,7 +237,7 @@ var VerifierController = (function ($) {
                 if (typeof url === 'undefined' || url === '') {
                     return;
                 }
-              
+                var encryptedguid = CryptoJS.AES.encrypt(studentGuid, encriptionKey).toString();
                 bootbox.confirm({
                     title: "Confirm",
                     message: "Do you really want to approve this document?",
@@ -255,7 +258,7 @@ var VerifierController = (function ($) {
                                 type: 'POST',
                                 url: baseHttpPath + '/' + url + '/document',
                                 dataType: 'json',
-                                data: {studentGuid: studentGuid, mediaId: mid, approved: 1,  _csrf: yii.getCsrfToken()},
+                                data: {studentGuid: encryptedguid, mediaId: mid, approved: 1,  _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                             elem.next('.reject').remove();
@@ -325,12 +328,12 @@ var VerifierController = (function ($) {
                                 '</div>');
                         return;
                     }
-
+                    var encryptedguid = CryptoJS.AES.encrypt(studentGuid, encriptionKey).toString();
                     $.ajax({
                         type: 'POST',
                         url: baseHttpPath + '/' + url + '/document',
                         dataType: 'json',
-                        data: {studentGuid: studentGuid, mediaId: mid, approved: 0, reason : message,  _csrf: yii.getCsrfToken()},
+                        data: {studentGuid: encryptedguid, mediaId: mid, approved: 0, reason : message,  _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 elem.prev('.approve').remove();
@@ -366,6 +369,7 @@ var VerifierController = (function ($) {
                 if (typeof url === 'undefined' || url === '') {
                     url = 'student';
                 }
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 message = "Do you really want to "+ term +" ?";
                 
                 message += '<div class="form-group has-margin-top-20">'+
@@ -392,7 +396,7 @@ var VerifierController = (function ($) {
                                 type: 'POST',
                                 url: baseHttpPath + '/'+url+'/cancel-verification',
                                 dataType: 'json',
-                                data: {studentGuid: guid, message: message,  _csrf: yii.getCsrfToken()},
+                                data: {studentGuid: encryptedguid, message: message,  _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
                                     if (data.success == "1") {
                                       window.location = window.location;

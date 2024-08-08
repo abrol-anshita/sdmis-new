@@ -1,6 +1,7 @@
 <?php
 
 namespace backend\controllers\common;
+use components\Security;
 
 use Yii;
 /**
@@ -25,11 +26,17 @@ class LocationController extends \backend\controllers\AdminController
 
     public function actionGetState()
     {
-        $countryCode = Yii::$app->request->post('countrycode');
-        $regionalCode = Yii::$app->request->post('regionalCode');
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
+        $encCountryCode = Yii::$app->request->post('countrycode');
+        $encRegionalCode = Yii::$app->request->post('regionalCode');
         if (empty($countryCode) && empty($regionalCode)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
+        $countryCode = Security::cryptoAesDecrypt($encCountryCode, Yii::$app->params['hashKey']);
+        $regionalCode = Security::cryptoAesDecrypt($encRegionalCode, Yii::$app->params['hashKey']);
         $params = [];
         if(!empty($regionalCode)){
             $reqionalModel = \common\models\Regional::findByCode($regionalCode);
@@ -46,7 +53,11 @@ class LocationController extends \backend\controllers\AdminController
 
     public function actionGetDistrict()
     {
-        $stateCode = Yii::$app->request->post('statecode');
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        $encStateCode = Yii::$app->request->post('statecode');
+        $stateCode = Security::cryptoAesDecrypt($encStateCode, Yii::$app->params['hashKey']);
         if (empty($stateCode)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }

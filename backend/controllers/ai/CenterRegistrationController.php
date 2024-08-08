@@ -5,6 +5,7 @@ namespace backend\controllers\ai;
 use Yii;
 use common\models\caching\ModelCache;
 use common\models\AuthItem;
+use components\Security;
 
 /**
  * Description of CenterRegistrationController
@@ -190,8 +191,15 @@ class CenterRegistrationController extends \backend\controllers\AdminController
      */
     public function actionChangeIsConsumed()
     {
-        $transactionId = Yii::$app->request->post('transactionId');
-        $isConsumedStatus = Yii::$app->request->post('isConsumedStatus');
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        
+        $enctransactionId = Yii::$app->request->post('transactionId');
+        $encisConsumedStatus = Yii::$app->request->post('isConsumedStatus');
+        
+        $transactionId = Security::cryptoAesDecrypt($enctransactionId, Yii::$app->params['hashKey']);
+        $isConsumedStatus = Security::cryptoAesDecrypt($encisConsumedStatus, Yii::$app->params['hashKey']);
         if(empty($transactionId) || $isConsumedStatus == NULL){
             return \components\Helper::outputJsonResponse(['success' => 0, 'message' => 'Invalid data.']);
         }

@@ -440,14 +440,16 @@ var TmaController = (function ($) {
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
-                var subjectCode = elem.data('subject-code');
+                var subjectCode = (elem.data('subject-code')).toString();
                 if (typeof subjectCode === 'undefined' || subjectCode === '') {
                     return;
                 }
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                var encryptedsubjectCode = CryptoJS.AES.encrypt(subjectCode, encriptionKey).toString();
 
                 var postData = {
-                    guid: guid,
-                    subjectCode: subjectCode,
+                    guid: encryptedguid,
+                    subjectCode: encryptedsubjectCode,
                     _csrf: yii.getCsrfToken()
                 };
 
@@ -530,12 +532,14 @@ var TmaController = (function ($) {
             $('.regionalCenter').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var regionalCenterCode = elem.val();
+                var regionalCenterCode = (elem.val()).toString();
+                
+                var encryptedregionalCenterCode = CryptoJS.AES.encrypt(regionalCenterCode, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/api/get-study-center',
                     dataType: 'json',
-                    data: {regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()},
+                    data: {regionalCenterCode: encryptedregionalCenterCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.dropdownStudyCenter').html(data.template);
@@ -686,12 +690,13 @@ var TmaController = (function ($) {
             $('.course-code').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var courseCode = elem.val();
+                var courseCode = (elem.val()).toString();
+                var encryptedcourseCode = CryptoJS.AES.encrypt(courseCode, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/api/get-subject',
                     dataType: 'json',
-                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    data: {courseCode: encryptedcourseCode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('.dropdownSubject').html(data.template);
@@ -761,10 +766,14 @@ var TmaController = (function ($) {
               e.preventDefault();
               var elem = $(this);
               var isExisting = elem.attr('isexisting');
-              var subjectCode = elem.data('subject-code');
-              var studentId = elem.data('student-id');
+              var subjectCode = (elem.data('subject-code')).toString();
+              var studentId = (elem.data('student-id')).toString();
               var maxMarks = elem.data('max-marks');
-              var tmaMarks = elem.val();
+              var tmaMarks = (elem.val()).toString();
+
+              var encryptedsubjectCode = CryptoJS.AES.encrypt(subjectCode, encriptionKey).toString();
+              var encryptedstudentId = CryptoJS.AES.encrypt(studentId, encriptionKey).toString();
+              var encryptedtmaMarks = CryptoJS.AES.encrypt(tmaMarks, encriptionKey).toString();
               if(tmaMarks < 0){
                   $().General_ShowErrorMessage({message: "Marks cannot be negative"}); 
                   $(this).focus();
@@ -785,7 +794,12 @@ var TmaController = (function ($) {
                 type: 'POST',
                 url: url,
                 dataType: 'json',
-                data: {subjectCode: subjectCode, studentId: studentId, tmaMarks: tmaMarks,_csrf: yii.getCsrfToken()},
+                data: {
+                    subjectCode: encryptedsubjectCode, 
+                    studentId: encryptedstudentId, 
+                    tmaMarks: encryptedtmaMarks,
+                    _csrf: yii.getCsrfToken()
+                },
                 success: function (data, textStatus, jqXHR) {
                     if (data.success == "1") {
                         window.location.reload();

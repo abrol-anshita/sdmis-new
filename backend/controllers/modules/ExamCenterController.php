@@ -11,6 +11,7 @@ use common\models\ExamCentrePractical;
 use common\models\ExamCentrePracticalSubject;
 use common\models\ExamOnDemand;
 use common\models\AuthItem;
+use components\Security;
 /**
  * Description of ExamCenterController
  *
@@ -671,8 +672,9 @@ class ExamCenterController extends \backend\controllers\AdminController
     {
         if (Yii::$app->request->isAjax) {
             $code = $this->examCenterCode;
-            $streamCode = Yii::$app->request->post('streamCode');
-
+            $encstreamCode = Yii::$app->request->post('streamCode');
+            $streamCode = Security::cryptoAesDecrypt($encstreamCode, Yii::$app->params['hashKey']);
+            
             if(empty($code) || empty($streamCode)){
                 return \components\Helper::outputJsonResponse(['success' => 0]);
             }
@@ -700,8 +702,12 @@ class ExamCenterController extends \backend\controllers\AdminController
     {
         if (Yii::$app->request->isAjax) {
             $code = $this->examCenterCode;
-            $subjectCode = Yii::$app->request->post('subjectCode');
-            $streamCode = Yii::$app->request->post('streamCode');
+            $encsubjectCode = Yii::$app->request->post('subjectCode');
+            $encstreamCode = Yii::$app->request->post('streamCode');
+
+            $subjectCode = Security::cryptoAesDecrypt($encsubjectCode, Yii::$app->params['hashKey']);
+            $streamCode = Security::cryptoAesDecrypt($encstreamCode, Yii::$app->params['hashKey']);
+
             if(empty($code) || empty($subjectCode) || empty($streamCode)){
                 return \components\Helper::outputJsonResponse(['success' => 0]);
             }

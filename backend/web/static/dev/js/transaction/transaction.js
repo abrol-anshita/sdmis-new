@@ -46,12 +46,12 @@ var TransactionController = (function ($) {
                 if (typeof transactionId === "undefined" || transactionId === "" || transactionId <= 0) {
                     return;
                 }
-
+                var encryptedtransactionId = CryptoJS.AES.encrypt(transactionId, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     url: baseHttpPath + '/bulk-transaction/check-status',
                     dataType: 'json',
-                    data: {id: transactionId, _csrf: yii.getCsrfToken()},
+                    data: {id: encryptedtransactionId, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
 

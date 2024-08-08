@@ -195,6 +195,7 @@ var StudentResultCorrectionController = (function($) {
                 if (typeof guid === 'undefined' || guid === '') {
                     return;
                 }
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 bootbox.confirm({
                     title: "Confirm",
                     message: "Are  you sure to forward this request to Spot Evaluation Centre?",
@@ -215,7 +216,7 @@ var StudentResultCorrectionController = (function($) {
                         type: 'POST',
                         url:  'forward-to-spot-evaluation',
                         dataType: 'json',
-                        data: {requestGuid: guid, approved: 1, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, approved: 1, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -265,12 +266,13 @@ var StudentResultCorrectionController = (function($) {
                                 '</div>');
                         return;
                     }
-
+                    var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    var encryptedMessage = CryptoJS.AES.encrypt(message, encriptionKey).toString();
                     $.ajax({
                         type: 'POST',
                         url: 'reject-request',
                         dataType: 'json',
-                        data: {requestGuid: guid, reason: message, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, reason: encryptedMessage, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -318,12 +320,14 @@ var StudentResultCorrectionController = (function($) {
                                 '</div>');
                         return;
                     }
+                    var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    var encryptedMessage = CryptoJS.AES.encrypt(message, encriptionKey).toString();
 
                     $.ajax({
                         type: 'POST',
                         url: 'final-comments',
                         dataType: 'json',
-                        data: {requestGuid: guid, comment: message, _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, comment: encryptedMessage, _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -433,7 +437,7 @@ var StudentResultCorrectionController = (function($) {
                 $('.comments').val('Assign To User Successfully !');
                 $('.confirmMessage').off().on('click', function() {
                     var message = $('.comments').val();
-                    var user_id = $('.userid').val();
+                    var user_id = ($('.userid').val()).toString();
                    
                     if (message === "undefined" || message === "") {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
@@ -442,12 +446,14 @@ var StudentResultCorrectionController = (function($) {
                                 '</div>');
                         return;
                     }
-
+                    var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    var encryptedMessage = CryptoJS.AES.encrypt(message, encriptionKey).toString();
+                    var encrypteduserid = CryptoJS.AES.encrypt(user_id, encriptionKey).toString();
                     $.ajax({
                         type: 'POST',
                         url: 'assign-to-user',
                         dataType: 'json',
-                        data: {requestGuid: guid, comments: message, userid:user_id,  _csrf: yii.getCsrfToken()},
+                        data: {requestGuid: encryptedguid, comments: encryptedMessage, userid:encrypteduserid,  _csrf: yii.getCsrfToken()},
                         success: function(data, textStatus, jqXHR) {
                             if (data.success == "1") {
                                 window.location = window.location;
@@ -692,7 +698,8 @@ var StudentResultCorrectionController = (function($) {
                 if(typeof guid === "undefined" || guid === "") {
                     return;
                 }
-                
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
+                    
                 bootbox.confirm({
                   title: "Confirm",
                   message: 'Do you really want to call the student?',
@@ -714,7 +721,7 @@ var StudentResultCorrectionController = (function($) {
                               type: 'POST',
                               url: url,
                               dataType: 'json',
-                              data: {guid: guid, _csrf: yii.getCsrfToken()},
+                              data: {guid: encryptedguid, _csrf: yii.getCsrfToken()},
                               success: function (data, textStatus, jqXHR) {
                                       if (data.success == "1") {
                                           $.fn.ShowFlashMessages({

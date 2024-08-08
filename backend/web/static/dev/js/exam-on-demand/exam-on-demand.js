@@ -21,10 +21,11 @@ ExamOnDemandController.CreateUpdate = (function ($) {
                 $(".subcode").val('');
                 return;
             }
+            var encryptedenrno = CryptoJS.AES.encrypt(enr_no, encriptionKey).toString();
             $.ajax({type: 'post',
                     url: baseHttpPath + '/exam-on-demand/get-subject',
                     dataType: 'json',
-                    data: {enrollment_no: enr_no},
+                    data: {enrollment_no: encryptedenrno, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $(".subcode").html(data.template);

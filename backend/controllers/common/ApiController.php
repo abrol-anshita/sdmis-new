@@ -9,6 +9,7 @@
 namespace backend\controllers\common;
 
 use common\models\location\District;
+use components\Security;
 use Yii;
 
 /**
@@ -20,10 +21,19 @@ class ApiController extends \backend\controllers\AdminController
 {
    public function actionGetStudyCenter()
     {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
         $params = [];
-        $regionalCode = Yii::$app->request->post('regionalCenterCode');
-        $mediumCode = Yii::$app->request->post('mediumCode');
-        $subjectCode = Yii::$app->request->post('subjectCode');
+        $encregionalCode = Yii::$app->request->post('regionalCenterCode');
+        $encmediumCode = Yii::$app->request->post('mediumCode');
+        $encsubjectCode = Yii::$app->request->post('subjectCode');
+
+        $regionalCode = Security::cryptoAesDecrypt($encregionalCode, Yii::$app->params['hashKey']);
+        $mediumCode = Security::cryptoAesDecrypt($encmediumCode, Yii::$app->params['hashKey']);
+        $subjectCode = Security::cryptoAesDecrypt($encsubjectCode, Yii::$app->params['hashKey']);
+        
 
         $sendByCode = false;
         if (!empty($mediumCode) && !empty($subjectCode)) {
@@ -49,8 +59,13 @@ class ApiController extends \backend\controllers\AdminController
     
     public function actionGetSubject()
     {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
         $params = [];
-        $courseCode = Yii::$app->request->post('courseCode');
+        $enccourseCode = Yii::$app->request->post('courseCode');
+        $courseCode = Security::cryptoAesDecrypt($enccourseCode, Yii::$app->params['hashKey']);
         $subjects = \common\models\Subject::getSubjectDropdown($courseCode);
         $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $subjects, 'prompt' => 'Select Subject']);
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
@@ -58,8 +73,13 @@ class ApiController extends \backend\controllers\AdminController
 
     public function actionGetRegional()
     {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
         $params = [];
-        $state = Yii::$app->request->post('statecode');
+        $encstate = Yii::$app->request->post('statecode');
+        $state = Security::cryptoAesDecrypt($encstate, Yii::$app->params['hashKey']);
         $regionalList = \common\models\Regional::getRegionalCenterDropdown(['stateCode' => $state]);
         $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $regionalList, 'prompt' => 'Select Regional Centre']);
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
@@ -67,8 +87,13 @@ class ApiController extends \backend\controllers\AdminController
 
     public function actionGetDistrictByRegional()
     {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+
         $params = [];
-        $regional = Yii::$app->request->post('regional');
+        $encregional = Yii::$app->request->post('regional');
+        $regional = Security::cryptoAesDecrypt($encregional, Yii::$app->params['hashKey']);
         $district = District::getDistrictDropdown(['regionalCentreCode' => $regional]);
         $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $district, 'prompt' => 'Select District']);
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);

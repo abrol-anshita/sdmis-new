@@ -8,7 +8,7 @@ var PcpAllocationController = (function ($) {
             $('.state').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var statecode = elem.val();
+                var statecode = (elem.val()).toString();
                 if (statecode === "") {
                     $(".regional").val('');
                     $(".district").val('');
@@ -16,12 +16,12 @@ var PcpAllocationController = (function ($) {
                     $(".district").trigger("chosen:updated");
                     return;
                 }
-
+                var encryptedstatecode = CryptoJS.AES.encrypt(statecode, encriptionKey).toString();
                 $.ajax({type: 'post',
                     // url: 'http://sdmisadmin.com/api/get-regional',
                     url: baseHttpPath + '/api/get-regional',
                     dataType: 'json',
-                    data: {statecode: statecode, _csrf: yii.getCsrfToken()},
+                    data: {statecode: encryptedstatecode, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $(".regional").html(data.template);
@@ -44,18 +44,18 @@ var PcpAllocationController = (function ($) {
             $('.regional').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var regional = elem.val();
+                var regional = (elem.val()).toString();
                 if (regional === "") {
                     $(".district").val('');
                     $(".district").trigger("chosen:updated");
                     return;
                 }
-
+                var encryptedregional = CryptoJS.AES.encrypt(regional, encriptionKey).toString();
                 $.ajax({type: 'post',
                     // url: 'http://sdmisadmin.com/api/get-district-by-regional',
                     url: baseHttpPath + '/api/get-district-by-regional',
                     dataType: 'json',
-                    data: {regional: regional, _csrf: yii.getCsrfToken()},
+                    data: {regional: encryptedregional, _csrf: yii.getCsrfToken()},
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $(".district").html(data.template);
@@ -198,20 +198,29 @@ var PcpAllocationController = (function ($) {
         getStudyCenter: function() {
             $('.ai_district').on('change', function (){
                 var elem = $(this);
-                var districtCode = elem.val();
-                var courseCode = elem.data('coursecode');
+                var districtCode = (elem.val()).toString();
+                var courseCode = (elem.data('coursecode')).toString();
                 if (typeof districtCode === "undefined" || districtCode === "") {
                     return;
                 }
                 var guid = $(this).data('guid');
                 var updateai = $(this).data('updateid');
                 var assessmentcenter = $(this).data('assessmentcenter');
+
+                var encrypteddistrictCode = CryptoJS.AES.encrypt(districtCode, encriptionKey).toString();
+                var encryptedcourseCode = CryptoJS.AES.encrypt(courseCode, encriptionKey).toString();
+                var encryptedguid = CryptoJS.AES.encrypt(guid, encriptionKey).toString();
                 $.ajax({
                     type: 'POST',
                     // url: 'http://sdmisadmin.com/modules/pcp-allocation/get-study-centre',
                     url: baseHttpPath + '/modules/pcp-allocation/get-study-centre',
                     dataType: 'json',
-                    data: {districtCode: districtCode, courseCode: courseCode ,guid: guid, _csrf: yii.getCsrfToken()},
+                    data: {
+                        districtCode: encrypteddistrictCode, 
+                        courseCode: encryptedcourseCode,
+                        guid: encryptedguid,
+                        _csrf: yii.getCsrfToken()
+                    },
                     success: function (data, textStatus, jqXHR) {
                         if (data.success == "1") {
                             $('#'+updateai).html(data.template);
