@@ -23,7 +23,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 $form->field($model, 'name', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-envelope'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['autofocus' => true, 'placeholder' => 'Name', 'class' => 'form-control is__form__field'])
+                ->textInput(['autofocus' => true, 'placeholder' => 'Name', 'class' => 'form-control is__form__field', 'maxlength' => true,])
                 ->label('<label class="is__form__label">Name</label>');
         ?>
         
@@ -31,7 +31,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 $form->field($model, 'father_name', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-file'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['autofocus' => true, 'placeholder' => 'Father Name', 'class' => 'form-control is__form__field'])
+                ->textInput(['autofocus' => true, 'placeholder' => 'Father Name', 'class' => 'form-control is__form__field', 'maxlength' => true,])
                 ->label('<label class="is__form__label">Father Name</label>');
         ?>
         <span class="text-center d-block">OR</span>
@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = $this->title;
                 $form->field($model, 'mother_name', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-file'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['autofocus' => true, 'placeholder' => 'Mother Name', 'class' => 'form-control is__form__field'])
+                ->textInput(['autofocus' => true, 'placeholder' => 'Mother Name', 'class' => 'form-control is__form__field', 'maxlength' => true,])
                 ->label('<label class="is__form__label">Mother Name</label>');
         ?>
         <!-- recaptcha-token -->

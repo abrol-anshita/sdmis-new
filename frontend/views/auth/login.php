@@ -21,7 +21,7 @@ $this->registerJs("AuthController.authenticate()");
                 $form->field($model, 'username', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-user'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['autofocus' => false, 'placeholder' => 'Username/Email', 'class' => 'form-control is__form__field'])
+                ->textInput(['autofocus' => false, 'placeholder' => 'Username/Email', 'class' => 'form-control is__form__field','maxlength' => true,])
                 ->label('<span class="is__form__label--title">Username / Email</span>');
         ?>
         <?=

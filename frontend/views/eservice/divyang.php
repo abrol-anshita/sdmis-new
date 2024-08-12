@@ -81,7 +81,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'date_of_birth', [
                                                         'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->textInput(['autofocus' => true, 'placeholder' => 'dd-mm-yyyy', 'class' => 'date_of_birth form-control is__form__field'])
+                                                    ->textInput(['autofocus' => true, 'placeholder' => 'dd-mm-yyyy', 'class' => 'date_of_birth form-control is__form__field', 'maxlength' => true,])
                                                     ->label('<label class="is__form__label">Date of Birth</label>');
                                             ?>
                                         </div>
