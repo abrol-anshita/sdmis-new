@@ -78,7 +78,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                             'type' => 'number',
                                                             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                                                             'autocomplete' => 'off',
-                                                            'placeholder' => 'Weightage Marks'
+                                                            'placeholder' => 'Weightage Marks',
+                                                            'maxlength' => true,
                                                         ])->label('Weightage Marks');
                                                     ?>
                                                 </div>
@@ -109,7 +110,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                             'type' => 'number',
                                                             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                                                             'autocomplete' => 'off',
-                                                            'placeholder' => 'Weightage Marks'
+                                                            'placeholder' => 'Weightage Marks',
+                                                            'maxlength' => true,
                                                         ])->label('Weightage Marks');
                                                     ?>
                                                 </div>

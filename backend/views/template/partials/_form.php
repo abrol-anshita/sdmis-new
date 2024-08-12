@@ -21,7 +21,8 @@ $form = ActiveForm::begin([
         $form->field($model, 'title')->textInput([
             'autofocus' => true,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Title'
+            'placeholder' => 'Title',
+            'maxlength' => true,
         ])->label('Title')
         ?>
     </div>

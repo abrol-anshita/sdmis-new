@@ -102,7 +102,8 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && array_filter($searchParam
                         $form->field($model, 'enrollment_no')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'placeholder' => 'Enrollment Number',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -115,7 +116,8 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && array_filter($searchParam
                         $form->field($model, 'reference_no')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'placeholder' => 'Reference Number',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -128,7 +130,8 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && array_filter($searchParam
                         $form->field($model, 'name')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'placeholder' => 'Student Name',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -141,7 +144,8 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && array_filter($searchParam
                         $form->field($model, 'father_name')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'placeholder' => 'Father Name',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -154,7 +158,8 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && array_filter($searchParam
                         $form->field($model, 'mother_name')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'placeholder' => 'Mother Name',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>

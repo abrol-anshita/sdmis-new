@@ -28,7 +28,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            
+            'maxlength' => true,
             'placeholder' => 'Fee'
         ])->label('Fee');
     ?>
@@ -43,7 +43,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'International Fee'
+            'placeholder' => 'International Fee',
+            'maxlength' => true,
         ])->label('International Fee');
     ?>
 

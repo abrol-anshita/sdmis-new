@@ -26,7 +26,8 @@ $showSearchCls = (isset($searchParams['OtherTransactionSearch']) && array_filter
                     <?=
                         $form->field($model, 'transaction_id')->textInput([
                             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'Transaction Id'
+                            'placeholder' => 'Transaction Id',
+                            'maxlength' => true,
                         ])->label(FALSE);;
                     ?>
                 </div>

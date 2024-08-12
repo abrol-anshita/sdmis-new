@@ -33,7 +33,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Exam Center Name'
+            'placeholder' => 'Exam Center Name',
+            'maxlength' => true,
         ])->label('Exam Center Name');
     ?>
 
@@ -49,7 +50,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Code'
+            'placeholder' => 'Code',
+            'maxlength' => true,
         ])->label('Code');
     ?>
 
@@ -77,7 +79,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Address'
+            'placeholder' => 'Address',
+            'maxlength' => true,
         ])->label('Address');
     ?>
  <?=
@@ -91,7 +94,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Address Line 1'
+            'placeholder' => 'Address Line 1',
+            'maxlength' => true,
         ])->label('Address Line 1');
     ?>
 
@@ -106,7 +110,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Address Line 2'
+            'placeholder' => 'Address Line 2',
+            'maxlength' => true,
         ])->label('Address Line 2');
     ?>
 
@@ -153,7 +158,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Pin code'
+            'placeholder' => 'Pin code',
+            'maxlength' => true,
         ])->label('Pincode');
     ?>
 
@@ -169,7 +175,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'seats_available'
+            'placeholder' => 'seats_available',
+            'maxlength' => true,
         ])->label('Seats');
     ?>
 

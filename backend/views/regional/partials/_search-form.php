@@ -49,7 +49,8 @@ $showSearchCls = (isset($searchParams['RegionalSearch']) && array_filter($search
                     <?=
                         $form->field($model, 'email')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'Email Address'
+                            'placeholder' => 'Email Address',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -62,7 +63,8 @@ $showSearchCls = (isset($searchParams['RegionalSearch']) && array_filter($search
                     <?=
                         $form->field($model, 'mobile_no')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'Phone or fax number'
+                            'placeholder' => 'Phone or fax number',
+                            'maxlength' => true,
                             
                         ])->label(FALSE)
                     ?>
@@ -75,8 +77,8 @@ $showSearchCls = (isset($searchParams['RegionalSearch']) && array_filter($search
                     <?=
                         $form->field($model, 'name')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'Search'
-                            
+                            'placeholder' => 'Search',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>

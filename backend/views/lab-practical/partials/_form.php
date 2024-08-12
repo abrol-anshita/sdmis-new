@@ -41,7 +41,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Title'
+            'placeholder' => 'Title',
+            'maxlength' => true,
         ])->label('Title'); 
         ?>
 
@@ -53,7 +54,7 @@ $form = ActiveForm::begin([
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
         ])->textInput([
             'autofocus' => false,
-
+            'maxlength' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'placeholder' => 'YouTube Video Url',
             'autocomplete' => 'off',

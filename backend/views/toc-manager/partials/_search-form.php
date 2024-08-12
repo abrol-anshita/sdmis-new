@@ -78,7 +78,8 @@ $form = ActiveForm::begin([
                             'autofocus' => false,
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'autocomplete' => 'off',
-                            'placeholder' => 'Enrollment No'
+                            'placeholder' => 'Enrollment No',
+                            'maxlength' => true,
                         ])->label(FALSE);;
                     ?>
                 </div>
@@ -92,7 +93,8 @@ $form = ActiveForm::begin([
                             'autofocus' => false,
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'autocomplete' => 'off',
-                            'placeholder' => 'Reference No'
+                            'placeholder' => 'Reference No',
+                            'maxlength' => true,
                         ])->label(FALSE);;
                     ?>
                 </div>

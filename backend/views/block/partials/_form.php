@@ -28,7 +28,8 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
             'readonly' => !$model->isNewRecord,
-            'placeholder' => 'Code'
+            'placeholder' => 'Code',
+            'maxlength' => true,
         ])->label('Code');
     ?>
 
@@ -51,7 +52,8 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Name'
+            'placeholder' => 'Name',
+            'maxlength' => true,
         ])->label('Name');
     ?>
 
@@ -65,7 +67,8 @@ $this->registerJs('AcademicYearController.createUpdate();');
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Reference Code'
+            'placeholder' => 'Reference Code',
+            'maxlength' => true,
         ])->label('Reference Code');
     ?>
 

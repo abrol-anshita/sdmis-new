@@ -20,7 +20,8 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'class' => 'c9n-ippt',
             'readonly' => !$model->isNewRecord,
-            'placeholder' => 'Code'
+            'placeholder' => 'Code',
+            'maxlength' => true,
         ]);
         ?>
     </div>
@@ -31,7 +32,8 @@ $form = ActiveForm::begin([
         $form->field($model, 'name')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Name'
+            'placeholder' => 'Name',
+            'maxlength' => true,
         ]);
         ?>
     </div>

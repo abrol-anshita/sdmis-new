@@ -104,7 +104,8 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                         $form->field($model, 'enrollment_no')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'placeholder' => 'Enrollment Number',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label();
                         ?>
                             </div>

@@ -182,6 +182,7 @@ $form = ActiveForm::begin([
             ])->textInput([
                 'autofocus' => false,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
             ])->label('Head Name');
             ?>
         <?=
@@ -193,6 +194,7 @@ $form = ActiveForm::begin([
             ])->textInput([
                 'autofocus' => false,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
             ])->label('Designation');
         ?>
         <?=
@@ -204,6 +206,7 @@ $form = ActiveForm::begin([
             ])->textInput([
                 'autofocus' => false,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
             ])->label('Address Line 1');
             ?>
         <?=
@@ -215,6 +218,7 @@ $form = ActiveForm::begin([
             ])->textInput([
                 'autofocus' => false,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
             ])->label('Address Line 2');
             ?>
         <?=
@@ -226,6 +230,7 @@ $form = ActiveForm::begin([
             ])->textInput([
                 'autofocus' => false,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
             ])->label('Address Line 3');
             ?>
         <?=
@@ -284,6 +289,7 @@ $form = ActiveForm::begin([
         ])->textInput([
                     'autofocus' => false,
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'maxlength' => true,
                 ])->label('Phone Number');
         ?>
         <?=
@@ -295,6 +301,7 @@ $form = ActiveForm::begin([
         ])->textInput([
                     'autofocus' => false,
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'maxlength' => true,
                 ])->label('Email Id');
         ?>
         <?=

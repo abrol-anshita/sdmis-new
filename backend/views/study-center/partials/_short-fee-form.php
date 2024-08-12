@@ -16,7 +16,7 @@ use yii\bootstrap\ActiveForm;
                 $form->field($model, 'amount', [
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
                 ->textInput(['placeholder' => 'Enter Amount',
-                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'])
+                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48', 'maxlength' => true,])
                 ->label('<label class="is__form__label">Amount</label>');
         ?>
     </div>

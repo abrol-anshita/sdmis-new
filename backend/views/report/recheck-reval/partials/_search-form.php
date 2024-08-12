@@ -85,7 +85,8 @@ $showSearchCls = (isset($searchParams['PublicExamSearch']) && array_filter($sear
                     <?=
                         $form->field($model, 'enrollment_no')->textInput([
                             'placeholder' => 'Enrollment Number',
-                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>

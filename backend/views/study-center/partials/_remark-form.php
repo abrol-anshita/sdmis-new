@@ -19,7 +19,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             // 'readonly' => !$model->isNewRecord,
-            'placeholder' => 'Add Remark'
+            'placeholder' => 'Add Remark',
+            'maxlength' => true,
         ])->label('Remark');
         ?>
     </div>

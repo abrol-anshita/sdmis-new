@@ -15,7 +15,8 @@ $showSearchCls = (isset($searchParams['MediumSearch']) && array_filter($searchPa
                     <?=
                         $form->field($model, 'code')->textInput([
                             'class'    =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                        'placeholder' => 'Code'
+                        'placeholder' => 'Code',
+                        'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -27,7 +28,8 @@ $showSearchCls = (isset($searchParams['MediumSearch']) && array_filter($searchPa
                     <?=
                         $form->field($model, 'name')->textInput([
                             'class'    =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'Name'
+                            'placeholder' => 'Name',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>

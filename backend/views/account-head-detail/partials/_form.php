@@ -40,7 +40,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Account Sub-Head Code'
+            'placeholder' => 'Account Sub-Head Code',
+            'maxlength' => true,
         ])->label('Account Sub-Head Code');
     ?>
 
@@ -54,7 +55,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Title'
+            'placeholder' => 'Title',
+            'maxlength' => true,
         ])->label('Title');
     ?>
 

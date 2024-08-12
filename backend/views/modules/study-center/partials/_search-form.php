@@ -122,7 +122,8 @@ $showSearchCls = (isset($searchParams['PcpBatchSearch']) && array_filter($search
                         $form->field($model, 'name')->textInput([
                             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 name',
                             'placeholder' => 'Name',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE);
                     ?>
                 </div>

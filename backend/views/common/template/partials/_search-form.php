@@ -12,7 +12,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <li>
             <?=
             $form->field($model, 'name')->textInput([
-                'placeholder' => 'Search'
+                'placeholder' => 'Search',
+                'maxlength' => true,
             ])->label(false)
             ?>
         </li>

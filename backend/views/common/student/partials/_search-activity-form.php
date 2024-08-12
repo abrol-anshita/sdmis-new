@@ -73,7 +73,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'reference_no')->textInput([
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                 'placeholder' => 'Reference No',
-                'autocomplete' => 'off'
+                'autocomplete' => 'off',
+                'maxlength' => true,
             ])->label(FALSE);
             ?>
         </div>
@@ -85,7 +86,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'enrollment_no')->textInput([
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                 'placeholder' => 'Enrollment No',
-                'autocomplete' => 'off'
+                'autocomplete' => 'off',
+                'maxlength' => true,
             ])->label(FALSE);
             ?>
       </div>

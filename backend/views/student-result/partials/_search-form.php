@@ -71,7 +71,8 @@ $showSearchCls = (isset($searchParams['StudentResultGradeSearch']) && array_filt
                 <?=
                 $form->field($model, 'name')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'Name'
+                    'placeholder' => 'Name',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -83,7 +84,8 @@ $showSearchCls = (isset($searchParams['StudentResultGradeSearch']) && array_filt
                 <?=
                 $form->field($model, 'enrollment_no')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'Enrollment No'
+                    'placeholder' => 'Enrollment No',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -95,7 +97,8 @@ $showSearchCls = (isset($searchParams['StudentResultGradeSearch']) && array_filt
                 <?=
                 $form->field($model, 'reference_no')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'Reference No'
+                    'placeholder' => 'Reference No',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>

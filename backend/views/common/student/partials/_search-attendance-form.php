@@ -97,7 +97,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'public_sub_exam_center_id')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Public Sub Exam Center',
-                    'autocomplete' => 'off'
+                    'autocomplete' => 'off',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -110,7 +111,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'total_students')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Total Student',
-                    'autocomplete' => 'off'
+                    'autocomplete' => 'off',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -123,7 +125,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'total_present')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Total Present',
-                    'autocomplete' => 'off'
+                    'autocomplete' => 'off',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -136,7 +139,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'total_absent')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Total absent',
-                    'autocomplete' => 'off'
+                    'autocomplete' => 'off',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -149,7 +153,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'total_absent')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Total absent',
-                    'autocomplete' => 'off'
+                    'autocomplete' => 'off',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -162,7 +167,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'total_unfair')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Total Unfair',
-                    'autocomplete' => 'off'
+                    'autocomplete' => 'off',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>

@@ -28,7 +28,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Subject Code'
+            'placeholder' => 'Subject Code',
+            'maxlength' => true,
         ])->label('Code');
     ?>
 
@@ -53,7 +54,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Name'
+            'placeholder' => 'Name',
+            'maxlength' => true,
         ])->label('Name');
     ?>
 
@@ -103,7 +105,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'TMA Maximum Marks'
+            'placeholder' => 'TMA Maximum Marks',
+            'maxlength' => true,
         ])->label('TMA Max Marks ');
     ?>
     <?=
@@ -116,7 +119,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'TMA Passing Marks'
+            'placeholder' => 'TMA Passing Marks',
+            'maxlength' => true,
         ])->label('TMA Passing Marks ');
     ?>
 

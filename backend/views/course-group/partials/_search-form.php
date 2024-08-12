@@ -43,7 +43,8 @@ $showSearchCls = (isset($searchParams['CourseGroupSearch']) && array_filter($sea
                     <?=
                         $form->field($model, 'name')->textInput([
                             'placeholder' => 'Name',
-                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date'
+                            'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>

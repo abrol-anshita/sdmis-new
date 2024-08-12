@@ -26,7 +26,8 @@ $showSearchCls = (isset($searchParams['EventSearch']) && array_filter($searchPar
                         <?=
                             $form->field($model, 'name')->textInput([
                                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                                    'placeholder' => 'Title'
+                                    'placeholder' => 'Title',
+                                    'maxlength' => true,
                             ])->label(FALSE)
                         ?>
                     </div>

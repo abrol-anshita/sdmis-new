@@ -65,7 +65,8 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Serial No'
+            'placeholder' => 'Serial No',
+            'maxlength' => true,
         ])->label('Serial No');
     ?>
 
@@ -79,7 +80,8 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Fictitious Roll No'
+            'placeholder' => 'Fictitious Roll No',
+            'maxlength' => true,
         ])->label('Fictitious Roll No');
     ?>
 
@@ -93,7 +95,8 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Marks'
+            'placeholder' => 'Marks',
+            'maxlength' => true,
         ])->label('Marks');
     ?>
     

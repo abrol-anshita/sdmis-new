@@ -115,7 +115,8 @@ if (in_array($model->stream_code, [Stream::STREAM_5CODE])) {
                                 'autofocus' => false,
                                 'class' => 'date_of_birth cop-form--container-field fs14__regular adm-u-fieldHeight48',
                                 'autocomplete' => 'off',
-                                'placeholder' =>  'Amount'
+                                'placeholder' =>  'Amount',
+                                'maxlength' => true,
                             ])  ->label('Amount');
                         ?>
                         <?=

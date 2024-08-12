@@ -95,7 +95,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'stuEnroll')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Enrollment Number',
-                    'autocomplete' => 'off'
+                    'autocomplete' => 'off',
+                    'maxlength' => true,
                 ])->label(FALSE);
             ?>
         </div>

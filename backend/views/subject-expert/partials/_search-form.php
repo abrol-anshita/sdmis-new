@@ -58,7 +58,8 @@ $showSearchCls = (isset($searchParams['SubjectExpertSearch']) && array_filter($s
                 <?=
                 $form->field($model, 'search')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'Name'
+                    'placeholder' => 'Name',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -70,7 +71,8 @@ $showSearchCls = (isset($searchParams['SubjectExpertSearch']) && array_filter($s
                 <?=
                 $form->field($model, 'application_no')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'Application No'
+                    'placeholder' => 'Application No',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -82,7 +84,8 @@ $showSearchCls = (isset($searchParams['SubjectExpertSearch']) && array_filter($s
                 <?=
                 $form->field($model, 'email')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'Email'
+                    'placeholder' => 'Email',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -94,7 +97,8 @@ $showSearchCls = (isset($searchParams['SubjectExpertSearch']) && array_filter($s
                 <?=
                 $form->field($model, 'mobile')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'Mobile'
+                    'placeholder' => 'Mobile',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>

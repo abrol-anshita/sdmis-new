@@ -21,7 +21,8 @@ $showSearchCls = (isset($searchParams['AccountHeadSearch']) && array_filter($sea
                     <?=
                         $form->field($model, 'code')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'Code'
+                            'placeholder' => 'Code',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -34,8 +35,8 @@ $showSearchCls = (isset($searchParams['AccountHeadSearch']) && array_filter($sea
                     <?=
                         $form->field($model, 'title')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'Title'
-                            
+                            'placeholder' => 'Title',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>

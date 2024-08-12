@@ -18,7 +18,8 @@ $showSearchCls = (isset($searchParams['existingStudentSearch']) && array_filter(
                     <?=
                         $form->field($model, 'enrollment')->textInput([
                             'placeholder' => 'Search By Enrollment',
-                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -30,7 +31,8 @@ $showSearchCls = (isset($searchParams['existingStudentSearch']) && array_filter(
                     <?=
                         $form->field($model, 'name')->textInput([
                             'placeholder' => 'Search By Name',
-                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -42,7 +44,8 @@ $showSearchCls = (isset($searchParams['existingStudentSearch']) && array_filter(
                     <?=
                         $form->field($model, 'fname')->textInput([
                             'placeholder' => 'Search By Father Name',
-                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -54,7 +57,8 @@ $showSearchCls = (isset($searchParams['existingStudentSearch']) && array_filter(
                     <?=
                         $form->field($model, 'mname')->textInput([
                             'placeholder' => 'Search By Mother Name',
-                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                            'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>

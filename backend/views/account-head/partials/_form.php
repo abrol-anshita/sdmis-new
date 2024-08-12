@@ -29,6 +29,7 @@ $form = ActiveForm::begin([
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
             'readonly' => !$model->isNewRecord,
+            'maxlength' => true,
             'placeholder' => 'Code'
         ])->label('Code');
     ?>
@@ -43,7 +44,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Title'
+            'placeholder' => 'Title',
+            'maxlength' => true,
         ])->label('Title');
     ?>
 

@@ -18,7 +18,8 @@ $showSearchCls = (isset($searchParams['TransactionSearch']) && array_filter($sea
                         <?=
                             $form->field($model, 'transaction_id')->textInput([
                                 'class'    =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' =>   'Transaction No'
+                            'placeholder' =>   'Transaction No',
+                            'maxlength' => true,
                             ])->label(FALSE)
                         ?>
                     </div>
@@ -62,7 +63,8 @@ $showSearchCls = (isset($searchParams['TransactionSearch']) && array_filter($sea
                         <?=
                             $form->field($model, 'amount')->textInput([
                                 'class'    =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' =>   'Amount'
+                            'placeholder' =>   'Amount',
+                            'maxlength' => true,
                             ])->label(FALSE)
                         ?>
                     </div>
