@@ -857,7 +857,7 @@ class Transaction extends BaseTransaction
         } catch (\Exception$ex) {
             $this->schedulerJobError = 'Transaction Error - ' . $ex->getMessage();
             // Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
-            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id=:id', [':id' => $transactionIds]);
+            Transaction::updateAll(['failed_msg' => $ex->getMessage(), 'is_processed' => self::IS_PROCESSED_FAILED], 'id=:id', [':id' => $transactionIds]);
             return false;
         }
 
