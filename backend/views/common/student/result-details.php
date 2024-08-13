@@ -2,6 +2,7 @@
 
 use common\models\Student;
 use common\models\StudentResult;
+use common\models\AuthItem;
 
 $isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole();
 $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdmissionApproverRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole();
@@ -34,7 +35,7 @@ elseif (Yii::$app->user->hasNepiaMakerRole()) {
 elseif (Yii::$app->user->hasNepiaCheckerRole()) {
     $url = 'nepia/checker';
 }
-
+$this->registerJs('CommonStudentController.getUnMaskData();');
 ?>
 
 <?php if (!empty(\Yii::$app->session->has('backUrl'))): ?> 
@@ -52,6 +53,11 @@ elseif (Yii::$app->user->hasNepiaCheckerRole()) {
                         <div class="adm-c-sectionHeader__label">
                             <div class="adm-c-sectionHeader__label__title fs16__medium">Admission Details</div>
                         </div>
+                        <?php  if (Yii::$app->user->can(AuthItem::UN_MASK_DETAILS)): ?>
+                        <div class="icon">
+                            <button class="icon text-primary " id ="unMaskDataModal" data-toggle="modal" data-studentguid= <?= $model->guid ?> data-mobile = <?= $model->mobile_no ?> data-email = <?= $model->email ?> data-action = <?= Yii::$app->controller->id.'/'.Yii::$app->controller->action->id?>>Un-Mask Details</button>
+                        </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             
@@ -229,3 +235,4 @@ $this->render('partials/_previous-subjects-modal.php', [
     'model' => $model
 ]);
 ?>
+<?= $this->render('@common/views/mask/_student-unmask-modal.php') ?>

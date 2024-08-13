@@ -1924,6 +1924,44 @@ var CommonStudentController = (function ($) {
             });
           });
         },
+        getUnMaskData: function() {
+            $('#unMaskDataModal').on('click', function(e) {
+
+                e.preventDefault();
+                var elem = $(this);
+                var studentGuid = elem.data('studentguid');
+                var mobile = elem.data('mobile');
+                var email = elem.data('email');
+                var action = elem.data('action');
+                if(typeof studentGuid === "undefined" || studentGuid === "") {
+                    return;
+                }
+                if(typeof mobile === "undefined" || mobile === "") {
+                    return;
+                }
+                if(typeof email === "undefined" || email === "") {
+                    return;
+                }
+                var EncStudentGuid = CryptoJS.AES.encrypt(studentGuid, encriptionKey).toString();
+                var EncAction = CryptoJS.AES.encrypt(action, encriptionKey).toString();
+                $.ajax({
+                    url: baseHttpPath + '/student/log-un-mask-details',
+                    method: 'post',
+                    data: {studentGuid: EncStudentGuid, action: EncAction},
+                    success: function (data) {
+                        if (data.status == 1) {
+                            $("#unMaskEmail").text(email);
+                            $("#unMaskMobile").text(mobile);
+                            $("#ShowUnmaskModal").modal();
+                        }
+                        if (data.status == 0) {
+                            alert(data.message);
+                        }
+                    },
+                });
+    
+            });
+        }
         
     };
 }(jQuery));
@@ -2016,6 +2054,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.callStudent();
         CommonStudentController.verifyStudentFromDigiLocker();
         CommonStudentController.reRegisterActive();
+        CommonStudentController.getUnMaskData();
         
         //Filter Validation
         $.each($('.studentSummaryFilters > div').not('.action-button'), function (index, obj) {
