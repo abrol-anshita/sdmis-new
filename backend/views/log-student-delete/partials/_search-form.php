@@ -30,7 +30,8 @@ $this->registerJs('CommonStudentController.createUpdate();');
           <?=
               $form->field($model, 'name')->textInput([
                   'placeholder' => 'Student Name',
-                  'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                  'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                  'maxlength' => true,
               ])->label(FALSE)
           ?>
         </div>
@@ -88,7 +89,8 @@ $this->registerJs('CommonStudentController.createUpdate();');
               <?=
                   $form->field($model, 'mobile_no')->textInput([
                       'placeholder' => 'Mobile Number',
-                      'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                      'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                      'maxlength' => true,
                   ])->label(FALSE)
               ?>
           </div>
@@ -101,7 +103,8 @@ $this->registerJs('CommonStudentController.createUpdate();');
               <?=
                   $form->field($model, 'email')->textInput([
                       'placeholder' => 'Email',
-                      'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                      'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                      'maxlength' => true,
                   ])->label(FALSE)
               ?>
           </div>
@@ -114,7 +117,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
               <?=
                   $form->field($model, 'from_date')->textInput([
                       'placeholder' => 'Registration From Date',
-                      'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date'
+                      'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
                   ])->label(FALSE)
               ?>
           </div>

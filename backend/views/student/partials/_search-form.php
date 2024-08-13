@@ -73,28 +73,32 @@ $form = \yii\bootstrap\ActiveForm::begin([
         <!--        <li>
         <?
         $form->field($model, 'reference_no')->textInput([
-            'placeholder' => 'Reference No'
+            'placeholder' => 'Reference No',
+            'maxlength' => true,
         ])->label(FALSE)
         ?>
                 </li>-->
         <li>
             <?=
             $form->field($model, 'enrollment_no')->textInput([
-                'placeholder' => 'Enrollment No'
+                'placeholder' => 'Enrollment No',
+                'maxlength' => true,
             ])->label(FALSE)
             ?>
         </li>
         <li>
             <?=
             $form->field($model, 'name')->textInput([
-                'placeholder' => 'Name'
+                'placeholder' => 'Name',
+                'maxlength' => true,
             ])->label(FALSE)
             ?>
         </li>
         <li>
             <?=
             $form->field($model, 'email')->textInput([
-                'placeholder' => 'Email'
+                'placeholder' => 'Email',
+                'maxlength' => true,
             ])->label(FALSE)
             ?>
         </li>

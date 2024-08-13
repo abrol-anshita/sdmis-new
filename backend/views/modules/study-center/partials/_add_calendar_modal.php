@@ -96,7 +96,8 @@ use yii\widgets\Pjax;
                             $form->field($model, 'tutor_name')->textInput([
                                 'autofocus' => false,
                                 'class' => 'form-control',
-                                'placeholder' => 'Tutor Name'
+                                'placeholder' => 'Tutor Name',
+                                'maxlength' => true,
                             ])->label(false)
                             ?>
                         </div>

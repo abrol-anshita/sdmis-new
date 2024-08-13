@@ -80,7 +80,8 @@ $form = ActiveForm::begin([
         ])->textInput([
                 'autofocus' => false,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                'placeholder' => 'Bank Name'
+                'placeholder' => 'Bank Name',
+                'maxlength' => true,
         ])->label('Bank Name');
         ?>
     
@@ -93,7 +94,8 @@ $form = ActiveForm::begin([
         ])->textInput([
                 'autofocus' => false,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                'placeholder' => 'Account Holder Name'
+                'placeholder' => 'Account Holder Name',
+                'maxlength' => true,
         ])->label('Account Holder Name');
         ?>
     
@@ -106,7 +108,8 @@ $form = ActiveForm::begin([
         ])->textInput([
                 'autofocus' => false,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                'placeholder' => 'Account Number'
+                'placeholder' => 'Account Number',
+                'maxlength' => true,
         ])->label('Account Number');
         ?>
     
@@ -119,7 +122,8 @@ $form = ActiveForm::begin([
         ])->textInput([
                 'autofocus' => false,
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                'placeholder' => 'IFSC Code'
+                'placeholder' => 'IFSC Code',
+                'maxlength' => true,
         ])->label('IFSC Code');
         ?>
     
@@ -199,7 +203,8 @@ $form = ActiveForm::begin([
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'placeholder' => 'Study Center Name',
             'readonly' => true,
-            'id' => 'studycenter-name'
+            'id' => 'studycenter-name',
+            'maxlength' => true,
         ])->label('Study Center Name');
         ?>
     
@@ -212,7 +217,8 @@ $form = ActiveForm::begin([
         ])->textInput([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-            'readonly' => true
+            'readonly' => true,
+            'maxlength' => true,
         ])->label('School');
         ?>
     
@@ -225,7 +231,8 @@ $form = ActiveForm::begin([
         ])->textInput([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-            'readonly' => true
+            'readonly' => true,
+            'maxlength' => true,
         ])->label('Address Line 1');
         ?>
     
@@ -238,7 +245,8 @@ $form = ActiveForm::begin([
         ])->textInput([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-            'readonly' => true
+            'readonly' => true,
+            'maxlength' => true,
         ])->label('Address Line 2');
         ?>
     
@@ -382,7 +390,8 @@ $form = ActiveForm::begin([
         ])->textInput([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-            'readonly' => true
+            'readonly' => true,
+            'maxlength' => true,
                 ])->label('Phone Number');
         ?>
     

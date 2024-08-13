@@ -19,7 +19,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     'autofocus' => false,
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Transaction Id',
-                    'required' => TRUE
+                    'required' => TRUE,
+                    'maxlength' => true,
                 ]);
             ?>
         </div>

@@ -27,7 +27,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'External Link'
+            'placeholder' => 'External Link',
+            'maxlength' => true,
         ])->label('External Link');
     ?>
        

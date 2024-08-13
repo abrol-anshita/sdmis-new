@@ -30,6 +30,7 @@ $showSearchCls = (isset($searchParams['OtpSearch']) && array_filter($searchParam
                     'autofocus' => true,
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                     'placeholder' => 'Sent To',
+                    'maxlength' => true,
                 ])->label(False)
                 ?>
            </div>

@@ -113,7 +113,8 @@ $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_co
                 'data-max-quest-marks' => $maxMarksVal1,
                 'readonly' => $readonly,
                 'class' => 'c9n-ippt js-calc',
-                'placeholder' => 'Tma Question 1' 
+                'placeholder' => 'Tma Question 1' ,
+                'maxlength' => true,
             ])->label('Tma Q1 Marks (Max: '.$maxMarksVal1 .')');
             ?>
         </div>
@@ -124,7 +125,8 @@ $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_co
                     'data-max-quest-marks' => $maxMarksVal2,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
-                    'placeholder' => 'Tma Question 2'
+                    'placeholder' => 'Tma Question 2',
+                    'maxlength' => true,
                 ])->label('Tma Q2 Marks (Max: '.$maxMarksVal2 .')');
             ?>
         </div>
@@ -135,7 +137,8 @@ $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_co
                     'data-max-quest-marks' => $maxMarksVal3,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
-                    'placeholder' => 'Tma Question 3'
+                    'placeholder' => 'Tma Question 3',
+                    'maxlength' => true,
                 ])->label('Tma Q3 Marks (Max: '.$maxMarksVal3 .')');
             ?>
         </div>
@@ -148,7 +151,8 @@ $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_co
                 'data-max-quest-marks' => $maxMarksVal4,
                 'readonly' => $readonly,
                 'class' => 'c9n-ippt js-calc',
-                'placeholder' => 'Tma Question 4'
+                'placeholder' => 'Tma Question 4',
+                'maxlength' => true,
             ])->label('Tma Q4 Marks (Max: '.$maxMarksVal4 .')');
             ?>
         </div>
@@ -159,7 +163,8 @@ $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_co
                     'data-max-quest-marks' => $maxMarksVal5,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
-                    'placeholder' => 'Tma Question 5'
+                    'placeholder' => 'Tma Question 5',
+                    'maxlength' => true,
                 ])->label('Tma Q5 Marks (Max: '.$maxMarksVal5 .')');
             ?>
         </div>
@@ -170,7 +175,8 @@ $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_co
                     'data-max-quest-marks' => $maxMarksVal6,
                     'readonly' => $readonly,
                     'class' => 'c9n-ippt js-calc',
-                    'placeholder' => 'Tma Question 6'
+                    'placeholder' => 'Tma Question 6',
+                    'maxlength' => true,
                 ])->label('Tma Q6 Marks (Max: '.$maxMarksVal6 .')');
             ?>
         </div>
@@ -183,6 +189,7 @@ $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_co
                     'readonly' => true,
                     'class' => 'c9n-ippt js-totalTmaMarks',
                     'placeholder' => 'Tma Total Marks',
+                    'maxlength' => true,
                 ])->label("Tma Total Marks");
             ?>
         </div>
@@ -195,6 +202,7 @@ $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_co
                     'data-sub-max-marks' => $result['tmaMaxMarks'],
                     'data-weightage-marks' => $result['weightageMarks'],
                     'placeholder' => 'Tma Weightage Marks',
+                    'maxlength' => true,
                 ])->label("Tma Weightage Marks");
             ?>
         </div>
@@ -205,6 +213,7 @@ $tmaDetailModel = \common\models\TmaDetail::getQuestionsMarks($model->subject_co
                     'required' => true,
                     'class' => 'c9n-ippt js-tmaComments',
                     'placeholder' => 'Evaluator\'s feedback about TMA',
+                    'maxlength' => true,
                 ])->label("Evaluator\'s feedback about TMA");
             ?>
         </div>

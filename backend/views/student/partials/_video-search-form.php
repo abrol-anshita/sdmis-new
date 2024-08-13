@@ -16,7 +16,8 @@ $showSearchCls = (isset($searchParams['VideoSearch']) && array_filter($searchPar
             <?=
             $form->field($model, 'reference_no')->textInput([
                 'placeholder' => 'Reference No',
-                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
             ])->label(FALSE)
             ?>
             </div>
@@ -28,7 +29,8 @@ $showSearchCls = (isset($searchParams['VideoSearch']) && array_filter($searchPar
             <?=
             $form->field($model, 'enrollment_no')->textInput([
                 'placeholder' => 'Enrollment No',
-                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
             ])->label(FALSE)
             ?>
       </div>
@@ -66,7 +68,8 @@ $showSearchCls = (isset($searchParams['VideoSearch']) && array_filter($searchPar
             <?=
             $form->field($model, 'name')->textInput([
                 'placeholder' => 'Student Name',
-                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                'class'      =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
             ])->label(FALSE)
             ?>
             </div>

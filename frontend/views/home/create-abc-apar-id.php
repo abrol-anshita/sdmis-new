@@ -25,7 +25,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                 $form->field($model, 'aadhaar_name', [
                     'options' => ['class' => 'form-group '],
                     'labelOptions' => ['class' => 'is__form__label is__form__label__with-info is__form__label__required']])
-                ->textInput(['class' => 'form-control is__form__field', 'placeholder' => 'Aadhar Name'])
+                ->textInput(['class' => 'form-control is__form__field', 'placeholder' => 'Aadhar Name', 'maxlength' => true,])
                 ->label('<span class="is__form__label--title">Name of Candidate (as given in Aadhaar)</span>');
         ?>
         <?=

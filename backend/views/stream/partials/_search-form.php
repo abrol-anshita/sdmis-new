@@ -16,7 +16,8 @@ $showSearchCls = (isset($searchParams['StreamSearch']) && array_filter($searchPa
                 <?=
                 $form->field($model, 'code')->textInput([
                     'placeholder' => 'Code',
-                    'class'    => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                    'class'    => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'maxlength' => true,
                 ])->label(FALSE)
                ?>
                 </div>
@@ -28,7 +29,8 @@ $showSearchCls = (isset($searchParams['StreamSearch']) && array_filter($searchPa
                 <?=
                 $form->field($model, 'name')->textInput([
                     'placeholder' => 'Name',
-                    'class'    => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                    'class'    => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                    'maxlength' => true,
                 ])->label(FALSE)
             ?>
                 </div>

@@ -98,7 +98,8 @@ $questionCount = 6; // to constant
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Max Marks'
+            'placeholder' => 'Max Marks',
+            'maxlength' => true,
         ])->label('Question No. ' . $i . ' Max Marks');
         ?>
 

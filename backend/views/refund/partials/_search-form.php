@@ -28,7 +28,8 @@ $showSearchCls = (isset($searchParams['RefundSearch']) && array_filter($searchPa
                         <?=
                           $form->field($model, 'reference_no')->textInput([
                         'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                        'placeholder' => 'Reference No'
+                        'placeholder' => 'Reference No',
+                        'maxlength' => true,
                         ])->label(FALSE);
                     ?>
                 </div>
@@ -40,7 +41,8 @@ $showSearchCls = (isset($searchParams['RefundSearch']) && array_filter($searchPa
                     <?=
                     $form->field($model, 'enrollment_no')->textInput([
                         'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                        'placeholder' => 'Enrollment No'
+                        'placeholder' => 'Enrollment No',
+                        'maxlength' => true,
                     ])->label(FALSE);
                     ?>
                 </div>
@@ -52,7 +54,8 @@ $showSearchCls = (isset($searchParams['RefundSearch']) && array_filter($searchPa
                     <?=
                     $form->field($model, 'email')->textInput([
                         'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                        'placeholder' => 'Email'
+                        'placeholder' => 'Email',
+                        'maxlength' => true,
                     ])->label(FALSE);
                     ?>
                 </div>
@@ -78,7 +81,8 @@ $showSearchCls = (isset($searchParams['RefundSearch']) && array_filter($searchPa
                 <?=
                     $form->field($model, 'transaction_id')->textInput([
                         'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                        'placeholder' => 'Transaction No'
+                        'placeholder' => 'Transaction No',
+                        'maxlength' => true,
                     ])->label(FALSE);
                   ?>
                 </div>
@@ -90,7 +94,8 @@ $showSearchCls = (isset($searchParams['RefundSearch']) && array_filter($searchPa
                 <?=
                 $form->field($model, 'gateway_id')->textInput([
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'Gateway Id'
+                    'placeholder' => 'Gateway Id',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
                 </div>
@@ -144,7 +149,8 @@ $showSearchCls = (isset($searchParams['RefundSearch']) && array_filter($searchPa
                 <?=
             $form->field($model, 'amount')->textInput([
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                'placeholder' => 'Amount'
+                'placeholder' => 'Amount',
+                'maxlength' => true,
             ])->label(FALSE);
             ?>
                 </div>

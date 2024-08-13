@@ -74,7 +74,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'enrollment_no')->textInput([
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Enrollment Number',
-                'autocomplete' => 'off'
+                'autocomplete' => 'off',
+                'maxlength' => true,
             ])->label(FALSE);
             ?>
         </li>
@@ -84,7 +85,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'name')->textInput([
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Student Name',
-                'autocomplete' => 'off'
+                'autocomplete' => 'off',
+                'maxlength' => true,
             ])->label(FALSE);
             ?>
         </li>
@@ -93,7 +95,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'father_name')->textInput([
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Father Name',
-                'autocomplete' => 'off'
+                'autocomplete' => 'off',
+                'maxlength' => true,
             ])->label(FALSE);
             ?>
         </li>
@@ -102,7 +105,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             $form->field($model, 'mother_name')->textInput([
                 'class' => 'c9n-ippt',
                 'placeholder' => 'Mother Name',
-                'autocomplete' => 'off'
+                'autocomplete' => 'off',
+                'maxlength' => true,
             ])->label(FALSE);
             ?>
         </li>
@@ -113,7 +117,8 @@ $form = yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'aadhaar_number')->textInput([
                     'class' => 'c9n-ippt',
                     'placeholder' => 'Aadhaar Number',
-                    'autocomplete' => 'off'
+                    'autocomplete' => 'off',
+                    'maxlength' => true,
                 ])->label(FALSE);
                 ?>
             </li>

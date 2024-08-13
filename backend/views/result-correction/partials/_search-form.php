@@ -22,7 +22,8 @@ $showSearchCls = (isset($searchParams['ResultCorrectionSearch']) && array_filter
                     <?=
                 $form->field($model, 'title')->textInput([
                     'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'Title'
+                    'placeholder' => 'Title',
+                    'maxlength' => true,
                 ])->label(FALSE)
             ?>
          </div>

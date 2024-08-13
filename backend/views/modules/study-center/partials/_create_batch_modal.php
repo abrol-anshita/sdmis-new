@@ -39,7 +39,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 'autofocus' => false,
                                 'type' => 'number',
                                 'class' => 'form-control only-number',
-                                'placeholder' => 'No. of Batches'
+                                'placeholder' => 'No. of Batches',
+                                'maxlength' => true,
                             ])->label(false)
                             ?>
                         </div>

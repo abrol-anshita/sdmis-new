@@ -16,7 +16,7 @@ $this->registerJs('StudentEserviceController.toDatePicker();');
                 $form->field($model, 'title', [
                     'options' => ['class' => 'form-group ' ],
                     'labelOptions' => ['class' => 'is__form__label is__form__label__with-info']])
-                ->textInput(['class' => 'form-control new__field is__form__field', 'placeholder' => 'Title'])
+                ->textInput(['class' => 'form-control new__field is__form__field', 'placeholder' => 'Title', 'maxlength' => true,])
                 ->label('Title');
             ?>
         </div>

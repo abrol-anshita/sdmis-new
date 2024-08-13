@@ -101,7 +101,8 @@ $showSearchCls = (isset($searchParams['StudyCenterSearch']) && array_filter($sea
                         <?=
                         $form->field($model, 'code')->textInput([
                             'placeholder' => 'Study Center Code',
-                            'class'    => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                            'class'    => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
              
@@ -115,7 +116,8 @@ $showSearchCls = (isset($searchParams['StudyCenterSearch']) && array_filter($sea
                         $form->field($model, 'search')->textInput([
                             'placeholder' => 'Search Name & address',
                             'class'    => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
              

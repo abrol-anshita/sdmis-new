@@ -28,7 +28,7 @@ use yii\bootstrap\ActiveForm;
                                 $form->field($model, 'renewal_fees', [
                                     'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                ->textInput(['placeholder' => 'Renewal Fees', 'class' => 'form-control is__form__field','value' => '15000', 'readOnly'=>true])
+                                ->textInput(['placeholder' => 'Renewal Fees', 'class' => 'form-control is__form__field','value' => '15000', 'readOnly'=>true, 'maxlength' => true,])
                                 ->label('<label class="is__form__label">Renewal Fees</label>');
                         ?>
                     </div>
@@ -38,7 +38,7 @@ use yii\bootstrap\ActiveForm;
                             $form->field($model, 'renewal_late_fees', [
                                 'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->textInput([ 'placeholder' => 'Renewal Late Fees', 'class' => 'form-control is__form__field','value' => $renewalFees[OtherFeeDetail::RENEWAL_LATE_FEE]['totalFee'], 'readOnly'=>true])
+                            ->textInput([ 'placeholder' => 'Renewal Late Fees', 'class' => 'form-control is__form__field','value' => $renewalFees[OtherFeeDetail::RENEWAL_LATE_FEE]['totalFee'], 'readOnly'=>true, 'maxlength' => true,])
                             ->label('<label class="is__form__label">Renewal Late Fees</label>');
                     ?>
                     <?php endif ?>
@@ -48,7 +48,7 @@ use yii\bootstrap\ActiveForm;
                             $form->field($model, 'online_fees', [
                                 'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                            ->textInput([ 'placeholder' => 'Online Fees', 'class' => 'form-control is__form__field','value' => '50', 'readOnly'=>true])
+                            ->textInput([ 'placeholder' => 'Online Fees', 'class' => 'form-control is__form__field','value' => '50', 'readOnly'=>true, 'maxlength' => true,])
                             ->label('<label class="is__form__label">Online Fees</label>');
                     ?>
                     </div>  
@@ -57,7 +57,7 @@ use yii\bootstrap\ActiveForm;
                                 $form->field($model, 'total_fees', [
                                     'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                ->textInput(['placeholder' => 'Renewal Fees', 'class' => 'form-control is__form__field','value' => $renewalFees['totalFees'], 'readOnly'=>true])
+                                ->textInput(['placeholder' => 'Renewal Fees', 'class' => 'form-control is__form__field','value' => $renewalFees['totalFees'], 'readOnly'=>true, 'maxlength' => true,])
                                 ->label('<label class="is__form__label">Total Fees</label>');
                         ?>
                     </div>

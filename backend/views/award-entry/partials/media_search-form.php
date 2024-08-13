@@ -21,7 +21,8 @@ $showSearchCls = (isset($searchParams['OndemandSearch']) && array_filter($search
                     <?=
                         $form->field($model, 'filename')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'Filename'
+                            'placeholder' => 'Filename',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>

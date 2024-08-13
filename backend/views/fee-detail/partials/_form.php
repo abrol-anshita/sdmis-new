@@ -40,7 +40,8 @@ $form = ActiveForm::begin([
                             ])->textInput([
                         'autofocus' => false,
                         'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                        'placeholder' => 'Amount'
+                        'placeholder' => 'Amount',
+                        'maxlength' => true,
                     ])->label('Amount');
                     ?>
 
@@ -53,7 +54,8 @@ $form = ActiveForm::begin([
                                 ])->textInput([
                         'autofocus' => false,
                         'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                        'placeholder' => 'No. of Days'
+                        'placeholder' => 'No. of Days',
+                        'maxlength' => true,
                     ])->label('No Of Days');
                     ?>
 

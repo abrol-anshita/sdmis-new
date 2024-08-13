@@ -54,8 +54,8 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                     <?=
                         $form->field($model, 'enrollment_no')->textInput([
                             'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'Enrollment No'
-                           
+                            'placeholder' => 'Enrollment No',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
               </div>

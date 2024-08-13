@@ -29,7 +29,8 @@ $form = ActiveForm::begin([
         ])->textInput([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-            'placeholder' => 'External Link'
+            'placeholder' => 'External Link',
+            'maxlength' => true,
         ]); 
         ?>
     
@@ -237,7 +238,8 @@ $form = ActiveForm::begin([
         ])->textarea([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-            'placeholder' => 'Title'
+            'placeholder' => 'Title',
+            'maxlength' => true,
         ])->label('Title'); 
         ?>
         

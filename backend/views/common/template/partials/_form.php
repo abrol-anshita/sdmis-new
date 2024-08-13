@@ -22,7 +22,8 @@ $form = ActiveForm::begin([
                     $form->field($model, 'title')->textInput([
                         'autofocus' => true,
                         'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                        'placeholder' => ($source == 'email' ? 'Subject' : 'Title')
+                        'placeholder' => ($source == 'email' ? 'Subject' : 'Title'),
+                        'maxlength' => true,
                     ])->label(($source == 'email' ? 'Subject' : 'Title'))
                     ?>
       </div>
@@ -50,7 +51,8 @@ $form = ActiveForm::begin([
                 $form->field($model, 'bcc_email')->textInput([
                     'autofocus' => true,
                     'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                    'placeholder' => 'Bcc Email'
+                    'placeholder' => 'Bcc Email',
+                    'maxlength' => true,
                 ])->label('Bcc Email')
                 ?>
       </div>

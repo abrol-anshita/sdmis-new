@@ -18,7 +18,8 @@ $showSearchCls = (isset($searchParams['LogUserActivitySearch']) && array_filter(
                 <?=
                     $form->field($model, 'username')->textInput([
                         'placeholder' => 'Username',
-                        'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'maxlength' => true,
                     ])->label(FALSE)
                     ?>
                 </div>
@@ -30,7 +31,8 @@ $showSearchCls = (isset($searchParams['LogUserActivitySearch']) && array_filter(
                 <?=
                     $form->field($model, 'name')->textInput([
                         'placeholder' => 'Student Name',
-                        'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'maxlength' => true,
                     ])->label(FALSE)
                     ?>
                 </div>
@@ -42,7 +44,8 @@ $showSearchCls = (isset($searchParams['LogUserActivitySearch']) && array_filter(
                 <?=
                     $form->field($model, 'enrollment_no')->textInput([
                         'placeholder' => 'Student Enrollment No',
-                        'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'maxlength' => true,
 
                     ])->label(FALSE)
                     ?>
@@ -55,7 +58,8 @@ $showSearchCls = (isset($searchParams['LogUserActivitySearch']) && array_filter(
                 <?=
                     $form->field($model, 'ip_address')->textInput([
                         'placeholder' => 'IP Address',
-                        'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                        'class'   => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'maxlength' => true,
 
                     ])->label(FALSE)
                     ?>

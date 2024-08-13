@@ -13,7 +13,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             <?=
             $form->field($model, 'transaction_id')->textInput([
                 'class' => 'c9n-ippt',
-                'placeholder' => 'Transaction No'
+                'placeholder' => 'Transaction No',
+                'maxlength' => true,
             ])->label(FALSE);
             ?>
         </li>
@@ -41,7 +42,8 @@ $form = yii\bootstrap\ActiveForm::begin([
             <?=
             $form->field($model, 'amount')->textInput([
                 'class' => 'c9n-ippt',
-                'placeholder' => 'Amount'
+                'placeholder' => 'Amount',
+                'maxlength' => true,
             ])->label(FALSE);
             ?>
         </li>

@@ -47,6 +47,7 @@ use yii\bootstrap\ActiveForm;
                                 'autofocus' => false,
                                 'class' => 'form-control',
                                 'placeholder' => 'Post Office',
+                                'maxlength' => true,
                                 'value' => ucfirst(\Yii::$app->user->identity->firstname)
                             ])->label(false)
                             ?>
@@ -60,7 +61,8 @@ use yii\bootstrap\ActiveForm;
                                 'autofocus' => false,
                                 'class' => 'form-control',
                                 'placeholder' => 'Status',
-                                'value' => 'BY HAND'
+                                'value' => 'BY HAND',
+                                'maxlength' => true,
                             ])->label(false)
                             ?>
                         </div>
@@ -73,7 +75,8 @@ use yii\bootstrap\ActiveForm;
                                 'autofocus' => false,
                                 'class' => 'form-control',
                                 'placeholder' => 'Tracking Number',
-                                'value' => 'BY HAND'
+                                'value' => 'BY HAND',
+                                'maxlength' => true,
                             ])->label(false)
                             ?>
                         </div>

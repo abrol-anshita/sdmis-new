@@ -52,7 +52,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'seats_available', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->textInput(['placeholder' => 'Seats Available']
+                    ->textInput(['placeholder' => 'Seats Available', 'maxlength' => true,]
                     )->label(false)
             ?>
 
@@ -62,7 +62,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'seats_consumed', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->textInput(['placeholder' => 'Seats Consumed']
+                    ->textInput(['placeholder' => 'Seats Consumed', 'maxlength' => true,]
                     )->label(false)
             ?>
 
@@ -72,7 +72,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 $form->field($model, 'preference1', [
                     'template' => "{label}\n{input}\n{hint}\n{error}",
                 ])
-                ->textInput(['placeholder' => 'Preference 1']
+                ->textInput(['placeholder' => 'Preference 1', 'maxlength' => true,]
                 )->label(false)
             ?>
 

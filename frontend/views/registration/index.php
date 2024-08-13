@@ -134,7 +134,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                     $form->field($model, 'other_identity_name', [
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                    ->textInput(['class' => 'form-control is__form__field'])
+                                                    ->textInput(['class' => 'form-control is__form__field', 'maxlength' => true,])
                                                     ->label('<span class="is__form__label--title">Other Identity Document Name</span>');
                                             ?>
                                         </div>
@@ -159,7 +159,7 @@ $form = ActiveForm::begin([
                                             <?=
                                                     $form->field($model, 'enrolment_no', [
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required is__form__label__with-info']])
-                                                    ->textInput(['class' => 'form-control is__form__field'])
+                                                    ->textInput(['class' => 'form-control is__form__field', 'maxlength' => true,])
                                                     ->label('<span class="is__form__label--title">Enrolment No</span>');
                                             ?>
                                         </div>

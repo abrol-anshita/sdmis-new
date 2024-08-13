@@ -14,7 +14,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         $form->field($model, 'username')->textInput([
                             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'placeholder' => 'User Name',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE);
                     ?>   
             </div>
@@ -27,7 +28,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         $form->field($model, 'request_id')->textInput([
                             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'placeholder' => 'Request Id',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE);
                     ?>   
             </div>
@@ -69,7 +71,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
                             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                             'placeholder' => 'Enrollment No',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE);
                     ?>   
             </div>

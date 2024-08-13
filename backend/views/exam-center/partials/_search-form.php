@@ -64,8 +64,8 @@ $showSearchCls = (isset($searchParams['ExamCenterSearch']) && array_filter($sear
                 <?=
                     $form->field($model, 'name')->textInput([
                         'placeholder' => 'Search',
-                        'class'   =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48'
-
+                        'class'   =>  'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                        'maxlength' => true,
                     ])->label(FALSE)
                     ?>
                 </div>

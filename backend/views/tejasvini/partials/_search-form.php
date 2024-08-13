@@ -32,7 +32,8 @@ $showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchPa
                     <?=
                     $form->field($model, 'name')->textInput([
                         'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                        'placeholder' => 'Name'
+                        'placeholder' => 'Name',
+                        'maxlength' => true,
                     ])->label(FALSE)
                     ?>
                 </div>
@@ -44,7 +45,8 @@ $showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchPa
                     <?=
                     $form->field($model, 'email')->textInput([
                         'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                        'placeholder' => 'Email'
+                        'placeholder' => 'Email',
+                        'maxlength' => true,
                     ])->label(FALSE)
                     ?>
                 </div>
@@ -58,6 +60,7 @@ $showSearchCls = (isset($searchParams['CourseSearch']) && array_filter($searchPa
                         'class'  => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                         'autofocus' => true,
                         'placeholder' => 'Mobile',
+                        'maxlength' => true,
                     ])->label(False)
                     ?>
                 </div>

@@ -66,7 +66,8 @@ $showSearchCls = (isset($searchParams['StudentResultSearch']) && array_filter($s
                             $form->field($model, 'reference_no')->textInput([
                                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                                 'placeholder' => 'Reference Number',
-                                'autocomplete' => 'off'
+                                'autocomplete' => 'off',
+                                'maxlength' => true,
                             ])->label(FALSE);
                         ?>
                     </div>
@@ -81,7 +82,8 @@ $showSearchCls = (isset($searchParams['StudentResultSearch']) && array_filter($s
                             $form->field($model, 'enrollment_no')->textInput([
                                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                                 'placeholder' => 'Enrollment Number',
-                                'autocomplete' => 'off'
+                                'autocomplete' => 'off',
+                                'maxlength' => true,
                             ])->label(FALSE);
                         ?>
                     </div>
@@ -97,7 +99,8 @@ $showSearchCls = (isset($searchParams['StudentResultSearch']) && array_filter($s
                             $form->field($model, 'name')->textInput([
                                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
                                 'placeholder' => 'Student Name',
-                                'autocomplete' => 'off'
+                                'autocomplete' => 'off',
+                                'maxlength' => true,
                             ])->label(FALSE);
                         ?>
                     </div>

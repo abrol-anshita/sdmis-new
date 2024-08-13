@@ -22,6 +22,7 @@ use yii\bootstrap\ActiveForm;
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
               ])  ->textInput(['placeholder' => 'CSC Txn Id',
                   'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                  'maxlength' => true,
                   ])
                 ->label('<label class="is__form__label">CSC Txn Id</label>');
         ?>
@@ -34,6 +35,7 @@ use yii\bootstrap\ActiveForm;
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
                ]) ->textInput(['placeholder' => 'Merchamt Txn Id',
                    'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                   'maxlength' => true,
                    ])
                 ->label('<label class="is__form__label">Merchamt Txn Id</label>');
         ?>
@@ -46,6 +48,7 @@ use yii\bootstrap\ActiveForm;
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])    ->textInput(['placeholder' => 'CSC Id',
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
                 ])
                 ->label('<label class="is__form__label">CSC Id</label>');
         ?>
@@ -58,6 +61,7 @@ use yii\bootstrap\ActiveForm;
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
             ])   ->textInput(['placeholder' => 'Transaction Amount',
                 'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
+                'maxlength' => true,
                 ])
                 ->label('<label class="is__form__label">Transaction Amount</label>');
         ?>

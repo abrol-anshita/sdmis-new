@@ -23,7 +23,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                 $form->field($model, 'email', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-envelope'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['autofocus' => true, 'placeholder' => 'Email', 'class' => 'form-control is__form__field'])
+                ->textInput(['autofocus' => true, 'placeholder' => 'Email', 'class' => 'form-control is__form__field', 'maxlength' => true,])
                 ->label('<label class="is__form__label">Email</label>');
         ?>
         <span class="text-center d-block">OR</span>
@@ -31,7 +31,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                 $form->field($model, 'reference_no', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-file'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['autofocus' => true, 'placeholder' => 'Reference No', 'class' => 'form-control is__form__field'])
+                ->textInput(['autofocus' => true, 'placeholder' => 'Reference No', 'class' => 'form-control is__form__field', 'maxlength' => true,])
                 ->label('<label class="is__form__label">Reference No</label>');
         ?>
         <span class="text-center d-block">OR</span>
@@ -39,7 +39,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                 $form->field($model, 'enrollment_no', [
                     'template' => "{label}\n <div class='input-icon'><i class='fa fa-file'></i>{input} </div> \n{hint}\n{error}",
                     'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                ->textInput(['autofocus' => true, 'placeholder' => 'Enrollment No', 'class' => 'form-control is__form__field'])
+                ->textInput(['autofocus' => true, 'placeholder' => 'Enrollment No', 'class' => 'form-control is__form__field', 'maxlength' => true,])
                 ->label('<label class="is__form__label">Enrollment No</label>');
         ?>
        <!-- recaptcha-token -->

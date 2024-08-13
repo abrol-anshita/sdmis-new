@@ -76,7 +76,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Name',
-            'disabled' => $disbled
+            'disabled' => $disbled,
+            'maxlength' => true,
         ])->label("Name");
         ?>
     </div>
@@ -86,7 +87,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Email',
-            'disabled' => $disbled
+            'disabled' => $disbled,
+            'maxlength' => true,
         ])
         ?>
     </div>
@@ -152,7 +154,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Designation',
-            'disabled' => $disbled
+            'disabled' => $disbled,
+            'maxlength' => true,
         ])
         ?>
     </div>
@@ -162,7 +165,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Experience Years',
-            'disabled' => $disbled
+            'disabled' => $disbled,
+            'maxlength' => true,
         ])
         ?>
     </div>
@@ -172,7 +176,8 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'c9n-ippt',
             'placeholder' => 'Aadhaar No',
-            'disabled' => $disbled
+            'disabled' => $disbled,
+            'maxlength' => true,
         ])
         ?>
     </div>

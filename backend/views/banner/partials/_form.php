@@ -26,7 +26,8 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Name'
+            'placeholder' => 'Name',
+            'maxlength' => true,
         ])->label('Name');
     ?>
     <?=
@@ -39,7 +40,8 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'External Link'
+            'placeholder' => 'External Link',
+            'maxlength' => true,
         ]); 
     ?>
     <?=
@@ -63,7 +65,8 @@ $form = ActiveForm::begin([
             'autofocus' => false,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'Display Order'
+            'placeholder' => 'Display Order',
+            'maxlength' => true,
         ])->label('Display Order');
     ?>
 

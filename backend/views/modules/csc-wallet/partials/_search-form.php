@@ -15,7 +15,8 @@ $showSearchCls = (isset($searchParams['RefundSummarySearch']) && !empty($searchP
                     <?=
                         $form->field($model, 'transaction_id')->textInput([
                             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'Merchant Txm'
+                            'placeholder' => 'Merchant Txm',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>
@@ -27,7 +28,8 @@ $showSearchCls = (isset($searchParams['RefundSummarySearch']) && !empty($searchP
                     <?=
                         $form->field($model, 'gateway_id')->textInput([
                             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
-                            'placeholder' => 'CSC Txn'
+                            'placeholder' => 'CSC Txn',
+                            'maxlength' => true,
                         ])->label(FALSE)
                     ?>
                 </div>

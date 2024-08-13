@@ -19,7 +19,8 @@ $form = ActiveForm::begin([
         $form->field($model, 'name')->textInput([
             'autofocus' => false,
             'class' => 'c9n-ippt',
-            'placeholder' => 'Name'
+            'placeholder' => 'Name',
+            'maxlength' => true,
         ])
         ?>
 

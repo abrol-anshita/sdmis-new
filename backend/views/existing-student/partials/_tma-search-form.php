@@ -72,7 +72,8 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && !empty($searchParams['Tma
                         $form->field($model, 'enrollment_no')->textInput([
                             'class' => 'c9n-ippt',
                             'placeholder' => 'Enrollment Number',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE);
                     ?>
                 </div>
@@ -85,7 +86,8 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && !empty($searchParams['Tma
                         $form->field($model, 'reference_no')->textInput([
                             'class' => 'c9n-ippt',
                             'placeholder' => 'Reference Number',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE);
                     ?>
                 </div>
@@ -98,7 +100,8 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && !empty($searchParams['Tma
                         $form->field($model, 'name')->textInput([
                             'class' => 'c9n-ippt',
                             'placeholder' => 'Student Name',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE);
                     ?>
                 </div>
@@ -111,7 +114,8 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && !empty($searchParams['Tma
                         $form->field($model, 'father_name')->textInput([
                             'class' => 'c9n-ippt',
                             'placeholder' => 'Father Name',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE);
                     ?>
                 </div>
@@ -124,7 +128,8 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && !empty($searchParams['Tma
                         $form->field($model, 'mother_name')->textInput([
                             'class' => 'c9n-ippt',
                             'placeholder' => 'Mother Name',
-                            'autocomplete' => 'off'
+                            'autocomplete' => 'off',
+                            'maxlength' => true,
                         ])->label(FALSE);
                     ?>
                 </div>

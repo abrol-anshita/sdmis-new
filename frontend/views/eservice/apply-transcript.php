@@ -61,7 +61,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'country_name', [
                                                         'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->textInput(['autofocus' => true, 'placeholder' => 'Country Name', 'class' => 'form-control is__form__field', 'required' =>true])
+                                                    ->textInput(['autofocus' => true, 'placeholder' => 'Country Name', 'class' => 'form-control is__form__field', 'required' =>true, 'maxlength' => true,])
                                                     ->label('<label class="is__form__label">Country Name</label>');
                                             ?>
                                         </div>
@@ -80,7 +80,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'postal_address', [
                                                         'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->textInput(['autofocus' => true, 'placeholder' => 'Correspondence Address', 'class' => 'form-control is__form__field','value' => $address, 'readOnly'=>true])
+                                                    ->textInput(['autofocus' => true, 'placeholder' => 'Correspondence Address', 'class' => 'form-control is__form__field','value' => $address, 'readOnly'=>true, 'maxlength' => true,])
                                                     ->label('<label class="is__form__label">Correspondence Address</label>');
                                             ?>
                                         </div>
@@ -90,7 +90,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'changed_address', [
                                                         'template' => "{label}\n <div class='input-icon'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label']])
-                                                    ->textInput([ 'placeholder' => 'Address, If not as per above', 'class' => 'form-control is__form__field'])
+                                                    ->textInput([ 'placeholder' => 'Address, If not as per above', 'class' => 'form-control is__form__field', 'maxlength' => true,])
                                                     ->label('<label class="is__form__label">Updated Address</label>');
                                             ?>
                                         </div>

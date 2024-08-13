@@ -34,7 +34,8 @@ $this->title = 'Hall Ticket - Formative Assessment (FA)';
                     ->textInput([
                         'autofocus' => false,
                         'placeholder' => 'Enrollment Number',
-                        'class' => 'form-control is__form__field'])
+                        'class' => 'form-control is__form__field',
+                        'maxlength' => true,])
                     ->label('<span class="is__form__label--title">Enrollment Number</span>');
             ?> 
             <?=

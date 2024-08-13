@@ -176,7 +176,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                                         'studentId' => $model->student_id,
                                                                         'prevRoll' => $model->student->previous_roll_number,
                                                                         'disabled' => true,
-                                                                        'id' => $model->student_id . $model->subject_code . '_roll_no'
+                                                                        'id' => $model->student_id . $model->subject_code . '_roll_no',
+                                                                        'maxlength' => true,
                                                             ]);
                                                         }
                                                         else {
@@ -189,7 +190,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                                     'studentId' => $model->student_id,
                                                                     'prevRoll' => $model->student->previous_roll_number,
                                                                     'disabled' => true,
-                                                                    'id' => $model->student_id . $model->subject_code . '_roll_no'
+                                                                    'id' => $model->student_id . $model->subject_code . '_roll_no',
+                                                                    'maxlength' => true,
                                                         ]);
                                                     }
                                                 }
@@ -220,7 +222,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                                         'studentId' => $model->student_id,
                                                                         'subjectCode' => $model->subject_code,
                                                                         'type' => StudentSubject::TYPE_THEORY,
-                                                                        'id' => $model->student_id . $model->subject_code . '_th'
+                                                                        'id' => $model->student_id . $model->subject_code . '_th',
+                                                                        'maxlength' => true,
                                                             ]);
                                                         }
                                                         else {
@@ -235,7 +238,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                                     'studentId' => $model->student_id,
                                                                     'subjectCode' => $model->subject_code,
                                                                     'type' => StudentSubject::TYPE_THEORY,
-                                                                    'id' => $model->student_id . $model->subject_code . '_th'
+                                                                    'id' => $model->student_id . $model->subject_code . '_th',
+                                                                    'maxlength' => true,
                                                         ]);
                                                     }
                                                 }
@@ -256,7 +260,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                                         'studentId' => $model->student_id,
                                                                         'subjectCode' => $model->subject_code,
                                                                         'type' => StudentSubject::TYPE_PRACTICAL,
-                                                                        'id' => $model->student_id . $model->subject_code . '_pr'
+                                                                        'id' => $model->student_id . $model->subject_code . '_pr',
+                                                                        'maxlength' => true,
                                                             ]);
                                                         }
                                                         else {
@@ -271,7 +276,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                                     'studentId' => $model->student_id,
                                                                     'subjectCode' => $model->subject_code,
                                                                     'type' => StudentSubject::TYPE_PRACTICAL,
-                                                                    'id' => $model->student_id . $model->subject_code . '_pr'
+                                                                    'id' => $model->student_id . $model->subject_code . '_pr',
+                                                                    'maxlength' => true,
                                                         ]);
                                                     }
                                                 }
