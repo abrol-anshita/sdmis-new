@@ -360,7 +360,7 @@ var RegistrationController = (function ($) {
             $('.state').on('change', function (e) {
                 e.preventDefault();
                 var elem = $(this);
-                var statecode = (elem.val()).toString();
+                var statecode = elem.val();
                 if (statecode === "") {
                     $(".district").val('');
                     $(".district").trigger("chosen:updated");
@@ -930,7 +930,7 @@ RegistrationController.CreateUpdate = (function ($) {
             $('#locatestudycenter-country_code').trigger('change');
         }
         $('#locatestudycenter-state_code').on('change', function () {
-            var state = ($(this).val()).toString();
+            var state = $(this).val();
             var regional = $('#locatestudycenter-regional_code').val();
             var district = $('#locatestudycenter-district_code').val();
             if (!state) {
@@ -999,7 +999,7 @@ RegistrationController.CreateUpdate = (function ($) {
         });
 
         $('#bookexamdate-exam_center_state').on('change', function () {
-            var state = ($(this).val()).toString();
+            var state = $(this).val();
             if (!state) {
                 $('#bookexamdate-exam_center_district').html('');
                 $('#bookexamdate-exam_center_district').trigger('chosen:updated');
@@ -1281,7 +1281,7 @@ RegistrationController.CreateUpdate = (function ($) {
         });
         
         $('#registrationform-permanent_pin_code').on('change', function(){
-            var  stateCode = ($('#registrationform-permanent_state').val()).toString();
+            var  stateCode = $('#registrationform-permanent_state').val();
             var elem = $(this);
             var pincode = elem.val();
             if(!pincode){
@@ -1345,7 +1345,7 @@ RegistrationController.CreateUpdate = (function ($) {
         $('#registrationform-correspondence_pin_code').trigger('change');
         
         $('#registrationform-correspondence_state').on('change', function(){
-            var corresState = ($('#registrationform-correspondence_state').val()).toString();
+            var corresState = $('#registrationform-correspondence_state').val();
             $('#registrationform-correspondence_pin_code').val('');
             var encryptedcorresState = CryptoJS.AES.encrypt(corresState, encriptionKey).toString();
             if (corresState) {
@@ -1361,7 +1361,7 @@ RegistrationController.CreateUpdate = (function ($) {
             } 
         });
         $('#registrationform-permanent_state').on('change', function(){
-            var permanentState = ($('#registrationform-permanent_state').val()).toString();
+            var permanentState = $('#registrationform-permanent_state').val();
             $('#registrationform-permanent_pin_code').val('');
             var encryptedpermanentState = CryptoJS.AES.encrypt(permanentState, encriptionKey).toString();
             if (permanentState) {
@@ -1511,7 +1511,7 @@ RegistrationController.CreateUpdate = (function ($) {
     };
     
     function getDistrict() {
-        var state = ($('#registrationform-permanent_state').val()).toString();
+        var state = $('#registrationform-permanent_state').val();
         var district = $('#registrationform-permanent_district').val();
         var encryptedstate = CryptoJS.AES.encrypt(state, encriptionKey).toString();
         if (state && !district) {
@@ -2327,7 +2327,7 @@ RegistrationController.CreateUpdate = (function ($) {
         });
 
         $('#registrationform-exam_center_state').on('change', function () {
-            var state = ($(this).val()).toString();
+            var state = $(this).val();
             if (!state) {
                 $('#registrationform-exam_center_district').html('');
                 $('#registrationform-exam_center_district').trigger('chosen:updated');
@@ -2546,7 +2546,7 @@ RegistrationController.CreateUpdate = (function ($) {
         });
 
         $('#registrationform-study_center_state').on('change', function () {
-            var state = ($(this).val()).toString();
+            var state = $(this).val();
             if (!state) {
                 $('#registrationform-study_center_district').html('');
                 $('#registrationform-study_center_district').trigger('chosen:updated');
