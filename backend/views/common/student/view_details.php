@@ -218,7 +218,7 @@ $this->registerJs('CropController.crop();');
                     </div>
                     <div class="icon">
                         <?php  if (Yii::$app->user->can(AuthItem::UN_MASK_DETAILS)): ?>
-                            <button class="icon text-primary " id ="unMaskDataModal" data-toggle="modal" data-studentguid= <?= $model->guid ?> data-mobile = <?= $model->mobile_no ?> data-email = <?= $model->email ?> data-action = <?= Yii::$app->controller->id.'/'.Yii::$app->controller->action->id?>>Un-Mask Details</button>
+                            <button class="icon text-primary " id ="unMaskDataModal" data-toggle="modal" data-studentguid= <?= $model->guid ?> data-action = <?= Yii::$app->controller->id.'/'.Yii::$app->controller->action->id?>>Un-Mask Details</button>
                         <?php endif; ?>
                         <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID && \Yii::$app->user->hasProjectManagerRole()): ?>
                             <a class="icon text-primary " href="javascript:void(0)" onclick="$('#updateBasicDetailsModal').modal('show')"><i class="far fa-edit"></i></a>
