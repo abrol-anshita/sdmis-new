@@ -19,6 +19,7 @@ $this->registerJs('StudentEserviceController.forwardEservice();');
 $this->registerJs('StudentEserviceController.toPendingEservice();');
 $this->registerJs('StudentEserviceController.markMastername();');
 $this->registerJs('StudentEserviceController.checkEserviceSuspension();');
+$this->registerJs('CommonStudentController.getUnMaskData();');
 //$this->registerJs('StudentEserviceController.forwardEvalVerifier();');
 //$this->registerJs('StudentEserviceController.forwardEvalApprover();');
 $this->registerJs('StudentEserviceController.forwardToComputerUnitEservice();');

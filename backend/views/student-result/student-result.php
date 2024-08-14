@@ -98,7 +98,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
                                             if(Yii::$app->user->hasAdminRole()){
-                                                $url ='/study-center/result-details';
+                                                $url ='/student/result-details';
                                             }else{
                                                 $url ='/modules/study-center/result-details';
                                             }

@@ -19,6 +19,7 @@ use common\models\Transaction;
 use yii\data\ActiveDataProvider;
 use common\models\AuthItem;
 use common\models\StudyCenter;
+use common\models\LogUnmask;
 
 /**
  * Description of StudentController
@@ -2696,6 +2697,41 @@ class StudentController extends \backend\controllers\AdminController
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
+    public function actionLogUnMaskDetails()
+    {   
+        if (!Yii::$app->user->can(AuthItem::UN_MASK_DETAILS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request.');
+        }
+        try {
+            $postData = Yii::$app->request->post();
+            if (empty($postData['studentGuid']) || empty($postData['action'])) {
+                throw new \components\exceptions\AppException('Oops! Data can not be empty.');
+            }
+            $studentGuid = Security::cryptoAesDecrypt($postData['studentGuid'], Yii::$app->params['hashKey']);
+            $action = Security::cryptoAesDecrypt($postData['action'], Yii::$app->params['hashKey']);
+
+            $studentModel = Student::findByGuid($studentGuid, [
+                'resultFormat' =>  ModelCache::RETURN_TYPE_OBJECT
+            ]);
+
+            if((new LogUnmask)->saveLog(
+                ['student_id' => $studentModel->id,
+                'action' => $action,
+                ])
+            ){
+                return \components\Helper::outputJsonResponse([
+                    'status' => 1,
+                ]);
+            }
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException("While fetching data error raised.");
         }
     }
       

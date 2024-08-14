@@ -8,6 +8,7 @@ $this->registerJs('StudentResultCorrectionController.assignToUser();');
 $this->registerJs('StudentResultCorrectionController.rejectRequest();');
 $this->registerJs('StudentResultCorrectionController.spotEvaluation();');
 $this->registerJs('StudentResultCorrectionController.giveFinalComments();');
+$this->registerJs('CommonStudentController.getUnMaskData();');
 //$this->registerJs('StudentResultCorrectionController.approveDocument();');
 //$this->registerJs('StudentResultCorrectionController.disApproveDocument();');
 //$this->registerJs('StudentResultCorrectionController.reApproveDocument();');
