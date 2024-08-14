@@ -2397,6 +2397,17 @@ class Student extends BaseStudent implements IdentityInterface
             \common\models\StudentProfile::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
+        //Delete Student From API Log
+        $apiLogModel = ApiLog::findByStudentId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => 'all'
+        ]);
+        $data['api_log'] = [];
+        if(!empty($apiLogModel)){
+            $data['api_log'] = \yii\helpers\ArrayHelper::toArray($apiLogModel);
+            \common\models\ApiLog::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
         $studentTransactions = \common\models\Transaction::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'resultCount' => 'all'
