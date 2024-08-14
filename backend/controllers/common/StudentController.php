@@ -2716,20 +2716,21 @@ class StudentController extends \backend\controllers\AdminController
             $studentGuid = Security::cryptoAesDecrypt($postData['studentGuid'], Yii::$app->params['hashKey']);
             $action = Security::cryptoAesDecrypt($postData['action'], Yii::$app->params['hashKey']);
 
-            $studentModel = Student::findByGuid($studentGuid, [
-                'resultFormat' =>  ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            $maskedEmail = \components\Helper::emailMasking($studentModel->email);
+            $studentModel = Student::findByGuid($studentGuid);
+            if(empty($studentModel)){
+                throw new \components\exceptions\AppException('Invalid Request.');
+            }
+            $maskedEmail = \components\Helper::emailMasking($studentModel['email']);
 
             if((new LogUnmask)->saveLog(
-                ['student_id' => $studentModel->id,
+                ['student_id' => $studentModel['id'],
                 'action' => $action,
                 ])
             ){
                 return \components\Helper::outputJsonResponse([
                     'status' => 1,
                     'email' => base64_encode($maskedEmail),
-                    'mobile' => base64_encode($studentModel->mobile_no),
+                    'mobile' => base64_encode($studentModel['mobile_no']),
                 ]);
             }
         }
