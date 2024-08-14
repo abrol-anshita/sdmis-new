@@ -9,31 +9,34 @@ use Yii;
  *
  * @property int $id
  * @property int $academic_year_code
- * @property int $admission_type
+ * @property int|null $admission_type
  * @property int $account_head
  * @property int $account_sub_head
  * @property int $student_id
  * @property int $stream_code
  * @property string $module
- * @property string $total_fee
- * @property string $other_details
+ * @property float|null $total_fee
+ * @property string|null $other_details
  * @property int $status
- * @property int $created_on
+ * @property int|null $created_on
  * @property int $is_offline
- * @property int $is_flagged 1. identical_other_details, 2. different other_details
- * @property int $created_by
- * @property int $modified_on
- * @property int $modified_by
+ * @property int|null $is_flagged 1. identical_other_details, 2. different other_details
+ * @property int|null $created_by
+ * @property int|null $modified_on
+ * @property int|null $modified_by
  *
- * @property StudentEservice[] $studentEservices
  * @property AcademicYear $academicYearCode
  * @property AccountHead $accountHead
+ * @property BulkTransactionDetail[] $bulkTransactionDetails
  * @property User $createdBy
  * @property User $modifiedBy
  * @property Stream $streamCode
  * @property Student $student
+ * @property StudentEservice[] $studentEservices
  * @property StudentFeeDetail[] $studentFeeDetails
  * @property StudentRecheckSubject[] $studentRecheckSubjects
+ * @property StudentResultCorrection[] $studentResultCorrections
+ * @property StudentSubjectRecheck[] $studentSubjectRechecks
  * @property Transaction[] $transactions
  */
 class StudentFee extends \yii\db\ActiveRecord
@@ -57,12 +60,12 @@ class StudentFee extends \yii\db\ActiveRecord
             [['module'], 'string'],
             [['total_fee'], 'number'],
             [['other_details'], 'string', 'max' => 2000],
-            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
-            [['account_head', 'account_sub_head'], 'exist', 'skipOnError' => true, 'targetClass' => AccountHead::className(), 'targetAttribute' => ['account_head' => 'parent_code', 'account_sub_head' => 'code']],
-            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
-            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
-            [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
-            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
+            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::class, 'targetAttribute' => ['academic_year_code' => 'code']],
+            [['account_head', 'account_sub_head'], 'exist', 'skipOnError' => true, 'targetClass' => AccountHead::class, 'targetAttribute' => ['account_head' => 'parent_code', 'account_sub_head' => 'code']],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['created_by' => 'id']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['modified_by' => 'id']],
+            [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::class, 'targetAttribute' => ['stream_code' => 'code']],
+            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::class, 'targetAttribute' => ['student_id' => 'id']],
         ];
     }
 
@@ -72,103 +75,153 @@ class StudentFee extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => Yii::t('app', 'ID'),
-            'academic_year_code' => Yii::t('app', 'Academic Year Code'),
-            'admission_type' => Yii::t('app', 'Admission Type'),
-            'account_head' => Yii::t('app', 'Account Head'),
-            'account_sub_head' => Yii::t('app', 'Account Sub Head'),
-            'student_id' => Yii::t('app', 'Student ID'),
-            'stream_code' => Yii::t('app', 'Stream Code'),
-            'module' => Yii::t('app', 'Module'),
-            'total_fee' => Yii::t('app', 'Total Fee'),
-            'other_details' => Yii::t('app', 'Other Details'),
-            'status' => Yii::t('app', 'Status'),
-            'created_on' => Yii::t('app', 'Created On'),
-            'is_offline' => Yii::t('app', 'Is Offline'),
-            'is_flagged' => Yii::t('app', 'Is Flagged'),
-            'created_by' => Yii::t('app', 'Created By'),
-            'modified_on' => Yii::t('app', 'Modified On'),
-            'modified_by' => Yii::t('app', 'Modified By'),
+            'id' => 'ID',
+            'academic_year_code' => 'Academic Year Code',
+            'admission_type' => 'Admission Type',
+            'account_head' => 'Account Head',
+            'account_sub_head' => 'Account Sub Head',
+            'student_id' => 'Student ID',
+            'stream_code' => 'Stream Code',
+            'module' => 'Module',
+            'total_fee' => 'Total Fee',
+            'other_details' => 'Other Details',
+            'status' => 'Status',
+            'created_on' => 'Created On',
+            'is_offline' => 'Is Offline',
+            'is_flagged' => 'Is Flagged',
+            'created_by' => 'Created By',
+            'modified_on' => 'Modified On',
+            'modified_by' => 'Modified By',
         ];
     }
 
     /**
-     * @return \yii\db\ActiveQuery
-     */
-    public function getStudentEservices()
-    {
-        return $this->hasMany(StudentEservice::className(), ['student_fees_id' => 'id']);
-    }
-
-    /**
+     * Gets query for [[AcademicYearCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getAcademicYearCode()
     {
-        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
+        return $this->hasOne(AcademicYear::class, ['code' => 'academic_year_code']);
     }
 
     /**
+     * Gets query for [[AccountHead]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getAccountHead()
     {
-        return $this->hasOne(AccountHead::className(), ['parent_code' => 'account_head', 'code' => 'account_sub_head']);
+        return $this->hasOne(AccountHead::class, ['parent_code' => 'account_head', 'code' => 'account_sub_head']);
     }
 
     /**
+     * Gets query for [[BulkTransactionDetails]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBulkTransactionDetails()
+    {
+        return $this->hasMany(BulkTransactionDetail::class, ['student_fee_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[CreatedBy]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'created_by']);
+        return $this->hasOne(User::class, ['id' => 'created_by']);
     }
 
     /**
+     * Gets query for [[ModifiedBy]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getModifiedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'modified_by']);
+        return $this->hasOne(User::class, ['id' => 'modified_by']);
     }
 
     /**
+     * Gets query for [[StreamCode]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStreamCode()
     {
-        return $this->hasOne(Stream::className(), ['code' => 'stream_code']);
+        return $this->hasOne(Stream::class, ['code' => 'stream_code']);
     }
 
     /**
+     * Gets query for [[Student]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudent()
     {
-        return $this->hasOne(Student::className(), ['id' => 'student_id']);
+        return $this->hasOne(Student::class, ['id' => 'student_id']);
     }
 
     /**
+     * Gets query for [[StudentEservices]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentEservices()
+    {
+        return $this->hasMany(StudentEservice::class, ['student_fees_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentFeeDetails]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudentFeeDetails()
     {
-        return $this->hasMany(StudentFeeDetail::className(), ['student_fees_id' => 'id']);
+        return $this->hasMany(StudentFeeDetail::class, ['student_fees_id' => 'id']);
     }
 
     /**
+     * Gets query for [[StudentRecheckSubjects]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getStudentRecheckSubjects()
     {
-        return $this->hasMany(StudentRecheckSubject::className(), ['student_fees_id' => 'id']);
+        return $this->hasMany(StudentRecheckSubject::class, ['student_fees_id' => 'id']);
     }
 
     /**
+     * Gets query for [[StudentResultCorrections]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentResultCorrections()
+    {
+        return $this->hasMany(StudentResultCorrection::class, ['student_fee_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentSubjectRechecks]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentSubjectRechecks()
+    {
+        return $this->hasMany(StudentSubjectRecheck::class, ['student_fee_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[Transactions]].
+     *
      * @return \yii\db\ActiveQuery
      */
     public function getTransactions()
     {
-        return $this->hasMany(Transaction::className(), ['student_fees_id' => 'id']);
+        return $this->hasMany(Transaction::class, ['student_id' => 'student_id', 'student_fees_id' => 'id']);
     }
 }

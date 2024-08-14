@@ -31,12 +31,12 @@ use Yii;
  * @property int|null $modified_on
  * @property string|null $reconcilliation_status
  * @property string|null $comments
+ * @property string|null $dba_comments
  * @property string|null $previous_transaction_id
  * @property int|null $previous_student_id
  * @property int|null $is_scheduled
  *
  * @property BeanstalkJob $beanstalkJob
- * @property LogTransaction $logTransaction
  * @property StudentFee $student
  * @property TransactionDetail[] $transactionDetails
  * @property TransactionRefund[] $transactionRefunds
@@ -65,7 +65,7 @@ class Transaction extends \yii\db\ActiveRecord
             [['gateway_id', 'transaction_id', 'previous_transaction_id'], 'string', 'max' => 100],
             [['status', 'currency'], 'string', 'max' => 50],
             [['reconcilliation_status'], 'string', 'max' => 2],
-            [['comments'], 'string', 'max' => 255],
+            [['comments', 'dba_comments'], 'string', 'max' => 255],
             [['transaction_id'], 'unique'],
             [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::class, 'targetAttribute' => ['beanstalk_job_id' => 'id']],
             [['student_id', 'student_fees_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudentFee::class, 'targetAttribute' => ['student_id' => 'student_id', 'student_fees_id' => 'id']],
@@ -102,6 +102,7 @@ class Transaction extends \yii\db\ActiveRecord
             'modified_on' => 'Modified On',
             'reconcilliation_status' => 'Reconcilliation Status',
             'comments' => 'Comments',
+            'dba_comments' => 'Dba Comments',
             'previous_transaction_id' => 'Previous Transaction ID',
             'previous_student_id' => 'Previous Student ID',
             'is_scheduled' => 'Is Scheduled',
@@ -119,29 +120,13 @@ class Transaction extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[LogTransaction]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getLogTransaction()
-    {
-        return $this->hasOne(LogTransaction::class, ['transaction_id' => 'id']);
-    }
-
-    /**
      * Gets query for [[Student]].
      *
      * @return \yii\db\ActiveQuery
      */
-
-     public function getStudent()
+    public function getStudent()
     {
-        return $this->hasOne(Student::className(), ['id' => 'student_id']);
-    }
-
-    public function getStudentFees()
-    {
-        return $this->hasOne(StudentFee::className(), ['id' => 'student_fees_id']);
+        return $this->hasOne(StudentFee::class, ['student_id' => 'student_id', 'id' => 'student_fees_id']);
     }
 
     /**

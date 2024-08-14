@@ -161,6 +161,7 @@ use Yii;
  * @property LogStudentApi[] $logStudentApis
  * @property LogStudentProfile[] $logStudentProfiles
  * @property LogSubjectExpertAssignment[] $logSubjectExpertAssignments
+ * @property LogUnmask[] $logUnmasks
  * @property LogUserActivity[] $logUserActivities
  * @property Medium $mediumCode
  * @property ListType $motherEducationalQualification
@@ -202,6 +203,7 @@ use Yii;
  * @property StudentParentChild[] $studentParentChildren0
  * @property StudentParentChild[] $studentParentChildren1
  * @property StudentPreviousSubject[] $studentPreviousSubjects
+ * @property StudentProfile[] $studentProfiles
  * @property StudentRecheckSubject[] $studentRecheckSubjects
  * @property StudentResultCorrection[] $studentResultCorrections
  * @property StudentResultCorrection[] $studentResultCorrections0
@@ -263,43 +265,43 @@ class Student extends \yii\db\ActiveRecord
             [['enrollment_no'], 'unique'],
             [['guid'], 'unique'],
             [['email'], 'unique'],
-            [['residence_place_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['residence_place_id' => 'id']],
-            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
-            [['annual_family_income_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['annual_family_income_id' => 'id']],
-            [['approved_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['approved_by' => 'id']],
-            [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::className(), 'targetAttribute' => ['beanstalk_job_id' => 'id']],
-            [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
-            [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
-            [['disability_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disability_id' => 'id']],
-            [['disadvantage_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disadvantage_group_id' => 'id']],
-            [['economically_backward_class_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['economically_backward_class_id' => 'id']],
-            [['exam_center_country'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['exam_center_country' => 'code']],
-            [['exam_center_district'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['exam_center_district' => 'code']],
-            [['exam_center_state'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['exam_center_state' => 'code']],
-            [['extra_curricular_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['extra_curricular_id' => 'id']],
-            [['father_educational_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['father_educational_qualification_id' => 'id']],
-            [['geographical_area_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['geographical_area_id' => 'id']],
-            [['medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::className(), 'targetAttribute' => ['medium_code' => 'code']],
-            [['mother_educational_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['mother_educational_qualification_id' => 'id']],
-            [['mother_tongue_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['mother_tongue_id' => 'id']],
-            [['nationality_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['nationality_id' => 'id']],
-            [['orphan_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['orphan_id' => 'id']],
-            [['parent_child_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['parent_child_id' => 'id']],
-            [['pcp_centre_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['pcp_centre_id' => 'id']],
-            [['previous_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['previous_board' => 'code']],
-            [['previous_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['previous_qualification_id' => 'id']],
-            [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_code' => 'code']],
-            [['religion_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['religion_id' => 'id']],
-            [['social_class_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['social_class_id' => 'id']],
-            [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::className(), 'targetAttribute' => ['stream_code' => 'code']],
-            [['study_center_country'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['study_center_country' => 'code']],
-            [['study_center_district'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['study_center_district' => 'code']],
-            [['study_center_state'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['study_center_state' => 'code']],
-            [['trade_id'], 'exist', 'skipOnError' => true, 'targetClass' => Trade::className(), 'targetAttribute' => ['trade_id' => 'id']],
-            [['verified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['verified_by' => 'id']],
-            [['x_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::className(), 'targetAttribute' => ['x_board' => 'code']],
-            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::className(), 'targetAttribute' => ['study_center_id' => 'id']],
-            [['employment_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['employment_id' => 'id']],
+            [['residence_place_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['residence_place_id' => 'id']],
+            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::class, 'targetAttribute' => ['academic_year_code' => 'code']],
+            [['annual_family_income_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['annual_family_income_id' => 'id']],
+            [['approved_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['approved_by' => 'id']],
+            [['beanstalk_job_id'], 'exist', 'skipOnError' => true, 'targetClass' => BeanstalkJob::class, 'targetAttribute' => ['beanstalk_job_id' => 'id']],
+            [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::class, 'targetAttribute' => ['block_code' => 'code']],
+            [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::class, 'targetAttribute' => ['course_code' => 'code']],
+            [['disability_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['disability_id' => 'id']],
+            [['disadvantage_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['disadvantage_group_id' => 'id']],
+            [['economically_backward_class_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['economically_backward_class_id' => 'id']],
+            [['exam_center_country'], 'exist', 'skipOnError' => true, 'targetClass' => Country::class, 'targetAttribute' => ['exam_center_country' => 'code']],
+            [['exam_center_district'], 'exist', 'skipOnError' => true, 'targetClass' => District::class, 'targetAttribute' => ['exam_center_district' => 'code']],
+            [['exam_center_state'], 'exist', 'skipOnError' => true, 'targetClass' => State::class, 'targetAttribute' => ['exam_center_state' => 'code']],
+            [['extra_curricular_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['extra_curricular_id' => 'id']],
+            [['father_educational_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['father_educational_qualification_id' => 'id']],
+            [['geographical_area_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['geographical_area_id' => 'id']],
+            [['medium_code'], 'exist', 'skipOnError' => true, 'targetClass' => Medium::class, 'targetAttribute' => ['medium_code' => 'code']],
+            [['mother_educational_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['mother_educational_qualification_id' => 'id']],
+            [['mother_tongue_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['mother_tongue_id' => 'id']],
+            [['nationality_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['nationality_id' => 'id']],
+            [['orphan_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['orphan_id' => 'id']],
+            [['parent_child_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::class, 'targetAttribute' => ['parent_child_id' => 'id']],
+            [['pcp_centre_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::class, 'targetAttribute' => ['pcp_centre_id' => 'id']],
+            [['previous_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::class, 'targetAttribute' => ['previous_board' => 'code']],
+            [['previous_qualification_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['previous_qualification_id' => 'id']],
+            [['regional_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::class, 'targetAttribute' => ['regional_code' => 'code']],
+            [['religion_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['religion_id' => 'id']],
+            [['social_class_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['social_class_id' => 'id']],
+            [['stream_code'], 'exist', 'skipOnError' => true, 'targetClass' => Stream::class, 'targetAttribute' => ['stream_code' => 'code']],
+            [['study_center_country'], 'exist', 'skipOnError' => true, 'targetClass' => Country::class, 'targetAttribute' => ['study_center_country' => 'code']],
+            [['study_center_district'], 'exist', 'skipOnError' => true, 'targetClass' => District::class, 'targetAttribute' => ['study_center_district' => 'code']],
+            [['study_center_state'], 'exist', 'skipOnError' => true, 'targetClass' => State::class, 'targetAttribute' => ['study_center_state' => 'code']],
+            [['trade_id'], 'exist', 'skipOnError' => true, 'targetClass' => Trade::class, 'targetAttribute' => ['trade_id' => 'id']],
+            [['verified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['verified_by' => 'id']],
+            [['x_board'], 'exist', 'skipOnError' => true, 'targetClass' => Board::class, 'targetAttribute' => ['x_board' => 'code']],
+            [['study_center_id'], 'exist', 'skipOnError' => true, 'targetClass' => StudyCenter::class, 'targetAttribute' => ['study_center_id' => 'id']],
+            [['employment_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['employment_id' => 'id']],
         ];
     }
 
@@ -327,9 +329,9 @@ class Student extends \yii\db\ActiveRecord
             'auth_key' => 'Auth Key',
             'api_auth_token' => 'Api Auth Token',
             'password_hash' => 'Password Hash',
-            'old_password1' => 'Old Password1',
-            'old_password2' => 'Old Password2',
-            'old_password3' => 'Old Password3',
+            'old_password1' => 'Old Password 1',
+            'old_password2' => 'Old Password 2',
+            'old_password3' => 'Old Password 3',
             'password_reset_token' => 'Password Reset Token',
             'enrollment_no' => 'Enrollment No',
             'name' => 'Name',
@@ -447,7 +449,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getAcademicYearCode()
     {
-        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
+        return $this->hasOne(AcademicYear::class, ['code' => 'academic_year_code']);
     }
 
     /**
@@ -457,7 +459,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getAnnualFamilyIncome()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'annual_family_income_id']);
+        return $this->hasOne(ListType::class, ['id' => 'annual_family_income_id']);
     }
 
     /**
@@ -467,7 +469,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getApiLogs()
     {
-        return $this->hasMany(ApiLog::className(), ['student_id' => 'id']);
+        return $this->hasMany(ApiLog::class, ['student_id' => 'id']);
     }
 
     /**
@@ -477,7 +479,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getApprovedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'approved_by']);
+        return $this->hasOne(User::class, ['id' => 'approved_by']);
     }
 
     /**
@@ -487,7 +489,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getBeanstalkJob()
     {
-        return $this->hasOne(BeanstalkJob::className(), ['id' => 'beanstalk_job_id']);
+        return $this->hasOne(BeanstalkJob::class, ['id' => 'beanstalk_job_id']);
     }
 
     /**
@@ -497,7 +499,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getBleapStudentLogs()
     {
-        return $this->hasMany(BleapStudentLog::className(), ['student_id' => 'id']);
+        return $this->hasMany(BleapStudentLog::class, ['student_id' => 'id']);
     }
 
     /**
@@ -507,7 +509,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getBlockCode()
     {
-        return $this->hasOne(Block::className(), ['code' => 'block_code']);
+        return $this->hasOne(Block::class, ['code' => 'block_code']);
     }
 
     /**
@@ -517,7 +519,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getBulkTransactionDetails()
     {
-        return $this->hasMany(BulkTransactionDetail::className(), ['student_id' => 'id']);
+        return $this->hasMany(BulkTransactionDetail::class, ['student_id' => 'id']);
     }
 
     /**
@@ -527,7 +529,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getChildren()
     {
-        return $this->hasMany(Student::className(), ['id' => 'child_id'])->viaTable('student_parent_child', ['student_id' => 'id']);
+        return $this->hasMany(Student::class, ['id' => 'child_id'])->viaTable('student_parent_child', ['student_id' => 'id']);
     }
 
     /**
@@ -537,7 +539,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getCourseCode()
     {
-        return $this->hasOne(Course::className(), ['code' => 'course_code']);
+        return $this->hasOne(Course::class, ['code' => 'course_code']);
     }
 
     /**
@@ -547,7 +549,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getCscRefundTransactions()
     {
-        return $this->hasMany(CscRefundTransaction::className(), ['student_id' => 'id']);
+        return $this->hasMany(CscRefundTransaction::class, ['student_id' => 'id']);
     }
 
     /**
@@ -557,7 +559,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getDisability()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'disability_id']);
+        return $this->hasOne(ListType::class, ['id' => 'disability_id']);
     }
 
     /**
@@ -567,7 +569,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getDisadvantageGroup()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'disadvantage_group_id']);
+        return $this->hasOne(ListType::class, ['id' => 'disadvantage_group_id']);
     }
 
     /**
@@ -577,7 +579,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getEconomicallyBackwardClass()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'economically_backward_class_id']);
+        return $this->hasOne(ListType::class, ['id' => 'economically_backward_class_id']);
     }
 
     /**
@@ -587,7 +589,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getEmployment()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'employment_id']);
+        return $this->hasOne(ListType::class, ['id' => 'employment_id']);
     }
 
     /**
@@ -597,7 +599,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getExamCenterCountry()
     {
-        return $this->hasOne(Country::className(), ['code' => 'exam_center_country']);
+        return $this->hasOne(Country::class, ['code' => 'exam_center_country']);
     }
 
     /**
@@ -607,7 +609,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getExamCenterDistrict()
     {
-        return $this->hasOne(District::className(), ['code' => 'exam_center_district']);
+        return $this->hasOne(District::class, ['code' => 'exam_center_district']);
     }
 
     /**
@@ -617,7 +619,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getExamCenterState()
     {
-        return $this->hasOne(State::className(), ['code' => 'exam_center_state']);
+        return $this->hasOne(State::class, ['code' => 'exam_center_state']);
     }
 
     /**
@@ -627,7 +629,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getExamOnDemands()
     {
-        return $this->hasMany(ExamOnDemand::className(), ['student_id' => 'id']);
+        return $this->hasMany(ExamOnDemand::class, ['student_id' => 'id']);
     }
 
     /**
@@ -637,7 +639,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getExtraCurricular()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'extra_curricular_id']);
+        return $this->hasOne(ListType::class, ['id' => 'extra_curricular_id']);
     }
 
     /**
@@ -647,7 +649,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getFatherEducationalQualification()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'father_educational_qualification_id']);
+        return $this->hasOne(ListType::class, ['id' => 'father_educational_qualification_id']);
     }
 
     /**
@@ -657,7 +659,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getGeographicalArea()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'geographical_area_id']);
+        return $this->hasOne(ListType::class, ['id' => 'geographical_area_id']);
     }
 
     /**
@@ -667,7 +669,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getLogStudentApis()
     {
-        return $this->hasMany(LogStudentApi::className(), ['student_id' => 'id']);
+        return $this->hasMany(LogStudentApi::class, ['student_id' => 'id']);
     }
 
     /**
@@ -677,7 +679,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getLogStudentProfiles()
     {
-        return $this->hasMany(LogStudentProfile::className(), ['student_id' => 'id']);
+        return $this->hasMany(LogStudentProfile::class, ['student_id' => 'id']);
     }
 
     /**
@@ -687,7 +689,17 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getLogSubjectExpertAssignments()
     {
-        return $this->hasMany(LogSubjectExpertAssignment::className(), ['student_id' => 'id']);
+        return $this->hasMany(LogSubjectExpertAssignment::class, ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[LogUnmasks]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLogUnmasks()
+    {
+        return $this->hasMany(LogUnmask::class, ['student_id' => 'id']);
     }
 
     /**
@@ -697,7 +709,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getLogUserActivities()
     {
-        return $this->hasMany(LogUserActivity::className(), ['student_id' => 'id']);
+        return $this->hasMany(LogUserActivity::class, ['student_id' => 'id']);
     }
 
     /**
@@ -707,7 +719,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getMediumCode()
     {
-        return $this->hasOne(Medium::className(), ['code' => 'medium_code']);
+        return $this->hasOne(Medium::class, ['code' => 'medium_code']);
     }
 
     /**
@@ -717,7 +729,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getMotherEducationalQualification()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'mother_educational_qualification_id']);
+        return $this->hasOne(ListType::class, ['id' => 'mother_educational_qualification_id']);
     }
 
     /**
@@ -727,7 +739,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getMotherTongue()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'mother_tongue_id']);
+        return $this->hasOne(ListType::class, ['id' => 'mother_tongue_id']);
     }
 
     /**
@@ -737,7 +749,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getNationality()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'nationality_id']);
+        return $this->hasOne(ListType::class, ['id' => 'nationality_id']);
     }
 
     /**
@@ -747,7 +759,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getNotifications()
     {
-        return $this->hasMany(Notification::className(), ['student_created_by' => 'id']);
+        return $this->hasMany(Notification::class, ['student_created_by' => 'id']);
     }
 
     /**
@@ -757,7 +769,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getNotifications0()
     {
-        return $this->hasMany(Notification::className(), ['student_id' => 'id']);
+        return $this->hasMany(Notification::class, ['student_id' => 'id']);
     }
 
     /**
@@ -767,7 +779,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getOrphan()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'orphan_id']);
+        return $this->hasOne(ListType::class, ['id' => 'orphan_id']);
     }
 
     /**
@@ -777,7 +789,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getParentChild()
     {
-        return $this->hasOne(Student::className(), ['id' => 'parent_child_id']);
+        return $this->hasOne(Student::class, ['id' => 'parent_child_id']);
     }
 
     /**
@@ -787,7 +799,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getParents()
     {
-        return $this->hasMany(Student::className(), ['id' => 'parent_id'])->viaTable('student_parent_child', ['student_id' => 'id']);
+        return $this->hasMany(Student::class, ['id' => 'parent_id'])->viaTable('student_parent_child', ['student_id' => 'id']);
     }
 
     /**
@@ -797,7 +809,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getPcpBatchStudents()
     {
-        return $this->hasMany(PcpBatchStudent::className(), ['student_id' => 'id']);
+        return $this->hasMany(PcpBatchStudent::class, ['student_id' => 'id']);
     }
 
     /**
@@ -807,7 +819,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getPcpBatches()
     {
-        return $this->hasMany(PcpBatch::className(), ['id' => 'pcp_batch_id'])->viaTable('pcp_batch_student', ['student_id' => 'id']);
+        return $this->hasMany(PcpBatch::class, ['id' => 'pcp_batch_id'])->viaTable('pcp_batch_student', ['student_id' => 'id']);
     }
 
     /**
@@ -817,7 +829,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getPcpCentre()
     {
-        return $this->hasOne(StudyCenter::className(), ['id' => 'pcp_centre_id']);
+        return $this->hasOne(StudyCenter::class, ['id' => 'pcp_centre_id']);
     }
 
     /**
@@ -827,7 +839,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getPreviousBoard()
     {
-        return $this->hasOne(Board::className(), ['code' => 'previous_board']);
+        return $this->hasOne(Board::class, ['code' => 'previous_board']);
     }
 
     /**
@@ -837,7 +849,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getPreviousQualification()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'previous_qualification_id']);
+        return $this->hasOne(ListType::class, ['id' => 'previous_qualification_id']);
     }
 
     /**
@@ -847,7 +859,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getRegionalCode()
     {
-        return $this->hasOne(Regional::className(), ['code' => 'regional_code']);
+        return $this->hasOne(Regional::class, ['code' => 'regional_code']);
     }
 
     /**
@@ -857,7 +869,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getReligion()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'religion_id']);
+        return $this->hasOne(ListType::class, ['id' => 'religion_id']);
     }
 
     /**
@@ -867,7 +879,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getResidencePlace()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'residence_place_id']);
+        return $this->hasOne(ListType::class, ['id' => 'residence_place_id']);
     }
 
     /**
@@ -877,7 +889,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getSocialClass()
     {
-        return $this->hasOne(ListType::className(), ['id' => 'social_class_id']);
+        return $this->hasOne(ListType::class, ['id' => 'social_class_id']);
     }
 
     /**
@@ -887,7 +899,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStreamCode()
     {
-        return $this->hasOne(Stream::className(), ['code' => 'stream_code']);
+        return $this->hasOne(Stream::class, ['code' => 'stream_code']);
     }
 
     /**
@@ -897,7 +909,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentActivities()
     {
-        return $this->hasMany(StudentActivity::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentActivity::class, ['student_id' => 'id']);
     }
 
     /**
@@ -907,7 +919,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentAddresses()
     {
-        return $this->hasMany(StudentAddress::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentAddress::class, ['student_id' => 'id']);
     }
 
     /**
@@ -917,7 +929,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentBookTracks()
     {
-        return $this->hasMany(StudentBookTrack::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentBookTrack::class, ['student_id' => 'id']);
     }
 
     /**
@@ -927,7 +939,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentConnections()
     {
-        return $this->hasMany(StudentConnection::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentConnection::class, ['student_id' => 'id']);
     }
 
     /**
@@ -937,7 +949,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentConsents()
     {
-        return $this->hasMany(StudentConsent::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentConsent::class, ['student_id' => 'id']);
     }
 
     /**
@@ -947,7 +959,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentDocumentArchives()
     {
-        return $this->hasMany(StudentDocumentArchive::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentDocumentArchive::class, ['student_id' => 'id']);
     }
 
     /**
@@ -957,7 +969,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentDocuments()
     {
-        return $this->hasMany(StudentDocument::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentDocument::class, ['student_id' => 'id']);
     }
 
     /**
@@ -967,7 +979,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentEdmingles()
     {
-        return $this->hasMany(StudentEdmingle::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentEdmingle::class, ['student_id' => 'id']);
     }
 
     /**
@@ -977,7 +989,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentEservices()
     {
-        return $this->hasMany(StudentEservice::className(), ['created_by' => 'id']);
+        return $this->hasMany(StudentEservice::class, ['created_by' => 'id']);
     }
 
     /**
@@ -987,7 +999,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentEservices0()
     {
-        return $this->hasMany(StudentEservice::className(), ['modified_by' => 'id']);
+        return $this->hasMany(StudentEservice::class, ['modified_by' => 'id']);
     }
 
     /**
@@ -997,7 +1009,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentEservices1()
     {
-        return $this->hasMany(StudentEservice::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentEservice::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1007,7 +1019,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentExamOndemands()
     {
-        return $this->hasMany(StudentExamOndemand::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentExamOndemand::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1017,7 +1029,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentExamSubjectApril20s()
     {
-        return $this->hasMany(StudentExamSubjectApril20::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentExamSubjectApril20::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1027,7 +1039,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentExamSubjectArchieves()
     {
-        return $this->hasMany(StudentExamSubjectArchieve::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentExamSubjectArchieve::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1037,7 +1049,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentExamSubjects()
     {
-        return $this->hasMany(StudentExamSubject::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentExamSubject::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1047,7 +1059,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentFees()
     {
-        return $this->hasMany(StudentFee::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentFee::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1057,7 +1069,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentFreeExamSubjects()
     {
-        return $this->hasMany(StudentFreeExamSubject::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentFreeExamSubject::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1067,7 +1079,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentParentChildren()
     {
-        return $this->hasMany(StudentParentChild::className(), ['child_id' => 'id']);
+        return $this->hasMany(StudentParentChild::class, ['child_id' => 'id']);
     }
 
     /**
@@ -1077,7 +1089,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentParentChildren0()
     {
-        return $this->hasMany(StudentParentChild::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentParentChild::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1087,7 +1099,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentParentChildren1()
     {
-        return $this->hasMany(StudentParentChild::className(), ['parent_id' => 'id']);
+        return $this->hasMany(StudentParentChild::class, ['parent_id' => 'id']);
     }
 
     /**
@@ -1097,7 +1109,17 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentPreviousSubjects()
     {
-        return $this->hasMany(StudentPreviousSubject::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentPreviousSubject::class, ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentProfiles]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentProfiles()
+    {
+        return $this->hasMany(StudentProfile::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1107,7 +1129,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentRecheckSubjects()
     {
-        return $this->hasMany(StudentRecheckSubject::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentRecheckSubject::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1117,7 +1139,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentResultCorrections()
     {
-        return $this->hasMany(StudentResultCorrection::className(), ['created_by' => 'id']);
+        return $this->hasMany(StudentResultCorrection::class, ['created_by' => 'id']);
     }
 
     /**
@@ -1127,7 +1149,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentResultCorrections0()
     {
-        return $this->hasMany(StudentResultCorrection::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentResultCorrection::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1137,7 +1159,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentResults()
     {
-        return $this->hasMany(StudentResult::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentResult::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1147,7 +1169,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentStudyCenters()
     {
-        return $this->hasMany(StudentStudyCenter::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentStudyCenter::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1157,7 +1179,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentSubjectRechecks()
     {
-        return $this->hasMany(StudentSubjectRecheck::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentSubjectRecheck::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1167,7 +1189,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentSubjectTmaLogs()
     {
-        return $this->hasMany(StudentSubjectTmaLog::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentSubjectTmaLog::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1177,7 +1199,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentSubjects()
     {
-        return $this->hasMany(StudentSubject::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentSubject::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1187,7 +1209,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentVideos()
     {
-        return $this->hasMany(StudentVideo::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentVideo::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1197,7 +1219,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudentWriters()
     {
-        return $this->hasMany(StudentWriter::className(), ['student_id' => 'id']);
+        return $this->hasMany(StudentWriter::class, ['student_id' => 'id']);
     }
 
     /**
@@ -1207,7 +1229,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudents()
     {
-        return $this->hasMany(Student::className(), ['parent_child_id' => 'id']);
+        return $this->hasMany(Student::class, ['parent_child_id' => 'id']);
     }
 
     /**
@@ -1217,7 +1239,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudents0()
     {
-        return $this->hasMany(Student::className(), ['id' => 'student_id'])->viaTable('student_parent_child', ['child_id' => 'id']);
+        return $this->hasMany(Student::class, ['id' => 'student_id'])->viaTable('student_parent_child', ['child_id' => 'id']);
     }
 
     /**
@@ -1227,7 +1249,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudents1()
     {
-        return $this->hasMany(Student::className(), ['id' => 'student_id'])->viaTable('student_parent_child', ['parent_id' => 'id']);
+        return $this->hasMany(Student::class, ['id' => 'student_id'])->viaTable('student_parent_child', ['parent_id' => 'id']);
     }
 
     /**
@@ -1237,7 +1259,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudyCenter()
     {
-        return $this->hasOne(StudyCenter::className(), ['id' => 'study_center_id']);
+        return $this->hasOne(StudyCenter::class, ['id' => 'study_center_id']);
     }
 
     /**
@@ -1247,7 +1269,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudyCenterCountry()
     {
-        return $this->hasOne(Country::className(), ['code' => 'study_center_country']);
+        return $this->hasOne(Country::class, ['code' => 'study_center_country']);
     }
 
     /**
@@ -1257,7 +1279,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudyCenterDistrict()
     {
-        return $this->hasOne(District::className(), ['code' => 'study_center_district']);
+        return $this->hasOne(District::class, ['code' => 'study_center_district']);
     }
 
     /**
@@ -1267,7 +1289,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getStudyCenterState()
     {
-        return $this->hasOne(State::className(), ['code' => 'study_center_state']);
+        return $this->hasOne(State::class, ['code' => 'study_center_state']);
     }
 
     /**
@@ -1277,7 +1299,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getSubjectCodes()
     {
-        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('student_previous_subject', ['student_id' => 'id']);
+        return $this->hasMany(Subject::class, ['code' => 'subject_code'])->viaTable('student_previous_subject', ['student_id' => 'id']);
     }
 
     /**
@@ -1287,7 +1309,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getSubjectCodes0()
     {
-        return $this->hasMany(Subject::className(), ['code' => 'subject_code'])->viaTable('student_subject', ['student_id' => 'id']);
+        return $this->hasMany(Subject::class, ['code' => 'subject_code'])->viaTable('student_subject', ['student_id' => 'id']);
     }
 
     /**
@@ -1297,7 +1319,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getTrade()
     {
-        return $this->hasOne(Trade::className(), ['id' => 'trade_id']);
+        return $this->hasOne(Trade::class, ['id' => 'trade_id']);
     }
 
     /**
@@ -1307,7 +1329,7 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getVerifiedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'verified_by']);
+        return $this->hasOne(User::class, ['id' => 'verified_by']);
     }
 
     /**
@@ -1317,6 +1339,6 @@ class Student extends \yii\db\ActiveRecord
      */
     public function getXBoard()
     {
-        return $this->hasOne(Board::className(), ['code' => 'x_board']);
+        return $this->hasOne(Board::class, ['code' => 'x_board']);
     }
 }
