@@ -2727,6 +2727,8 @@ class StudentController extends \backend\controllers\AdminController
             ){
                 return \components\Helper::outputJsonResponse([
                     'status' => 1,
+                    'email' => base64_encode($studentModel->email),
+                    'mobile' => base64_encode($studentModel->mobile_no),
                 ]);
             }
         }

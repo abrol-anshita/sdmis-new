@@ -10,7 +10,7 @@ use common\models\AuthItem;
          </div>
          <?php  if (Yii::$app->user->can(AuthItem::UN_MASK_DETAILS)): ?>
          <div class="icon">
-            <button class="icon text-primary " id ="unMaskDataModal" data-toggle="modal" data-studentguid= <?= $model->student->guid ?> data-mobile = <?= $model->student->mobile_no ?> data-email = <?= $model->student->email ?> data-action = <?= Yii::$app->controller->id.'/'.Yii::$app->controller->action->id?>>Un-Mask Details</button>
+            <button class="icon text-primary " id ="unMaskDataModal" data-toggle="modal" data-studentguid= <?= $model->student->guid ?> data-action = <?= Yii::$app->controller->id.'/'.Yii::$app->controller->action->id?>>Un-Mask Details</button>
          </div>
          <?php endif; ?>
       </div>
