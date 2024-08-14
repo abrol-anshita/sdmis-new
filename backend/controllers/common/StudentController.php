@@ -2719,6 +2719,7 @@ class StudentController extends \backend\controllers\AdminController
             $studentModel = Student::findByGuid($studentGuid, [
                 'resultFormat' =>  ModelCache::RETURN_TYPE_OBJECT
             ]);
+            $maskedEmail = \components\Helper::emailMasking($studentModel->email);
 
             if((new LogUnmask)->saveLog(
                 ['student_id' => $studentModel->id,
@@ -2727,7 +2728,7 @@ class StudentController extends \backend\controllers\AdminController
             ){
                 return \components\Helper::outputJsonResponse([
                     'status' => 1,
-                    'email' => base64_encode($studentModel->email),
+                    'email' => base64_encode($maskedEmail),
                     'mobile' => base64_encode($studentModel->mobile_no),
                 ]);
             }
