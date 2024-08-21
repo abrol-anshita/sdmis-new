@@ -159,7 +159,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                            common\models\Subject::getSubjectDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                            common\models\Subject::getSubjectDropdown(null,['isAgniveerOnly'=> \common\models\Subject::IS_AGNIVEER_SUBJECT]), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
                        )->label(FALSE);
                   ?>
                   

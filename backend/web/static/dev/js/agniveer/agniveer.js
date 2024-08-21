@@ -190,7 +190,7 @@ var AgniveerController = (function ($) {
                 }
                 var url = baseHttpPath + '/student/mark-agniveer-attendance';
                 bootbox.confirm({
-                    title: "Un-Allocate Student TMA",
+                    title: "Mark Absent",
                     message: 'Are you sure you want to mark this student Absent? The marks which you have entered for this will be deleted',
                     className: "modal__wrapper",
                     buttons: {

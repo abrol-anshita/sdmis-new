@@ -25,6 +25,8 @@ class Subject extends BaseSubject
     const IS_VOCATIONAL_NO = 0;
     CONST IS_VOCATIONAL_YES = 1;
     const ITI_TOC_LIMIT = 4;
+    const IS_ITI_TOC = 1;
+    const IS_AGNIVEER_SUBJECT = 1;
 
     const SUBJECT_INDIAN_SIGN_LANGUAGE = 230;
     const SUBJECT_FABRICATION_MODULING_AND_WELDING = 900;
@@ -142,6 +144,10 @@ class Subject extends BaseSubject
         if (isset($params['isItiToc'])) {
             $modelAQ->andWhere($tableName . '.is_iti_toc =:isItiToc', [':isItiToc' => $params['isItiToc']]);
         }
+
+        if (isset($params['isAgniveerOnly'])) {
+            $modelAQ->andWhere($tableName . '.is_agneevir =:isAgniveerOnly', [':isAgniveerOnly' => $params['isAgniveerOnly']]);
+        }
         if (isset($params['isToc'])) {
             $modelAQ->andWhere($tableName . '.is_toc =:isToc', [':isToc' => $params['isToc']]);
         }
@@ -247,6 +253,10 @@ class Subject extends BaseSubject
 
         if (isset($options['isSelectedSubjectOnly'])) {
             $params['isSelectedSubjectOnly'] = $options['isSelectedSubjectOnly'];
+        }
+
+        if (isset($options['isAgniveerOnly'])) {
+            $params['isAgniveerOnly'] = $options['isAgniveerOnly'];
         }
 
         $subjects = self::findByParams($params);

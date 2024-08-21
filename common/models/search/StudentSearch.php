@@ -9,6 +9,7 @@ use yii\data\ActiveDataProvider;
 use common\models\DeletedPaidStudent;
 use common\models\StudentStudyCenter;
 use common\models\Stream;
+use common\models\Subject;
 
 /**
  * Description of StudentSearch
@@ -113,11 +114,11 @@ class StudentSearch extends \common\models\Student
     public function rules()
     {
         return [
-            [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date', 'master_name'], 'string'],
+            [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date', 'master_name','tmaMarksAwarded','theoryMarksAwarded','practicalMarksAwarded',], 'string'],
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'is_deleted', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
-                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category','page_size','trade_id','subject_code','tmaMarksAwarded','theoryMarksAwarded','practicalMarksAwarded','is_appear'], 'integer']
+                'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category','page_size','trade_id','subject_code','is_appear'], 'integer']
         ];
     }
 
@@ -634,7 +635,8 @@ class StudentSearch extends \common\models\Student
             $query->andWhere(['IN', 'student.is_special_category', [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY]]);
             $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
-
+            $query->andWhere('subject.is_iti_toc !=:isItiToc', [':isItiToc' => Subject::IS_ITI_TOC]);
+            
             $query->andFilterWhere([
                 'student.trade_id' => $this->trade_id,
                 'student.study_center_id' => $this->study_center_id,
