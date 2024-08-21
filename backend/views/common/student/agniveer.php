@@ -79,7 +79,7 @@ use common\models\Subject;
 
                                     $attendance = StudentSubject::getAgniveerAttendanceDropdowns();
                                     if(Yii::$app->user->hasStudyCenterRole()){
-                                       return Html::dropDownList('is_appear', $model->is_appear, $attendance,['class' => 'markAttendance','data-subject-code' => $model->subject_code,'data-student-guid' => $model->guid,'prompt' => 'Select','style' => 'width: 150px;']) ;
+                                       return Html::dropDownList('is_appear', $model->is_appear, $attendance,['class' => 'markAttendance','data-subject-code' => $model->subject_code,'data-student-guid' => $model->guid,'style' => 'width: 150px;']) ;
                                     }else{
                                         return (isset($model->is_appear) && in_array($model->is_appear, [7, 8,9])) ? $attendance[$model->is_appear] : 'Not Absent';
                                     }

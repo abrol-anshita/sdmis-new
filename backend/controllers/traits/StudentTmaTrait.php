@@ -1453,9 +1453,9 @@ trait StudentTmaTrait
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-        if (!isset($postParams['attendance']) || empty($postParams['attendance'])) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
-        }
+        // if (!isset($postParams['attendance']) || empty($postParams['attendance'])) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        // }
         
         $attendance = $postParams['attendance'];
         $studentGuid = $postParams['studentGuid'];
