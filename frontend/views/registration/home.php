@@ -102,9 +102,28 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/Notification_Exams_Cancelled_Final_10072020.pdf" target="_blank">Exam Notice</a>
                             </div>-->
                         </div>
-                    <?php endif; ?>
+              
 
                 </div>
+                <!--Important Notice -->
+              
+              <div class="quick__links">
+                            
+                            <div class="quick__links-items item--caption"> 
+                                <span>Important Notice</span>
+                            </div>                            
+                           <div class="marquee-content">
+                                <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" scrolldelay="100">
+                                <p class="text text-white">The digital content available on NIOS official website is protected by Indian copyright laws (Section 63 of Copyright Act-1957 or amended). Any unauthorized reproduction, distribution or display of similar content including logo, color scheme etc is strictly prohibited and may result in legal action including imprisonment of 3 years and a fine upto 3 Lakh Rupees. <span class="textlink"></span> </p>
+                                
+                                </marquee>
+                            </div>
+                            
+                           
+                       
+                        </div>
+              
+                    <?php endif; ?>
 <!--                <div class="marquee__wrapper">
                     <div class="marquee__wrapper-content full--width">
                         <marquee onMouseOver="this.stop()" onMouseOut="this.start()"><a href="/registration/exam">Pay Exam Fee for Oct-Nov 2019 Examination </a></marquee>
