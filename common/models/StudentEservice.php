@@ -827,7 +827,7 @@ class StudentEservice extends BaseStudentEservice
         return $differenceFees;
     }
 
-    public function updateStudyCenter($model, $streamCode, $blockCode, $academicYear, $approve = true)
+    public static function updateStudyCenter($model, $streamCode, $blockCode, $academicYear, $approve = true)
     {
         if ($approve) {
             // Update previous Study Center
