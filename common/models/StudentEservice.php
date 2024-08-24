@@ -863,7 +863,7 @@ class StudentEservice extends BaseStudentEservice
         }
     }
 
-    public function changeAddress($model, $studentId, $type)
+    public static function changeAddress($model, $studentId, $type)
     {
         $newDetails = json_decode($model->updated_details);
         if ($type == StudentAddress::TYPE_PERMANENT) {
