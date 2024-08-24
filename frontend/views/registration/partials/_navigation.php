@@ -630,6 +630,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                             <li class="dropdown">
                                 <a href="javascript:;">Important Links</a>
                                 <ul class="sub-menu">  
+                                    <li class="">
+                                        <a href="https://nios.ac.in/contact-us/list-of-nios-official-portals.aspx" target="_blank"> 
+                                            List of official web portals of NIOS
+                                        </a> 
+                                    </li>
                                      <li>
                                 <a href="<?= Url::toRoute(['/registration/home-notifications']); ?>">Notifications</a>
                                 <!-- <ul class="sub-menu">  -->
@@ -663,6 +668,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     </li> -->
                                 <!-- </ul> -->
                             </li>
+                            
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/home/digital-library']); ?>" target="_blank"> 
                                             Digital Library
