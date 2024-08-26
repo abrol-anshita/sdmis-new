@@ -2715,7 +2715,7 @@ class StudentController extends \backend\controllers\AdminController
             $userSecretKey = Yii::$app->user->identity->totp_secret_key; // get the one already saved
             $authenticator = null; // google authenticator component object
 
-            if(User::requireCodeVerification(true)){
+            if(User::requireCodeVerification()){
                 $requireCodeVerification = true; // studyCenter requires authentication code
                 $authenticator = \Yii::$app->authenticator; // init authenticator 
             }
