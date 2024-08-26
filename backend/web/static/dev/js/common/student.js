@@ -1925,26 +1925,56 @@ var CommonStudentController = (function ($) {
           });
         },
         getUnMaskData: function() {
-            $('#unMaskDataModal').on('click', function(e) {
-
+            $('#unMaskDataModal,#js-submitAuthCode').on('click', function(e) {
                 e.preventDefault();
                 var elem = $(this);
-                var studentGuid = elem.data('studentguid');
-                var action = elem.data('action');
+                var studentGuid = $('#unMaskDataModal').data('studentguid');
+                var action = $('#unMaskDataModal').data('action');
                 if(typeof studentGuid === "undefined" || studentGuid === "") {
                     return;
                 }
                 
                 var EncStudentGuid = CryptoJS.AES.encrypt(studentGuid, encriptionKey).toString();
                 var EncAction = CryptoJS.AES.encrypt(action, encriptionKey).toString();
+                var data = {
+                    studentGuid: EncStudentGuid, 
+                    action: EncAction
+                };
+
+                if(elem.is('#js-submitAuthCode')){
+                    var code = $('#unmaskDetailAuthCode').val();
+                    if(typeof code === "undefined" || code === "" ) {
+                        $().General_ShowErrorMessage({message: "Enter code first."});
+                        return;
+                    }
+                    Object.assign(
+                        data,
+                        {code :  CryptoJS.AES.encrypt(code, encriptionKey).toString()}
+                    );
+                }
+
                 $.ajax({
                     url: baseHttpPath + '/student/log-un-mask-details',
                     method: 'post',
-                    data: {studentGuid: EncStudentGuid, action: EncAction},
+                    data: data,
                     success: function (data) {
                         if (data.status == 1) {
                             $("#unMaskEmail").text(atob(data.email));
                             $("#unMaskMobile").text(atob(data.mobile));
+                            $("#js-studentDetailSection").removeClass('hide');
+                            $("#js-userCodeAuthSection").addClass('hide');
+                            $("#ShowUnmaskModal").modal();
+                        }
+                        if (data.status == 2) {
+                            $("#js-studentDetailSection").addClass('hide');
+                            $("#js-userCodeAuthSection").removeClass('hide');
+                            $("#userAuthQrCode").attr('src',atob(data.uri));
+                            $("#ShowUnmaskModal").modal();
+                        }
+                        if (data.status == 3) {
+                            $("#js-studentDetailSection").addClass('hide');
+                            // $("#userAuthQrCode").attr('src',atob(data.uri)); // for testing only
+                            $("#js-userCodeAuthSection").removeClass('hide');
                             $("#ShowUnmaskModal").modal();
                         }
                         if (data.status == 0) {
@@ -1952,7 +1982,6 @@ var CommonStudentController = (function ($) {
                         }
                     },
                 });
-    
             });
         }
         
