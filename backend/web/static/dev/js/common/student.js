@@ -1952,7 +1952,9 @@ var CommonStudentController = (function ($) {
                 );
             }
 
-            $.ajax({
+            var unmaskRequestAjaxObject = null;
+
+            unmaskRequestAjaxObject = $.ajax({
                 url: baseHttpPath + '/student/log-un-mask-details',
                 method: 'post',
                 data: data,
@@ -1975,6 +1977,10 @@ var CommonStudentController = (function ($) {
                         $("#js-studentDetailSection").addClass('hide');
                         // $("#userAuthQrCode").attr('src',atob(data.uri)); // for testing only
                         $("#js-userCodeAuthSection").removeClass('hide');
+                        if(data.hasKey){
+                            $('#js-qrCodeSection').addClass('hide');
+                            $("#userAuthQrCode").attr('src','');
+                        }
                         $("#ShowUnmaskModal").modal();
                     }
                     if (data.status == 0) {
@@ -1982,6 +1988,9 @@ var CommonStudentController = (function ($) {
                     }
                 },
                 beforeSend: function (jqXHR, settings) {
+                    if(unmaskRequestAjaxObject != null){
+                        unmaskRequestAjaxObject.abort();
+                    }
                     $().showScreenLoader();
                 },
                 afterSend:function(jqXHR, settings){
