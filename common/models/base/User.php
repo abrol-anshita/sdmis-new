@@ -14,7 +14,7 @@ use Yii;
  * @property string $username
  * @property string $auth_key
  * @property string|null $access_token
- * @property string|null $totp_secret_key
+ * @property string|null $google_secret_key
  * @property string $password_hash
  * @property string|null $old_password1
  * @property string|null $old_password2
@@ -205,7 +205,7 @@ class User extends \yii\db\ActiveRecord
             [['ref_id', 'role_id', 'mobile', 'status', 'student_capacity', 'student_count', 'verifier_clock', 'approver_clock', 'is_overflow', 'is_deleted', 'last_login', 'failed_attempt', 'failed_timestamp', 'created_by', 'modified_by', 'modified_on', 'created_on'], 'integer'],
             [['guid'], 'string', 'max' => 36],
             [['username', 'password_hash', 'old_password1', 'old_password2', 'old_password3', 'password_reset_token', 'api_auth_token', 'api_auth_token_expiry', 'sso_token', 'firstname', 'lastname', 'email'], 'string', 'max' => 255],
-            [['auth_key', 'access_token', 'totp_secret_key'], 'string', 'max' => 32],
+            [['auth_key', 'access_token', 'google_secret_key'], 'string', 'max' => 32],
             [['username'], 'unique'],
             [['email'], 'unique'],
             [['guid'], 'unique'],
@@ -227,7 +227,7 @@ class User extends \yii\db\ActiveRecord
             'username' => 'Username',
             'auth_key' => 'Auth Key',
             'access_token' => 'Access Token',
-            'totp_secret_key' => 'TOTP Secret Key',
+            'google_secret_key' => 'Google Secret Key',
             'password_hash' => 'Password Hash',
             'old_password1' => 'Old Password 1',
             'old_password2' => 'Old Password 2',

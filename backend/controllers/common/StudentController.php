@@ -2717,7 +2717,7 @@ class StudentController extends \backend\controllers\AdminController
             }
 
             if(User::requireCodeVerification()){
-                $userSecretKey = Yii::$app->user->identity->totp_secret_key; // get the key user has
+                $userSecretKey = Yii::$app->user->identity->google_secret_key; // get the key user has
                 $userHasKey = !empty($userSecretKey) ? true : false ; // check if user has key
                 $authenticator = \Yii::$app->authenticator; // init authenticator 
                 $showQrcode = false; // show if secret key not already present in user
@@ -2756,7 +2756,7 @@ class StudentController extends \backend\controllers\AdminController
                                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                                 ]);
 
-                                $userModel->totp_secret_key = $userSecretKey;
+                                $userModel->google_secret_key = $userSecretKey;
                                 if(!$userModel->save(true)){
                                     Yii::$app->session->remove($this->unmaskSessionUserKey());
                                     throw new \components\exceptions\AppException('Code. Please try again.');

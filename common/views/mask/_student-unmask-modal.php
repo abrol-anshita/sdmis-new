@@ -1,5 +1,5 @@
 <?php
-$hasKey = !empty(Yii::$app->user->identity->totp_secret_key)? true : false; 
+$hasKey = !empty(Yii::$app->user->identity->google_secret_key)? true : false; 
 ?>
 <div id="ShowUnmaskModal" class="modal fade big-modal" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="ShowUnmaskModal" aria-hidden="true" data-keyboard="false" role="dialog">
     <div class="modal-dialog">
