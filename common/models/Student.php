@@ -4855,57 +4855,58 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getTmaAllocationAndEvaluationStatusReport($regionalCode = null, $params = [], $blockData = [])
     {
        
-        $queryParams = [
-            'selectCols' => [
-                new \yii\db\Expression('DISTINCT student.regional_code RCCode'),
-                'regional.name RCName',
-                new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student_subject.tma_received = 4 THEN student.enrollment_no END ) TotStudents_UploadedTMA"),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 THEN student_subject.subject_code END ) TotTMA_Uploaded"),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) TotAllocatedSubjects"),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 0 THEN student_subject.student_id END) TotUnAllocatedSubjects"),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) TotEvaluatedSubjects"),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 0 THEN student_subject.student_id END) TotAllocated_UnEvaluatedSubjects"),
-                new \yii\db\Expression("ROUND( 
-                    (COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) / 
-                    COUNT( student_subject.subject_code )
-                    )*100, 2) 
-                    PerAllocated"
-                ), 
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) as tmaPreAllocatedCount"),
-                new \yii\db\Expression("COUNT( student_subject.subject_code ) as tmaSubjectCount"),
-                new \yii\db\Expression('ROUND( 
-                    (COUNT(
-                        CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) / 
-                        COUNT( student_subject.subject_code ))*100, 2
-                    ) PerEvaluated'
-                ),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) as tmaPreEvaluatedCount"),
-            ],
-            'joinStudentSubject' => 'innerJoin',
-            'joinRegional' => 'innerjoin',
-            'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
-            //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
-            //'printQ' => 1,
-            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
-            'groupBy' => ['student.regional_code','regional.name'],
-            'orderBy' => [
-                           'COUNT( student_subject.subject_code )' => SORT_DESC
-                       ],
-            'resultCount' => caching\ModelCache::RETURN_ALL
+        $cols = [
+            new \yii\db\Expression('student.regional_code RCCode'),
+            'regional.name RCName',
+            'study_center.code AS AICode',
+            'study_center.name AS AIName',
+            new \yii\db\Expression("COUNT(DISTINCT CASE WHEN filtered.tma_received = 4 THEN student.enrollment_no END) AS TotStudents_UploadedTMA"),
+            new \yii\db\Expression("COUNT(CASE WHEN filtered.tma_received = 4 THEN filtered.subject_code END) AS TotTMA_Uploaded"),
+            new \yii\db\Expression("COUNT(CASE WHEN filtered.tma_received = 4 AND filtered.tma_allocation_status = 1 THEN filtered.student_id END) AS TotAllocatedSubjects"),
+            new \yii\db\Expression("COUNT(CASE WHEN filtered.tma_received = 4 AND filtered.tma_allocation_status = 0 THEN filtered.student_id END) AS TotUnAllocatedSubjects"),
+            new \yii\db\Expression("COUNT(CASE WHEN filtered.tma_received = 4 AND filtered.tma_allocation_status = 1 AND filtered.tma_evaluation_status = 1 THEN filtered.student_id END) AS TotEvaluatedSubjects"),
+            new \yii\db\Expression("COUNT(CASE WHEN filtered.tma_received = 4 AND filtered.tma_allocation_status = 1 AND filtered.tma_evaluation_status = 0 THEN filtered.student_id END) AS TotAllocated_UnEvaluatedSubjects"),
+            new \yii\db\Expression("ROUND((COUNT(CASE WHEN filtered.tma_received = 4 AND filtered.tma_allocation_status = 1 THEN filtered.student_id END) / COUNT(filtered.subject_code)) * 100, 2) AS PerAllocated"), 
+            new \yii\db\Expression("COUNT(CASE WHEN filtered.tma_received = 4 AND filtered.tma_allocation_status = 1 THEN filtered.student_id END) AS tmaPreAllocatedCount"),
+            new \yii\db\Expression("COUNT(filtered.subject_code) AS tmaSubjectCount"),
+            new \yii\db\Expression('ROUND((COUNT(CASE WHEN filtered.tma_received = 4 AND filtered.tma_allocation_status = 1 AND filtered.tma_evaluation_status = 1 THEN filtered.student_id END) / COUNT(filtered.subject_code)) * 100, 2) AS PerEvaluated'),
+            new \yii\db\Expression("COUNT(CASE WHEN filtered.tma_received = 4 AND filtered.tma_allocation_status = 1 AND filtered.tma_evaluation_status = 1 THEN filtered.student_id END) AS tmaPreEvaluatedCount")
         ];
 
+        $subQuery = (new \yii\db\Query())->select('*')
+        ->from('student_subject')
+        ->andWhere('student_subject.tma_received =:tmaReceived', [':tmaReceived' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE]);
         if(!empty($blockData)){
-            $queryParams['tmaUploadStartFromBlockDate'] = $blockData['tmaStartDate'];
-            $queryParams['tmaUploadEndFromBlockDate'] = $blockData['tmaEndDate'];
+            $subQuery->andWhere(['between', 'tma_upload_date', $blockData['tmaStartDate'], $blockData['tmaEndDate']]);
         }
+        $subQuery->andWhere('student_subject.tma_received =:tmaUploadStatus', [':tmaUploadStatus' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE]);
 
+
+        $query = (new \yii\db\Query())->select($cols)->distinct()
+        ->from('student')
+        ->innerJoin('study_center', 'study_center.id = student.study_center_id')
+        ->innerJoin('regional', 'regional.code = student.regional_code')
+        ->innerJoin(['filtered' => $subQuery], 'filtered.student_id = student.id')
+        ->andWhere('student.application_status =:applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED])
+        ->groupBy('student.regional_code, regional.name, study_center.code, study_center.name')
+        ->orderBy(new \yii\db\Expression("COUNT(filtered.subject_code) DESC"));
         if(!empty($regionalCode)){
-            $queryParams['regionalCode'] = $regionalCode;
+            $query->andWhere('student.regional_code =:regionalCode', [':regionalCode' => $regionalCode]);
         }
 
-        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
-        
-        return $records;
+        if (isset($params['offset']) && $params['offset'] >= 0) {
+            $query->offset($params['offset']);
+        }
+
+        if (isset($params['limit']) && $params['limit'] > 0) {
+            $query->limit($params['limit']);
+        }
+
+        if (isset($params['countOnly']) && $params['countOnly']) {
+            return $query->count();
+        }
+        //echo $query->createCommand()->rawSql; die;
+        return $query->all();
     }
 
     public static function getTmaAllocationAndEvaluationStatusReportAiWise($regionalCode = null, $studyCenterCode = null, $params = [], $blockData = [])
@@ -5384,70 +5385,65 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getSubjectExpertEvaluatedTmaOfOtherAI($params = [])
     {
 
-        $subCols = [
-            "se.id subject_expert_id", 
-            "se.name subject_expert_name",
-            "CONCAT(`r`.`code`, '-', `r`.`name`) se_rc_code",
-            "se.study_center_id",
-            "sc.code se_ai_code",
-            "sc.name se_ai_name",
-            "sed.id sed_id"
-        ];
-        $subQuerySubjectExpert = (new \yii\db\Query())->select($subCols)
-        ->from('subject_expert se')
-        ->innerJoin('subject_expert_detail sed', 'sed.subject_expert_id = se.id')
-        ->innerJoin('`study_center` sc', 'sc.id = se.study_center_id')
-        ->innerJoin('`regional` r', 'sc.`regional_center_code` = r.`code`');
+        $subQuery = (new \yii\db\Query())->select([new \yii\db\Expression('1')])
+        ->from('subject_expert_detail sed')
+        ->where('sed.id = ss.subject_expert_detail_id AND sed.subject_expert_id = se.id');
+        
 
         $cols = [
-            "CONCAT(`regional`.`code`, ' - ', `regional`.`name` ) StudentRCName", 
-            "`student`.`academic_year_code` academicYear",
-            "`student`.`stream_code`", 
-            "`student`.`block_code` blockCode", 
-            "CONCAT(`subject`.`code`, '-', `subject`.`name`) AS subjectName",
-            "CONCAT( `study_center`.`code`, ' - ', `study_center`.`name` ) StudentAIName", 
-            "`sed`.`se_rc_code` AS `subject_expert_regional_code`",
-            "sed.se_ai_code AS subject_expert_ai_code",
-            "sed.se_ai_name AS subject_expert_ai_name", 
-            "sed.subject_expert_name AS subject_expert_name",
-            "`student`.`enrollment_no` Enrolment", 
-            "`student`.`name` student_name",
+            "CONCAT(r.code, ' - ', r.name) AS StudentRCName", 
+            "s.academic_year_code AS academicYear",
+            "s.stream_code",
+            "s.block_code AS blockCode",
+            "CONCAT(sbj.code, '-', sbj.name) AS subjectName",
+            "CONCAT(sc.code, ' - ', sc.name) AS StudentAIName",
+            "CONCAT(rse.code, '-', rse.name) AS subject_expert_regional_code",
+            "sce.code AS subject_expert_ai_code",
+            "sce.name AS subject_expert_ai_name",
+            "se.name AS subject_expert_name",
+            "s.enrollment_no AS Enrolment",
+            "s.name AS student_name",
         ];
         
         $query = (new \yii\db\Query())->select($cols)->distinct()
-        ->from('student')
-        ->innerJoin('study_center', 'study_center.id = student.study_center_id')
-        ->innerJoin('regional', 'study_center.`regional_center_code` = regional.`code`')
-        ->innerJoin('student_subject', 'student.id = student_subject.student_id')
-        ->innerJoin('subject', 'student_subject.subject_code = subject.code')
-        ->innerJoin(['sed' => $subQuerySubjectExpert], 'student_subject.`subject_expert_detail_id` = sed.sed_id')
+        ->from('student s')
+        ->innerJoin('study_center sc', 'sc.id = s.study_center_id')
+        ->innerJoin('regional r', 'sc.regional_center_code = r.code')
+        ->innerJoin('student_subject ss', 's.id = ss.student_id')
+        ->innerJoin('subject sbj', 'ss.subject_code = sbj.code')
+        ->innerJoin('subject_expert_detail sed', 'ss.subject_expert_detail_id = sed.id')
+        ->innerJoin('subject_expert se', 'sed.subject_expert_id = se.id')
+        ->innerJoin('study_center sce', 'se.study_center_id = sce.id')
+        ->innerJoin('regional rse', 'sce.regional_center_code = rse.code')
+        
         ->where(
-            'student.`study_center_id` <> sed.`study_center_id` AND 
-            student_subject.`tma_evaluation_status` = 1',
+            's.study_center_id <> se.study_center_id AND 
+            ss.`tma_evaluation_status` = 1',
         );
+        $query->andWhere(['exists', $subQuery]);
 
         if (isset($params['regionalCode']) && !empty($params['regionalCode'])) {
-            $query->andWhere('regional.code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
+            $query->andWhere('rse.code =:regionalCode', [':regionalCode' => $params['regionalCode']]);
         }
 
         if (isset($params['studyCenterCode']) && !empty($params['studyCenterCode'])) {
-            $query->andWhere('study_center.code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
+            $query->andWhere('sce.code =:studyCenterCode', [':studyCenterCode' => $params['studyCenterCode']]);
         }
 
         if (isset($params['subjectCode']) && !empty($params['subjectCode'])) {
-            $query->andWhere('student_subject.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
+            $query->andWhere('ss.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
 
         if(isset($params['academicYearCode']) && !empty($params['academicYearCode'])){
-            $query->andWhere('student.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+            $query->andWhere('s.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
         }else{
-            $query->andWhere('student.academic_year_code = 2022');
+            $query->andWhere('s.academic_year_code = 2022');
         }
 
         if(isset($params['blockCode']) && !empty($params['blockCode'])){
-            $query->andWhere('student.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+            $query->andWhere('s.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
         }else{
-            $query->andWhere('student.block_code = 11');
+            $query->andWhere('s.block_code = 11');
         }
 
         if (isset($params['offset']) && $params['offset'] >= 0) {

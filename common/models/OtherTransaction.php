@@ -422,33 +422,33 @@ class OtherTransaction extends BaseOtherTransaction
     public function createSchedulerJob($paymentGateway)
     {
         try {
-            $params = [
-                'selectCols' => 'transaction.id',
-                'isProcessed' => self::IS_NOT_PROCESS,
-                'inPayStatus' => [
-                    self::TYPE_STATUS_FOR_CREATED,
-                    self::TYPE_STATUS_PENDING,
-                    self::TYPE_STATUS_FAILED,
-                    self::TYPE_STATUS_FOR_APPROVAL
-                ],
-                'type' => $paymentGateway,
-                'joinStudentFee' => 'innerJoin',
-                'inModule' => [
+            $subQuery = (new \yii\db\Query())->select([new \yii\db\Expression('1')])
+                ->from('student_fee')
+                ->andWhere('student_fee.id = transaction.student_fees_id')
+                ->andWhere(['IN', 'student_fee.module', [
                     StudentFee::MODULE_REGISTRATION,
                     StudentFee::MODULE_SHORT_FEE,
                     StudentFee::MODULE_RE_APPEAR,
                     StudentFee::MODULE_EXAM_FEE,
-                    StudentFee::MODULE_RECHECK_FEE
-                ],
-                'limit' => self::LIMIT,
-                'orderBy' => [
-                    'id' => SORT_DESC
-                ],
-                'lessCreatedOn' => (time()- 1800),
-                'resultCount' => caching\ModelCache::RETURN_ALL
-            ];
-
-            $transactionModel = self::findByParams($params);
+                    StudentFee::MODULE_RECHECK_FEE,
+                    StudentFee::MODULE_ONDEMAND_BOOK,
+                    StudentFee::MODULE_TMA_FEE,
+                    StudentFee::MODULE_E_SERVICES,
+                    StudentFee::MODULE_RESULT_CORRECTION
+                ]]);
+           
+                $cols = [
+                    "transaction.id"
+                ];
+                $query = (new \yii\db\Query())->select($cols)->distinct()
+                ->from('transaction')
+                ->andWhere('transaction.type =:type', [':type' => $paymentGateway])
+                ->andWhere(['IN', 'transaction.status', [self::TYPE_STATUS_FOR_CREATED,self::TYPE_STATUS_PENDING,self::TYPE_STATUS_FAILED]])
+                ->andWhere('transaction.created_on =:createdOn', [':createdOn' => (time()- 1800)])
+                ->andWhere('transaction.is_processed =:isProcessed', [':isProcessed' => self::IS_NOT_PROCESS])
+                ->andWhere(['exists', $subQuery]);
+                $transactionModel = $query->all();
+                
             if ($transactionModel == NULL) {
                 return FALSE;
             }
