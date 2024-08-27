@@ -1970,6 +1970,9 @@ var CommonStudentController = (function ($) {
                     if (data.status == 2) {
                         $("#js-studentDetailSection").addClass('hide');
                         $("#js-userCodeAuthSection").removeClass('hide');
+                        if(data.hasKey == 0){
+                            $('#js-qrCodeSection').removeClass('hide');
+                        }
                         $("#userAuthQrCode").attr('src',atob(data.uri));
                         $("#ShowUnmaskModal").modal();
                     }
@@ -2020,7 +2023,8 @@ var CommonStudentController = (function ($) {
                     return;
                 }
                 if(!code.match('^[0-9]{1,6}$')){
-                    $('#unmaskDetailAuthCode').val('');
+                    code = code.replace(/\D+/g, "");
+                    $('#unmaskDetailAuthCode').val(code);
                 }
                 if(code.match('^[0-9]{6}$')){
                     CommonStudentController.unMaskDataCallback(this,e);

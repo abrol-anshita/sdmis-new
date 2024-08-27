@@ -91,7 +91,7 @@ class GoogleAuthenticator extends Component
      */
     public function getQRCodeDataUri()
     {
-        $qrParams = 'otpauth://totp/' . $this->_action . '?secret=' . $this->_secret ;
+        $qrParams = 'otpauth://totp/' . $this->_issuer .':'. $this->_action . '?secret=' . $this->_secret ;
         if(!empty($this->_issuer)){
             $qrParams .='&issuer=' . $this->_issuer;
         }

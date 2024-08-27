@@ -2773,6 +2773,7 @@ class StudentController extends \backend\controllers\AdminController
                     $qrcodeUri = $authenticator->getQRCodeDataUri(); // uses the generated key in the qr code
                     return \components\Helper::outputJsonResponse([
                         'status' => 2,
+                        'hasKey' => $userHasKey,
                         'uri' => base64_encode($qrcodeUri)
                     ]);
                 } 
@@ -2780,9 +2781,7 @@ class StudentController extends \backend\controllers\AdminController
                 if ($askCode){
                     return \components\Helper::outputJsonResponse([
                         'status' => 3,
-                        'hasKey' => $userHasKey,
-                        'cod' => isset($postData['code']) ? Security::cryptoAesDecrypt($postData['code'], Yii::$app->params['hashKey']) : 'nocde',
-                        'askCode' => $askCode,
+                        'hasKey' => $userHasKey
                     ]);
                 }
             }
@@ -2813,6 +2812,10 @@ class StudentController extends \backend\controllers\AdminController
         }
     }
 
+    /**
+     * sends a session key for unmask user secert key appended with user id
+     * @return string - session key with user id
+     */
     private function unmaskSessionUserKey()
     {
         return User::UNMASK_VERIFICATION_CODE_SESSION_KEY . '_' .Yii::$app->user->id;
