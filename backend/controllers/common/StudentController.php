@@ -2716,7 +2716,7 @@ class StudentController extends \backend\controllers\AdminController
                 throw new \components\exceptions\AppException('Oops! Data can not be empty.');
             }
 
-            if(User::requireCodeVerification()){
+            if(!Yii::$app->user->can(AuthItem::UN_MASK_DETAILS_WITHOUT_AUTHENTICATION)){
                 $userSecretKey = Yii::$app->user->identity->google_secret_key; // get the key user has
                 $userHasKey = !empty($userSecretKey) ? true : false ; // check if user has key
                 $authenticator = \Yii::$app->authenticator; // init authenticator 
