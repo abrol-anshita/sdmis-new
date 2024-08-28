@@ -20,6 +20,7 @@ use yii\data\ActiveDataProvider;
 use common\models\AuthItem;
 use common\models\StudyCenter;
 use common\models\LogUnmask;
+use common\models\User;
 
 /**
  * Description of StudentController
@@ -2709,10 +2710,82 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('Invalid Request.');
         }
         try {
+
             $postData = Yii::$app->request->post();
             if (empty($postData['studentGuid']) || empty($postData['action'])) {
                 throw new \components\exceptions\AppException('Oops! Data can not be empty.');
             }
+
+            if(!Yii::$app->user->can(AuthItem::UN_MASK_DETAILS_WITHOUT_AUTHENTICATION)){
+                $userSecretKey = Yii::$app->user->identity->google_secret_key; // get the key user has
+                $userHasKey = !empty($userSecretKey) ? true : false ; // check if user has key
+                $authenticator = \Yii::$app->authenticator; // init authenticator 
+                $showQrcode = false; // show if secret key not already present in user
+
+                // if user has key 
+                if($userHasKey){
+                    // remove any if in session
+                    Yii::$app->session->remove($this->unmaskSessionUserKey());
+                } else {
+                    $showQrcode = true;
+                    $authenticator->setAction('unmask user detail');
+                    // check in session if any exist
+                    $userSecretKey = Yii::$app->session->get($this->unmaskSessionUserKey());
+                }
+
+                // if no user key with user and session then create new
+                if(empty($userSecretKey)){
+                    $userSecretKey = $authenticator->secret; // generate new
+                }
+
+                // set as flash remove after access
+                Yii::$app->session->set($this->unmaskSessionUserKey(), $userSecretKey); // remove after access
+
+                // set in authenticator 
+                $authenticator->setSecret($userSecretKey);
+
+                $askCode = true;
+                if(isset($postData['code'])){
+                    $authenticationCode = !empty($postData['code']) ? Security::cryptoAesDecrypt($postData['code'], Yii::$app->params['hashKey']) : null;
+                    if(!empty($authenticationCode)){
+
+                        if($authenticator->verifyCode($authenticationCode, $userSecretKey)){
+                            // if code verified, check if needs to be saved 
+                            if(!$userHasKey){
+                                $userModel = User::findById(Yii::$app->user->id,[
+                                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                                ]);
+
+                                $userModel->google_secret_key = $userSecretKey;
+                                if(!$userModel->save(true)){
+                                    Yii::$app->session->remove($this->unmaskSessionUserKey());
+                                    throw new \components\exceptions\AppException('Code. Please try again.');
+                                }
+                            }
+                            $askCode = false;
+                        } else {
+                            // if code Not verified 
+                            throw new \components\exceptions\AppException('Invalid Code. Please try again.');
+                        }
+                    }
+                } elseif($showQrcode){
+                    // check if qr to be shown
+                    $qrcodeUri = $authenticator->getQRCodeDataUri(); // uses the generated key in the qr code
+                    return \components\Helper::outputJsonResponse([
+                        'status' => 2,
+                        'hasKey' => $userHasKey,
+                        'uri' => base64_encode($qrcodeUri)
+                    ]);
+                } 
+                
+                if ($askCode){
+                    return \components\Helper::outputJsonResponse([
+                        'status' => 3,
+                        'hasKey' => $userHasKey
+                    ]);
+                }
+            }
+
             $studentGuid = Security::cryptoAesDecrypt($postData['studentGuid'], Yii::$app->params['hashKey']);
             $action = Security::cryptoAesDecrypt($postData['action'], Yii::$app->params['hashKey']);
 
@@ -2735,8 +2808,17 @@ class StudentController extends \backend\controllers\AdminController
             }
         }
         catch (\Exception $ex) {
-            throw new \components\exceptions\AppException("While fetching data error raised.");
+            throw new \components\exceptions\AppException( $ex->getMessage() );
         }
+    }
+
+    /**
+     * sends a session key for unmask user secert key appended with user id
+     * @return string - session key with user id
+     */
+    private function unmaskSessionUserKey()
+    {
+        return User::UNMASK_VERIFICATION_CODE_SESSION_KEY . '_' .Yii::$app->user->id;
     }
       
 }
