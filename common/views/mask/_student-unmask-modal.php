@@ -31,7 +31,7 @@ $hasKey = !empty(Yii::$app->user->identity->google_secret_key)? true : false;
                     <div class="col-12">
                         <div class="form-group text-center">
                             <label class="is__form__label is__form__label__required is__form__label__with-info">
-                                Check your Google Authenticator for the <strong>unmask user detail</strong> code
+                                Check your Google Authenticator to <strong>unmask user detail</strong>
                             </label>
                         </div>
                     </div>
