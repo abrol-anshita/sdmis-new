@@ -37,9 +37,6 @@ $hasKey = !empty(Yii::$app->user->identity->google_secret_key)? true : false;
                     </div>
                     <div class="col-12">
                         <div class="form-group text-center">
-                            <!-- <label class="is__form__label is__form__label__required is__form__label__with-info" for="unmaskDetailAuthCode">
-                                Code
-                            </label> -->
                             <input id="unmaskDetailAuthCode" class="form-control text-center number" autocomplete="off" type="text" name="code" maxlength="6" placeholder="Enter Code">
                         </div>
                     </div>

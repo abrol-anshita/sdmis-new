@@ -1978,7 +1978,6 @@ var CommonStudentController = (function ($) {
                     }
                     if (data.status == 3) {
                         $("#js-studentDetailSection").addClass('hide');
-                        // $("#userAuthQrCode").attr('src',atob(data.uri)); // for testing only
                         $("#js-userCodeAuthSection").removeClass('hide');
                         if(data.hasKey){
                             $('#js-qrCodeSection').addClass('hide');
