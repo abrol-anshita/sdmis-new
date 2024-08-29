@@ -63,7 +63,24 @@ class CenterRegistrationLab extends BaseCenterRegistrationLab
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['lab_type','is_available']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'lab_type' => 'cleanEncodeUTF8',
+                        'is_available' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'lab_type' => 'cleanEncodeUTF8',
+                        'is_available' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

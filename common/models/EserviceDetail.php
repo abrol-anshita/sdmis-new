@@ -21,6 +21,27 @@ class EserviceDetail extends BaseEserviceDetail
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['eservice_id','with_effect_date','fee','international_fee']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'eservice_id' => 'cleanEncodeUTF8',
+                        'with_effect_date' => 'cleanEncodeUTF8',
+                        'fee' => 'cleanEncodeUTF8',
+                        'international_fee' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'eservice_id' => 'cleanEncodeUTF8',
+                        'with_effect_date' => 'cleanEncodeUTF8',
+                        'fee' => 'cleanEncodeUTF8',
+                        'international_fee' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
              \components\behaviors\GuidBehavior::className()
         ];
     }

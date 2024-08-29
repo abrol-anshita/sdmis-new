@@ -25,12 +25,25 @@ class TmaDetail extends BaseTmaDetail
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                
+                'attributes' => ['academic_year_code','subject_code','question_no','max_marks','status']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
-                    
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'question_no' => 'cleanEncodeUTF8',
+                        'max_marks' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'question_no' => 'cleanEncodeUTF8',
+                        'max_marks' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                    ]
                 ]
             ],
             

@@ -21,16 +21,20 @@ class ExamOnDemandPractical extends BaseExamOnDemandPractical
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['attendance_type']
+                'attributes' => ['attendance_type','exam_on_demand_id','practical_marks']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'attendance_type' => 'cleanEncodeUTF8',
+                        'exam_on_demand_id' => 'cleanEncodeUTF8',
+                        'practical_marks' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'attendance_type' => 'cleanEncodeUTF8',
+                        'exam_on_demand_id' => 'cleanEncodeUTF8',
+                        'practical_marks' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

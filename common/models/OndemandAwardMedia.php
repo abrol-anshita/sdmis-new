@@ -38,16 +38,34 @@ class OndemandAwardMedia extends BaseOndemandAwardMedia
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['filename']
+                'attributes' => ['academic_year_code','block_code','filename','media_id','total_rows','success_rows','processed_rows','failed_rows','is_processed','beanstalk_job_id']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'filename' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'total_rows' => 'cleanEncodeUTF8',
+                        'success_rows' => 'cleanEncodeUTF8',
+                        'processed_rows' => 'cleanEncodeUTF8',
+                        'failed_rows' => 'cleanEncodeUTF8',
+                        'is_processed' => 'cleanEncodeUTF8',
+                        'beanstalk_job_id' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'filename' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'total_rows' => 'cleanEncodeUTF8',
+                        'success_rows' => 'cleanEncodeUTF8',
+                        'processed_rows' => 'cleanEncodeUTF8',
+                        'failed_rows' => 'cleanEncodeUTF8',
+                        'is_processed' => 'cleanEncodeUTF8',
+                        'beanstalk_job_id' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

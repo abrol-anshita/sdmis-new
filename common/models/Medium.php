@@ -30,16 +30,18 @@ class Medium extends BaseMedium
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name']
+                'attributes' => ['name','code']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

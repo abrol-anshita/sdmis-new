@@ -41,16 +41,22 @@ class OtherFeeDetail extends BaseOtherFeeDetail
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['component_type']
+                'attributes' => ['component_type','component_amount','unit_rate','no_of_unit']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'component_type' => 'cleanEncodeUTF8',
+                        'component_amount' => 'cleanEncodeUTF8',
+                        'unit_rate' => 'cleanEncodeUTF8',
+                        'no_of_unit' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'component_type' => 'cleanEncodeUTF8',
+                        'component_amount' => 'cleanEncodeUTF8',
+                        'unit_rate' => 'cleanEncodeUTF8',
+                        'no_of_unit' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

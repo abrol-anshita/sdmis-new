@@ -27,16 +27,34 @@ class PublicExamCentreChange extends BasePublicExamCentreChange
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => [ 'exam_sub_centre_code']
+                'attributes' => [ 'exam_sub_centre_code','exam_year','exam_block_code','regional_center_code','exam_centre_id','course_code','medium_code','subject_code','updated_no_of_students','requested_no_student']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'exam_sub_centre_code' => 'cleanEncodeUTF8',
+                        'exam_year' => 'cleanEncodeUTF8',
+                        'exam_block_code' => 'cleanEncodeUTF8',
+                        'regional_center_code' => 'cleanEncodeUTF8',
+                        'exam_centre_id' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'medium_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'updated_no_of_students' => 'cleanEncodeUTF8',
+                        'requested_no_student' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'exam_sub_centre_code' => 'cleanEncodeUTF8',
+                        'exam_year' => 'cleanEncodeUTF8',
+                        'exam_block_code' => 'cleanEncodeUTF8',
+                        'regional_center_code' => 'cleanEncodeUTF8',
+                        'exam_centre_id' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'medium_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'updated_no_of_students' => 'cleanEncodeUTF8',
+                        'requested_no_student' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

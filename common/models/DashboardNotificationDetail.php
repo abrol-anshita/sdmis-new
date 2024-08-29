@@ -27,7 +27,37 @@ class DashboardNotificationDetail extends BaseDashboardNotificationDetail
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
-            \components\behaviors\GuidBehavior::className()
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['notification_id','reference_type','reference_id','academic_year_code','stream_code','block_code','course_code','application_status','pay_status']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'notification_id' => 'cleanEncodeUTF8',
+                        'reference_type' => 'cleanEncodeUTF8',
+                        'reference_id' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'application_status' => 'cleanEncodeUTF8',
+                        'pay_status' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'notification_id' => 'cleanEncodeUTF8',
+                        'reference_type' => 'cleanEncodeUTF8',
+                        'reference_id' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'application_status' => 'cleanEncodeUTF8',
+                        'pay_status' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
 

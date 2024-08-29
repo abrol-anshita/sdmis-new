@@ -74,16 +74,28 @@ class CourseGroup extends BaseCourseGroup
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name']
+                'attributes' => ['name','course_code','parent_id','min_limit','max_limit','special_category_id','is_trade']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'name' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'parent_id' => 'cleanEncodeUTF8',
+                        'min_limit' => 'cleanEncodeUTF8',
+                        'max_limit' => 'cleanEncodeUTF8',
+                        'special_category_id' => 'cleanEncodeUTF8',
+                        'is_trade' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'parent_id' => 'cleanEncodeUTF8',
+                        'min_limit' => 'cleanEncodeUTF8',
+                        'max_limit' => 'cleanEncodeUTF8',
+                        'special_category_id' => 'cleanEncodeUTF8',
+                        'is_trade' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

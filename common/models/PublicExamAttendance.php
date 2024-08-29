@@ -25,6 +25,60 @@ class PublicExamAttendance extends BasePublicExamAttendance
     const OCTOBER_EXAM = 10;
     const APRIL_EXAM = 4;
 
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['exam_year', 'exam_month','academic_year_code','enrollment_no','exam_type','public_exam_center_code','public_sub_exam_center_code','course_code','stream_code','subject_code','exam_date','time_slot','qr_attendance','study_center_code']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'exam_year' => 'cleanEncodeUTF8',
+                        'exam_month' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'enrollment_no' => 'cleanEncodeUTF8',
+                        'exam_type' => 'cleanEncodeUTF8',
+                        'public_exam_center_code' => 'cleanEncodeUTF8',
+                        'public_sub_exam_center_code' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'exam_date' => 'cleanEncodeUTF8',
+                        'time_slot' => 'cleanEncodeUTF8',
+                        'qr_attendance' => 'cleanEncodeUTF8',
+                        'study_center_code' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'exam_year' => 'cleanEncodeUTF8',
+                        'exam_month' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'enrollment_no' => 'cleanEncodeUTF8',
+                        'exam_type' => 'cleanEncodeUTF8',
+                        'public_exam_center_code' => 'cleanEncodeUTF8',
+                        'public_sub_exam_center_code' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'exam_date' => 'cleanEncodeUTF8',
+                        'time_slot' => 'cleanEncodeUTF8',
+                        'qr_attendance' => 'cleanEncodeUTF8',
+                        'study_center_code' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
+        ];
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();

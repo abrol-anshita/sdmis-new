@@ -14,7 +14,24 @@ class ExamCenterCalendarDetail extends BaseExamCenterCalendarDetail {
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['exam_center_calendar_id', 'subject_code']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'exam_center_calendar_id' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'exam_center_calendar_id' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
 

@@ -27,7 +27,7 @@ class UploadExam extends BaseUploadExam
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['file_content', 'filename']
+                'attributes' => ['file_content', 'filename','course_code','subject_code']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -35,10 +35,14 @@ class UploadExam extends BaseUploadExam
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'file_content' => 'cleanEncodeUTF8',
                         'filename' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'file_content' => 'cleanEncodeUTF8',
                         'filename' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

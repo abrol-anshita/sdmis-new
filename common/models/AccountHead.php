@@ -63,14 +63,25 @@ class AccountHead extends BaseAccountHead
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['title']
+                'attributes' => ['title','code','parent_code','is_active','is_deleted']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'title' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'parent_code' => 'cleanEncodeUTF8',
+                        'is_active' => 'cleanEncodeUTF8',
+                        'is_deleted' => 'cleanEncodeUTF8',
                     ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'title' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'parent_code' => 'cleanEncodeUTF8',
+                        'is_active' => 'cleanEncodeUTF8',
+                        'is_deleted' => 'cleanEncodeUTF8',
+                    ]
                 ]
             ],
             \components\behaviors\GuidBehavior::className()

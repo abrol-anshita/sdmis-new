@@ -23,6 +23,42 @@ class StudentResultCorrectionDocument extends BaseStudentResultCorrectionDocumen
     
      const CATEGORY_VERIFY = 1;
     const CATEGORY_FINAL_COMMENTS = 2;
+
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_date'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_date'],
+                ],
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['student_result_correction_id','media_id','is_approved','type','category']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'student_result_correction_id' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'is_approved' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'category' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'student_result_correction_id' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'is_approved' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'category' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
+        ];
+    }
     
     private static function findByParams($params = [])
     {

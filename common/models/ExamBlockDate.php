@@ -18,7 +18,7 @@ class ExamBlockDate extends BaseExamBlockDate
            
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['start_date', 'end_date', 'extension_date']
+                'attributes' => ['start_date', 'end_date', 'extension_date','block_code','academic_year_code']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -27,11 +27,15 @@ class ExamBlockDate extends BaseExamBlockDate
                         'start_date' => 'cleanEncodeUTF8',
                         'end_date' => 'cleanEncodeUTF8',
                         'extension_date' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'start_date' => 'cleanEncodeUTF8',
                         'end_date' => 'cleanEncodeUTF8',
                         'extension_date' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

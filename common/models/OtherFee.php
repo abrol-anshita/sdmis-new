@@ -43,16 +43,20 @@ class OtherFee extends BaseOtherFee
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['module']
+                'attributes' => ['module','reference_type','reference_id']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'module' => 'cleanEncodeUTF8',
+                        'reference_type' => 'cleanEncodeUTF8',
+                        'reference_id' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'module' => 'cleanEncodeUTF8',
+                        'reference_type' => 'cleanEncodeUTF8',
+                        'reference_id' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

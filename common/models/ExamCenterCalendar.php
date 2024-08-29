@@ -26,7 +26,28 @@ class ExamCenterCalendar extends BaseExamCenterCalendar {
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['exam_center_code', 'date', 'seats_available', 'seats_consume']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'exam_center_code' => 'cleanEncodeUTF8',
+                        'date' => 'cleanEncodeUTF8',
+                        'seats_available' => 'cleanEncodeUTF8',
+                        'seats_consume' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'exam_center_code' => 'cleanEncodeUTF8',
+                        'date' => 'cleanEncodeUTF8',
+                        'seats_available' => 'cleanEncodeUTF8',
+                        'seats_consume' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
 

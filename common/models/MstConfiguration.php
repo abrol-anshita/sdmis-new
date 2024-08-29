@@ -45,16 +45,36 @@ class MstConfiguration extends BaseMstConfiguration {
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['type']
+                'attributes' => ['type','config_val1','config_val2','config_val3','config_val4','config_val5','config_val6','config_val7','config_val8','config_val9','config_val10']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'type' => 'cleanEncodeUTF8',
+                        'config_val1' => 'cleanEncodeUTF8',
+                        'config_val2' => 'cleanEncodeUTF8',
+                        'config_val3' => 'cleanEncodeUTF8',
+                        'config_val4' => 'cleanEncodeUTF8',
+                        'config_val5' => 'cleanEncodeUTF8',
+                        'config_val6' => 'cleanEncodeUTF8',
+                        'config_val7' => 'cleanEncodeUTF8',
+                        'config_val8' => 'cleanEncodeUTF8',
+                        'config_val9' => 'cleanEncodeUTF8',
+                        'config_val10' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'type' => 'cleanEncodeUTF8',
+                        'config_val1' => 'cleanEncodeUTF8',
+                        'config_val2' => 'cleanEncodeUTF8',
+                        'config_val3' => 'cleanEncodeUTF8',
+                        'config_val4' => 'cleanEncodeUTF8',
+                        'config_val5' => 'cleanEncodeUTF8',
+                        'config_val6' => 'cleanEncodeUTF8',
+                        'config_val7' => 'cleanEncodeUTF8',
+                        'config_val8' => 'cleanEncodeUTF8',
+                        'config_val9' => 'cleanEncodeUTF8',
+                        'config_val10' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

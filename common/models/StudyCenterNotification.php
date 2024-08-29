@@ -22,16 +22,18 @@ class StudyCenterNotification extends BaseStudyCenterNotification
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['message']
+                'attributes' => ['message','type']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'message' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'message' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

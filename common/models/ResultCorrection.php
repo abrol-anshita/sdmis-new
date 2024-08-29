@@ -37,20 +37,22 @@ class ResultCorrection  extends BaseResultCorrection
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['title', 'description']
+                'attributes' => ['title', 'description','is_forward','assessment_type']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'title' => 'cleanEncodeUTF8',
-                        'description' => 'cleanEncodeUTF8'
-                        
+                        'description' => 'cleanEncodeUTF8',
+                        'is_forward' => 'cleanEncodeUTF8',
+                        'assessment_type' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'title' => 'cleanEncodeUTF8',
-                        'description' => 'cleanEncodeUTF8'
-                        
+                        'description' => 'cleanEncodeUTF8',
+                        'is_forward' => 'cleanEncodeUTF8',
+                        'assessment_type' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

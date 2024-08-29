@@ -32,7 +32,32 @@ class PcpBatchCalendarMedia extends BasePcpBatchCalendarMedia
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['pcp_batch_id', 'pcp_calendar_id','media_id','type','is_deleted','status']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'pcp_batch_id' => 'cleanEncodeUTF8',
+                        'pcp_calendar_id' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'is_deleted' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'pcp_batch_id' => 'cleanEncodeUTF8',
+                        'pcp_calendar_id' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'is_deleted' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

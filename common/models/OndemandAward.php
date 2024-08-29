@@ -23,6 +23,37 @@ class OndemandAward extends BaseOndemandAward
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['academic_year_code','block_code','regional_code','subject_code','exam_date','sheet_serial_no','fictitious_rollno','marks','practical_marks']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'regional_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'exam_date' => 'cleanEncodeUTF8',
+                        'sheet_serial_no' => 'cleanEncodeUTF8',
+                        'fictitious_rollno' => 'cleanEncodeUTF8',
+                        'marks' => 'cleanEncodeUTF8',
+                        'practical_marks' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'regional_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'exam_date' => 'cleanEncodeUTF8',
+                        'sheet_serial_no' => 'cleanEncodeUTF8',
+                        'fictitious_rollno' => 'cleanEncodeUTF8',
+                        'marks' => 'cleanEncodeUTF8',
+                        'practical_marks' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

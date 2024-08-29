@@ -41,16 +41,24 @@ class MstEvent extends BaseMstEvent
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name']
+                'attributes' => ['name','type','external_link','start_date','end_date']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'name' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'external_link' => 'cleanEncodeUTF8',
+                        'start_date' => 'cleanEncodeUTF8',
+                        'end_date' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'external_link' => 'cleanEncodeUTF8',
+                        'start_date' => 'cleanEncodeUTF8',
+                        'end_date' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

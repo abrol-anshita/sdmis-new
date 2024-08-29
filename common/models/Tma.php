@@ -36,12 +36,27 @@ class Tma extends BaseTma
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                
+                'attributes' => ['academic_year_code','subject_code','medium_code','weightage_marks','max_marks','is_verified']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
-                    
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'medium_code' => 'cleanEncodeUTF8',
+                        'weightage_marks' => 'cleanEncodeUTF8',
+                        'max_marks' => 'cleanEncodeUTF8',
+                        'is_verified' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'medium_code' => 'cleanEncodeUTF8',
+                        'weightage_marks' => 'cleanEncodeUTF8',
+                        'max_marks' => 'cleanEncodeUTF8',
+                        'is_verified' => 'cleanEncodeUTF8',
+                    ]
                 ]
             ],
             \components\behaviors\GuidBehavior::className()

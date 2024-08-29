@@ -26,6 +26,27 @@ class DashboardNotificationLog extends BaseDashboardNotificationLog
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['notification_id','reference_type','reference_id','is_viewed']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'notification_id' => 'cleanEncodeUTF8',
+                        'reference_type' => 'cleanEncodeUTF8',
+                        'reference_id' => 'cleanEncodeUTF8',
+                        'is_viewed' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'notification_id' => 'cleanEncodeUTF8',
+                        'reference_type' => 'cleanEncodeUTF8',
+                        'reference_id' => 'cleanEncodeUTF8',
+                        'is_viewed' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
 

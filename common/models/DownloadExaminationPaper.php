@@ -24,7 +24,7 @@ class DownloadExaminationPaper extends BaseDownloadExaminationPaper
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['ipaddress', 'useragent', 'origin']
+                'attributes' => ['ipaddress', 'useragent', 'origin','examination_paper_id','user_id','datetime']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -33,11 +33,17 @@ class DownloadExaminationPaper extends BaseDownloadExaminationPaper
                         'ipaddress' => 'cleanEncodeUTF8',
                         'useragent' => 'cleanEncodeUTF8',
                         'origin' => 'cleanEncodeUTF8',
+                        'examination_paper_id' => 'cleanEncodeUTF8',
+                        'user_id' => 'cleanEncodeUTF8',
+                        'datetime' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'ipaddress' => 'cleanEncodeUTF8',
                         'useragent' => 'cleanEncodeUTF8',
                         'origin' => 'cleanEncodeUTF8',
+                        'examination_paper_id' => 'cleanEncodeUTF8',
+                        'user_id' => 'cleanEncodeUTF8',
+                        'datetime' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

@@ -23,7 +23,24 @@ class PcpBatchStudent extends BasePcpBatchStudent
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['pcp_batch_id', 'student_id']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'pcp_batch_id' => 'cleanEncodeUTF8',
+                        'student_id' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'pcp_batch_id' => 'cleanEncodeUTF8',
+                        'student_id' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

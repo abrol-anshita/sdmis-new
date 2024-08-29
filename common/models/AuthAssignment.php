@@ -19,6 +19,36 @@ class AuthAssignment extends BaseAuthAssignment
     const ROLE_ADMINISTRATOR = 'Administrator';
     const ROLE_SUBSCRIBER = 'Subscriber';
 
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
+                ],
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['item_name','user_id']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'item_name' => 'cleanEncodeUTF8',
+                        'user_id' => 'cleanEncodeUTF8',
+                        
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'item_name' => 'cleanEncodeUTF8',
+                        'user_id' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
+        ];
+    }
+
     private static function findByParams($options = [])
     {
         $tableName = self::tableName();

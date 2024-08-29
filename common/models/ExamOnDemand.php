@@ -45,7 +45,7 @@ class ExamOnDemand extends BaseExamOnDemand
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['attendance', 'remarks']
+                'attributes' => ['attendance', 'remarks','academic_year_code','block_code','exam_center_code','student_id','subject_code','proposed_date','confirm_date','qr_attendance','unfair_type','practical_centre_code','practical_date','is_appear']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -53,10 +53,34 @@ class ExamOnDemand extends BaseExamOnDemand
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'attendance' => 'cleanEncodeUTF8',
                         'remarks' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'exam_center_code' => 'cleanEncodeUTF8',
+                        'student_id' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'proposed_date' => 'cleanEncodeUTF8',
+                        'confirm_date' => 'cleanEncodeUTF8',
+                        'qr_attendance' => 'cleanEncodeUTF8',
+                        'unfair_type' => 'cleanEncodeUTF8',
+                        'practical_centre_code' => 'cleanEncodeUTF8',
+                        'practical_date' => 'cleanEncodeUTF8',
+                        'is_appear' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'attendance' => 'cleanEncodeUTF8',
                         'remarks' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'exam_center_code' => 'cleanEncodeUTF8',
+                        'student_id' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'proposed_date' => 'cleanEncodeUTF8',
+                        'confirm_date' => 'cleanEncodeUTF8',
+                        'qr_attendance' => 'cleanEncodeUTF8',
+                        'unfair_type' => 'cleanEncodeUTF8',
+                        'practical_centre_code' => 'cleanEncodeUTF8',
+                        'practical_date' => 'cleanEncodeUTF8',
+                        'is_appear' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

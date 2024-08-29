@@ -40,7 +40,7 @@ class LibraryUsers extends BaseLibraryUsers
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['gender', 'first_name', 'last_name',  'email',  ]
+                'attributes' => ['gender', 'first_name', 'last_name',  'email',  'age_group','state_code','profession','institute_name','class','board','organization','designation']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),

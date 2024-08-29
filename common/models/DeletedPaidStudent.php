@@ -24,7 +24,7 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name', 'email', 'mobile_no']
+                'attributes' => ['name', 'email', 'mobile_no','reference_no','stream_code','block_code','course_code']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -33,11 +33,19 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
                         'name' => 'cleanEncodeUTF8',
                         'email' => 'cleanEncodeUTF8',
                         'mobile_no' => 'cleanEncodeUTF8',
+                        'reference_no' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
                         'email' => 'cleanEncodeUTF8',
                         'mobile_no' => 'cleanEncodeUTF8',
+                        'reference_no' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

@@ -23,7 +23,28 @@ class BulkTransactionDetail extends BaseBulkTransactionDetail
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['study_centre_id','student_id','student_fee_id','bulk_transaction_id']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'study_centre_id' => 'cleanEncodeUTF8',
+                        'student_id' => 'cleanEncodeUTF8',
+                        'student_fee_id' => 'cleanEncodeUTF8',
+                        'bulk_transaction_id' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'study_centre_id' => 'cleanEncodeUTF8',
+                        'student_id' => 'cleanEncodeUTF8',
+                        'student_fee_id' => 'cleanEncodeUTF8',
+                        'bulk_transaction_id' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

@@ -42,7 +42,7 @@ class VideoGallery extends BaseVideoGallery
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['title', 'url']
+                'attributes' => ['title', 'url','course_code','medium_code','subject_code','type','is_chapter']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -50,10 +50,20 @@ class VideoGallery extends BaseVideoGallery
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'title' => 'cleanEncodeUTF8',
                         'url' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'medium_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'is_chapter' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'title' => 'cleanEncodeUTF8',
                         'url' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'medium_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'is_chapter' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

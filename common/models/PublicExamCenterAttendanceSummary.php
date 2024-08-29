@@ -34,6 +34,37 @@ class PublicExamCenterAttendanceSummary extends BasePublicExamCenterAttendanceSu
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['public_exam_center_id', 'public_sub_exam_center_id','public_exam_datesheet_id','attendance_flag','total_students','total_present','total_absent','total_unfair','total_qr_attendance']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'public_exam_center_id' => 'cleanEncodeUTF8',
+                        'public_sub_exam_center_id' => 'cleanEncodeUTF8',
+                        'public_exam_datesheet_id' => 'cleanEncodeUTF8',
+                        'attendance_flag' => 'cleanEncodeUTF8',
+                        'total_students' => 'cleanEncodeUTF8',
+                        'total_present' => 'cleanEncodeUTF8',
+                        'total_absent' => 'cleanEncodeUTF8',
+                        'total_unfair' => 'cleanEncodeUTF8',
+                        'total_qr_attendance' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'public_exam_center_id' => 'cleanEncodeUTF8',
+                        'public_sub_exam_center_id' => 'cleanEncodeUTF8',
+                        'public_exam_datesheet_id' => 'cleanEncodeUTF8',
+                        'attendance_flag' => 'cleanEncodeUTF8',
+                        'total_students' => 'cleanEncodeUTF8',
+                        'total_present' => 'cleanEncodeUTF8',
+                        'total_absent' => 'cleanEncodeUTF8',
+                        'total_unfair' => 'cleanEncodeUTF8',
+                        'total_qr_attendance' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

@@ -125,16 +125,24 @@ class FeeDetail extends BaseFeeDetail
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['fee_type_id']
+                'attributes' => ['fee_type_id','fee_id','amount','no_of_days','display_order']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'fee_type_id' => 'cleanEncodeUTF8',
+                        'fee_id' => 'cleanEncodeUTF8',
+                        'amount' => 'cleanEncodeUTF8',
+                        'no_of_days' => 'cleanEncodeUTF8',
+                        'display_order' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'fee_type_id' => 'cleanEncodeUTF8',
+                        'fee_id' => 'cleanEncodeUTF8',
+                        'amount' => 'cleanEncodeUTF8',
+                        'no_of_days' => 'cleanEncodeUTF8',
+                        'display_order' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],
