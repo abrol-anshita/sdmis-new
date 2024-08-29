@@ -4,6 +4,8 @@ namespace api\modules\result\controllers;
 
 use Yii;
 use common\models\caching\ModelCache;
+use common\models\Course;
+use common\models\Subject;
 use result\models\SearchModel;
 use result\models\SecondaryResult;
 use result\models\RecheckResultNotify;
@@ -15,6 +17,7 @@ use result\models\MarksheetSearchModel;
 
 class StudentController extends BaseApiController
 {
+    private $searchActionParams = ['rollNo', 'type'];
     public function beforeAction($action)
     {
         $noAuthenticationActions = [
@@ -27,7 +30,7 @@ class StudentController extends BaseApiController
         if (\Yii::$app->params['applicationEnv'] != 'PROD') {
             $this->encryption = false;
         }
-        
+
         return parent::beforeAction($action);
     }
 
@@ -115,7 +118,7 @@ class StudentController extends BaseApiController
         try {
             $model = new \result\models\MarksheetSearchModel;
             $postParams = Yii::$app->request->post();
-            //print_r($postParams['SearchModel']['roll_number']);die;
+            //print_r($postParams['rollNo']);die;
             if (!isset($postParams['rollNo']) || empty($postParams['year']) || empty($postParams['month'])) {
                 throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
             }
@@ -131,17 +134,17 @@ class StudentController extends BaseApiController
             $htmlData = '';
             // $model->program_id = base64_decode($params['program_id']);
             // if (Yii::$app->request->isPost) {
-                if ($model->load($params) && $model->validate()) {
-                    $studentDataModel = $model->getData();
-                    // print_r($studentDataModel);die;
+            if ($model->load($params) && $model->validate()) {
+                $studentDataModel = $model->getData();
+                // print_r($studentDataModel);die;
 
-                    if (empty($studentDataModel)) {
-                        return $this->failedResponse('ERR003', 'NO RECORD FOUND');
-                        //throw new \yii\web\HttpException(400, 'No Records Found');
-                    } else {
-                        $htmlData = $this->renderPartial('@result/views/home/nios-certificate', ['studentDataModel' => $studentDataModel]);
-                    }
+                if (empty($studentDataModel)) {
+                    return $this->failedResponse('ERR003', 'NO RECORD FOUND');
+                    //throw new \yii\web\HttpException(400, 'No Records Found');
+                } else {
+                    $htmlData = $this->renderPartial('@result/views/home/nios-certificate', ['studentDataModel' => $studentDataModel]);
                 }
+            }
             // }
 
             return $this->successResponse(
@@ -160,7 +163,7 @@ class StudentController extends BaseApiController
     {
         try {
             $postParams = Yii::$app->request->post();
-            //print_r($postParams['SearchModel']['roll_number']);die;
+            //print_r($postParams['rollNo']);die;
             if (!isset($postParams['rollNo']) || empty($postParams['year']) || empty($postParams['month'])) {
                 throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
             }
@@ -216,5 +219,63 @@ class StudentController extends BaseApiController
         } catch (Exception $e) {
             return $this->failedResponse('ERR002', $e->getMessage());
         }
+    }
+
+    public function actionSearch()
+    {
+        $postParams = Yii::$app->request->post();
+        // check if extra params
+        if (!isset($postParams['rollNo']) || empty($postParams['rollNo'])) {
+            throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
+        }
+        $diff = array_diff(array_keys($postParams), $this->searchActionParams);
+        // print_r($diff);die;
+        if (count($diff) > 0) {
+            throw new \yii\web\HttpException(500, 'Extra params not allowed: ' . implode(',', array_values($diff)));
+        }
+        
+        $type = $postParams['type'];
+        $penaltyType = [];
+        $recheckNotification = [];
+        $resultModel = \result\models\Result::find()->innerJoin('student', 'student.enrollment_no = result.enrollment_no')->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*', 'student.date_of_birth', 'student.course_code'])->one();
+
+        if (empty($resultModel)) {
+            throw new \yii\web\HttpException(500, 'No Result Found');
+        }
+
+        $resultSubjectModels = \result\models\ResultSubject::find()->where('result_id=:resultId', [':resultId' => $resultModel->id])->all();
+
+        $resp = [
+            "enrollment_number" => $resultModel->enrollment_no,
+            "course" => Course::getBleapCourseNameByCode($resultModel->course_code),
+            "result_date" => "2024-06-27",
+            "candidate_name" => $resultModel->student_name,
+            "dob" => $resultModel->date_of_birth,//"1990-06-27",
+            "mother_name" => $resultModel->father_name,
+            "father_name" => $resultModel->mother_name,
+            "examination_year" => $resultModel->exam_year,//"April - 2024",
+            "examination_month" => $resultModel->exam_month
+        ];
+
+        foreach($resultSubjectModels as $key=>$resultSubjectModel) {
+            $resp['result_data'][$key] = [
+                // "id" => $resultSubjectModel->id,
+                "subject_code" => $resultSubjectModel->subject_code,
+                "subject_name" => Subject::getName($resultSubjectModel->subject_code),
+                "theory" => $resultSubjectModel->theory_marks,
+                "practical" => $resultSubjectModel->practical_marks,
+                "internal" => $resultSubjectModel->tma_marks,
+                "total" => $resultSubjectModel->total_marks,
+                "result" => $resultSubjectModel->is_result || 'P'
+            ];
+        }
+
+        return $this->successResponse(
+            $this->statusCode,
+            [
+                'result' => $resp,
+                "message" => "Result found successfully"
+            ]
+        );
     }
 }
