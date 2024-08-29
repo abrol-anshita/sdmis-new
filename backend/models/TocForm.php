@@ -191,7 +191,7 @@ class TocForm extends Model
         return $query->asArray()->all();
     }
     
-    public function getExportRawData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode)
+    public static function getExportRawData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode)
     {
         $selectCols = ['student.name', 'student.enrollment_no', 'student.reference_no', 'previous_board',
                     'student.previous_roll_number','previous_year_of_passing', "board.name AS boardName", 
