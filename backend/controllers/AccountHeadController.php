@@ -17,7 +17,7 @@ use common\models\search\AccountHeadSearch;
 /**
  * Description of AccountHeadController
  *
- * @author 
+ * @author HP
  */
 class AccountHeadController extends \backend\controllers\AdminController
 {
