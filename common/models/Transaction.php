@@ -1278,18 +1278,18 @@ class Transaction extends BaseTransaction
         if(empty($params)){
             throw new \components\exceptions\AppException('MIssing Parameters');
         }
-        if(empty($params['id'])){
-            throw new \components\exceptions\AppException('Missing Transaction table ID');
-        }
-        if(empty($params['amt'])){
-            throw new \components\exceptions\AppException('Missing Amt');
-        }
-        if(empty($params['gateway_id'])){
-            throw new \components\exceptions\AppException('Missing Gateway ID');
-        }
-        if( empty($params['response'])){
-            throw new \components\exceptions\AppException('Missing Response');
-        }
+//        if(empty($params['id'])){
+//            throw new \components\exceptions\AppException('Missing Transaction table ID');
+//        }
+//        if(empty($params['amt'])){
+//            throw new \components\exceptions\AppException('Missing Amt');
+//        }
+//        if(empty($params['gateway_id'])){
+//            throw new \components\exceptions\AppException('Missing Gateway ID');
+//        }
+//        if( empty($params['response'])){
+//            throw new \components\exceptions\AppException('Missing Response');
+//        }
         $transaction = Transaction::findOne(['id' => $params['id']]);
         $transaction->gateway_id = !empty($params['gateway_id']) ? $params['gateway_id'] : null;
         $transaction->response = \yii\helpers\Json::encode($params['response']);
