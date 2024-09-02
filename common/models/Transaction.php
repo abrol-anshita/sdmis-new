@@ -1241,6 +1241,7 @@ class Transaction extends BaseTransaction
         $transaction['response_amount'] = is_numeric($params['amt'])?$params['amt']:null;
         $transaction->status = self::TYPE_STATUS_PAID;
         $transaction->response = \yii\helpers\Json::encode($params['response']);
+        $transaction->responseData = \yii\helpers\Json::encode($params['response']);
         $transaction->is_processed = self::IS_PROCESSED;
         $transaction->is_consumed = self::IS_CONSUMED_YES;
         $transaction->save();
@@ -1265,6 +1266,7 @@ class Transaction extends BaseTransaction
         $transaction = Transaction::findOne(['id' => $params['id']]);
         $transaction->gateway_id = !empty($params['gateway_id']) ? $params['gateway_id'] : null;
         $transaction->response = \yii\helpers\Json::encode($params['response']);
+        $transaction->responseData = \yii\helpers\Json::encode($params['response']);
         $transaction->status = $params['status'] ;
         //$transaction->status =    self::TYPE_STATUS_PENDING;
         $transaction['response_amount'] = is_numeric($params['amt'])? $params['amt']: null;
@@ -1293,6 +1295,7 @@ class Transaction extends BaseTransaction
         $transaction = Transaction::findOne(['id' => $params['id']]);
         $transaction->gateway_id = !empty($params['gateway_id']) ? $params['gateway_id'] : null;
         $transaction->response = \yii\helpers\Json::encode($params['response']);
+        $transaction->responseData = \yii\helpers\Json::encode($params['response']);
        // $transaction->status =   $params['status'] ;
         $transaction->status =    self::TYPE_STATUS_PENDING;
         $transaction['response_amount'] = is_numeric($params['amt'])?$params['amt']:null;
