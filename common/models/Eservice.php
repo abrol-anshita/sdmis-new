@@ -365,7 +365,7 @@ class Eservice extends BaseEservice {
         return $list;
     }
     
-    public function uploadFile($model) 
+    public static function uploadFile($model) 
     {
         $studentId = Yii::$app->student->identity->id;
         $response = [];

@@ -40,6 +40,8 @@ class User extends BaseUser implements IdentityInterface
 
     const ADMIN_USER_ID = '1';
 
+    const UNMASK_VERIFICATION_CODE_SESSION_KEY = 'unmaskVerificationCode';
+
     /**
      * {@inheritdoc}
      */
@@ -952,6 +954,15 @@ class User extends BaseUser implements IdentityInterface
         }
         
         return $query->all();       
+    }
+
+    /**
+     * Checks if the logged in user has to be verified with google authenticator code
+     * Note: add role check for other role users if and when required
+     * @return boolean
+     */
+    public static function requireCodeVerification($testing = false){
+        return Yii::$app->user->hasStudyCenterRole() || $testing;
     }
     
 }

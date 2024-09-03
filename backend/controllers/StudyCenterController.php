@@ -979,6 +979,9 @@ class StudyCenterController extends AdminController
                 $url = 'home/eservice-history';
             }
             $studyCentreModel = $this->findByModel($guid);
+            if ($studyCentreModel->is_active != 1) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Study Centre is In-Active'));
+            }
             $valid = time() + (5 * 60); //5 min
             $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
             $secObj = Security::encrypt(Yii::$app->params['hashKeySSO'], $token);

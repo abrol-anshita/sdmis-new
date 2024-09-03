@@ -328,11 +328,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     </a>
                                                    
                                                 </li>
-                                               <li>
-                                                    <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_SPQEM]) ?>"> 
-                                                        SPQEM - (<?= !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?= $academicYearCode + 1; ?>)
+<!--                                               <li>
+                                                    <a href="<?php // Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_1CODE, 'block_code' => $blockCode, 'is_special_category' => Student::SPECIAL_CATEGORY_SPQEM]) ?>"> 
+                                                        SPQEM - (<?php // !empty($blockCode) && $blockCode == Block::BLOCK_1CODE ? 'APRIL' : 'OCT.' ?> <?php // $academicYearCode + 1; ?>)
                                                     </a>
-                                                </li> 
+                                                </li> -->
                                                 <li class="dropdown">
                                                     <a href="javascript:;"> 
                                                     ORMAS Project (Odisha)
@@ -630,6 +630,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                             <li class="dropdown">
                                 <a href="javascript:;">Important Links</a>
                                 <ul class="sub-menu">  
+                                    <li class="">
+                                        <a href="https://nios.ac.in/contact-us/list-of-nios-official-portals.aspx" target="_blank"> 
+                                            List of official web portals of NIOS
+                                        </a> 
+                                    </li>
                                      <li>
                                 <a href="<?= Url::toRoute(['/registration/home-notifications']); ?>">Notifications</a>
                                 <!-- <ul class="sub-menu">  -->
@@ -663,6 +668,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                     </li> -->
                                 <!-- </ul> -->
                             </li>
+                            
                                     <li class="">
                                         <a href="<?= Url::toRoute(['/home/digital-library']); ?>" target="_blank" rel="noopener noreferrer"> 
                                             Digital Library

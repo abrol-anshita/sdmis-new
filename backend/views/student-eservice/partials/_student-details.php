@@ -1,3 +1,6 @@
+<?php
+use common\models\AuthItem;
+?>
 <div class="clearfix"></div>
 <div class="adm-c-readOnly__screen design1">
    <div class="adm-c-sectionHeader design4">
@@ -5,6 +8,11 @@
          <div class="adm-c-sectionHeader__label">
             <div class="adm-c-sectionHeader__label__title fs16__medium">Student Details </div>
          </div>
+         <?php  if (Yii::$app->user->can(AuthItem::UN_MASK_DETAILS)): ?>
+         <div class="icon">
+            <button class="icon text-primary " id ="unMaskDataModal" data-toggle="modal" data-studentguid= <?= $model->student->guid ?> data-action = <?= Yii::$app->controller->id.'/'.Yii::$app->controller->action->id?>>Un-Mask Details</button>
+         </div>
+         <?php endif; ?>
       </div>
    </div>
    <div class="adm-c-readOnly__screen__container">
@@ -61,3 +69,4 @@
       </ul>
    </div>
 </div>
+<?= $this->render('@common/views/mask/_student-unmask-modal.php') ?>

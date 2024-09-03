@@ -611,7 +611,7 @@ class BulkTransaction extends BaseBulkTransaction
         catch (\Exception $ex) {
             $this->schedulerJobError = 'Bulk Transaction Error - ' . $ex->getMessage();
            // Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
-            BulkTransaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED],'id=:id', [':id' => $transactionIds]);
+            BulkTransaction::updateAll(['failed_msg' => $ex->getMessage(),'is_processed' => self::IS_PROCESSED_FAILED],'id=:id', [':id' => $transactionIds]);
             return FALSE;
         }
 

@@ -1348,9 +1348,9 @@ trait StudentTmaTrait
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-        if (!isset($postParams['tmaMarks']) || empty($postParams['tmaMarks'])) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
-        }
+        // if (!isset($postParams['tmaMarks']) || empty($postParams['tmaMarks'])) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        // }
         $tmaMarks = $postParams['tmaMarks'];
         if ($tmaMarks < 0 ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'Tma Marks cannnot be negative'));
@@ -1368,7 +1368,7 @@ trait StudentTmaTrait
          
         $studentSubject = \common\models\StudentSubject::findByStudentId($studentModel->id, $params);
         if(!empty($studentSubject)){
-            $studentSubject->tma_marks = $tmaMarks;
+            $studentSubject->tma_marks = !empty($tmaMarks) ? $tmaMarks : NULL;
             $studentSubject->modified_by = Yii::$app->user->id;
             $studentSubject->save();
         }
@@ -1388,9 +1388,9 @@ trait StudentTmaTrait
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-        if (!isset($postParams['theoryMarks']) || empty($postParams['theoryMarks'])) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
-        }
+        // if (!isset($postParams['theoryMarks']) || empty($postParams['theoryMarks'])) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        // }
         $theoryMarks = $postParams['theoryMarks'];
         if ($theoryMarks < 0 ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'Theory Marks cannnot be negative'));
@@ -1408,7 +1408,7 @@ trait StudentTmaTrait
          
         $studentSubject = \common\models\StudentSubject::findByStudentId($studentModel->id, $params);
         if(!empty($studentSubject)){
-            $studentSubject->theory_marks = $theoryMarks;
+            $studentSubject->theory_marks = !empty($theoryMarks) ? $theoryMarks : NULL;
             $studentSubject->modified_by = Yii::$app->user->id;
             $studentSubject->save();
         }
@@ -1428,9 +1428,9 @@ trait StudentTmaTrait
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-        if (!isset($postParams['practicalMarks']) || empty($postParams['practicalMarks'])) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
-        }
+        // if (!isset($postParams['practicalMarks']) || empty($postParams['practicalMarks'])) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        // }
         $practicalMarks = $postParams['practicalMarks'];
         if ($practicalMarks < 0 ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'Practical Marks cannnot be negative'));
@@ -1448,7 +1448,7 @@ trait StudentTmaTrait
          
         $studentSubject = \common\models\StudentSubject::findByStudentId($studentModel->id, $params);
         if(!empty($studentSubject)){
-            $studentSubject->practical_marks = $practicalMarks;
+            $studentSubject->practical_marks = !empty($practicalMarks) ? $practicalMarks : NULL;
             $studentSubject->modified_by = Yii::$app->user->id;
             $studentSubject->save();
         }
@@ -1468,9 +1468,9 @@ trait StudentTmaTrait
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-        if (!isset($postParams['attendance']) || empty($postParams['attendance'])) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
-        }
+        // if (!isset($postParams['attendance']) || empty($postParams['attendance'])) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        // }
         
         $attendance = $postParams['attendance'];
         $studentGuid = $postParams['studentGuid'];

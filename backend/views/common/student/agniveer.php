@@ -79,40 +79,10 @@ use common\models\Subject;
 
                                     $attendance = StudentSubject::getAgniveerAttendanceDropdowns();
                                     if(Yii::$app->user->hasStudyCenterRole()){
-                                       return Html::dropDownList('is_appear', $model->is_appear, $attendance,['class' => 'markAttendance','data-subject-code' => $model->subject_code,'data-student-guid' => $model->guid,'prompt' => 'Select','style' => 'width: 150px;']) ;
+                                       return Html::dropDownList('is_appear', $model->is_appear, $attendance,['class' => 'markAttendance','data-subject-code' => $model->subject_code,'data-student-guid' => $model->guid,'style' => 'width: 150px;']) ;
                                     }else{
                                         return (isset($model->is_appear) && in_array($model->is_appear, [7, 8,9])) ? $attendance[$model->is_appear] : 'Not Absent';
                                     }
-                                }
-                                
-                            ],
-
-                            [
-                                'attribute' => 'tmaMaxMarks',
-                                'label' => 'Tma Max Marks', 
-                                'filter' => false,
-                                'sortLinkOptions' => ['class' => 'sort'],
-                                'contentOptions' => ['style' => 'text-align: right;'],
-                                'value' => function ($model) {
-                                    return (isset($model->tmaMaxMarks)) ? $model->tmaMaxMarks : '';
-                                }
-                            ],
-
-                            [
-                                'attribute' => 'tma_marks',
-                                'format' => 'raw',
-                                'value' => function ($model) {
-                                    if(Yii::$app->user->hasStudyCenterRole() && $model->is_vocational == Subject::IS_VOCATIONAL_NO){
-                                        $disabled = "";
-                                    }else{
-                                        $disabled = "readOnly = 'true'";
-                                    }
-                                    $marks = $model->tma_marks;
-                                    return '<div class="form-group  field-registrationform-name required"> 
-                                        <input type="text"  maxlength = 2 style="width:100px;text-align: right;" class="tmaMarks marks form-control is__form__field text-uppercase"  
-                                        value="' . $marks . '" name="" data-subject-code="' . $model->subject_code . '" 
-                                        data-student-guid="' . $model->guid . ' "data-tma-marks="' . $model->tmaMaxMarks .'" placeholder="Marks" aria-required="true"'.$disabled .'"> 
-                                    </div>';
                                 }
                                 
                             ],
@@ -132,7 +102,7 @@ use common\models\Subject;
                                 'attribute' => 'theory_marks',
                                 'format' => 'raw',
                                 'value' => function ($model) {
-                                    if(Yii::$app->user->hasStudyCenterRole()){
+                                    if(Yii::$app->user->hasStudyCenterRole() && ($model->is_appear != StudentSubject::ABSENT_IN_THEORY && $model->is_appear != StudentSubject::ABSENT_IN_BOTH)){
                                         $disabled = "";
                                     }else{
                                         $disabled = "readOnly = 'true'";
@@ -162,7 +132,7 @@ use common\models\Subject;
                                 'attribute' => 'practical_marks',
                                 'format' => 'raw',
                                 'value' => function ($model) {
-                                    if(Yii::$app->user->hasStudyCenterRole() && $model->is_practical == Subject::IS_PRACTICAL_YES){
+                                    if(Yii::$app->user->hasStudyCenterRole() && $model->is_practical == Subject::IS_PRACTICAL_YES && ($model->is_appear != StudentSubject::ABSENT_IN_PRACTICAL && $model->is_appear != StudentSubject::ABSENT_IN_BOTH)){
                                         $disabled = "";
                                     }else{
                                         $disabled = "readOnly = 'true'";
@@ -172,6 +142,35 @@ use common\models\Subject;
                                         <input type="text"  maxlength = 2 style="width:100px;text-align: right;" class="practMarks marks form-control is__form__field text-uppercase"  
                                         value="' . $marks . '" name="" data-subject-code="' . $model->subject_code . '" 
                                         data-student-guid="' . $model->guid . ' "data-practical-marks="' . $model->practMaxMarks .' "placeholder="Marks" aria-required="true" '.$disabled .'"> 
+                                    </div>';
+                                }
+                                
+                            ],
+                            [
+                                'attribute' => 'tmaMaxMarks',
+                                'label' => 'Tma Max Marks', 
+                                'filter' => false,
+                                'sortLinkOptions' => ['class' => 'sort'],
+                                'contentOptions' => ['style' => 'text-align: right;'],
+                                'value' => function ($model) {
+                                    return (isset($model->tmaMaxMarks)) ? $model->tmaMaxMarks : '';
+                                }
+                            ],
+
+                            [
+                                'attribute' => 'tma_marks',
+                                'format' => 'raw',
+                                'value' => function ($model) {
+                                    if(Yii::$app->user->hasStudyCenterRole() && $model->is_vocational == Subject::IS_VOCATIONAL_NO){
+                                        $disabled = "";
+                                    }else{
+                                        $disabled = "readOnly = 'true'";
+                                    }
+                                    $marks = $model->tma_marks;
+                                    return '<div class="form-group  field-registrationform-name required"> 
+                                        <input type="text"  maxlength = 2 style="width:100px;text-align: right;" class="tmaMarks marks form-control is__form__field text-uppercase"  
+                                        value="' . $marks . '" name="" data-subject-code="' . $model->subject_code . '" 
+                                        data-student-guid="' . $model->guid . ' "data-tma-marks="' . $model->tmaMaxMarks .'" placeholder="Marks" aria-required="true"'.$disabled .'"> 
                                     </div>';
                                 }
                                 

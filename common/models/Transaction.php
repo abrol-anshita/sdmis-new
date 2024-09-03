@@ -857,7 +857,7 @@ class Transaction extends BaseTransaction
         } catch (\Exception$ex) {
             $this->schedulerJobError = 'Transaction Error - ' . $ex->getMessage();
             // Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
-            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id=:id', [':id' => $transactionIds]);
+            Transaction::updateAll(['failed_msg' => $ex->getMessage(), 'is_processed' => self::IS_PROCESSED_FAILED], 'id=:id', [':id' => $transactionIds]);
             return false;
         }
 
@@ -906,8 +906,8 @@ class Transaction extends BaseTransaction
             }
             $params = array();
             $params['id'] =  $model['id'];
-            $params['gateway_id'] = $response['mihpayid'];
-            $params['amt'] = $response['amt'];
+            $params['gateway_id'] = !empty($response['mihpayid']) ? $response['mihpayid'] : null;
+            $params['amt'] = is_numeric($response['amt'])?$response['amt']:null;
             $params['response'] = $response;
             if (isset($response['status']) && $response['status'] == self::PAYMENT_SUCCESS) {
                 $this->_updateSuccessfulTransaction($params);
@@ -970,8 +970,8 @@ class Transaction extends BaseTransaction
             }
             $params = array();
             $params['id'] =  $model['id'];
-            $params['gateway_id'] = $response['ezpaytranid'];
-            $params['amt'] = $response['amount'];
+            $params['gateway_id'] = !empty($response['ezpaytranid']) ? $response['ezpaytranid'] : null;
+            $params['amt'] = is_numeric($response['amount'])?$response['amount']:null;
             $params['response'] = $response;
            
             if (isset($response['status']) && in_array($response['status'], [self::ICICI_SUCCESS_1, self::ICICI_SUCCESS_2, self::ICICI_SUCCESS_3])) {
@@ -1061,8 +1061,8 @@ class Transaction extends BaseTransaction
             
             $params = array();
             $params['id'] =  $model['id'];
-            $params['gateway_id'] = $response['csc_txn'];
-            $params['amt'] = $response['txn_amount'];
+            $params['gateway_id'] = !empty($response['csc_txn']) ? $response['csc_txn'] : null;
+            $params['amt'] = is_numeric($response['txn_amount'])?$response['txn_amount']:null;
             $params['response'] = $response;
             
             if (!empty($response['response_status']) && in_array($response['response_status'], [self::CSC_STATUS_SUCCESS])) {
@@ -1221,26 +1221,52 @@ class Transaction extends BaseTransaction
     }
     
     private function _updateSuccessfulTransaction($params){
-        if(empty($params) || empty($params['id']) || empty($params['amt']) || empty($params['gateway_id']) || empty($params['response'])){
-            throw new \components\exceptions\AppException('Invalid Parameters');
+        if(empty($params)){
+            throw new \components\exceptions\AppException('MIssing Parameters');
+        }
+        if(empty($params['id'])){
+            throw new \components\exceptions\AppException('Missing Transaction table ID');
+        }
+        if(empty($params['amt'])){
+            throw new \components\exceptions\AppException('Missing Amt');
+        }
+        if(empty($params['gateway_id'])){
+            throw new \components\exceptions\AppException('Missing Gateway ID');
+        }
+        if( empty($params['response'])){
+            throw new \components\exceptions\AppException('Missing Response');
         }
         $transaction = Transaction::findOne(['id' => $params['id']]);
         $transaction->gateway_id = $params['gateway_id'];
         $transaction['response_amount'] = is_numeric($params['amt'])?$params['amt']:null;
         $transaction->status = self::TYPE_STATUS_PAID;
         $transaction->response = \yii\helpers\Json::encode($params['response']);
+        $transaction->responseData = \yii\helpers\Json::encode($params['response']);
         $transaction->is_processed = self::IS_PROCESSED;
         $transaction->is_consumed = self::IS_CONSUMED_YES;
         $transaction->save();
     }
     
     private function _updateFailedTransaction($params){
-        if(empty($params) || empty($params['id']) || empty($params['amt']) || empty($params['response'])){
-            throw new \components\exceptions\AppException('Invalid Parameters');
+       if(empty($params)){
+            throw new \components\exceptions\AppException('MIssing Parameters');
+        }
+        if(empty($params['id'])){
+            throw new \components\exceptions\AppException('Missing Transaction table ID');
+        }
+        if(empty($params['amt'])){
+            throw new \components\exceptions\AppException('Missing Amt');
+        }
+        if(empty($params['gateway_id'])){
+            throw new \components\exceptions\AppException('Missing Gateway ID');
+        }
+        if(empty($params['response'])){
+            throw new \components\exceptions\AppException('Missing Response');
         }
         $transaction = Transaction::findOne(['id' => $params['id']]);
         $transaction->gateway_id = !empty($params['gateway_id']) ? $params['gateway_id'] : null;
         $transaction->response = \yii\helpers\Json::encode($params['response']);
+        $transaction->responseData = \yii\helpers\Json::encode($params['response']);
         $transaction->status = $params['status'] ;
         //$transaction->status =    self::TYPE_STATUS_PENDING;
         $transaction['response_amount'] = is_numeric($params['amt'])? $params['amt']: null;
@@ -1251,12 +1277,25 @@ class Transaction extends BaseTransaction
     }
     
     private function _updatePendingTransaction($params){
-        if(empty($params) || empty($params['id']) || empty($params['amt']) || empty($params['response'])){
-            throw new \components\exceptions\AppException('Invalid Parameters');
+        if(empty($params)){
+            throw new \components\exceptions\AppException('MIssing Parameters');
         }
+//        if(empty($params['id'])){
+//            throw new \components\exceptions\AppException('Missing Transaction table ID');
+//        }
+//        if(empty($params['amt'])){
+//            throw new \components\exceptions\AppException('Missing Amt');
+//        }
+//        if(empty($params['gateway_id'])){
+//            throw new \components\exceptions\AppException('Missing Gateway ID');
+//        }
+//        if( empty($params['response'])){
+//            throw new \components\exceptions\AppException('Missing Response');
+//        }
         $transaction = Transaction::findOne(['id' => $params['id']]);
         $transaction->gateway_id = !empty($params['gateway_id']) ? $params['gateway_id'] : null;
         $transaction->response = \yii\helpers\Json::encode($params['response']);
+        $transaction->responseData = \yii\helpers\Json::encode($params['response']);
        // $transaction->status =   $params['status'] ;
         $transaction->status =    self::TYPE_STATUS_PENDING;
         $transaction['response_amount'] = is_numeric($params['amt'])?$params['amt']:null;

@@ -827,7 +827,7 @@ class StudentEservice extends BaseStudentEservice
         return $differenceFees;
     }
 
-    public function updateStudyCenter($model, $streamCode, $blockCode, $academicYear, $approve = true)
+    public static function updateStudyCenter($model, $streamCode, $blockCode, $academicYear, $approve = true)
     {
         if ($approve) {
             // Update previous Study Center
@@ -863,7 +863,7 @@ class StudentEservice extends BaseStudentEservice
         }
     }
 
-    public function changeAddress($model, $studentId, $type)
+    public static function changeAddress($model, $studentId, $type)
     {
         $newDetails = json_decode($model->updated_details);
         if ($type == StudentAddress::TYPE_PERMANENT) {

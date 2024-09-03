@@ -1,6 +1,7 @@
 <?php
 
 use common\models\Student;
+use common\models\AuthItem;
 
 $docParams = [
     'selectCols' => ['student_document.*', 'media.cdn_path', 'media.id AS mediaId', 'media.created_on'],
@@ -216,6 +217,9 @@ $this->registerJs('CropController.crop();');
                         <div class="adm-c-sectionHeader__label__title fs16__medium">Basic Details</div>
                     </div>
                     <div class="icon">
+                        <?php  if (Yii::$app->user->can(AuthItem::UN_MASK_DETAILS)): ?>
+                            <button class="icon text-primary " id ="unMaskDataModal" data-toggle="modal" data-studentguid= <?= $model->guid ?> data-action = <?= Yii::$app->controller->id.'/'.Yii::$app->controller->action->id?>>Un-Mask Details</button>
+                        <?php endif; ?>
                         <?php if ($model->pay_status == \common\models\Student::PAY_STATUS_UNPAID && \Yii::$app->user->hasProjectManagerRole()): ?>
                             <a class="icon text-primary " href="javascript:void(0)" onclick="$('#updateBasicDetailsModal').modal('show')"><i class="far fa-edit"></i></a>
                         <?php endif; ?>
@@ -522,3 +526,4 @@ $this->registerJs('CropController.crop();');
     ]);            
 ?>
 <?php endif; ?>
+<?= $this->render('@common/views/mask/_student-unmask-modal.php') ?>

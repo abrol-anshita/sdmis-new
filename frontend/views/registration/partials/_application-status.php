@@ -295,7 +295,8 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                 <th>Tma Submission Status</th>
                                                 <th>Allocation Status</th>
                                                 <th>Evaluation Status</th>
-                                                <th>Marks</th>
+                                                <th>TMA Marks</th>
+                                                <th>Weightage Marks</th>
                                                 <th>View Tma</th>
                                                 <th>TMA Upload Date</th>
                                                   <?php endif; ?>
@@ -339,6 +340,11 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                         <?php 
                                                         
                                                         echo !empty($subject['tma_marks']) ? $subject['tma_marks'] :'-';  ?>
+                                                    </td>
+                                                    <td>
+                                                        <?php 
+                                                        
+                                                        echo !empty($subject['tma_weightage_marks']) ? round($subject['tma_weightage_marks'], 1) :'-';  ?>
                                                     </td>
                                                     <td>
                                                     <?php

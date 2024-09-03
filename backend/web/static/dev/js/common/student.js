@@ -1944,6 +1944,112 @@ var CommonStudentController = (function ($) {
             });
           });
         },
+        unMaskDataCallback: function(_this,e){
+            e.preventDefault();
+            var elem = $(_this);
+            var studentGuid = $('#unMaskDataModal').data('studentguid');
+            var action = $('#unMaskDataModal').data('action');
+            if(typeof studentGuid === "undefined" || studentGuid === "") {
+                return;
+            }
+            
+            var EncStudentGuid = CryptoJS.AES.encrypt(studentGuid, encriptionKey).toString();
+            var EncAction = CryptoJS.AES.encrypt(action, encriptionKey).toString();
+            var data = {
+                studentGuid: EncStudentGuid, 
+                action: EncAction
+            };
+
+            if(elem.is('#js-submitAuthCode') || elem.is('#unmaskDetailAuthCode')){
+                var code = $('#unmaskDetailAuthCode').val();
+                if(typeof code === "undefined" || code === "" ) {
+                    $().General_ShowErrorMessage({message: "Enter code first."});
+                    return;
+                }
+                Object.assign(
+                    data,
+                    {code :  CryptoJS.AES.encrypt(code, encriptionKey).toString()}
+                );
+            }
+
+            var unmaskRequestAjaxObject = null;
+
+            unmaskRequestAjaxObject = $.ajax({
+                url: baseHttpPath + '/student/log-un-mask-details',
+                method: 'post',
+                data: data,
+                success: function (data) {
+                    if (data.status == 1) {
+                        $("#unMaskEmail").text(atob(data.email));
+                        $("#unMaskMobile").text(atob(data.mobile));
+                        $("#js-studentDetailSection").removeClass('hide');
+                        $("#js-userCodeAuthSection").addClass('hide');
+                        $("#ShowUnmaskModal").modal();
+                        $('#unmaskDetailAuthCode').val('');
+                    }
+                    if (data.status == 2) {
+                        $("#js-studentDetailSection").addClass('hide');
+                        $("#js-userCodeAuthSection").removeClass('hide');
+                        if(data.hasKey == 0){
+                            $('#js-qrCodeSection').removeClass('hide');
+                        }
+                        $("#userAuthQrCode").attr('src',atob(data.uri));
+                        $("#ShowUnmaskModal").modal();
+                    }
+                    if (data.status == 3) {
+                        $("#js-studentDetailSection").addClass('hide');
+                        $("#js-userCodeAuthSection").removeClass('hide');
+                        if(data.hasKey){
+                            $('#js-qrCodeSection').addClass('hide');
+                            $("#userAuthQrCode").attr('src','');
+                        }
+                        $("#ShowUnmaskModal").modal();
+                    }
+                    if (data.status == 0) {
+                        alert(data.message);
+                    }
+                },
+                beforeSend: function (jqXHR, settings) {
+                    if(unmaskRequestAjaxObject != null){
+                        unmaskRequestAjaxObject.abort();
+                    }
+                    $().showScreenLoader();
+                },
+                afterSend:function(jqXHR, settings){
+                    $("#ShowUnmaskModal").removeClass('modal');
+                    $('#unmaskDetailAuthCode').val('');
+                },
+                complete: function (jqXHR, textStatus) {
+                    $("#ShowUnmaskModal").addClass('modal');
+                    $().hideScreenLoader();
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $('#unmaskDetailAuthCode').val('');
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                },
+            });
+        },
+        getUnMaskData: function() {
+            $('#unMaskDataModal,#js-submitAuthCode').on('click', function(e){
+                CommonStudentController.unMaskDataCallback(this,e);
+            });
+            CommonStudentController.checkVerificationCode();
+        },
+        checkVerificationCode: function(e) {
+            $('#unmaskDetailAuthCode').on('keyup', function(e){
+                var code = $('#unmaskDetailAuthCode').val();
+                if(typeof code === "undefined" || code === "" ) {
+                    return;
+                }
+                if(!code.match('^[0-9]{1,6}$')){
+                    code = code.replace(/\D+/g, "");
+                    $('#unmaskDetailAuthCode').val(code);
+                }
+                if(code.match('^[0-9]{6}$')){
+                    CommonStudentController.unMaskDataCallback(this,e);
+                } 
+            });
+        }
         
     };
 }(jQuery));
@@ -2036,6 +2142,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.callStudent();
         CommonStudentController.verifyStudentFromDigiLocker();
         CommonStudentController.reRegisterActive();
+        CommonStudentController.getUnMaskData();
         
         //Filter Validation
         $.each($('.studentSummaryFilters > div').not('.action-button'), function (index, obj) {

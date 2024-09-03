@@ -299,7 +299,7 @@ class AuthController extends AdminController
 
     public function actionScWiseDrilDownReport($regionalCode)
     {
-        if ((!Yii::$app->user->isGuest) && (!Yii::$app->user->can(AuthItem::SC_WISE_DRIL_DOWN_REPORT))) {
+        if ((!Yii::$app->user->can(AuthItem::SC_WISE_DRIL_DOWN_REPORT))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
