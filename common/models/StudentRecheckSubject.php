@@ -43,16 +43,30 @@ class StudentRecheckSubject extends BaseStudentRecheckSubject
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['comment']
+                'attributes' => ['comment','academic_year_code','block_code','subject_code','exam_type','type','exam_date','student_fees_id']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'comment' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'exam_type' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'exam_date' => 'cleanEncodeUTF8',
+                        'student_fees_id' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'comment' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'exam_type' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'exam_date' => 'cleanEncodeUTF8',
+                        'student_fees_id' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

@@ -36,7 +36,7 @@ class ExamCenter extends BaseExamCenter
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['address', 'name', 'address1', 'address2']
+                'attributes' => ['address', 'name', 'address1', 'address2','type','country_code','state_code','district_code','pincode','seats_available']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -46,12 +46,24 @@ class ExamCenter extends BaseExamCenter
                         'name' => 'cleanEncodeUTF8',
                         'address1' => 'cleanEncodeUTF8',
                         'address2' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'country_code' => 'cleanEncodeUTF8',
+                        'state_code' => 'cleanEncodeUTF8',
+                        'district_code' => 'cleanEncodeUTF8',
+                        'pincode' => 'cleanEncodeUTF8',
+                        'seats_available' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'address' => 'cleanEncodeUTF8',
                         'name' => 'cleanEncodeUTF8',
                         'address1' => 'cleanEncodeUTF8',
                         'address2' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'country_code' => 'cleanEncodeUTF8',
+                        'state_code' => 'cleanEncodeUTF8',
+                        'district_code' => 'cleanEncodeUTF8',
+                        'pincode' => 'cleanEncodeUTF8',
+                        'seats_available' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

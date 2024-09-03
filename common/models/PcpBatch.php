@@ -29,6 +29,35 @@ class PcpBatch extends BasePcpBatch
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['study_center_id', 'academic_year_code','block_code','course_code','medium_code','subject_code','name','calendar_status']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'study_center_id' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'medium_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'calendar_status' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'study_center_id' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'medium_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'calendar_status' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
             \components\behaviors\GuidBehavior::className()
         ];
     }

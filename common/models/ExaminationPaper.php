@@ -29,7 +29,7 @@ class ExaminationPaper extends BaseExaminationPaper
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['filecontent', 'filename']
+                'attributes' => ['filecontent', 'filename','course_code','subject_code','date','is_verified']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -37,10 +37,18 @@ class ExaminationPaper extends BaseExaminationPaper
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'filecontent' => 'cleanEncodeUTF8',
                         'filename' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'date' => 'cleanEncodeUTF8',
+                        'is_verified' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'filecontent' => 'cleanEncodeUTF8',
                         'filename' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'date' => 'cleanEncodeUTF8',
+                        'is_verified' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

@@ -17,6 +17,31 @@ use common\models\base\StudentConnection as BaseStudentConnection;
  */
 class StudentConnection extends BaseStudentConnection
 {
+    public function behaviors()
+    {
+        return [
+            
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['student_id', 'message_log_id']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'student_id' => 'cleanEncodeUTF8',
+                        'message_log_id' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'student_id' => 'cleanEncodeUTF8',
+                        'message_log_id' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
+            \components\behaviors\GuidBehavior::className()
+        ];
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();

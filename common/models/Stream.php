@@ -44,7 +44,7 @@ class Stream extends BaseStream
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name', 'description']
+                'attributes' => ['name', 'description','enrolment_code']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -52,10 +52,12 @@ class Stream extends BaseStream
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'name' => 'cleanEncodeUTF8',
                         'description' => 'cleanEncodeUTF8',
+                        'enrolment_code' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
                         'description' => 'cleanEncodeUTF8',
+                        'enrolment_code' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

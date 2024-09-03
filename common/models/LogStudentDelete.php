@@ -23,7 +23,7 @@ class LogStudentDelete extends BaseLogStudentDelete
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name', 'email', 'mobile_no']
+                'attributes' => ['name', 'email', 'mobile_no','academic_year_code','stream_code','block_code','course_code','master_name','registration_date','last_modified_date']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -32,11 +32,25 @@ class LogStudentDelete extends BaseLogStudentDelete
                         'name' => 'cleanEncodeUTF8',
                         'email' => 'cleanEncodeUTF8',
                         'mobile_no' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'master_name' => 'cleanEncodeUTF8',
+                        'registration_date' => 'cleanEncodeUTF8',
+                        'last_modified_date' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
                         'email' => 'cleanEncodeUTF8',
                         'mobile_no' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'block_code' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'master_name' => 'cleanEncodeUTF8',
+                        'registration_date' => 'cleanEncodeUTF8',
+                        'last_modified_date' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

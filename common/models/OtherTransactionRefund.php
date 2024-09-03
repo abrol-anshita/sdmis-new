@@ -37,7 +37,7 @@ class OtherTransactionRefund extends BaseOtherTransactionRefund
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['response', 'refund_reference_no']
+                'attributes' => ['response', 'refund_reference_no','other_transaction_id','amount','refund_date','status','is_processed','beanstalk_job_id']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -45,10 +45,22 @@ class OtherTransactionRefund extends BaseOtherTransactionRefund
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'response' => 'cleanEncodeUTF8',
                         'refund_reference_no' => 'cleanEncodeUTF8',
+                        'other_transaction_id' => 'cleanEncodeUTF8',
+                        'amount' => 'cleanEncodeUTF8',
+                        'refund_date' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                        'is_processed' => 'cleanEncodeUTF8',
+                        'beanstalk_job_id' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'response' => 'cleanEncodeUTF8',
                         'refund_reference_no' => 'cleanEncodeUTF8',
+                        'other_transaction_id' => 'cleanEncodeUTF8',
+                        'amount' => 'cleanEncodeUTF8',
+                        'refund_date' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                        'is_processed' => 'cleanEncodeUTF8',
+                        'beanstalk_job_id' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

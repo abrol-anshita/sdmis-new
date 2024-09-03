@@ -24,7 +24,28 @@ class CenterRegistrationCourseTradeMedium extends BaseCenterRegistrationCourseTr
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['center_registration_id','course_code','medium_code','trade_id']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'center_registration_id' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'medium_code' => 'cleanEncodeUTF8',
+                        'trade_id' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'center_registration_id' => 'cleanEncodeUTF8',
+                        'course_code' => 'cleanEncodeUTF8',
+                        'medium_code' => 'cleanEncodeUTF8',
+                        'trade_id' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

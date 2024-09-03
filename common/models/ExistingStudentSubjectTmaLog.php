@@ -30,6 +30,29 @@ class ExistingStudentSubjectTmaLog extends BaseExistingStudentSubjectTmaLog
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on']
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['existing_student_id','subject_code','tma_marks','status','role_id']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'existing_student_id' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'tma_marks' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                        'role_id' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'existing_student_id' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                        'tma_marks' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                        'role_id' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
     

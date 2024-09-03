@@ -67,16 +67,26 @@ class Block extends BaseBlock
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['name']
+                'attributes' => ['name','code','stream_code','reference_code','is_active','is_deleted']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'reference_code' => 'cleanEncodeUTF8',
+                        'is_active' => 'cleanEncodeUTF8',
+                        'is_deleted' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'name' => 'cleanEncodeUTF8',
+                        'code' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'reference_code' => 'cleanEncodeUTF8',
+                        'is_active' => 'cleanEncodeUTF8',
+                        'is_deleted' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

@@ -35,15 +35,20 @@ class StudyCentreSubject extends BaseStudyCentreSubject
                     
                 ],
             ],
-            
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['study_center_id','subject_code']
+            ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
-                        
+                        'study_center_id' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
-                        
+                        'study_center_id' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

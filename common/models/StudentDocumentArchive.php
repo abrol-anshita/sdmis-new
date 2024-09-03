@@ -12,6 +12,39 @@ use common\models\base\StudentDocumentArchive as BaseStudentDocumentArchive;
  */
 class StudentDocumentArchive extends BaseStudentDocumentArchive
 {
+    public function behaviors()
+    {
+        return [
+            
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['student_id', 'media_id','type','name','url','is_approved']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'student_id' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'url' => 'cleanEncodeUTF8',
+                        'is_approved' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'student_id' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'name' => 'cleanEncodeUTF8',
+                        'url' => 'cleanEncodeUTF8',
+                        'is_approved' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
+            \components\behaviors\GuidBehavior::className()
+        ];
+    }
+    
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();

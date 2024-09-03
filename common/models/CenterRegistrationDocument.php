@@ -41,7 +41,28 @@ class CenterRegistrationDocument extends BaseCenterRegistrationDocument
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['center_registration_id','media_id','type','is_approved']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'center_registration_id' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'is_approved' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'center_registration_id' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'is_approved' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
 

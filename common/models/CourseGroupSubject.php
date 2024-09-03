@@ -35,7 +35,26 @@ class CourseGroupSubject extends BaseCourseGroupSubject
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-            ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['course_group_id','trade_id','subject_code']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'course_group_id' => 'cleanEncodeUTF8',
+                        'trade_id' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'course_group_id' => 'cleanEncodeUTF8',
+                        'trade_id' => 'cleanEncodeUTF8',
+                        'subject_code' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
 

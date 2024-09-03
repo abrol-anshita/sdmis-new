@@ -104,7 +104,7 @@ class ListType extends BaseListType
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['type', 'name', 'description']
+                'attributes' => ['type', 'name', 'description','display_order']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -113,11 +113,13 @@ class ListType extends BaseListType
                         'type' => 'cleanEncodeUTF8',
                         'name' => 'cleanEncodeUTF8',
                         'description' => 'cleanEncodeUTF8',
+                        'display_order' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'type' => 'cleanEncodeUTF8',
                         'name' => 'cleanEncodeUTF8',
                         'description' => 'cleanEncodeUTF8',
+                        'display_order' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

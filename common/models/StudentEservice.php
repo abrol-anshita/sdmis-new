@@ -40,7 +40,7 @@ class StudentEservice extends BaseStudentEservice
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['document', 'previous_details', 'updated_details', 'comments', 'request_id']
+                'attributes' => ['document', 'previous_details', 'updated_details', 'comments', 'request_id','delivery_mode','status','status_on']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -51,6 +51,9 @@ class StudentEservice extends BaseStudentEservice
                         'updated_details' => 'cleanEncodeUTF8',
                         'comments' => 'cleanEncodeUTF8',
                         'request_id' => 'cleanEncodeUTF8',
+                        'delivery_mode' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                        'status_on' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'document' => 'cleanEncodeUTF8',
@@ -58,6 +61,9 @@ class StudentEservice extends BaseStudentEservice
                         'updated_details' => 'cleanEncodeUTF8',
                         'comments' => 'cleanEncodeUTF8',
                         'request_id' => 'cleanEncodeUTF8',
+                        'delivery_mode' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                        'status_on' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

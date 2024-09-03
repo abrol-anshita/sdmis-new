@@ -7,6 +7,40 @@ use common\models\base\MstQualification AS BaseMstQualification;
 
 class MstQualification extends BaseMstQualification
 {
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on', 'modified_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on']
+                ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['name','display_order','parent_id']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'name' => 'cleanEncodeUTF8',
+                        'display_order' => 'cleanEncodeUTF8',
+                        'parent_id' => 'cleanEncodeUTF8',
+                        
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'name' => 'cleanEncodeUTF8',
+                        'display_order' => 'cleanEncodeUTF8',
+                        'parent_id' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
+            \components\behaviors\GuidBehavior::className()
+        ];
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();

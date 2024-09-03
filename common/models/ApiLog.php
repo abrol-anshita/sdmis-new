@@ -30,6 +30,31 @@ class ApiLog extends BaseApiLog
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['created_on'],
                 ],
             ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => ['id','student_id','type','endpoint','request','response']
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'id' => 'cleanEncodeUTF8',
+                        'student_id' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'endpoint' => 'cleanEncodeUTF8',
+                        'request' => 'cleanEncodeUTF8',
+                        'response' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'id' => 'cleanEncodeUTF8',
+                        'student_id' => 'cleanEncodeUTF8',
+                        'type' => 'cleanEncodeUTF8',
+                        'endpoint' => 'cleanEncodeUTF8',
+                        'request' => 'cleanEncodeUTF8',
+                        'response' => 'cleanEncodeUTF8',
+                    ]
+                ]
+            ],
         ];
     }
 //    public function rules()

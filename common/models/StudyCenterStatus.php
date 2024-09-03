@@ -30,16 +30,24 @@ class StudyCenterStatus extends BaseStudyCenterStatus
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['comments']
+                'attributes' => ['comments','status','status_reason_id','media_id','is_approved']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'comments' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                        'status_reason_id' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'is_approved' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'comments' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
+                        'status_reason_id' => 'cleanEncodeUTF8',
+                        'media_id' => 'cleanEncodeUTF8',
+                        'is_approved' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],

@@ -54,7 +54,7 @@ class StudentFee extends BaseStudentFee
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['module', 'other_details'],
+                'attributes' => ['module', 'other_details','academic_year_code','admission_type','stream_code','total_fee','status'],
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -62,10 +62,20 @@ class StudentFee extends BaseStudentFee
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'module' => 'cleanEncodeUTF8',
                         'other_details' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'admission_type' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'total_fee' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'module' => 'cleanEncodeUTF8',
                         'other_details' => 'cleanEncodeUTF8',
+                        'academic_year_code' => 'cleanEncodeUTF8',
+                        'admission_type' => 'cleanEncodeUTF8',
+                        'stream_code' => 'cleanEncodeUTF8',
+                        'total_fee' => 'cleanEncodeUTF8',
+                        'status' => 'cleanEncodeUTF8',
                     ],
                 ],
             ],
