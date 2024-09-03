@@ -857,7 +857,7 @@ class Transaction extends BaseTransaction
         } catch (\Exception$ex) {
             $this->schedulerJobError = 'Transaction Error - ' . $ex->getMessage();
             // Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
-            Transaction::updateAll(['failed_msg' => $ex->getMessage(), 'is_processed' => self::IS_PROCESSED_FAILED], 'id=:id', [':id' => $transactionIds]);
+            Transaction::updateAll(['failed_msg' => $ex->getMessage(),'status' => self::TYPE_STATUS_FAILED,'is_processed' => self::IS_PROCESSED], 'id=:id', [':id' => $transactionIds]);
             return false;
         }
 
@@ -900,31 +900,34 @@ class Transaction extends BaseTransaction
         }
         
         foreach ($payuObj->response['transaction_details'] as $txnId => $response) {
-            $model = Transaction::findByParams(['transactionId' => $txnId]);
-            if ($model === null) {
-                continue;
-            }
-            $params = array();
-            $params['id'] =  $model['id'];
-            $params['gateway_id'] = !empty($response['mihpayid']) ? $response['mihpayid'] : null;
-            $params['amt'] = is_numeric($response['amt'])?$response['amt']:null;
-            $params['response'] = $response;
-            if (isset($response['status']) && $response['status'] == self::PAYMENT_SUCCESS) {
-                $this->_updateSuccessfulTransaction($params);
-                try {
-                    self::processAfterTransaction($model['student_id'], $model['id']);
-                } catch (\Exception $ex) {
-                    \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
-                    $this->updateFailedTransaction($model['id'], $ex->getMessage());
+            try{
+                $model = Transaction::findByParams(['transactionId' => $txnId]);
+                if ($model === null) {
                     continue;
                 }
-            }
-            elseif (in_array($response['unmappedstatus'], [Transaction::UNMAPPED_STATUS_1, Transaction::UNMAPPED_STATUS_2, Transaction::UNMAPPED_STATUS_3, Transaction::UNMAPPED_STATUS_4, Transaction::UNMAPPED_STATUS_5])&& $response['status'] == self::PAYMENT_FAILURE) {
-                $params['status'] = self::TYPE_STATUS_FAILED;
-                $this->_updateFailedTransaction($params);
-            }else{
-                $params['status'] = Transaction::TYPE_STATUS_PENDING;
-                $this->_updatePendingTransaction($params);
+               $params = array();
+               $params['id'] =  $model['id'];
+               $params['gateway_id'] = !empty($response['mihpayid']) ? $response['mihpayid'] : null;
+               $params['amt'] = isset($response['amt']) && is_numeric($response['amt'])?$response['amt']:null;
+               $params['response'] = $response;
+                if (isset($response['status']) && $response['status'] == self::PAYMENT_SUCCESS) {
+                    $this->_updateSuccessfulTransaction($params);
+                    self::processAfterTransaction($model['student_id'], $model['id']);
+                }
+                elseif (isset($response['unmappedstatus']) && in_array($response['unmappedstatus'], [Transaction::UNMAPPED_STATUS_1, Transaction::UNMAPPED_STATUS_2, Transaction::UNMAPPED_STATUS_3, Transaction::UNMAPPED_STATUS_4, Transaction::UNMAPPED_STATUS_5])&& $response['status'] == self::PAYMENT_FAILURE) {
+                    $params['status'] = self::TYPE_STATUS_FAILED;
+                    $this->_updateFailedTransaction($params);
+                }elseif($response['status'] != 'Not Found'){
+                    $params['status'] = Transaction::TYPE_STATUS_PENDING;
+                    $this->_updatePendingTransaction($params);
+                }else{
+                    $params['status'] = self::TYPE_STATUS_FAILED;
+                    self::_updateFailedTransaction($params);
+                }
+            } catch (Exception $ex) {
+                \Yii::error('SQS Transaction Error - ' . $model['id'] . ':' . $ex->getMessage());
+                $this->updateFailedTransaction($model['id'], $ex->getMessage());
+                continue;
             }
         }
 
@@ -1251,28 +1254,16 @@ class Transaction extends BaseTransaction
        if(empty($params)){
             throw new \components\exceptions\AppException('MIssing Parameters');
         }
-        if(empty($params['id'])){
-            throw new \components\exceptions\AppException('Missing Transaction table ID');
-        }
-        if(empty($params['amt'])){
-            throw new \components\exceptions\AppException('Missing Amt');
-        }
-        if(empty($params['gateway_id'])){
-            throw new \components\exceptions\AppException('Missing Gateway ID');
-        }
-        if(empty($params['response'])){
-            throw new \components\exceptions\AppException('Missing Response');
-        }
         $transaction = Transaction::findOne(['id' => $params['id']]);
         $transaction->gateway_id = !empty($params['gateway_id']) ? $params['gateway_id'] : null;
         $transaction->response = \yii\helpers\Json::encode($params['response']);
         $transaction->responseData = \yii\helpers\Json::encode($params['response']);
         $transaction->status = $params['status'] ;
         //$transaction->status =    self::TYPE_STATUS_PENDING;
-        $transaction['response_amount'] = is_numeric($params['amt'])? $params['amt']: null;
+        $transaction['response_amount'] = isset($params['amt']) && is_numeric($params['amt'])? $params['amt']: null;
         $transaction->is_processed = self::IS_PROCESSED;
         if(!$transaction->save()){
-            print_r($transaction->errors);
+            print_r($transaction->errors);exit;
         }
     }
     
@@ -1313,7 +1304,7 @@ class Transaction extends BaseTransaction
     public function updateFailedTransaction($id, $message = null)
     {
         $model = Transaction::findById($id);
-
+        print_r($model);exit;
         $updateAttr = [
             'is_processed' => self::IS_PROCESSED,
             'failed_msg' => $message,
@@ -1323,7 +1314,7 @@ class Transaction extends BaseTransaction
         if ($model['status'] == self::TYPE_STATUS_PAID) {
             $updateAttr['is_processed'] = self::IS_PROCESSED_RECHECK;
         }
-
+        print_r($updateAttr);exit;
         Transaction::updateAll($updateAttr, 'id=:id', [':id' => $id]);
     }
 
