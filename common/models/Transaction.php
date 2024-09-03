@@ -1315,8 +1315,9 @@ class Transaction extends BaseTransaction
         $model = Transaction::findById($id);
 
         $updateAttr = [
-            'is_processed' => self::IS_PROCESSED_FAILED,
+            'is_processed' => self::IS_PROCESSED,
             'failed_msg' => $message,
+            'status' => self::TYPE_STATUS_FAILED
         ];
 
         if ($model['status'] == self::TYPE_STATUS_PAID) {
