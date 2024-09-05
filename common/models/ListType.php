@@ -443,5 +443,19 @@ class ListType extends BaseListType
        
         return $list;
     }
+
+    public static function getListTypeIdByName($name, $params = [])
+    {
+        if(empty($name)){
+            return '';
+        }
+        $params['name'] = $name;
+        $data = self::findByParams($params);
+        if(!empty($data)){
+            return $data['id'];
+        }
+        
+        return null;
+    }
 }
 

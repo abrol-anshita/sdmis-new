@@ -5,6 +5,7 @@ namespace api\modules\result\controllers;
 use Yii;
 use common\models\caching\ModelCache;
 use common\models\Course;
+use result\models\ResultSubject;
 use common\models\Subject;
 use result\models\SearchModel;
 use result\models\SecondaryResult;
@@ -14,10 +15,14 @@ use result\models\PublicExamResult;
 use result\models\UnfairMeans;
 use Exception;
 use result\models\MarksheetSearchModel;
+use result\models\Result;
 
 class StudentController extends BaseApiController
 {
-    private $searchActionParams = ['rollNo', 'type'];
+    private $actionParamsAllowed = [
+        'search' => ['rollNo', 'type'],
+        'ufmCertificate' => ['rollNo'],
+    ];
     public function beforeAction($action)
     {
         $noAuthenticationActions = [
@@ -30,6 +35,7 @@ class StudentController extends BaseApiController
         if (\Yii::$app->params['applicationEnv'] != 'PROD') {
             $this->encryption = false;
         }
+        $this->encryption = true;
 
         return parent::beforeAction($action);
     }
@@ -221,6 +227,52 @@ class StudentController extends BaseApiController
         }
     }
 
+    public function actionPlaResult()
+    {
+        try {
+            $model = new \result\models\MarksheetSearchModel;
+            $postParams = Yii::$app->request->post();
+            //print_r($postParams['rollNo']);die;
+            if (!isset($postParams['rollNo']) || empty($postParams['year']) || empty($postParams['month'])) {
+                throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
+            }
+            $params = ['MarksheetSearchModel' => [
+                'roll_number' => $postParams['rollNo'],
+                'exam_year' => (int) $postParams['year'],
+                'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
+                // 'exam_month' => 10,
+                // 'program_id' => 2
+            ]];
+            $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
+            // $model->load($params);
+            $htmlData = '';
+            // $model->program_id = base64_decode($params['program_id']);
+            // if (Yii::$app->request->isPost) {
+            if ($model->load($params) && $model->validate()) {
+                $studentDataModel = $model->getData();
+                // print_r($studentDataModel);die;
+
+                if (empty($studentDataModel)) {
+                    return $this->failedResponse('ERR003', 'NO RECORD FOUND');
+                    //throw new \yii\web\HttpException(400, 'No Records Found');
+                } else {
+                    $htmlData = $this->renderPartial('@result/views/home/nios-certificate', ['studentDataModel' => $studentDataModel]);
+                }
+            }
+            // }
+
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'htmlData' => $htmlData,
+                    "message" => "Certificate found successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR002', $e->getMessage());
+        }
+    }
+
     public function actionSearch()
     {
         $postParams = Yii::$app->request->post();
@@ -228,7 +280,7 @@ class StudentController extends BaseApiController
         if (!isset($postParams['rollNo']) || empty($postParams['rollNo'])) {
             throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
         }
-        $diff = array_diff(array_keys($postParams), $this->searchActionParams);
+        $diff = array_diff(array_keys($postParams), $this->actionParamsAllowed['search']);
         // print_r($diff);die;
         if (count($diff) > 0) {
             throw new \yii\web\HttpException(500, 'Extra params not allowed: ' . implode(',', array_values($diff)));
@@ -248,7 +300,7 @@ class StudentController extends BaseApiController
         $resp = [
             "enrollment_number" => $resultModel->enrollment_no,
             "course" => Course::getBleapCourseNameByCode($resultModel->course_code),
-            "result_date" => "2024-06-27",
+            "result_date" => $resultModel->result_date,
             "candidate_name" => $resultModel->student_name,
             "dob" => $resultModel->date_of_birth,//"1990-06-27",
             "mother_name" => $resultModel->father_name,
@@ -277,5 +329,44 @@ class StudentController extends BaseApiController
                 "message" => "Result found successfully"
             ]
         );
+    }
+
+    public function actionUfmCertificate()
+    {
+        $postParams = Yii::$app->request->post();
+        // check if extra params
+        if (!isset($postParams['rollNo']) || empty($postParams['rollNo'])) {
+            throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
+        }
+        $diff = array_diff(array_keys($postParams), $this->actionParamsAllowed['ufmCertificate']);
+        // print_r($diff);die;
+        if (count($diff) > 0) {
+            throw new \yii\web\HttpException(500, 'Extra params not allowed: ' . implode(',', array_values($diff)));
+        }
+        try {
+            $unfairMeansModel = Result::find()->where('enrollment_no=:rollNo AND unfair_letter_date is not null and unfair_meeting_date is not null', [':rollNo' => $postParams['rollNo']])->one();
+            if (empty($unfairMeansModel)) {
+                throw new \yii\web\HttpException(400, 'Sorry, No unfair means record found with Roll Number: ' . $postParams['rollNo']);
+            }
+
+            $unfairMeansSubjectModels = ResultSubject::find()->where('result_id=:resultId AND unfair_tag is not null', [':resultId' => $unfairMeansModel->id])->all();
+            // print_r($unfairMeansSubjectModels);die;
+            if (empty($unfairMeansModel)) {
+                throw new \yii\web\HttpException(400, 'Sorry, No unfair means record found with Roll Number: ' . $postParams['rollNo']);
+            }
+
+            $htmlData = $this->renderPartial('@result/views/home/_rw-letter', ['unfairMeansModel' => $unfairMeansModel, 'unfairMeansSubjectModels' => $unfairMeansSubjectModels]);
+
+           
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'htmlData' => $htmlData,
+                    "message" => "UFM Certificate Details"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR002', $e->getMessage());
+        }
     }
 }
