@@ -289,6 +289,10 @@ $ip_address = \components\Helper::GetUserIp();
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">2.</td>
                                 <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Attending five (5) Practical PCPs is mandatory for the learners. Learners must visit the FA Centre (as mentioned above) to know the schedule of five (5) PCPs of Practical Subjects. </td>
                             </tr>
+                            <tr> 
+                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">3.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">In place of Formative Assessment (FA), Internal Assessment (IA) is applicable for Vocational Subjects integrated with Academic courses. </td>
+                            </tr>
                             
                             <tr>
                                 <td colspan="2" style=""></td>
