@@ -296,7 +296,7 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                 <th>Allocation Status</th>
                                                 <th>Evaluation Status</th>
                                                 <th>TMA Marks</th>
-                                                <th>Weightage Marks</th>
+                                                <!-- <th>Weightage Marks</th> -->
                                                 <th>View Tma</th>
                                                 <th>TMA Upload Date</th>
                                                   <?php endif; ?>
@@ -341,11 +341,11 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                         
                                                         echo !empty($subject['tma_marks']) ? $subject['tma_marks'] :'-';  ?>
                                                     </td>
-                                                    <td>
-                                                        <?php 
+                                                    <!-- <td>
+                                                        </?php 
                                                         
                                                         echo !empty($subject['tma_weightage_marks']) ? round($subject['tma_weightage_marks'], 1) :'-';  ?>
-                                                    </td>
+                                                    </td> -->
                                                     <td>
                                                     <?php
                                                         $urlTma = Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['/home/tma-marks', 'studentId' => $studentModel['id'], 'subjectCode' => $subject['subject_code']]),['class' => 'media',
