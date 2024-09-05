@@ -91,7 +91,7 @@ class HallTicketForm extends \yii\base\Model
                 'enrollmentNo' => $this->roll_number,
                 'type' => $this->type,
                 'examYear' => '2024',
-                'examBlock' => '11',
+                'examBlock' => '12',
             ]);
             if(empty($queryData)){
                 return false;
