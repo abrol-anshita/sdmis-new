@@ -128,7 +128,7 @@ class BaseApiController extends \yii\rest\Controller
 
     protected function encryption($data = [])
     {
-        return (!empty($data) && $this->encryption) ? \Yii::$app->webserviceSecure->encrypt(json_encode($data)) : $data;
+        return (!empty($data) && $this->encryption) ? \Yii::$app->webserviceSecure->encrypt(json_encode($data, JSON_UNESCAPED_SLASHES)) : $data;
     }
 
     protected function decryption($data = [])
