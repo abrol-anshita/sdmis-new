@@ -50,7 +50,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'attribute' => 'rc_code',
                                                 'header' => 'Regional Code',
                                                 'filter' => false,
-                                                'visible' => (\Yii::$app->user->hasAdminRole()),
+                                                'visible' => (\Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()),
                                                
                                             ],
                                             [

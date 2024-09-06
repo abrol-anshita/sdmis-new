@@ -21,7 +21,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ?>
 <div class="filters-wrapper hide adm-u-pad7_10" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "": "hide" ?>>
     
-        <?php if (Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
         
         <div class="form-grider design1">
@@ -38,7 +38,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
         <?php endif; ?>
-        <?php if ((Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) && empty($model->rc_level)) : ?>
+        <?php if ((Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && empty($model->rc_level)) : ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">

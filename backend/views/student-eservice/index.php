@@ -245,7 +245,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'filter' => false,
                                         'format' => 'raw',
                                         'visible' => (Yii::$app->user->hasAdminRole()  || Yii::$app->user->hasStudentEserviceApproverRole()
-                                       || Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()),
+                                       || Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole() || Yii::$app->user->hasAdminViewRole()),
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
                                             return Html::a("<span class='badge badge-info'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['activity', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);

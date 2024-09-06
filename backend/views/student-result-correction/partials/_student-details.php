@@ -42,7 +42,7 @@ use common\models\AuthItem;
             <div class="field-value"><?= $model->student->blockCode->name ?></div>
          </li>
          
-         <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+         <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
          <li class="adm-c-readOnly__screen__container__list">
             <div class="field-label">Email</div>
             <div class="field-value">  <?= \components\Helper::emailMasking($model->student->email); ?></div>

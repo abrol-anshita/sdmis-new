@@ -26,7 +26,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
             <li data-index='2'>
                 <?=
                         $form->field($model, 'regional_code', [
@@ -56,7 +56,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                     )->label(FALSE);
             ?>
         </li>
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
             <li data-index='4'>
                 <?=
                         $form->field($model, 'pay_status', [
@@ -107,7 +107,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
             <li data-index='9'>
                 <?=
                 $form->field($model, 'aadhaar_number')->textInput([
@@ -119,7 +119,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             </li>
         <?php endif; ?>
         
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
             <li  data-index='10'>
                 <?=
                         $form->field($model, 'study_center_id', [
@@ -145,7 +145,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         <?php endif; ?>
         
         
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()):
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminViewRole()):
             ?>
             <li data-index='12'>
                 <?=

@@ -102,7 +102,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                 </li>
                
                 
-                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole() || Yii::$app->user->hasAdminViewRole()): ?>
                     <li>
                         <span class="is__review-section__list--field">Email</span>
                         <span class="is__review-section__list--detail">
@@ -127,7 +127,7 @@ $this->registerJs('StudentEserviceController.confirmEservice();');
                         <span class="is__review-section__list--field">Fees</span>
                         <span class="is__review-section__list--detail"><?= $studentFee['total_fee']; ?></span>
                     </li>
-                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole() || Yii::$app->user->hasAdminViewRole()): ?>
                     <li>
                         <span class="is__review-section__list--field">Mobile</span>
                         <span class="is__review-section__list--detail"><?= $model->student->mobile_no ?></span>
