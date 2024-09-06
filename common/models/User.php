@@ -962,7 +962,7 @@ class User extends BaseUser implements IdentityInterface
      * @return boolean
      */
     public static function requireCodeVerification($testing = false){
-        return Yii::$app->user->hasStudyCenterRole() || $testing;
+        return (!Yii::$app->user->can(AuthItem::UN_MASK_DETAILS_WITHOUT_AUTHENTICATION)) || $testing;
     }
     
 }
