@@ -124,8 +124,14 @@ class StudentController extends BaseApiController
             $model = new \result\models\MarksheetSearchModel;
             $postParams = Yii::$app->request->post();
             //print_r($postParams['rollNo']);die;
-            if (!isset($postParams['rollNo']) || empty($postParams['year']) || empty($postParams['month'])) {
-                throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
+            if (!isset($postParams['rollNo']) || empty($postParams['rollNo'])) {
+                return $this->failedResponse('ERR001', 'Roll number can not be blank.');
+            }
+            if (empty($postParams['year']) || empty($postParams['year'])) {
+                return $this->failedResponse('ERR002', 'Exam year can not be blank.');
+            }
+            if (!isset($postParams['month']) || empty($postParams['month'])) {
+                return $this->failedResponse('ERR003', 'Exam month can not be blank.');
             }
             $params = ['MarksheetSearchModel' => [
                 'roll_number' => $postParams['rollNo'],
@@ -144,7 +150,7 @@ class StudentController extends BaseApiController
                 // print_r($studentDataModel);die;
 
                 if (empty($studentDataModel)) {
-                    return $this->failedResponse('ERR003', 'NO RECORD FOUND');
+                    return $this->failedResponse('ERR004', 'NO RECORD FOUND');
                     //throw new \yii\web\HttpException(400, 'No Records Found');
                 } else {
                     $htmlData = $this->renderPartial('@result/views/home/nios-certificate', ['studentDataModel' => $studentDataModel]);
@@ -160,7 +166,7 @@ class StudentController extends BaseApiController
                 ]
             );
         } catch (Exception $e) {
-            return $this->failedResponse('ERR002', $e->getMessage());
+            return $this->failedResponse('ERR005', $e->getMessage());
         }
     }
 
@@ -274,60 +280,68 @@ class StudentController extends BaseApiController
 
     public function actionSearch()
     {
-        $postParams = Yii::$app->request->post();
-        // check if extra params
-        if (!isset($postParams['rollNo']) || empty($postParams['rollNo'])) {
-            throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
-        }
-        $diff = array_diff(array_keys($postParams), $this->actionParamsAllowed['search']);
-        // print_r($diff);die;
-        if (count($diff) > 0) {
-            throw new \yii\web\HttpException(500, 'Extra params not allowed: ' . implode(',', array_values($diff)));
+        try {
+            $postParams = Yii::$app->request->post();
+            // check if extra params
+            if (!isset($postParams['rollNo']) || empty($postParams['rollNo'])) {
+                return $this->failedResponse('ERR001', 'Roll number can not be blank.');
+            }
+            if (!isset($postParams['type']) || empty($postParams['type']) || !is_numeric($postParams['type'])) {
+                return $this->failedResponse('ERR002', 'Result type can not be blank.');
+            }
+            $diff = array_diff(array_keys($postParams), $this->actionParamsAllowed['search']);
+            // print_r($diff);die;
+            if (count($diff) > 0) {
+                return $this->failedResponse('ERR003', 'Extra params not allowed: ' . implode(',', array_values($diff)));
+            }
+            
+            $type = $postParams['type'];
+            $penaltyType = [];
+            $recheckNotification = [];
+            $resultModel = \result\models\Result::find()->innerJoin('student', 'student.enrollment_no = result.enrollment_no')->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*', 'student.date_of_birth', 'student.course_code'])->one();
+
+            if (empty($resultModel)) {
+                return $this->failedResponse('ERR004', 'No Result Found');
+            }
+
+            $resultSubjectModels = \result\models\ResultSubject::find()->where('result_id=:resultId', [':resultId' => $resultModel->id])->all();
+
+            $resp = [
+                "enrollment_number" => $resultModel->enrollment_no,
+                "course" => Course::getBleapCourseNameByCode($resultModel->course_code),
+                "result_date" => $resultModel->result_date,
+                "candidate_name" => $resultModel->student_name,
+                "dob" => $resultModel->date_of_birth,//"1990-06-27",
+                "mother_name" => $resultModel->father_name,
+                "father_name" => $resultModel->mother_name,
+                "examination_year" => $resultModel->exam_year,//"April - 2024",
+                "examination_month" => $resultModel->exam_month
+            ];
+
+            foreach($resultSubjectModels as $key=>$resultSubjectModel) {
+                $resp['result_data'][$key] = [
+                    // "id" => $resultSubjectModel->id,
+                    "subject_code" => $resultSubjectModel->subject_code,
+                    "subject_name" => Subject::getName($resultSubjectModel->subject_code),
+                    "theory" => $resultSubjectModel->theory_marks,
+                    "practical" => $resultSubjectModel->practical_marks,
+                    "internal" => $resultSubjectModel->tma_marks,
+                    "total" => $resultSubjectModel->total_marks,
+                    "result" => $resultSubjectModel->is_result || 'P'
+                ];
+            }
+
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'result' => $resp,
+                    "message" => "Result found successfully"
+                ]
+            );
+        } catch(Exception $e) {
+            return $this->failedResponse('ERR005', $e->getMessage());
         }
         
-        $type = $postParams['type'];
-        $penaltyType = [];
-        $recheckNotification = [];
-        $resultModel = \result\models\Result::find()->innerJoin('student', 'student.enrollment_no = result.enrollment_no')->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*', 'student.date_of_birth', 'student.course_code'])->one();
-
-        if (empty($resultModel)) {
-            throw new \yii\web\HttpException(500, 'No Result Found');
-        }
-
-        $resultSubjectModels = \result\models\ResultSubject::find()->where('result_id=:resultId', [':resultId' => $resultModel->id])->all();
-
-        $resp = [
-            "enrollment_number" => $resultModel->enrollment_no,
-            "course" => Course::getBleapCourseNameByCode($resultModel->course_code),
-            "result_date" => $resultModel->result_date,
-            "candidate_name" => $resultModel->student_name,
-            "dob" => $resultModel->date_of_birth,//"1990-06-27",
-            "mother_name" => $resultModel->father_name,
-            "father_name" => $resultModel->mother_name,
-            "examination_year" => $resultModel->exam_year,//"April - 2024",
-            "examination_month" => $resultModel->exam_month
-        ];
-
-        foreach($resultSubjectModels as $key=>$resultSubjectModel) {
-            $resp['result_data'][$key] = [
-                // "id" => $resultSubjectModel->id,
-                "subject_code" => $resultSubjectModel->subject_code,
-                "subject_name" => Subject::getName($resultSubjectModel->subject_code),
-                "theory" => $resultSubjectModel->theory_marks,
-                "practical" => $resultSubjectModel->practical_marks,
-                "internal" => $resultSubjectModel->tma_marks,
-                "total" => $resultSubjectModel->total_marks,
-                "result" => $resultSubjectModel->is_result || 'P'
-            ];
-        }
-
-        return $this->successResponse(
-            $this->statusCode,
-            [
-                'result' => $resp,
-                "message" => "Result found successfully"
-            ]
-        );
     }
 
     public function actionUfmCertificate()
@@ -335,23 +349,23 @@ class StudentController extends BaseApiController
         $postParams = Yii::$app->request->post();
         // check if extra params
         if (!isset($postParams['rollNo']) || empty($postParams['rollNo'])) {
-            throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
+            return $this->failedResponse('ERR001', 'Roll number can not be blank.');
         }
         $diff = array_diff(array_keys($postParams), $this->actionParamsAllowed['ufmCertificate']);
         // print_r($diff);die;
         if (count($diff) > 0) {
-            throw new \yii\web\HttpException(500, 'Extra params not allowed: ' . implode(',', array_values($diff)));
+            return $this->failedResponse('ERR002', 'Extra params not allowed: ' . implode(',', array_values($diff)));
         }
         try {
             $unfairMeansModel = Result::find()->where('enrollment_no=:rollNo AND unfair_letter_date is not null and unfair_meeting_date is not null', [':rollNo' => $postParams['rollNo']])->one();
             if (empty($unfairMeansModel)) {
-                throw new \yii\web\HttpException(400, 'Sorry, No unfair means record found with Roll Number: ' . $postParams['rollNo']);
+                return $this->failedResponse('ERR003', 'Sorry, No unfair means record found with Roll Number: ' . $postParams['rollNo']);
             }
 
             $unfairMeansSubjectModels = ResultSubject::find()->where('result_id=:resultId AND unfair_tag is not null', [':resultId' => $unfairMeansModel->id])->all();
             // print_r($unfairMeansSubjectModels);die;
             if (empty($unfairMeansModel)) {
-                throw new \yii\web\HttpException(400, 'Sorry, No unfair means record found with Roll Number: ' . $postParams['rollNo']);
+                return $this->failedResponse('ERR004', 'Sorry, No unfair means record found with Roll Number: ' . $postParams['rollNo']);
             }
 
             $htmlData = $this->renderPartial('@result/views/home/_rw-letter', ['unfairMeansModel' => $unfairMeansModel, 'unfairMeansSubjectModels' => $unfairMeansSubjectModels]);
@@ -365,7 +379,7 @@ class StudentController extends BaseApiController
                 ]
             );
         } catch (Exception $e) {
-            return $this->failedResponse('ERR002', $e->getMessage());
+            return $this->failedResponse('ERR005', $e->getMessage());
         }
     }
 }
