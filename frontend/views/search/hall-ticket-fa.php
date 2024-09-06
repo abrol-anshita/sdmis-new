@@ -114,7 +114,7 @@ $ip_address = \components\Helper::GetUserIp();
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td style="width:35%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Formative Assessment (FA)</span></td>
-                                <td style="width:30%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info"> March 2024 Examination</span></td>
+                                <td style="width:30%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info"> October 2024 Examination</span></td>
                                 <td style="width:35%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; border-right: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= $student['course']; ?></span></td>
                             </tr>
                         </table>
@@ -288,6 +288,10 @@ $ip_address = \components\Helper::GetUserIp();
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">2.</td>
                                 <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Attending five (5) Practical PCPs is mandatory for the learners. Learners must visit the FA Centre (as mentioned above) to know the schedule of five (5) PCPs of Practical Subjects. </td>
+                            </tr>
+                            <tr> 
+                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">3.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">In place of Formative Assessment (FA), Internal Assessment (IA) is applicable for Vocational Subjects integrated with Academic courses. </td>
                             </tr>
                             
                             <tr>
