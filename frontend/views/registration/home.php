@@ -113,11 +113,10 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                                 <span>Important Notice</span>
                             </div>                            
                            <div class="marquee-content">
+                                <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" scrolldelay="100">
+                                <p class="text text-white">The digital content available on NIOS official website is protected by Indian copyright laws (Section 63 of Copyright Act-1957 or amended). Any unauthorized reproduction, distribution or display of similar content including logo, color scheme etc is strictly prohibited and may result in legal action including imprisonment of 3 years and a fine upto 3 Lakh Rupees. <span class="textlink"></span> </p>
                                 
-                                <p class="text text-white"><a href="https://nios.ac.in/contact-us/list-of-nios-official-portals.aspx" target="_blank">
-The digital content available on NIOS official website is protected by Indian copyright laws (Section 63 of Copyright Act-1957 or amended). Any unauthorized reproduction, distribution or display of similar content including logo, color scheme etc is strictly prohibited and may result in legal action including imprisonment of 3 years and a fine upto 3 Lakh Rupees.</a> <span class="textlink"></span> </p>
-                                
-                              
+                                </marquee>
                             </div>
                             
                            

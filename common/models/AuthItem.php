@@ -789,6 +789,7 @@ class AuthItem extends BaseAuthItem
     const CENTRE_REGISTRATION_AUTO_LOGIN = 'CENTRE_REGISTRATION_AUTO_LOGIN';
 
     const UN_MASK_DETAILS = 'UN_MASK_DETAILS';
+    const UN_MASK_DETAILS_WITHOUT_AUTHENTICATION = 'UN_MASK_DETAILS_WITHOUT_AUTHENTICATION';
  
     public function behaviors()
     {
@@ -1383,6 +1384,7 @@ class AuthItem extends BaseAuthItem
             self::UPDATE_PRACTICAL_MARKS_AGNIVEER => 'Add Practical Marks (Agniveer)',
             self::MARK_AGNIVEER_ATTENDANCE => 'Mark Agniveer Attendance',
             self::UN_MASK_DETAILS => 'Un-Mask Details',
+            self::UN_MASK_DETAILS_WITHOUT_AUTHENTICATION => 'Un-Mask Details Without Authentication',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
