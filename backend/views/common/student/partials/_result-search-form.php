@@ -37,7 +37,7 @@ $showSearchCls = (isset($searchParams['StudentResultSearch']) && array_filter($s
         </div>
                  
 
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
           
         <div class="form-grider design1">
             <div class="cop-form--container">
@@ -105,7 +105,7 @@ $showSearchCls = (isset($searchParams['StudentResultSearch']) && array_filter($s
             </div>
         </div>
 
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48"> 

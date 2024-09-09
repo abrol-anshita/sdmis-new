@@ -20,7 +20,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
                     <?=
                         $form->field($model, 'regional_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -38,7 +38,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasMakerRole()): ?> 
+                <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminViewRole()): ?> 
                     <?=
                             $form->field($model, 'public_exam_center_id', [
                                 'template' => "{label}\n{input}\n{hint}\n{error}",

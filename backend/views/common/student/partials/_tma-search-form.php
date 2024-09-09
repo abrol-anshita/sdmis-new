@@ -39,7 +39,7 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && array_filter($searchParam
             </div>
         </div>
         <?php endif; ?>
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider cop-form design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -160,7 +160,7 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && array_filter($searchParam
                 </div>
             </div>
         </div>
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider cop-form design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -214,7 +214,7 @@ $showSearchCls = (isset($searchParams['TmaSearch']) && array_filter($searchParam
             </div>
         </div>
         <?php endif; ?>
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider cop-form design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">

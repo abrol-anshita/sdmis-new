@@ -29,7 +29,7 @@ $this->registerJs('CommonStudentController.listing();');
                     <div class="filters-wrapper  adm-u-pad7_10">
                         <form action="<?= \yii\helpers\Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']) ?>" method="get" id="student-and-subject-expert-report">
                             <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                               
-                                    <?php if ((Yii::$app->user->isGuest) || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                    <?php if ((Yii::$app->user->isGuest) || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                         <div class="form-grider design1">
                                             <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
                                                 <div class="form-group">

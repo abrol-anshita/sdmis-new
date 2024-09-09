@@ -101,6 +101,8 @@ class AdminSidebarWidget extends Widget
             $this->SpotEvaluationCentreRoleMenu();
         }else if (Yii::$app->user->hasDevRole()) {
             $this->DevRoleMenu();
+        }else if (Yii::$app->user->hasAdminViewRole()) {
+            $this->AdminViewRoleMenu();
         }
         
 
@@ -3519,5 +3521,800 @@ class AdminSidebarWidget extends Widget
         
         
         return $this->menu;
+    }
+
+    public function AdminViewRoleMenu(){
+        $this->menu = [
+            'dashboard' => [
+                'icon' => 'fas fa-tv',
+                'url' => Url::toRoute(['/home/index']),
+                'name' => 'Dashboard',
+            ],
+            'registraion-dashboard' => [
+                'icon' => 'fas fa-tv',
+                'url' => Url::toRoute(['/home/registration-dashboard']),
+                'name' => 'Stream Wise Counters',
+            ],
+            'student' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Student Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/paid']),
+                        'name' => 'Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/unpaid']),
+                        'name' => 'Unpaid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/existing-student/index']),
+                        'name' => 'Existing Student',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/deleted-index']),
+                        'name' => 'Deleted Student',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/secrecy']),
+                        'name' => 'Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/all-activity']),
+                        'name' => 'Student Activity',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/activity-report']),
+                        'name' => 'User Activity',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/exam-fee-paid']),
+                        'name' => 'Exam Fee Paid',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/recheck-fee-paid']),
+                        'name' => 'Recheck/Re-eval Fee Paid',
+                    ],
+
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/exam-on-demand/create']),
+                        'name' => 'Book OnDemand',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student-result/student-result']),
+                        'name' => 'OBE Result Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['address-export/index']),
+                        'name' => 'Address Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['export/index']),
+                        'name' => 'Photo/Subject Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/student-video-screen']),
+                        'name' => 'Student Video Screen',
+                    ],
+                ],
+            ],
+            'log-student-delete' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/log-student-delete/index']),
+                'name' => 'Log Student Delete Summary',
+            ],
+            'tma-upload' => [
+                'icon' => 'fa fa-file-upload',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Upload',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/tma/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/tma/upload-tma']),
+                        'name' => 'Tma Upload',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/tma-detail/index']),
+                        'name' => 'Tma Questions & Marks',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student-subject-tma-log/index']),
+                        'name' => 'Tma Uploaded By Student Activity',
+                    ],
+                ],
+            ],
+
+            'tma-marking' => [
+                'icon' => 'fa fa-check-circle',
+                'url' => 'javascript:void()',
+                'name' => 'TMA Marking',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/tma-student-subject-list']),
+                        'name' => 'TMA Allocation',
+                    ],
+                ],
+            ],
+            'existing-student-tma' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/existing-student/tma-list']),
+                'name' => 'Existing Student TMA',
+            ],
+            'tma_reallocation' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
+                'name' => 'TMA Re-Allocation Process',
+            ],
+            'un_allocate_tma' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/allocated-and-un-evaluated-tma']),
+                'name' => 'Un-Allocate TMA',
+            ],
+            'otp-log' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/otp-log/index']),
+                'name' => 'OTP Log Summary',
+            ],
+            'public-exam' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Public Exam',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-download',
+                        'url' => Url::toRoute(['/exam/attendance/download-attendance']),
+                        'name' => 'Download Sheet',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student/attendance']),
+                        'name' => 'View Attendance',
+                    ],
+                    [
+                        'icon' => 'fa fa-list',
+                        'url' => Url::toRoute(['/modules/regional/public-exam-center']),
+                        'name' => 'Public Exam Attendance',
+                    ],
+                ],
+            ],
+            'practical-Attendance' => [
+                'icon' => 'fa fa-book',
+                'url' => 'https://examsadmin.nios.ac.in',
+                'name' => 'Practical Attendance',
+                'target' => '_blank',
+            ],
+            'regional' => [
+                'icon' => 'fa fa-outdent',
+                'url' => Url::toRoute(['/regional/index']),
+                'name' => 'Regional Center',
+            ],
+            'study-center' => [
+                'icon' => 'fa fa-outdent',
+                'url' => 'javascript:void(0);',
+                'name' => 'Study Center Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa fa-random',
+                        'url' => Url::toRoute(['/study-center/shift-students']),
+                        'name' => 'Shift Students',
+                    ],
+                    [
+                        'icon' => 'fa fa-users',
+                        'url' => Url::toRoute(['/study-center/create-user']),
+                        'name' => 'Create Users',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center/status-update-request-summary']),
+                        'name' => 'Status Update Request Summary',
+                    ],
+                ],
+            ],
+            'eaccr' => [
+                'icon' => 'fa fa-server',
+                'url' => Url::toRoute(['/ai/center-registration/index']),
+                'name' => 'Center Registration',
+            ],
+            'examcenter' => [
+                'icon' => 'fa fa-server',
+                'url' => 'javascript:void(0);',
+                'name' => 'On Demand Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-server',
+                        'url' => Url::toRoute(['/exam-center/index']),
+                        'name' => 'Exam Center',
+                    ],
+                    [
+                        'icon' => 'fa fa-server',
+                        'url' => Url::toRoute(['/exam-center-practical/index']),
+                        'name' => 'Exam Center Practical',
+                    ],
+                    [
+                        'icon' => 'fa fa-server',
+                        'url' => Url::toRoute(['/exam-center/exam-seats']),
+                        'name' => 'Exam Seats',
+                    ],
+                    [
+                        'icon' => 'fa fa-server',
+                        'url' => Url::toRoute(['/report/ode/attendance']),
+                        'name' => 'ODE attendance Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-file',
+                        'url' => Url::toRoute(['/summative-assessment/index']),
+                        'name' => 'Practical Award Entry',
+                    ],
+                ],
+            ],
+            'transaction' => [
+                'icon' => 'fa fa-money-bill-alt',
+                'url' => Url::toRoute(['/transaction/index']),
+                'name' => 'Transaction Status',
+            ],
+            'bulk_transaction' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Bulk Transactions',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/bulk-transaction/index']),
+                        'name' => 'Summary',
+                    ],
+                ],
+            ],
+            'cache-bust' => [
+                'icon' => 'fa fa-file',
+                'url' => Url::toRoute(['/student/clear-cache']),
+                'name' => 'Clear Cache',
+            ],
+
+            'other-transaction' => [
+                'icon' => 'fa fa-money-bill-alt',
+                'url' => Url::toRoute(['/other-transaction/index']),
+                'name' => 'AI Transactions',
+            ],
+            'user' => [
+                'icon' => 'fa fa-user-plus',
+                'url' => 'javascript:void(0);',
+                'name' => 'User Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-recycle',
+                        'url' => Url::toRoute(['/user/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa fa-key',
+                        // 'url' => Url::toRoute(['/role']),
+                        'url' => Url::toRoute(['/auth-item']),
+                        'name' => 'User Roles',
+                    ],
+                    [
+                        'icon' => 'fa fa-list',
+                        'url' => Url::toRoute(['/user-activity/index']),
+                        'name' => 'User Activity',
+                    ],
+                ],
+            ],
+            'location' => [
+                'icon' => 'fa fa-location-arrow',
+                'url' => 'javascript:void()',
+                'name' => 'Location Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/location/country']),
+                        'name' => 'Country',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/location/state']),
+                        'name' => 'State',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/location/district']),
+                        'name' => 'District',
+                    ],
+                ],
+            ],
+            'eservice' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/eservice/index']),
+                'name' => 'E-Service',
+            ],
+            'student-eservice' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/student-eservice/index']),
+                'name' => 'Student E-Services',
+            ],
+            'student-result-correction' => [
+                'icon' => 'fa fa-universal-access',
+                'url' => Url::toRoute(['/student-result-correction/index']),
+                'name' => 'Student Result Correction',
+            ],
+            'award-entry' => [
+                'icon' => 'fa fa-trophy',
+                'url' => 'javascript:void()',
+                'name' => 'Award Entry',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/import']),
+                        'name' => 'Import',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/award-entry/media-index']),
+                        'name' => 'Uploaded File Summary',
+                    ],
+                ],
+            ],
+            'toc-manager' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'TOC Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/export-raw']),
+                        'name' => 'Export',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/toc-manager/export']),
+                        'name' => 'Export (Result Cell)',
+                    ],
+                ],
+            ],
+            'refund-manager' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Refund Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/refund/index']),
+                        'name' => 'Transaction Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/refund/summary']),
+                        'name' => 'Refund Summary',
+                    ],
+                ],
+            ],
+            'study-center-refund-manager' => [
+                'icon' => 'fa fa-list',
+                'url' => 'javascript:void()',
+                'name' => 'Study Centre Refund Manager',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-centre-refund/index']),
+                        'name' => 'Transaction Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-centre-refund/summary']),
+                        'name' => 'Refund Summary',
+                    ],
+                ],
+            ],
+            'master' => [
+                'icon' => 'fa fa-server',
+                'url' => 'javascript:void()',
+                'name' => 'Masters',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/course/index']),
+                        'name' => 'Course',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/course-group/index']),
+                        'name' => 'Course Group',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject/index']),
+                        'name' => 'Subject',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/course-group-subject/index']),
+                        'name' => 'Course Group Subject',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/course-medium/index']),
+                        'name' => 'Course Medium',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/board/index']),
+                        'name' => 'Board',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/medium/index']),
+                        'name' => 'Medium',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/block-date/index']),
+                        'name' => 'Block Date',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/banner/index']),
+                        'name' => 'Banner',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/event/index']),
+                        'name' => 'Event',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/video-gallery/index']),
+                        'name' => 'Video Gallery',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/lab-practical/index']),
+                        'name' => 'Lab Practical',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/result-correction/index']),
+                        'name' => 'Result Correction',
+                    ]
+                ],
+            ],
+            'setup' => [
+                'icon' => 'fa fa-cogs',
+                'url' => 'javascript:void()',
+                'name' => 'Setup',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/academic-year/index']),
+                        'name' => 'Academic Year',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/stream/index']),
+                        'name' => 'Stream',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/block/index']),
+                        'name' => 'Block',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/block-date/index']),
+                        'name' => 'Block Date',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/list-type/index']),
+                        'name' => 'List Type',
+                    ],
+                ],
+            ],
+            'pcp-allocation' => [
+                'icon' => 'fa fa-tasks',
+                'url' => 'javascript:void()',
+                'name' => 'PCP Centre Allocation',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                         'url' => Url::toRoute(['/modules/pcp-allocation/index']),
+                        'name' => 'Allocation Process',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                         'url' => Url::toRoute(['/report/notification/pcp-centre']),
+                        'name' => 'Allocation Report',
+                    ],
+                  
+                ],
+            ],
+
+            'template' => [
+                'icon' => 'fa fa-cogs',
+                'url' => 'javascript:void()',
+                'name' => 'Template',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/template/email/index']),
+                        'name' => 'Email',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/template/sms/index']),
+                        'name' => 'Sms',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/template/reason-message/index']),
+                        'name' => 'Document',
+                    ],
+                ],
+            ],
+            'report' => [
+                'icon' => 'fa fa-file-alt',
+                'url' => 'javascript:void()',
+                'name' => 'Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/account']),
+                        'name' => 'Accounts',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/rc-wise-report']),
+                        'name' => 'Regional Centre Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/study-center-wise-report']),
+                        'name' => 'Study Centre Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-wise-medium-wise-admissions-report']),
+                        'name' => 'Subject And Medium Wise Admission Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-public-exam']),
+                        'name' => 'Recheck/Re-eval Report Public Exam(New)',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/recheck-reval/recheck-report-on-demand']),
+                        'name' => 'Recheck/Re-eval Report On-Demand(New)',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/tma']),
+                        'name' => 'TMA Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/exam-fee-report']),
+                        'name' => 'Exam Fee Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/public-exam/admission-course-wise']),
+                        'name' => 'Admission Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/sc-wise-dril-down-report']),
+                        'name' => 'AI wise students',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/rc-wise-tma-report']),
+                        'name' => 'TMA Submission Report',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-report-subject-wise']),
+                        'name' => 'TMA Report Subject Wise',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-subject-and-medium-wise']),
+                        'name' => 'Subject Expert Report',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-status-report']),
+                        'name' => 'Tma Status Report',
+                        'target' => '_blank',
+					],
+			        [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/merged-pcp-centre-report']),
+                        'name' => 'Mapped Center Report',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/student-and-subject-expert-report-regional-wise']),
+                        'name' => 'Tma Uploaded And Subject Expert Report',
+                        'target' => '_blank',
+                    ],
+                    [
+			            'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/aggregate-tma-upload-report']),
+                        'name' => 'Aggregate TMA upload report',
+                        'target' => '_blank',
+                    ],
+                    [
+			            'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-and-student-name-tma-report']),
+                        'name' => 'Subject Expert & Student Name Tma Report',
+                        'target' => '_blank',
+                    ],
+                    // [
+			        //     'icon' => 'fa fa-angle-double-right',
+                    //     'url' => Url::toRoute(['/auth/subject-and-subject-expert-name-report-student-wise']),
+                    //     'name' => 'TMA Monitoring Report',
+                    //     'target' => '_blank',
+                    // ],
+                    [
+			            'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/tma-allocation-and-evaluation-status-report']),
+                        'name' => 'TMA Allocation and Evaluation Status',
+                        'target' => '_blank',
+                    ],
+                    [
+			            'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-wise-tma-allocation-report']),
+                        'name' => 'Subject Expert wise TMA allocation',
+                        'target' => '_blank',
+                    ],
+                    [
+			            'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-wise-number-of-students-report']),
+                        'name' => 'Subject Wise Number Of Students Report',
+                        'target' => '_blank',
+                    ],
+//                    [
+//			            'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/auth/subject-expert-wise-and-subject-wise-number-of-tma-allocated-and-evaluated']),
+//                        'name' => 'Subject Expert And Subject Wise TMA Allocation And Evaluation Report',
+//                        'target' => '_blank',
+//                    ],
+                    [
+			            'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/subject-expert-evaluated-tma-of-other-ai']),
+                        'name' => 'Subject Expert Evaluated TMA For Other AI Report',
+                        'target' => '_blank',
+                    ],
+//                    [
+//                        'icon' => 'fa fa-angle-double-right',
+//                        'url' => Url::toRoute(['/report/notification/pcp-centre']),
+//                        'name' => 'PCP Centre Allocation Report',
+//                        'target' => '_blank',
+//                    ],
+                ],
+            ],
+            'studentreports' => [
+                'icon' => 'fa fa-file-alt',
+                'url' => 'javascript:void()',
+                'name' => 'Student Reports',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/student-reports/admission']),
+                        'name' => 'Admission Report',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/student-reports/regional-center-wise']),
+                        'name' => 'Regional Centre And Study Center Wise',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/student-reports/rc-wise-students']),
+                        'name' => 'Regional Centre wise number of students',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/report/student-reports/subject-wise-examfee']),
+                        'name' => 'Student list who paid exam fee with subjects',
+                    ],
+
+                ],
+            ],
+            'student-connection' => [
+                'icon' => 'fa fa-comment',
+                'url' => Url::toRoute(['/student-connection/index']),
+                'name' => 'Message Log',
+            ],
+            'subject-expert' => [
+                'icon' => 'fa fa-user',
+                'url' => 'javascript:void(0)',
+                'name' => 'Subject Expert',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/index']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/subject-expert/basic-details']),
+                        'name' => 'Add',
+                    ]
+                ],
+            ],
+            'dashboard-notification' => [
+                'icon' => 'fa fa-user',
+                'url' => 'javascript:void(0)',
+                'name' => 'Dashboard Notification',
+                'children' => [                    
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/dashboard-notification/index']),
+                        'name' => 'Notification',
+                    ],
+                ],
+            ],
+            'study_center_datesheet' => [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Study Center Datesheet',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center-datesheet/index']),
+                        'name' => 'Summary',
+                    ],
+                ],
+            ],
+        ];
     }
 }

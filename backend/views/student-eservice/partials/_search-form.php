@@ -61,7 +61,7 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                         if (Yii::$app->user->hasAsstSSSRole() || Yii::$app->user->hasSOSSSRole()) {
                             unset($statusArr[1]);
                         }
-                        if (!Yii::$app->user->hasAdminRole()) {
+                        if (!Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) {
                             unset($statusArr[11]);
                         }
 
@@ -77,7 +77,7 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
                 </div>
             </div>
         </div>
-        <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
                 <div class="form-grider design1">
                     <div class="cop-form--container">
                         <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -95,7 +95,7 @@ $showSearchCls = (isset($searchParams['StudentEserviceSearch']) && array_filter(
         </div>
         <?php endif; ?>
                 
-        <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if(Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">

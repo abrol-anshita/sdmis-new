@@ -20,7 +20,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ?>
 <div class="filters-wrapper" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "style='display:block;'": "" ?>>
     <ul>
-        <?php if (Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <li>
             <?=
                     $form->field($model, 'regional_code', [
@@ -31,7 +31,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             ?>
         </li>
         <?php endif; ?>
-        <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) : ?>
+        <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) : ?>
         <li>
             <?=
                     $form->field($model, 'study_center_id', [

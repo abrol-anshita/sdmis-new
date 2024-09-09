@@ -71,7 +71,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
-        <?php if (\Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole() || \Yii::$app->user->hasAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole() || \Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -135,7 +135,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
-        <?php if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">

@@ -47,7 +47,7 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 </li>   
             </ul>
         </div> 
-        <?php if (Yii::$app->user->hasAdminRole()): ?> 
+        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?> 
             <div class="adm-c-sectionHeader design4">
                 <div class="adm-c-sectionHeader__container">
                     <div class="adm-c-sectionHeader__label">

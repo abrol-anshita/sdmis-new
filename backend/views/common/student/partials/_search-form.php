@@ -81,7 +81,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
 
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasProjectManagerJEURole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasProjectManagerJEURole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='4'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -126,7 +126,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
 
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='6'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -146,7 +146,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
         <?php endif; ?>
 
-        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMPDDRole()): ?>
+        <?php if (Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMPDDRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='7'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -194,7 +194,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
 
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='9'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -267,7 +267,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
 
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='15'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -314,7 +314,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
 
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='18'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -384,7 +384,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
 
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasProjectManagerJEURole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasProjectManagerJEURole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='22'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -417,7 +417,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
 
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='24'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -433,7 +433,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
         <?php endif; ?>
 
-        <?php if (\Yii::$app->user->hasAccountantRole() || \Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasAccountantRole() || \Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='25'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -464,7 +464,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
         <?php endif; ?>
 
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()):
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminViewRole()):
             ?>
 
         <div class="form-grider design1" data-index='27'>
@@ -496,7 +496,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
         <?php endif; ?>
 
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='29'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -526,7 +526,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
 
         <?php endif; ?>
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
 
         <div class="form-grider design1" data-index='31'>
             <div class="cop-form--container">
@@ -547,7 +547,7 @@ $form = yii\bootstrap\ActiveForm::begin([
         </div>
         <?php endif; ?>
 
-        <?php if (\Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='32'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -564,7 +564,7 @@ $form = yii\bootstrap\ActiveForm::begin([
 
         <?php endif; ?>
 
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='33'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -698,7 +698,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
 
-        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasMakerRole()): ?>
+        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1" data-index='41'>
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -776,7 +776,7 @@ $form = yii\bootstrap\ActiveForm::begin([
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3 studentSearchBtn', 'type' => 'submit']) ?>
             <a href="<?= yii\helpers\Url::toRoute(['/' . Yii::$app->request->getPathInfo()]) ?>"
                 class="btn  adm-u-pad10_30 ml-3 mb-3 btn-secondary  ">Reset</a>
-            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
             <input type="submit" class="btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3  theme-button" value="Export"
                 formaction="/student/export-student" />
             <?php endif; ?>

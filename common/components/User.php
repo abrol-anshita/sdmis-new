@@ -296,6 +296,11 @@ class User extends \yii\web\User
     {
         return $this->hasRole(AuthItem::ROLE_DEV);
     }
+
+    public function hasAdminViewRole()
+    {
+        return $this->hasRole(AuthItem::ROLE_ADMIN_VIEW);
+    }
     
     public function hasStudyCenterProjectRole()
     {

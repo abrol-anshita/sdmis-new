@@ -61,7 +61,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'attribute' => 'regional_code',
                                                 'header' => 'Regional Code',
                                                 'filter' => false,
-                                                'visible' => (\Yii::$app->user->hasAdminRole()),
+                                                'visible' => (\Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()),
                                                 'value'=>function($model){
                                                     // echo "<pre>";
                                                     // print_r($model);
@@ -74,7 +74,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'attribute' => 'study_center_id',
                                                 'header' => 'Study Center',
                                                 'filter' => false,
-                                                'visible' => ((\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasRegionalCenterRole()) && empty($searchModel->rc_level) ),
+                                                'visible' => ((\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasAdminViewRole()) && empty($searchModel->rc_level) ),
                                                 'value'=>function($model){
                                                     return !empty($model->studyCenter->name)? $model->studyCenter->code.'-'.$model->studyCenter->name : '';
                                                 

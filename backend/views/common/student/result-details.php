@@ -175,7 +175,7 @@ $this->registerJs('CommonStudentController.getUnMaskData();');
                         <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() 
                                 || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() 
                                 || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()
-                                || Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()): ?>
+                                || Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole() || Yii::$app->user->hasAdminViewRole()): ?>
                             <li class="adm-c-readOnly__screen__container__list">
                                 <div class="field-label">Date of Birth</div>
                                 <div class="field-value">
@@ -190,7 +190,7 @@ $this->registerJs('CommonStudentController.getUnMaskData();');
                                 </div>
                             </li>
                         <?php endif; ?>
-                        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+                        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
                             <li class="adm-c-readOnly__screen__container__list">
                                 <div class="field-label">Aadhar No</div>
                                 <div class="field-value">

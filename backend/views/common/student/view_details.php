@@ -70,7 +70,7 @@ $this->registerJs('CropController.crop();');
                         <div class="adm-c-sectionHeader__label">
                             <div class="adm-c-sectionHeader__label__title fs16__medium">Documents</div>
                         </div>
-                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasRegionalCenterRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole() || Yii::$app->user->hasMakerRole()): ?>
+                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasRegionalCenterRole() || \Yii::$app->user->hasOnDemandMakerRole() || \Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminViewRole()): ?>
                         <a class="icon text-success" href="<?= \yii\helpers\Url::toRoute(['document-archive', 'guid' => $model->guid]) ?>"> <span class="fa fa-archive"></span> Document Archive </a>
                         <?php endif; ?>
                     </div>
@@ -189,7 +189,7 @@ $this->registerJs('CropController.crop();');
                         <a class="dropdown-item" href="javascript:;"  class="rejectApprovedAdmission">Permanently  Reject Admission</a> 
                         <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) ?>"  target="_blank">User Activity</a>
 
-                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole()): ?>
+                        <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminViewRole()): ?>
                             <a class="dropdown-item" href="<?= \yii\helpers\Url::toRoute(['student-eservice/history', 'guid' => $model->guid]) ?>">Student Eservices</a>
                         <?php endif; ?>
                         <?php if($model->x_board == \common\models\Board::CBSE_BOARD_CODE || $model->previous_board == \common\models\Board::CBSE_BOARD_CODE): ?>
@@ -200,7 +200,7 @@ $this->registerJs('CropController.crop();');
             </div>
         </div>
     <?php endif; ?>
-    <?php if ((Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasAdminRole()) && $model->stream_code == common\models\Stream::STREAM_5CODE): ?>
+    <?php if ((Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && $model->stream_code == common\models\Stream::STREAM_5CODE): ?>
         <div class="action-btn"> 
             <a  class="button blue small pull-right" href="<?= yii\helpers\Url::toRoute(['result-entry', 'guid' => $model->guid] )?>"> Result Entry</a> 
         </div>
@@ -472,7 +472,7 @@ $this->registerJs('CropController.crop();');
         </div>
     <?php } ?>
 
-            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasStudyCenterRole()):
+            <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || \Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || \Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasAdminViewRole()):
                 ?>
                 <?= $this->render('partials/_optional-details', ['model' => $model]) ?>
                 <?php if (!\Yii::$app->user->hasStudyCenterRole() && !\Yii::$app->user->hasTocManagerRole()): ?>
