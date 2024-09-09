@@ -5,6 +5,7 @@ namespace api\modules\result\controllers;
 use Yii;
 use common\models\caching\ModelCache;
 use common\models\Course;
+use common\models\ListType;
 use result\models\ResultSubject;
 use common\models\Subject;
 use result\models\SearchModel;
@@ -327,7 +328,7 @@ class StudentController extends BaseApiController
                     "practical" => $resultSubjectModel->practical_marks,
                     "internal" => $resultSubjectModel->tma_marks,
                     "total" => $resultSubjectModel->total_marks,
-                    "result" => $resultSubjectModel->is_result || 'P'
+                    "result" => ListType::getListTypeName($resultSubjectModel->is_result)
                 ];
             }
 
