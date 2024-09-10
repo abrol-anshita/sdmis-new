@@ -1015,6 +1015,7 @@ class AuthItem extends BaseAuthItem
                 self::ESERVICE_CREATE_UPDATE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_CREATE_UPDATE))),
                 self::ESERVICE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DELETE))),
                 self::ESERVICE_DETAIL => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DETAIL))),
+                self::ESERVICE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_VIEW))),
             ],
             self::EVENT => [
                 self::EVENT => ucwords(strtolower(str_replace('_', ' ', self::EVENT))),
@@ -1198,6 +1199,7 @@ class AuthItem extends BaseAuthItem
     {
         $permission = [
             self::REGIONAL_CENTER => 'REGIONAL CENTER',
+            self::REGIONAL_CENTER_VIEW => 'REGIONAL CENTRE VIEW',
             self::ADD_EDIT_REGIONAL_CENTER => 'ADD EDIT REGIONAL CENTER',
             self::DELETE_REGIONAL_CENTER => 'Delete REGIONAL CENTER',
         ];
