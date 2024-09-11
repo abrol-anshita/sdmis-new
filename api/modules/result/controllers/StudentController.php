@@ -8,6 +8,7 @@ use common\models\Course;
 use common\models\ListType;
 use result\models\ResultSubject;
 use common\models\Subject;
+use components\Helper;
 use result\models\SearchModel;
 use result\models\SecondaryResult;
 use result\models\RecheckResultNotify;
@@ -15,6 +16,7 @@ use result\models\PenaltyType;
 use result\models\PublicExamResult;
 use result\models\UnfairMeans;
 use Exception;
+use result\models\LogPlaResultApi;
 use result\models\MarksheetSearchModel;
 use result\models\Result;
 
@@ -23,6 +25,7 @@ class StudentController extends BaseApiController
     private $actionParamsAllowed = [
         'search' => ['rollNo', 'type'],
         'ufmCertificate' => ['rollNo'],
+        'UllasResult' => ['data']
     ];
     public function beforeAction($action)
     {
@@ -381,6 +384,60 @@ class StudentController extends BaseApiController
             );
         } catch (Exception $e) {
             return $this->failedResponse('ERR005', $e->getMessage());
+        }
+    }
+
+    public function actionUllasResult()
+    {
+        $postParams = Yii::$app->request->post();
+        // check if extra params
+        if (!isset($postParams['data']) || !is_array($postParams['data']) || empty($postParams['data'])) {
+            return $this->failedResponse('ERR001', 'Data can not be blank.');
+        }
+        $diff = array_diff(array_keys($postParams), $this->actionParamsAllowed['UllasResult']);
+        // print_r($diff);die;
+        if (count($diff) > 0) {
+            return $this->failedResponse('ERR002', 'Extra params not allowed: ' . implode(',', array_values($diff)));
+        }
+        try {
+            $data = $postParams['data'];
+            $respData = [];
+            foreach($data as $idx=>$row) {
+                $rowResp = [
+                    'nic_result_id' => $row['nic_result_id'],
+                    'nios_reference_id' => '',
+                    'error' => ''
+                ];
+
+                $logPlaResultApiLog = LogPlaResultApi::findByNicResultId($row['nic_result_id'], [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'orderBy' => ['id' => SORT_DESC]
+                ]);
+
+                if (empty($logPlaResultApiLog)) {
+                    $logPlaResultApiLog = new LogPlaResultApi();
+                }
+
+                $logPlaResultApiLog->attributes = $row;
+                $logPlaResultApiLog->nic_result_id = (string) $row['nic_result_id'];
+                $logPlaResultApiLog->exam_id = (string) $row['exam_id'];
+                if ($logPlaResultApiLog->save()) {
+                    $rowResp['nios_reference_id'] = $logPlaResultApiLog->id;
+                } else {
+                    $rowResp['error'] = Helper::convertModelErrorsToString($logPlaResultApiLog->errors); 
+                }
+
+                $respData[] = $rowResp;
+            }
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'data' => $respData,
+                    "message" => "Records updated successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR003', $e->getMessage());
         }
     }
 }
