@@ -184,7 +184,7 @@ return [
     'public.exam.year' => '2023',
     'public.exam.block' => '12',
     'hall.ticket.theory' => false,
-    'hall.ticket.practical' => false,
+    'hall.ticket.practical' => true,
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',
     'currencyApi' => 'https://api.exchangeratesapi.io/latest?base=USD',
     'currencyApiNew' => 'https://free.currconv.com/api/v7/convert?q=USD_INR&compact=ultra&apiKey=7e4d06d28143165018d0',
