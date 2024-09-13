@@ -20,7 +20,6 @@ class AcademicYearController extends AdminController
         if (!Yii::$app->user->hasModulePermission(AuthItem::ACADEMIC_YEAR)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-
         return parent::beforeAction($action);
     }
 
