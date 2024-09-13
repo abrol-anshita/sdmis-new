@@ -25,6 +25,10 @@ class UserController extends AdminController
 
     public function actionIndex()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::USER)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
         $searchModel = new \common\models\search\UserSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
@@ -35,7 +39,7 @@ class UserController extends AdminController
 
     public function actionCreate()
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::USER_ADD_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new \backend\models\UserForm;
@@ -52,7 +56,7 @@ class UserController extends AdminController
 
     public function actionEdit($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::USER_ADD_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $userModel = $this->findByModel($guid);
@@ -99,7 +103,7 @@ class UserController extends AdminController
     
     public function actionChangePassword($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::USER_CHANGE_PASSWORD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -120,6 +124,9 @@ class UserController extends AdminController
     }
     public function actionProfile()
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::USER_CHANGE_PASSWORD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $userModel = $this->findByModel(Yii::$app->user->identity->guid);
 
         $model = new \backend\models\UserForm;
@@ -139,7 +146,7 @@ class UserController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::USER_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
@@ -162,7 +169,7 @@ class UserController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::USER_STATUS)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = $this->findByModel($guid);
@@ -231,6 +238,9 @@ class UserController extends AdminController
     
     public function actionAutoLogin($guid)
     {
+        if (!Yii::$app->user->hasModulePermission(AuthItem::USER_AUTO_LOGIN)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $user = $this->findByModel($guid);
         if(empty($user)){
             throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");

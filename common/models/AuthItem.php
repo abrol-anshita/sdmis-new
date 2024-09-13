@@ -219,6 +219,9 @@ class AuthItem extends BaseAuthItem
     const USER_DELETE = 'USER_DELETE';
     const USER_PERMISSION = 'USER_PERMISSION';
     const USER_AUTO_LOGIN = 'USER_AUTO_LOGIN';
+    const USER_CHANGE_PASSWORD = 'USER_CHANGE_PASSWORD';
+    const USER_STATUS = 'USER_STATUS';
+    const PROFILE = 'PROFILE';
 
     const STUDY_CENTRE = 'STUDY_CENTRE';
     const CREATE_UPDATE_STUDY_CENTRE = 'CREATE_UPDATE_STUDY_CENTRE';
@@ -1164,6 +1167,9 @@ class AuthItem extends BaseAuthItem
             self::USER_DELETE => 'Delete User',
             self::USER_PERMISSION => 'Assign / Revoke User Permission',
             self::USER_AUTO_LOGIN => 'Auto login user',
+            self::USER_CHANGE_PASSWORD => 'User Change Password',
+            self::USER_STATUS => 'Status',
+            self::PROFILE => 'PROFILE',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
