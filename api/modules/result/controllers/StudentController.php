@@ -319,7 +319,8 @@ class StudentController extends BaseApiController
                 "mother_name" => $resultModel->father_name,
                 "father_name" => $resultModel->mother_name,
                 "examination_year" => $resultModel->exam_year,//"April - 2024",
-                "examination_month" => $resultModel->exam_month
+                "examination_month" => $resultModel->exam_month,
+                "final_result" => Result::getFinalResult($resultModel->final_result)
             ];
 
             foreach($resultSubjectModels as $key=>$resultSubjectModel) {
