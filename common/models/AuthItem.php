@@ -200,6 +200,8 @@ class AuthItem extends BaseAuthItem
     const STUDENT_TMA_SUBJECT_WISE = 'STUDENT_TMA_SUBJECT_WISE';
     const SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT = 'SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT';
     const TMA_STATUS_REPORT = 'TMA_STATUS_REPORT';
+    const STUDENT_AND_SUBJECT_EXPERT_REPORT_REGIONAL_WISE = 'STUDENT_AND_SUBJECT_EXPERT_REPORT_REGIONAL_WISE';
+    const AGGRIGATE_TMA_UPLOAD_REPORT = 'AGGRIGATE_TMA_UPLOAD_REPORT';
         
     const FEES = 'FEES';
     const FEES_VIEW = 'FEES_VIEW';
@@ -1112,7 +1114,9 @@ class AuthItem extends BaseAuthItem
                 self::TMA_REPORT_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::TMA_REPORT_SUBJECT_WISE))),
                 self::STUDENT_TMA_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TMA_SUBJECT_WISE))),
                 self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))),
-                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),               
+                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))), 
+                self::STUDENT_AND_SUBJECT_EXPERT_REPORT_REGIONAL_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_AND_SUBJECT_EXPERT_REPORT_REGIONAL_WISE))),
+                self::AGGRIGATE_TMA_UPLOAD_REPORT => ucwords(strtolower(str_replace('_', ' ', self::AGGRIGATE_TMA_UPLOAD_REPORT))),              
                 ],
             self::ROLE => [
                 self::ROLE => ucwords(strtolower(str_replace('_', ' ', self::ROLE))),
@@ -1138,6 +1142,13 @@ class AuthItem extends BaseAuthItem
                 self::SUBJECT_ADD => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_ADD))),
                 self::SUBJECT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_EDIT))),
                 self::SUBJECT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_DELETE))),
+            ], 
+            self::BANNER => [
+                self::BANNER => ucwords(strtolower(str_replace('_', ' ', self::BANNER))),
+                self::BANNER_VIEW => ucwords(strtolower(str_replace('_', ' ', self::BANNER_VIEW))),
+                self::BANNER_ADD => ucwords(strtolower(str_replace('_', ' ', self::BANNER_ADD))),
+                self::BANNER_EDIT => ucwords(strtolower(str_replace('_', ' ', self::BANNER_EDIT))),
+                self::BANNER_DELETE => ucwords(strtolower(str_replace('_', ' ', self::BANNER_DELETE))),
             ],           
                       
         ];

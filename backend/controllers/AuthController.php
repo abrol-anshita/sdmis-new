@@ -1588,7 +1588,11 @@ class AuthController extends AdminController
     public function actionStudentAndSubjectExpertReportRegionalWise($regionalCenterCode = null)
     {
         
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasDevRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasDevRole() && !Yii::$app->user->hasAdminViewRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+
+        if (!Yii::$app->user->can(AuthItem::STUDENT_AND_SUBJECT_EXPERT_REPORT_REGIONAL_WISE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -1727,7 +1731,11 @@ class AuthController extends AdminController
     public function actionAggregateTmaUploadReport()
     {
 
-        if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasDevRole()) {
+        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasDevRole() && !Yii::$app->user->hasAdminViewRole()) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
+
+        if (!Yii::$app->user->can(AuthItem::AGGRIGATE_TMA_UPLOAD_REPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 

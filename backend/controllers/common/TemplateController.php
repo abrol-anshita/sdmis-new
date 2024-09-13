@@ -6,6 +6,7 @@ use Yii;
 use common\models\MessageTemplateSearch;
 use common\models\MessageTemplate;
 use common\models\caching\ModelCache;
+use common\models\AuthItem;
 
 /**
  * Description of MessageTemplateController
@@ -22,6 +23,9 @@ class TemplateController extends \backend\controllers\AdminController
 //        if (Yii::$app->controller->id !== 'template' || empty($this->type)) {
 //            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
 //        }
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         return parent::beforeAction($action);
     }
 
@@ -31,6 +35,10 @@ class TemplateController extends \backend\controllers\AdminController
      */
     public function actionIndex()
     {
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE_VIEW)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
         $searchModel = new MessageTemplateSearch();
         $searchModel->type = $this->type;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
@@ -42,6 +50,9 @@ class TemplateController extends \backend\controllers\AdminController
 
     public function actionCreate()
     {
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE_ADD)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = new MessageTemplate;
         $model->type = $this->type;
         if (\Yii::$app->request->isPost) {
@@ -60,6 +71,9 @@ class TemplateController extends \backend\controllers\AdminController
 
     public function actionUpdate($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findModel($guid);
         if (\Yii::$app->request->isPost) {
 
@@ -78,6 +92,9 @@ class TemplateController extends \backend\controllers\AdminController
 
     public function actionDelete($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findModel($guid);
         try {
 
@@ -94,6 +111,9 @@ class TemplateController extends \backend\controllers\AdminController
 
     public function actionStatus($guid)
     {
+        if (!Yii::$app->user->can(AuthItem::TEMPLATE_STATUS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
         $model = $this->findModel($guid);
 
         try {
