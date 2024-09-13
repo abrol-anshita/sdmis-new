@@ -329,7 +329,7 @@ class BasePaymentController extends \frontend\controllers\AppController
 //            
            $this->obj->referenceNo = $orderId;
            $this->obj->amount = (int)$amount;
-           $this->_encryptIciciRequest();
+           $this->_encryptIciciRequest($requestedParams);
             $this->_saveLogTransaction($transactionId, $requestedParams);    
             return $this->renderPartial('icici-redirect', [
                         'action' => Yii::$app->params['icici']['url'],
@@ -543,7 +543,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 'productinfo' => $this->appModule,
                 'firstname' => $this->_studentModel->name,
                 'param_1' => $this->_studentModel->academic_year_code.'-'.$this->_studentModel->block_code,
-                'param_2' => $accountSubHead,
+                'account-sub-head' => $accountSubHead,
                 'param_3' => $this->_studentModel->course_code,
                 'param_4' => $this->_studentModel->father_name,
                 'param_5' => Transaction::PORTAL_SDMIS
@@ -911,12 +911,13 @@ class BasePaymentController extends \frontend\controllers\AppController
         $this->obj = new \components\SabPaisa($dataParams);
     }
     
-    private function _encryptIciciRequest()
+    private function _encryptIciciRequest($requestedParams)
     {
         $mandatory_fields = $this->obj->referenceNo . "|" . $this->obj->submerchantKey . "|" . $this->obj->amount;
         
-        $optional_fields = $this->obj->referenceNo. "|". $this->appModule. "|". $this->_studentModel->name. "|". $this->_studentModel->stream_code. 
-                "|". $this->_studentModel->course_code. "|". $this->_studentModel->father_name;
+        // $optional_fields = $this->obj->referenceNo. "|". $this->appModule. "|". $this->_studentModel->name. "|". $this->_studentModel->stream_code . "|" . $this->_studentModel->course_code. "|". $this->_studentModel->father_name;
+        // optional fields updated
+        $optional_fields = $this->appModule. "|". $this->_studentModel->name. "|". $this->_studentModel->academic_year_code . '-' . $this->_studentModel->block_code . '-' . $this->_studentModel->course_code . '|' . $requestedParams['account-sub-head']. '|' . $this->_studentModel->father_name. "|". Transaction::PORTAL_SDMIS;
         
         //Start Encrypted Form 
         $enc_ref_no = $this->obj->aes128Encrypt($this->obj->referenceNo, $this->obj->aesKey);
