@@ -6,6 +6,7 @@ class MarksheetSearchModel extends \yii\base\Model
 {
 
     public $roll_number;
+    public $mobile_no;
     public $captcha;
     public $state;
     public $distname;
@@ -25,6 +26,7 @@ class MarksheetSearchModel extends \yii\base\Model
         return [
             [['roll_number'], 'required', 'except' => [self::SCENARIO_BASIC_LITERACY, self::SCENARIO_RESULT_API]],
             [['roll_number'], 'string', 'max' => 14],
+            [['mobile_no'], 'string', 'max' => 10],
             [['state','distname'], 'string'],
             [['exam_year','exam_month','program_id'], 'integer'],
             [['captcha'], 'required', 'except' => self::SCENARIO_RESULT_API],
@@ -37,6 +39,17 @@ class MarksheetSearchModel extends \yii\base\Model
     public function getData()
     {
         $resultPlaModel = \result\models\ResultPla::find()->where('roll=:roll', [':roll' => $this->roll_number])
+        // ->andWhere('program_id =:program_id',[':program_id' => $this->program_id])
+        ->andWhere('exam_year=:exam_year',[':exam_year' => $this->exam_year])
+        ->andWhere('exam_month=:exam_month',[':exam_month' => $this->exam_month])
+        ->one();
+        // echo $resultPlaModel->createCommand()->getRawSql();;die;
+        return $resultPlaModel;
+    }
+
+    public function getDataV2()
+    {
+        $resultPlaModel = \result\models\LogPlaResultApi::find()->where('mobile=:mobileNo', [':mobileNo' => $this->mobile_no])
         // ->andWhere('program_id =:program_id',[':program_id' => $this->program_id])
         ->andWhere('exam_year=:exam_year',[':exam_year' => $this->exam_year])
         ->andWhere('exam_month=:exam_month',[':exam_month' => $this->exam_month])
