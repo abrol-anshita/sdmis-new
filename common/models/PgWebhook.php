@@ -200,6 +200,9 @@ class PgWebhook extends BasePgWebhook
                 $responseTransactionId = isset($pgResponse["merchant_txn"]) ? $pgResponse["merchant_txn"] : null;
                 $status = $pgResponse['txn_status_message'];
             } elseif ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_ICICI) {
+                $pgResponse = $pgResponse['XML'];
+                $MandatoryFields = explode("|", $pgResponse['MandatoryFields']);
+                $pgResponse['ReferenceNo'] = $MandatoryFields[0];
                 $responseTransactionId = isset($pgResponse["ReferenceNo"]) ? $pgResponse["ReferenceNo"] : null;
                 $status = $pgResponse['status'];
             } elseif ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_BOI) {
@@ -278,9 +281,9 @@ class PgWebhook extends BasePgWebhook
                 $transactionModel->failed_msg = !empty($pgResponse['status_message']) ? $pgResponse['status_message'] : NULL;
             }
             if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_ICICI) {
-                $transactionModel->response_amount = !empty($pgResponse['Total_Amount']) ? $pgResponse['Total_Amount'] : NULL;
-                $transactionModel->gateway_id = !empty($pgResponse['Unique_Ref_Number']) ? $pgResponse['Unique_Ref_Number'] : NULL;
-                $transactionModel->failed_msg = !empty($pgResponse['status']) ? $pgResponse['status'] : NULL;
+                $transactionModel->response_amount = !empty($pgResponse['TranAmt']) ? $pgResponse['TranAmt'] : NULL;
+                $transactionModel->gateway_id = !empty($pgResponse['TrnId']) ? $pgResponse['TrnId'] : NULL;
+                $transactionModel->failed_msg = !empty($pgResponse['Status']) ? $pgResponse['Status'] : NULL;
             }
 
             if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_BOI) {

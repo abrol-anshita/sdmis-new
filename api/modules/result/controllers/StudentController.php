@@ -23,6 +23,7 @@ use result\models\Result;
 class StudentController extends BaseApiController
 {
     private $actionParamsAllowed = [
+        'certificate' => ['type','rollNo', 'mobileNo', 'year', 'month'],
         'search' => ['rollNo', 'type'],
         'ufmCertificate' => ['rollNo'],
         'UllasResult' => ['data']
@@ -128,9 +129,15 @@ class StudentController extends BaseApiController
             $model = new \result\models\MarksheetSearchModel;
             $postParams = Yii::$app->request->post();
             //print_r($postParams['rollNo']);die;
-            if (!isset($postParams['rollNo']) || empty($postParams['rollNo'])) {
-                return $this->failedResponse('ERR001', 'Roll number can not be blank.');
+            if (!isset($postParams['type']) || empty($postParams['type']) || !in_array($postParams['type'], [1,2])) {
+                return $this->failedResponse('ERR001', 'Type can not be blank.');
             }
+            if ($postParams['type'] == 1 && (!isset($postParams['rollNo']) || empty($postParams['rollNo']))) {
+                return $this->failedResponse('ERR001', 'Roll number can not be blank.');
+            } elseif ($postParams['type'] == 2 && (!isset($postParams['mobileNo']) || empty($postParams['mobileNo']))) {
+                return $this->failedResponse('ERR001', 'Mobile no can not be blank.');
+            }
+
             if (empty($postParams['year']) || empty($postParams['year'])) {
                 return $this->failedResponse('ERR002', 'Exam year can not be blank.');
             }
@@ -138,9 +145,11 @@ class StudentController extends BaseApiController
                 return $this->failedResponse('ERR003', 'Exam month can not be blank.');
             }
             $params = ['MarksheetSearchModel' => [
-                'roll_number' => $postParams['rollNo'],
+                'roll_number' => isset($postParams['rollNo']) ? $postParams['rollNo'] :  '',
+                'mobile_no' => isset($postParams['mobileNo']) ? $postParams['mobileNo'] : '',
                 'exam_year' => (int) $postParams['year'],
-                'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
+                'exam_month' => $postParams['month'],
+                // 'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
                 // 'exam_month' => 10,
                 // 'program_id' => 2
             ]];
@@ -150,17 +159,18 @@ class StudentController extends BaseApiController
             // $model->program_id = base64_decode($params['program_id']);
             // if (Yii::$app->request->isPost) {
             if ($model->load($params) && $model->validate()) {
-                $studentDataModel = $model->getData();
+                $studentDataModel = $model->getDataV2();
                 // print_r($studentDataModel);die;
 
                 if (empty($studentDataModel)) {
                     return $this->failedResponse('ERR004', 'NO RECORD FOUND');
                     //throw new \yii\web\HttpException(400, 'No Records Found');
                 } else {
-                    $htmlData = $this->renderPartial('@result/views/home/nios-certificate', ['studentDataModel' => $studentDataModel]);
+                    $htmlData = $this->renderPartial('@result/views/home/nios-certificate-v2', ['studentDataModel' => $studentDataModel]);
                 }
             }
             // }
+            // echo $htmlData;die;
 
             return $this->successResponse(
                 $this->statusCode,
