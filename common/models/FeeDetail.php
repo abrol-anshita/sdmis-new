@@ -196,6 +196,12 @@ class FeeDetail extends BaseFeeDetail
         if (isset($params['feeTypeId'])) {
             $modelAQ->andWhere($tableName.'.fee_type_id =:feeTypeId', [':feeTypeId' => $params['feeTypeId']]);
         }
+        
+        if (isset($params['joinFee'])) {
+            $modelAQ->innerJoin('fee', 'fee_detail.fee_id = fee.id');
+            $modelAQ->andWhere('fee_detail.with_effect_date <=:withEffectDate', [':withEffectDate' => date('Y-m-d')]);
+            $modelAQ->orderBy('fee_detail.with_effect_date desc');
+        }
 
         // echo $modelAQ->createCommand()->getRawSql();die;
 
