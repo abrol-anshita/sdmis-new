@@ -191,7 +191,7 @@ class TocForm extends Model
         return $query->asArray()->all();
     }
     
-    public static function getExportRawData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode)
+    public static function getExportRawData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode, $toDateConfirm, $fromDateConfirm)
     {
         $selectCols = ['student.name', 'student.enrollment_no', 'student.reference_no', 'previous_board',
                     'student.previous_roll_number','previous_year_of_passing', "board.name AS boardName", 
@@ -217,24 +217,24 @@ class TocForm extends Model
         }
         if(($blockCode > 3) && $toDate != 'NULL'){
             $subQuery = ExamOnDemand::find()->select(['student_id', 'min(confirm_date) as confirm_date'])
-                    ->where('confirm_date <= :toDate', [':toDate' => $toDate])->groupBy(['student_id']);
+                    ->where('confirm_date <= :toDate', [':toDate' => $toDateConfirm])->groupBy(['student_id']);
             $query->innerJoin(['temp' => $subQuery], 'temp.student_id = student.id');
         }
         if(($blockCode > 3) && $fromDate != 'NULL'){
             array_push($selectCols, 'temp.confirm_date');
             $query->select($selectCols);
-            $query->andWhere('temp.confirm_date >= :fromDate', [':fromDate' => $fromDate]);
+            $query->andWhere('temp.confirm_date >= :fromDate', [':fromDate' => $fromDateConfirm]);
         }
         if(($blockCode = 1 OR $blockCode = 2 OR $blockCode = 3) && !empty($fromDate) && $fromDate != 'NULL' ){
             $query->andWhere('student.created_on >= UNIX_TIMESTAMP(:fromDate)', [':fromDate' => $fromDate]);
         }
         if(($blockCode = 1 OR $blockCode = 2 OR $blockCode = 3) && !empty($toDate) && $toDate  != 'NULL'){
-            $query->andWhere('student.created_on >= UNIX_TIMESTAMP(:toDate)', [':toDate' => $toDate]);
+            $query->andWhere('student.created_on <= UNIX_TIMESTAMP(:toDate)', [':toDate' => $toDate]);
         }
         
         $command = $query->createCommand();
         $data = $command->queryAll();
-        
+        // echo $query->createCommand()->getRawSql(); die;
         return $data;
     }
     

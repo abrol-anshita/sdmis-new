@@ -511,6 +511,9 @@ class TocManagerController extends AdminController
             
             $fromDate = !empty($postParams['from_date'])? "'".\components\Helper::convertNetworkTimeZone(strtotime($postParams['from_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC') ."'" : "NULL";
             $toDate = !empty($postParams['to_date'])? "'". \components\Helper::convertNetworkTimeZone(strtotime($postParams['to_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC')."'" : "NULL";
+
+            $fromDateConfirm = !empty($postParams['from_date'])? \components\Helper::convertNetworkTimeZone(strtotime($postParams['from_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC') : "NULL";
+            $toDateConfirm = !empty($postParams['to_date'])? \components\Helper::convertNetworkTimeZone(strtotime($postParams['to_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC') : "NULL";
             $academicYearModel = \common\models\AcademicYear::findByCode($academicYearCode);
             if ($academicYearModel == NULL) {
                 $validate = FALSE;
@@ -530,7 +533,7 @@ class TocManagerController extends AdminController
                 else {
                     $allowExamDate = TRUE;
                 }
-                $exportData = $this->getTOCData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode, $allowExamDate);
+                $exportData = $this->getTOCData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode, $allowExamDate, $toDateConfirm, $fromDateConfirm);
                 
                 if(!empty($exportData)) {
                    $this->exportTocData($exportData, $allowExamDate); 
@@ -543,13 +546,13 @@ class TocManagerController extends AdminController
         return $this->render('export-raw', ['tab' => 'tocTab']);
     }
     
-    private function getTOCData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode, $allowExamDate = FALSE)
+    private function getTOCData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode, $allowExamDate = FALSE, $toDateConfirm, $fromDateConfirm)
     {
         if(empty($regionalCode)){
             $regionalCode = 'NULL';
         }
         
-        $studentModel = TocForm::getExportRawData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode);
+        $studentModel = TocForm::getExportRawData($academicYearCode, $blockCode, $fromDate, $toDate, $regionalCode, $toDateConfirm, $fromDateConfirm);
        
 //        $query = "call sp_toc_export({$fromDate}, {$toDate}, '{$blockCode}', '{$academicYearCode}', $regionalCode)";
 //        $studentModel = YII::$app->db->createCommand($query)->queryAll();
