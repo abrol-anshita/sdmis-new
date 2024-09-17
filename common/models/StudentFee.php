@@ -270,7 +270,7 @@ class StudentFee extends BaseStudentFee
         }
 
         $fees = \common\models\Fee::findByKeys($feeParams);
-
+        //print_r($fees);exit;
         if (empty($fees)) {
             throw new \components\exceptions\AppException('Fees data Not found !!');
         }
@@ -280,7 +280,7 @@ class StudentFee extends BaseStudentFee
              'joinFee' => true
         ]);
 
-        // echo '<pre>'; print_r($feeDetail);die;
+       // echo '<pre>'; print_r($feeDetail);die;
 
         if (empty($feeDetail)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
