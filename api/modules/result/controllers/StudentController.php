@@ -54,13 +54,14 @@ class StudentController extends BaseApiController
             }
 
             $model = new MarksheetSearchModel();
-            // $model->program_id = base64_decode($params['program_id']);
+            $model->program_id = $postParams['programId'];
             // echo base64_decode('Mg==');
             $params = ['MarksheetSearchModel' => [
                 'state' => $postParams['state'],
                 'distname' => $postParams['district'],
                 'exam_year' => (int) $postParams['year'],
-                'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
+                'exam_month' => (int) $postParams['month'],
+                // 'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
                 // 'exam_month' => 10,
                 // 'program_id' => 2
             ]];
@@ -85,24 +86,48 @@ class StudentController extends BaseApiController
             if ($model->load($params) && $model->validate()) {
                 $model->load($postParams);
                 // print_r($postParams);die;
-                $postParams['selectCols'] = [
-                    'result_pla.mhtno as serialNo',
-                    'result_pla.roll as rollNo',
-                    'result_pla.name',
-                    'result_pla.mname as motherName',
-                    'result_pla.fname as fatherName',
-                    'result_pla.age',
-                    'result_pla.date_dec as date',
-                    'result_pla.mrk_read as marksReading',
-                    'result_pla.mrk_write as marksWriting',
-                    'result_pla.mrk_numer as marksNumeracy',
-                    'result_pla.mrk_total as total',
-                    'result_pla.result as result'
-                ];
-                $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
-                $postParams['limit'] = $postParams['pageLimit'] ?? 10;
-                $postParams['offset'] = $postParams['page'] ?? 0;
-                $list = $model->getDataWithPagination($postParams);
+                if ($postParams['programId'] == MarksheetSearchModel::BLP_PROGRAME_ID) {
+                    $postParams['selectCols'] = [
+                        'result_pla.mhtno as serialNo',
+                        'result_pla.roll as rollNo',
+                        'result_pla.name',
+                        'result_pla.mname as motherName',
+                        'result_pla.fname as fatherName',
+                        'result_pla.age',
+                        'result_pla.date_dec as date',
+                        'result_pla.mrk_read as marksReading',
+                        'result_pla.mrk_write as marksWriting',
+                        'result_pla.mrk_numer as marksNumeracy',
+                        'result_pla.mrk_total as total',
+                        'result_pla.result as result'
+                    ];
+                    $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
+                    $postParams['limit'] = $postParams['pageLimit'] ?? 10;
+                    $postParams['offset'] = $postParams['page'] ?? 0;
+                    $list = $model->getDataWithPagination($postParams);
+                } elseif ($postParams['programId'] == MarksheetSearchModel::NILP_PROGRAME_ID) {
+                    $postParams['selectCols'] = [
+                        'log_pla_result_api.mhtno as serialNo',
+                        'log_pla_result_api.enrollment_no as rollNo',
+                        "concat(log_pla_result_api.first_name, ' ', log_pla_result_api.last_name) as name",
+                        'log_pla_result_api.mother_name as motherName',
+                        'log_pla_result_api.father_name as fatherName',
+                        'log_pla_result_api.age',
+                        'log_pla_result_api.result_date as date',
+                        'log_pla_result_api.reading as marksReading',
+                        'log_pla_result_api.writing as marksWriting',
+                        'log_pla_result_api.numeracy as marksNumeracy',
+                        'log_pla_result_api.total_marks as total',
+                        'log_pla_result_api.marks_status as result'
+                    ];
+                    $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
+                    $postParams['limit'] = $postParams['pageLimit'] ?? 10;
+                    $postParams['offset'] = $postParams['page'] ?? 0;
+                    $list = $model->getDataWithPaginationUllas($postParams);
+                }
+                
+                
+                
                 // print_r($list);die;
                 if (empty($list)) {
                     throw new \yii\web\HttpException(400, 'No Records Found');
@@ -151,6 +176,80 @@ class StudentController extends BaseApiController
                 'exam_month' => $postParams['month'],
                 // 'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
                 // 'exam_month' => 10,
+                'program_id' => $postParams['programId']
+            ]];
+            $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
+            // $model->load($params);
+            $htmlData = '';
+            // $model->program_id = base64_decode($params['program_id']);
+            // if (Yii::$app->request->isPost) {
+            if ($model->load($params) && $model->validate()) {
+                if ($postParams['programId'] == MarksheetSearchModel::NILP_PROGRAME_ID) {
+                    $studentDataModel = $model->getDataV2();
+                    // print_r($studentDataModel);die;
+
+                    if (empty($studentDataModel)) {
+                        return $this->failedResponse('ERR004', 'NO RECORD FOUND');
+                        //throw new \yii\web\HttpException(400, 'No Records Found');
+                    } else {
+                        $htmlData = $this->renderPartial('@result/views/home/nios-certificate-ullas', ['studentDataModel' => $studentDataModel]);
+                    }
+                } elseif ($postParams['programId'] == MarksheetSearchModel::BLP_PROGRAME_ID) {
+                    $studentDataModel = $model->getData();
+                    // print_r($studentDataModel);die;
+
+                    if (empty($studentDataModel)) {
+                        return $this->failedResponse('ERR004', 'NO RECORD FOUND');
+                        //throw new \yii\web\HttpException(400, 'No Records Found');
+                    } else {
+                        $htmlData = $this->renderPartial('@result/views/home/nios-certificate-blp', ['studentDataModel' => $studentDataModel]);
+                    }
+                }
+            }
+            // }
+            // echo $htmlData;die;
+
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'htmlData' => $htmlData,
+                    "message" => "Certificate found successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR005', $e->getMessage());
+        }
+    }
+
+    public function actionPlaCertificate()
+    {
+        try {
+            $model = new \result\models\MarksheetSearchModel;
+            $postParams = Yii::$app->request->post();
+            //print_r($postParams['rollNo']);die;
+            if (!isset($postParams['type']) || empty($postParams['type']) || !in_array($postParams['type'], [1,2])) {
+                return $this->failedResponse('ERR001', 'Type can not be blank.');
+            }
+            if ($postParams['type'] == 1 && (!isset($postParams['rollNo']) || empty($postParams['rollNo']))) {
+                return $this->failedResponse('ERR001', 'Roll number can not be blank.');
+            } elseif ($postParams['type'] == 2 && (!isset($postParams['mobileNo']) || empty($postParams['mobileNo']))) {
+                return $this->failedResponse('ERR001', 'Mobile no can not be blank.');
+            }
+
+            if (empty($postParams['year']) || empty($postParams['year'])) {
+                return $this->failedResponse('ERR002', 'Exam year can not be blank.');
+            }
+            if (!isset($postParams['month']) || empty($postParams['month'])) {
+                return $this->failedResponse('ERR003', 'Exam month can not be blank.');
+            }
+            $params = ['MarksheetSearchModel' => [
+                'roll_number' => isset($postParams['rollNo']) ? $postParams['rollNo'] :  '',
+                'mobile_no' => isset($postParams['mobileNo']) ? $postParams['mobileNo'] : '',
+                'exam_year' => (int) $postParams['year'],
+                'exam_month' => $postParams['month'],
+                'program_id' => MarksheetSearchModel::BLP_PROGRAME_ID
+                // 'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
+                // 'exam_month' => 10,
                 // 'program_id' => 2
             ]];
             $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
@@ -159,7 +258,7 @@ class StudentController extends BaseApiController
             // $model->program_id = base64_decode($params['program_id']);
             // if (Yii::$app->request->isPost) {
             if ($model->load($params) && $model->validate()) {
-                $studentDataModel = $model->getDataV2();
+                $studentDataModel = $model->getData();
                 // print_r($studentDataModel);die;
 
                 if (empty($studentDataModel)) {
