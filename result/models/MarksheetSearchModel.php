@@ -39,7 +39,7 @@ class MarksheetSearchModel extends \yii\base\Model
     public function getData()
     {
         $resultPlaModel = \result\models\ResultPla::find()->where('roll=:roll', [':roll' => $this->roll_number])
-        // ->andWhere('program_id =:program_id',[':program_id' => $this->program_id])
+        ->andWhere('program_id =:program_id',[':program_id' => $this->program_id])
         ->andWhere('exam_year=:exam_year',[':exam_year' => $this->exam_year])
         ->andWhere('exam_month=:exam_month',[':exam_month' => $this->exam_month])
         ->one();
@@ -57,6 +57,7 @@ class MarksheetSearchModel extends \yii\base\Model
         // echo $resultPlaModel->createCommand()->getRawSql();;die;
         return $resultPlaModel;
     }
+    
 
     public function getDataWithPagination($params)
     {
@@ -68,6 +69,10 @@ class MarksheetSearchModel extends \yii\base\Model
         }
         else {
             $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($this->program_id)) {
+            $modelAQ->andWhere('program_id=:program_id',[':program_id' => $this->program_id]);
         }
 
         if (isset($this->exam_year)) {
@@ -88,6 +93,47 @@ class MarksheetSearchModel extends \yii\base\Model
 
         if (isset($params['startWith'])) {
             $modelAQ->andWhere('name like :startWith',[':startWith' => $params['startWith']. '%']); 
+        }
+
+        // echo $modelAQ->createCommand()->getRawSql();;die;
+        return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+     
+    }
+
+    public function getDataWithPaginationUllas($params)
+    {
+        $modelAQ = \result\models\LogPlaResultApi::find();
+        $tableName = \result\models\LogPlaResultApi::tableName();
+
+        if (isset($params['selectCols']) && !empty($params['selectCols'])) {
+            $modelAQ->select($params['selectCols']);
+        }
+        else {
+            $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($this->program_id)) {
+            // $modelAQ->andWhere('program_id=:program_id',[':program_id' => $this->program_id]);
+        }
+
+        if (isset($this->exam_year)) {
+            $modelAQ->andWhere('exam_year=:exam_year',[':exam_year' => $this->exam_year]);
+        }
+
+        if (isset($this->state)) {
+            $modelAQ->andWhere('state=:state',[':state' => $this->state]);
+        }
+
+        if (isset($this->distname)) {
+            $modelAQ->andWhere('district=:distname',[':distname' => $this->distname]);
+        }
+
+        if (isset($this->exam_month)) {
+            $modelAQ->andWhere('exam_month=:exam_month',[':exam_month' => $this->exam_month]); 
+        }
+
+        if (isset($params['startWith'])) {
+            $modelAQ->andWhere('first_name like :startWith',[':startWith' => $params['startWith']. '%']); 
         }
 
         // echo $modelAQ->createCommand()->getRawSql();;die;

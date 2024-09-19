@@ -22,12 +22,6 @@ use result\models\Result;
 
 class StudentController extends BaseApiController
 {
-    private $actionParamsAllowed = [
-        'certificate' => ['type','rollNo', 'mobileNo', 'year', 'month'],
-        'search' => ['rollNo', 'type'],
-        'ufmCertificate' => ['rollNo'],
-        'UllasResult' => ['data']
-    ];
     public function beforeAction($action)
     {
         $noAuthenticationActions = [
@@ -54,15 +48,17 @@ class StudentController extends BaseApiController
             }
 
             $model = new MarksheetSearchModel();
-            // $model->program_id = base64_decode($params['program_id']);
+            $postParams['programId'] = MarksheetSearchModel::NILP_PROGRAME_ID;
+            $model->program_id = $postParams['programId'];
             // echo base64_decode('Mg==');
             $params = ['MarksheetSearchModel' => [
                 'state' => $postParams['state'],
                 'distname' => $postParams['district'],
                 'exam_year' => (int) $postParams['year'],
+                // 'exam_month' => (int) $postParams['month'],
                 'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
                 // 'exam_month' => 10,
-                // 'program_id' => 2
+                // 'program_id' => $postParams['programId']
             ]];
 
             //     "serialNo”: "421002633",
@@ -85,24 +81,26 @@ class StudentController extends BaseApiController
             if ($model->load($params) && $model->validate()) {
                 $model->load($postParams);
                 // print_r($postParams);die;
-                $postParams['selectCols'] = [
-                    'result_pla.mhtno as serialNo',
-                    'result_pla.roll as rollNo',
-                    'result_pla.name',
-                    'result_pla.mname as motherName',
-                    'result_pla.fname as fatherName',
-                    'result_pla.age',
-                    'result_pla.date_dec as date',
-                    'result_pla.mrk_read as marksReading',
-                    'result_pla.mrk_write as marksWriting',
-                    'result_pla.mrk_numer as marksNumeracy',
-                    'result_pla.mrk_total as total',
-                    'result_pla.result as result'
-                ];
-                $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
-                $postParams['limit'] = $postParams['pageLimit'] ?? 10;
-                $postParams['offset'] = $postParams['page'] ?? 0;
-                $list = $model->getDataWithPagination($postParams);
+                    $postParams['selectCols'] = [
+                        'result_pla.mhtno as serialNo',
+                        'result_pla.roll as rollNo',
+                        'result_pla.name',
+                        'result_pla.mname as motherName',
+                        'result_pla.fname as fatherName',
+                        'result_pla.age',
+                        'result_pla.date_dec as date',
+                        'result_pla.mrk_read as marksReading',
+                        'result_pla.mrk_write as marksWriting',
+                        'result_pla.mrk_numer as marksNumeracy',
+                        'result_pla.mrk_total as total',
+                        'result_pla.result as result'
+                    ];
+                    $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
+                    $postParams['limit'] = $postParams['pageLimit'] ?? 10;
+                    $postParams['offset'] = $postParams['page'] ?? 0;
+                    $list = $model->getDataWithPagination($postParams);
+                
+                
                 // print_r($list);die;
                 if (empty($list)) {
                     throw new \yii\web\HttpException(400, 'No Records Found');
@@ -128,6 +126,8 @@ class StudentController extends BaseApiController
         try {
             $model = new \result\models\MarksheetSearchModel;
             $postParams = Yii::$app->request->post();
+            $postParams['type'] = 1;
+            $postParams['programId'] = MarksheetSearchModel::NILP_PROGRAME_ID;
             //print_r($postParams['rollNo']);die;
             if (!isset($postParams['type']) || empty($postParams['type']) || !in_array($postParams['type'], [1,2])) {
                 return $this->failedResponse('ERR001', 'Type can not be blank.');
@@ -148,10 +148,10 @@ class StudentController extends BaseApiController
                 'roll_number' => isset($postParams['rollNo']) ? $postParams['rollNo'] :  '',
                 'mobile_no' => isset($postParams['mobileNo']) ? $postParams['mobileNo'] : '',
                 'exam_year' => (int) $postParams['year'],
-                'exam_month' => $postParams['month'],
-                // 'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
+                // 'exam_month' => $postParams['month'],
+                'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
                 // 'exam_month' => 10,
-                // 'program_id' => 2
+                'program_id' => $postParams['programId']
             ]];
             $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
             // $model->load($params);
@@ -159,14 +159,14 @@ class StudentController extends BaseApiController
             // $model->program_id = base64_decode($params['program_id']);
             // if (Yii::$app->request->isPost) {
             if ($model->load($params) && $model->validate()) {
-                $studentDataModel = $model->getDataV2();
+                $studentDataModel = $model->getData();
                 // print_r($studentDataModel);die;
 
                 if (empty($studentDataModel)) {
                     return $this->failedResponse('ERR004', 'NO RECORD FOUND');
                     //throw new \yii\web\HttpException(400, 'No Records Found');
                 } else {
-                    $htmlData = $this->renderPartial('@result/views/home/nios-certificate-v2', ['studentDataModel' => $studentDataModel]);
+                    $htmlData = $this->renderPartial('@result/views/home/nios-certificate-blp', ['studentDataModel' => $studentDataModel]);
                 }
             }
             // }
@@ -451,4 +451,5 @@ class StudentController extends BaseApiController
             return $this->failedResponse('ERR003', $e->getMessage());
         }
     }
+
 }
