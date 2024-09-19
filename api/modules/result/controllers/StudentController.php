@@ -22,12 +22,6 @@ use result\models\Result;
 
 class StudentController extends BaseApiController
 {
-    private $actionParamsAllowed = [
-        'certificate' => ['type','rollNo', 'mobileNo', 'year', 'month'],
-        'search' => ['rollNo', 'type'],
-        'ufmCertificate' => ['rollNo'],
-        'UllasResult' => ['data']
-    ];
     public function beforeAction($action)
     {
         $noAuthenticationActions = [
@@ -54,16 +48,17 @@ class StudentController extends BaseApiController
             }
 
             $model = new MarksheetSearchModel();
+            $postParams['programId'] = MarksheetSearchModel::NILP_PROGRAME_ID;
             $model->program_id = $postParams['programId'];
             // echo base64_decode('Mg==');
             $params = ['MarksheetSearchModel' => [
                 'state' => $postParams['state'],
                 'distname' => $postParams['district'],
                 'exam_year' => (int) $postParams['year'],
-                'exam_month' => (int) $postParams['month'],
-                // 'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
+                // 'exam_month' => (int) $postParams['month'],
+                'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
                 // 'exam_month' => 10,
-                // 'program_id' => 2
+                // 'program_id' => $postParams['programId']
             ]];
 
             //     "serialNo”: "421002633",
@@ -86,7 +81,6 @@ class StudentController extends BaseApiController
             if ($model->load($params) && $model->validate()) {
                 $model->load($postParams);
                 // print_r($postParams);die;
-                if ($postParams['programId'] == MarksheetSearchModel::BLP_PROGRAME_ID) {
                     $postParams['selectCols'] = [
                         'result_pla.mhtno as serialNo',
                         'result_pla.roll as rollNo',
@@ -105,27 +99,6 @@ class StudentController extends BaseApiController
                     $postParams['limit'] = $postParams['pageLimit'] ?? 10;
                     $postParams['offset'] = $postParams['page'] ?? 0;
                     $list = $model->getDataWithPagination($postParams);
-                } elseif ($postParams['programId'] == MarksheetSearchModel::NILP_PROGRAME_ID) {
-                    $postParams['selectCols'] = [
-                        'log_pla_result_api.mhtno as serialNo',
-                        'log_pla_result_api.enrollment_no as rollNo',
-                        "concat(log_pla_result_api.first_name, ' ', log_pla_result_api.last_name) as name",
-                        'log_pla_result_api.mother_name as motherName',
-                        'log_pla_result_api.father_name as fatherName',
-                        'log_pla_result_api.age',
-                        'log_pla_result_api.result_date as date',
-                        'log_pla_result_api.reading as marksReading',
-                        'log_pla_result_api.writing as marksWriting',
-                        'log_pla_result_api.numeracy as marksNumeracy',
-                        'log_pla_result_api.total_marks as total',
-                        'log_pla_result_api.marks_status as result'
-                    ];
-                    $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
-                    $postParams['limit'] = $postParams['pageLimit'] ?? 10;
-                    $postParams['offset'] = $postParams['page'] ?? 0;
-                    $list = $model->getDataWithPaginationUllas($postParams);
-                }
-                
                 
                 
                 // print_r($list);die;
@@ -153,6 +126,8 @@ class StudentController extends BaseApiController
         try {
             $model = new \result\models\MarksheetSearchModel;
             $postParams = Yii::$app->request->post();
+            $postParams['type'] = 1;
+            $postParams['programId'] = MarksheetSearchModel::NILP_PROGRAME_ID;
             //print_r($postParams['rollNo']);die;
             if (!isset($postParams['type']) || empty($postParams['type']) || !in_array($postParams['type'], [1,2])) {
                 return $this->failedResponse('ERR001', 'Type can not be blank.');
@@ -173,8 +148,8 @@ class StudentController extends BaseApiController
                 'roll_number' => isset($postParams['rollNo']) ? $postParams['rollNo'] :  '',
                 'mobile_no' => isset($postParams['mobileNo']) ? $postParams['mobileNo'] : '',
                 'exam_year' => (int) $postParams['year'],
-                'exam_month' => $postParams['month'],
-                // 'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
+                // 'exam_month' => $postParams['month'],
+                'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
                 // 'exam_month' => 10,
                 'program_id' => $postParams['programId']
             ]];
@@ -184,26 +159,14 @@ class StudentController extends BaseApiController
             // $model->program_id = base64_decode($params['program_id']);
             // if (Yii::$app->request->isPost) {
             if ($model->load($params) && $model->validate()) {
-                if ($postParams['programId'] == MarksheetSearchModel::NILP_PROGRAME_ID) {
-                    $studentDataModel = $model->getDataV2();
-                    // print_r($studentDataModel);die;
+                $studentDataModel = $model->getData();
+                // print_r($studentDataModel);die;
 
-                    if (empty($studentDataModel)) {
-                        return $this->failedResponse('ERR004', 'NO RECORD FOUND');
-                        //throw new \yii\web\HttpException(400, 'No Records Found');
-                    } else {
-                        $htmlData = $this->renderPartial('@result/views/home/nios-certificate-ullas', ['studentDataModel' => $studentDataModel]);
-                    }
-                } elseif ($postParams['programId'] == MarksheetSearchModel::BLP_PROGRAME_ID) {
-                    $studentDataModel = $model->getData();
-                    // print_r($studentDataModel);die;
-
-                    if (empty($studentDataModel)) {
-                        return $this->failedResponse('ERR004', 'NO RECORD FOUND');
-                        //throw new \yii\web\HttpException(400, 'No Records Found');
-                    } else {
-                        $htmlData = $this->renderPartial('@result/views/home/nios-certificate-blp', ['studentDataModel' => $studentDataModel]);
-                    }
+                if (empty($studentDataModel)) {
+                    return $this->failedResponse('ERR004', 'NO RECORD FOUND');
+                    //throw new \yii\web\HttpException(400, 'No Records Found');
+                } else {
+                    $htmlData = $this->renderPartial('@result/views/home/nios-certificate-blp', ['studentDataModel' => $studentDataModel]);
                 }
             }
             // }
@@ -328,163 +291,5 @@ class StudentController extends BaseApiController
             return $this->failedResponse('ERR002', $e->getMessage());
         }
     }
-
-    public function actionSearch()
-    {
-        try {
-            $postParams = Yii::$app->request->post();
-            // check if extra params
-            if (!isset($postParams['rollNo']) || empty($postParams['rollNo'])) {
-                return $this->failedResponse('ERR001', 'Roll number can not be blank.');
-            }
-            if (!isset($postParams['type']) || empty($postParams['type']) || !is_numeric($postParams['type'])) {
-                return $this->failedResponse('ERR002', 'Result type can not be blank.');
-            }
-            $diff = array_diff(array_keys($postParams), $this->actionParamsAllowed['search']);
-            // print_r($diff);die;
-            if (count($diff) > 0) {
-                return $this->failedResponse('ERR003', 'Extra params not allowed: ' . implode(',', array_values($diff)));
-            }
-            
-            $type = $postParams['type'];
-            $penaltyType = [];
-            $recheckNotification = [];
-            $resultModel = \result\models\Result::find()->innerJoin('student', 'student.enrollment_no = result.enrollment_no')->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*', 'student.date_of_birth', 'student.course_code'])->one();
-
-            if (empty($resultModel)) {
-                return $this->failedResponse('ERR004', 'No Result Found');
-            }
-
-            $resultSubjectModels = \result\models\ResultSubject::find()->where('result_id=:resultId', [':resultId' => $resultModel->id])->all();
-
-            $resp = [
-                "enrollment_number" => $resultModel->enrollment_no,
-                "course" => Course::getBleapCourseNameByCode($resultModel->course_code),
-                "result_date" => $resultModel->result_date,
-                "candidate_name" => $resultModel->student_name,
-                "dob" => $resultModel->date_of_birth,//"1990-06-27",
-                "mother_name" => $resultModel->father_name,
-                "father_name" => $resultModel->mother_name,
-                "examination_year" => $resultModel->exam_year,//"April - 2024",
-                "examination_month" => $resultModel->exam_month
-            ];
-
-            foreach($resultSubjectModels as $key=>$resultSubjectModel) {
-                $resp['result_data'][$key] = [
-                    // "id" => $resultSubjectModel->id,
-                    "subject_code" => $resultSubjectModel->subject_code,
-                    "subject_name" => Subject::getName($resultSubjectModel->subject_code),
-                    "theory" => $resultSubjectModel->theory_marks,
-                    "practical" => $resultSubjectModel->practical_marks,
-                    "internal" => $resultSubjectModel->tma_marks,
-                    "total" => $resultSubjectModel->total_marks,
-                    "result" => ListType::getListTypeName($resultSubjectModel->is_result)
-                ];
-            }
-
-            return $this->successResponse(
-                $this->statusCode,
-                [
-                    'result' => $resp,
-                    "message" => "Result found successfully"
-                ]
-            );
-        } catch(Exception $e) {
-            return $this->failedResponse('ERR005', $e->getMessage());
-        }
-        
-    }
-
-    public function actionUfmCertificate()
-    {
-        $postParams = Yii::$app->request->post();
-        // check if extra params
-        if (!isset($postParams['rollNo']) || empty($postParams['rollNo'])) {
-            return $this->failedResponse('ERR001', 'Roll number can not be blank.');
-        }
-        $diff = array_diff(array_keys($postParams), $this->actionParamsAllowed['ufmCertificate']);
-        // print_r($diff);die;
-        if (count($diff) > 0) {
-            return $this->failedResponse('ERR002', 'Extra params not allowed: ' . implode(',', array_values($diff)));
-        }
-        try {
-            $unfairMeansModel = Result::find()->where('enrollment_no=:rollNo AND unfair_letter_date is not null and unfair_meeting_date is not null', [':rollNo' => $postParams['rollNo']])->one();
-            if (empty($unfairMeansModel)) {
-                return $this->failedResponse('ERR003', 'Sorry, No unfair means record found with Roll Number: ' . $postParams['rollNo']);
-            }
-
-            $unfairMeansSubjectModels = ResultSubject::find()->where('result_id=:resultId AND unfair_tag is not null', [':resultId' => $unfairMeansModel->id])->all();
-            // print_r($unfairMeansSubjectModels);die;
-            if (empty($unfairMeansModel)) {
-                return $this->failedResponse('ERR004', 'Sorry, No unfair means record found with Roll Number: ' . $postParams['rollNo']);
-            }
-
-            $htmlData = $this->renderPartial('@result/views/home/_rw-letter', ['unfairMeansModel' => $unfairMeansModel, 'unfairMeansSubjectModels' => $unfairMeansSubjectModels]);
-
-           
-            return $this->successResponse(
-                $this->statusCode,
-                [
-                    'htmlData' => $htmlData,
-                    "message" => "UFM Certificate Details"
-                ]
-            );
-        } catch (Exception $e) {
-            return $this->failedResponse('ERR005', $e->getMessage());
-        }
-    }
-
-    public function actionUllasResult()
-    {
-        $postParams = Yii::$app->request->post();
-        // check if extra params
-        if (!isset($postParams['data']) || !is_array($postParams['data']) || empty($postParams['data'])) {
-            return $this->failedResponse('ERR001', 'Data can not be blank.');
-        }
-        $diff = array_diff(array_keys($postParams), $this->actionParamsAllowed['UllasResult']);
-        // print_r($diff);die;
-        if (count($diff) > 0) {
-            return $this->failedResponse('ERR002', 'Extra params not allowed: ' . implode(',', array_values($diff)));
-        }
-        try {
-            $data = $postParams['data'];
-            $respData = [];
-            foreach($data as $idx=>$row) {
-                $rowResp = [
-                    'nic_result_id' => $row['nic_result_id'],
-                    'nios_reference_id' => '',
-                    'error' => ''
-                ];
-
-                $logPlaResultApiLog = LogPlaResultApi::findByNicResultId($row['nic_result_id'], [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'orderBy' => ['id' => SORT_DESC]
-                ]);
-
-                if (empty($logPlaResultApiLog)) {
-                    $logPlaResultApiLog = new LogPlaResultApi();
-                }
-
-                $logPlaResultApiLog->attributes = $row;
-                $logPlaResultApiLog->nic_result_id = (string) $row['nic_result_id'];
-                $logPlaResultApiLog->exam_id = (string) $row['exam_id'];
-                if ($logPlaResultApiLog->save()) {
-                    $rowResp['nios_reference_id'] = $logPlaResultApiLog->id;
-                } else {
-                    $rowResp['error'] = Helper::convertModelErrorsToString($logPlaResultApiLog->errors); 
-                }
-
-                $respData[] = $rowResp;
-            }
-            return $this->successResponse(
-                $this->statusCode,
-                [
-                    'data' => $respData,
-                    "message" => "Records updated successfully"
-                ]
-            );
-        } catch (Exception $e) {
-            return $this->failedResponse('ERR003', $e->getMessage());
-        }
-    }
+    
 }
