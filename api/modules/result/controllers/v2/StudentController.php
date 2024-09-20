@@ -178,6 +178,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 // 'exam_month' => 10,
                 'program_id' => $postParams['programId']
             ]];
+            $fileName = 'result-';
             $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
             // $model->load($params);
             $htmlData = '';
@@ -192,7 +193,8 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                         return $this->failedResponse('ERR004', 'NO RECORD FOUND');
                         //throw new \yii\web\HttpException(400, 'No Records Found');
                     } else {
-                        $htmlData = $this->renderPartial('@result/views/home/nios-certificate-ullas', ['studentDataModel' => $studentDataModel]);
+                        $htmlData = $this->renderPartial('@result/views/home/nios-certificate-ullas-2', ['studentDataModel' => $studentDataModel]);
+                        $fileName .= $studentDataModel->enrollment_no;
                     }
                 } elseif ($postParams['programId'] == MarksheetSearchModel::BLP_PROGRAME_ID) {
                     $studentDataModel = $model->getData();
@@ -203,20 +205,32 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                         //throw new \yii\web\HttpException(400, 'No Records Found');
                     } else {
                         $htmlData = $this->renderPartial('@result/views/home/nios-certificate-blp', ['studentDataModel' => $studentDataModel]);
+                        $fileName .= $studentDataModel->roll;
                     }
                 }
             }
-            // }
-            // echo $htmlData;die;
 
-            return $this->successResponse(
-                $this->statusCode,
-                [
-                    'htmlData' => $htmlData,
-                    "message" => "Certificate found successfully"
-                ]
-            );
+            // echo $htmlData;die;
+            $mpdf = new \Mpdf\Mpdf(); //['default_font' => 'DejaVuSans']
+            $mpdf->autoScriptToLang = true;
+            $mpdf->autoLangToFont = true;
+            $mpdf->use_kwt = true;
+            $mpdf->shrink_tables_to_fit = 1;
+
+            $mpdf->WriteHTML($htmlData);
+            $fileName .= ".pdf"; 
+            $mpdf->Output($fileName, 'D');
+            exit;
+
+            // return $this->successResponse(
+            //     $this->statusCode,
+            //     [
+            //         'htmlData' => $htmlData,
+            //         "message" => "Certificate found successfully"
+            //     ]
+            // );
         } catch (Exception $e) {
+            echo $e->getMessage();die;
             return $this->failedResponse('ERR005', $e->getMessage());
         }
     }
@@ -485,6 +499,63 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             );
         } catch (Exception $e) {
             return $this->failedResponse('ERR003', $e->getMessage());
+        }
+    }
+
+    public function actionFindEnrollmentNo()
+    {
+        try {
+            $postParams = Yii::$app->request->post();
+
+            if (!isset($postParams['type']) || empty($postParams['type']) || !in_array($postParams['type'], [1])) {
+                return $this->failedResponse('ERR001', 'Type can not be blank.');
+            }
+            if ($postParams['type'] == 1 && (!isset($postParams['mobileNo']) || empty($postParams['mobileNo']))) {
+                return $this->failedResponse('ERR002', 'Mobile number can not be blank.');
+            }
+
+            if (!isset($postParams['programId']) || empty($postParams['programId']) || !in_array($postParams['type'], [1,2])) {
+                return $this->failedResponse('ERR003', 'Program ID can not be blank.');
+            }
+
+            $model = new MarksheetSearchModel();
+            $model->program_id = $postParams['programId'];
+            // echo base64_decode('Mg==');
+            $params = ['MarksheetSearchModel' => [
+                'program_id' => $postParams['programId']
+            ]];
+
+            $model->scenario = MarksheetSearchModel::SCENARIO_RESULT_API;
+            $model->load($params);
+            $list = [];
+            if ($postParams['programId'] == MarksheetSearchModel::NILP_PROGRAME_ID) {
+                $params['selectCols'] = [
+                    'log_pla_result_api.enrollment_no as enrollmentNo',
+                    "concat(log_pla_result_api.first_name, ' ', log_pla_result_api.last_name) as name",
+                    'log_pla_result_api.mother_name as motherName',
+                    'log_pla_result_api.father_name as fatherName',
+                ];
+                $params['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
+                $params['limit'] = $postParams['pageLimit'] ?? 10;
+                $params['offset'] = $postParams['page'] ?? 0;
+                $list = LogPlaResultApi::findByMobileNo($postParams['mobileNo'], $params);
+            }
+            // print_r($list);die;
+            if (empty($list)) {
+                throw new \yii\web\HttpException(400, 'No Records Found');
+            }
+
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'list' => $list,
+                    // 'pageLimit' => $postParams['pageLimit'] ?? 10,
+                    // 'nextPage' => $postParams['page'] + 1,
+                    "message" => "Enrollment No found successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR002', $e->getMessage());
         }
     }
 }

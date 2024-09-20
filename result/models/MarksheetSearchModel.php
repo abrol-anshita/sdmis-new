@@ -49,9 +49,17 @@ class MarksheetSearchModel extends \yii\base\Model
 
     public function getDataV2()
     {
-        $resultPlaModel = \result\models\LogPlaResultApi::find()->where('mobile=:mobileNo', [':mobileNo' => $this->mobile_no])
+        $query = \result\models\LogPlaResultApi::find();
+        if (!empty($this->mobile_no)) {
+            $query->where('mobile=:mobileNo', [':mobileNo' => $this->mobile_no]);
+        } elseif (!empty($this->roll_number)) {
+            $query->where('enrollment_no=:rollNumber', [':rollNumber' => $this->roll_number]);
+        } else {
+            return false;
+        }
+        
         // ->andWhere('program_id =:program_id',[':program_id' => $this->program_id])
-        ->andWhere('exam_year=:exam_year',[':exam_year' => $this->exam_year])
+        $resultPlaModel = $query->andWhere('exam_year=:exam_year',[':exam_year' => $this->exam_year])
         ->andWhere('exam_month=:exam_month',[':exam_month' => $this->exam_month])
         ->one();
         // echo $resultPlaModel->createCommand()->getRawSql();;die;

@@ -22,6 +22,10 @@ class LogPlaResultApi extends BaseLogPlaResultApi
             $modelAQ->andWhere($tableName.'.nic_result_id =:nicResultId', [':nicResultId' => $params['nicResultId']]);
         }
 
+        if (isset($params['mobileNo'])) {
+            $modelAQ->andWhere($tableName.'.mobile =:mobileNo', [':mobileNo' => $params['mobileNo']]);
+        }
+
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -33,5 +37,10 @@ class LogPlaResultApi extends BaseLogPlaResultApi
     public static function findByNicResultId($nicResultId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['nicResultId' => $nicResultId], $params));
+    }
+
+    public static function findByMobileNo($mobileNo, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
     }
 }
