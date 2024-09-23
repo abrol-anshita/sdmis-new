@@ -873,6 +873,8 @@ class StudyCenterController extends StudentController
         if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_RENEWAL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        
         
         $scParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studyCenterModel = StudyCenter::findById($this->studyCenterId, $scParams);
@@ -880,6 +882,8 @@ class StudyCenterController extends StudentController
         if(!$isRequired){
             // throw new \components\exceptions\AppException("You are not eligible for this action");
         }
+
+        return $this->redirect(['/study-center/other-login?guid='.$studyCenterModel->guid.'&link=1']);
         
    // \common\models\OtherFee::processAfterSuccessfullPayment();exit;
         $model = new \backend\models\RenewalForm;
