@@ -373,7 +373,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
 
             $resp = [
                 "enrollment_number" => $resultModel->enrollment_no,
-                "course" => Course::getBleapCourseNameByCode($resultModel->course_code),
+                "course" => Course::getCourseCodeByName($resultModel->course_code),
                 "result_date" => $resultModel->result_date,
                 "candidate_name" => $resultModel->student_name,
                 "dob" => $resultModel->date_of_birth,//"1990-06-27",
@@ -384,10 +384,14 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             ];
 
             foreach($resultSubjectModels as $key=>$resultSubjectModel) {
+                $subjectName = Subject::getName($resultSubjectModel->subject_code);
+                if (!in_array($resultModel->course_code, [Course::SECONDARY,Course::SENIOR_SECONDARY]) && !empty($resultSubjectModel->description)) {
+                    $subjectName .= ' ('. $resultSubjectModel->description . ')';
+                }
                 $resp['result_data'][$key] = [
                     // "id" => $resultSubjectModel->id,
                     "subject_code" => $resultSubjectModel->subject_code,
-                    "subject_name" => Subject::getName($resultSubjectModel->subject_code),
+                    "subject_name" => $subjectName,
                     "theory" => $resultSubjectModel->theory_marks,
                     "practical" => $resultSubjectModel->practical_marks,
                     "internal" => $resultSubjectModel->tma_marks,
