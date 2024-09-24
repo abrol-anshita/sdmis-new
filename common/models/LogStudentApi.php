@@ -18,7 +18,7 @@ class LogStudentApi extends BaseLogStudentApi
     const SOURCE_ITI_API = 'ITI';
 
     const TYPE_PM_VIKAS = 'PM-VIKAS';
-    const SOURCE_PM_VIKAS_STUDENT_API = 'PM_VIKAS_STUDENT_API';
+    const SOURCE_PM_VIKAS_STUDENT_API = 'SOURCE_PM_VIKAS_STUDENT_API';
     
     /**
      * @inheritdoc

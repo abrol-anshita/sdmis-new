@@ -7,17 +7,20 @@ use Yii;
 
 use common\models\caching\ModelCache;
 use common\models\LogStudentApi;
+use common\models\LogStudyCenterApi;
 
 class PmVikasStudentApi
 { 
     private $apiUrl = 'https://api.url';// temp change when endpoint available 
-    private $studentDataApi = 'GetStudent'; // temp change when endpoint available 
+    private $studentDataApi = 'GetCandidates'; // temp change when endpoint available 
+    private $studyCenterDataApi = 'GetTrainingPartner'; // temp change when endpoint available 
     private $accessToken = null;
     private $body = '';
     private $apiResp = ''; // decoded response 
     private $_studentModel;
 
-    private $requestOptions = [];
+    private $studentRequestOptions = [];
+    private $studyCenterRequestOptions = [];
 
     public function init($config = [])
     {
@@ -27,8 +30,8 @@ class PmVikasStudentApi
     public function getStudents($options = [])
     {
         try {
-            $this->requestOptions = \yii\helpers\ArrayHelper::merge([
-                'headers' => $this->getApiHeaders(),
+            $this->studentRequestOptions = \yii\helpers\ArrayHelper::merge([
+                'headers' => $this->getDefaultApiHeaders(),
             ],$options);
 
             $client = new Client(['verify' => false]);
@@ -36,11 +39,51 @@ class PmVikasStudentApi
             $res = $client->request(
                 'POST',
                 $this->apiUrl . $this->studentDataApi,
-                $this->requestOptions
+                $this->studentRequestOptions
             );
 
             $this->apiResp = $this->decodeResponse($res);
-            if($this->logApiData()){
+            if($this->logApiData('LogStudentApi', LogStudentApi::SOURCE_PM_VIKAS_STUDENT_API)){
+                // process after save if any
+            }
+            return $this->apiResp;
+
+        } catch (\GuzzleHttp\Exception\ClientException $e) {
+            return $e->getResponse()->getBody(true)->getContents();
+        } catch (\GuzzleHttp\Exception\ServerException $e) {
+            return $e->getResponse()->getBody(true)->getContents();
+        } catch (\GuzzleHttp\Exception\BadResponseException $e) {
+            return ['status' => 406, 'message' => [$e->getResponse()->getBody(true)->getContents()]];
+        } catch (\GuzzleHttp\Exception\ConnectException $e) {
+            return ['status' => 504, 'message' => ['some error establishing connection']];
+        } catch (\GuzzleHttp\Exception\TooManyRedirectsException $e) {
+            return ['status' => 429, 'message' => ['Too many redirects']];
+        } catch (\GuzzleHttp\Exception\SeekException $e) {
+            return ['status' => 'Seek exception', 'message' => ['']];
+        } catch (\GuzzleHttp\Exception\RequestException $e) {
+            return ['status' => 400, 'message' => ['not a valid request']];
+        } catch (\GuzzleHttp\Exception\InvalidArgumentException $e) {
+            return ['status' => 400, 'message' => ['Argument provided not valid']];
+        }
+    }
+
+    public function getStudyCenters($options = [])
+    {
+        try {
+            $this->studyCenterRequestOptions = \yii\helpers\ArrayHelper::merge([
+                'headers' => $this->getDefaultApiHeaders(),
+            ],$options);
+
+            $client = new Client(['verify' => false]);
+            
+            $res = $client->request(
+                'POST',
+                $this->apiUrl . $this->studyCenterDataApi,
+                $this->studyCenterRequestOptions
+            );
+
+            $this->apiResp = $this->decodeResponse($res,'studyCenter');
+            if($this->logApiData('LogStudyCenterApi',LogStudyCenterApi::SOURCE_PM_VIKAS_STUDY_CENTER_API)){
 
             }
             return $this->apiResp;
@@ -67,42 +110,35 @@ class PmVikasStudentApi
     /**
      * Do any parsing/decoding of the response here  
      */
-    private function decodeResponse($res)
+    private function decodeResponse($res, $api = 'student')
     {
+        if($api  == 'student'){
+            // any particular decoding when called from student api
+        } else if($api  == 'studyCenter'){
+            // any particular decoding when called from study center api
+        }
         $response = json_decode($res->getBody(), true); 
         return $response;
     }
 
-    private function logApiData() {
-        $logStudentApiModel = new LogStudentApi();
-        $logStudentApiModel->type = LogStudentApi::TYPE_PM_VIKAS;
-        $logStudentApiModel->source = LogStudentApi::SOURCE_PM_VIKAS_STUDENT_API;
-        $logStudentApiModel->request = json_encode($this->body);
-        $logStudentApiModel->response = json_encode($this->apiResp);
-        return $logStudentApiModel->save() ? true : false;
+    private function logApiData($class = 'LogStudentApi', $source) {
+        $model = new $class();
+        if($class == 'LogStudentApi'){
+            $model->type = LogStudentApi::TYPE_PM_VIKAS;
+        }
+        $model->source = $source;
+        $model->request = json_encode($this->body);
+        $model->response = json_encode($this->apiResp);
+
+        return $model->save() ? true : false;
     }
 
-    private function getApiHeaders()
+    private function getDefaultApiHeaders()
     {
         return [
             'Content-Type' => 'application/json',
             'Authorization' => 'Basic ' . trim($this->accessToken)
         ];
-    }
-
-    private function _getBody($registrationNo)
-    {
-
-        if (empty($this->body)) {
-            $this->body = [
-                'RollNo' => '',
-                'AdmissionRequestNumber' => $registrationNo,
-                'Date' => ''
-            ];
-        }
-
-        // $this->body = json_encode($this->body);
-        return $this->body;
     }
   
 }
