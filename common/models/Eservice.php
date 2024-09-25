@@ -467,6 +467,21 @@ class Eservice extends BaseEservice {
         ];
     }
 
+    public static function byPostAddressRequiredServicesList()
+    {
+        return [ 
+            self::PASS_CERTIFICATE,
+            self::MIGRATION_CERTIFICATE,
+            self::MARK_SHEET,
+            self::PROVISIONAL_CERTIFICATE,
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION,
+            self::REVISED_MARK_SHEET,
+            self::REVISED_PASSING_CERTIFICATE,
+            self::REVISED_MIGRATION_CERTIFICATE,
+            self::ORIGINAL_IMPROVEMENT_MARKSHEET 
+        ];
+    }
+
     public static function getTmaChange()
     {
         return [ 
