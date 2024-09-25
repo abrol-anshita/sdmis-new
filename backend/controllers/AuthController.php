@@ -27,16 +27,20 @@ class AuthController extends AdminController
         return [
             'access' => [
                 'class' => \yii\filters\AccessControl::className(),
-                'only' => ['logout'],
+                'only' => ['logout','test-info'],
                 'rules' => [
                     [
-                        'actions' => ['logout'],
+                        'actions' => ['logout','test-info'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
                 ],
             ],
         ];
+    }
+
+    public function actionTestInfo(){
+        phpinfo();exit;
     }
 
     // /**
