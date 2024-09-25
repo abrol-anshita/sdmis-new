@@ -96,8 +96,9 @@
                   <div class="field-value"><?= isset($new_details->telephone) ? $new_details->telephone : ''; ?></div>
                 </li>
            
-    </ul>
-    </div>
+            </ul>
+        </div>
+
     <?php else: ?>
 
         <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
@@ -106,118 +107,102 @@
                  <div class="adm-c-tableGrid__box table-responsive withScroll">
                     <table class="table">
                         <thead>
-                            <?php 
-                                if (in_array($model->eservice_id, array(
-                                    \common\models\Eservice::PASS_CERTIFICATE,
-                                    \common\models\ Eservice::MIGRATION_CERTIFICATE,
-                                    \common\models\Eservice::MARK_SHEET,
-                                    \common\models\Eservice::PROVISIONAL_CERTIFICATE,
-                                    \common\models\Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION,
-                                    \common\models\Eservice::REVISED_MARK_SHEET,
-                                    \common\models\Eservice::REVISED_PASSING_CERTIFICATE,
-                                    \common\models\Eservice::REVISED_MIGRATION_CERTIFICATE,
-                                     \common\models\Eservice::ORIGINAL_IMPROVEMENT_MARKSHEET   
-                                        ))):
-                                ?>
+                          <?php if (in_array($model->eservice_id,\common\models\Eservice::byPostAddressRequiredServicesList())):?>
                             <tr>
                                 <th>Address</th> 
                             </tr>
                             <tr>
                                 <td><?php echo $model->updated_details; ?></td>
                             </tr>                               
-                            <?php else: ?>                          
+                          <?php else: ?>                          
                                 <tr>
-                                    <?php if(in_array($model->eservice_id, array(
-                                    \common\models\Eservice::REMOVE_TOC,    
-                                        ))): ?>
+                                    <?php if(in_array($model->eservice_id, array( \common\models\Eservice::REMOVE_TOC))): ?>
                                         <th>Previous Subjects</th>
                                         <th>Subjects to Remove</th>
                                     <?php else: ?>
                                         <th>Previous Details</th>
                                         <th>Updated Details</th>
-                                        <?php endif; ?>
-                                    </tr>
-                                </thead>
-                        <tbody>
-                    <tr>
+                                    <?php endif; ?>
+                                </tr>
+                          </thead>
+                            <tbody>
+                              <tr>
 
-                    <td>
-                        <?php
-                        if (in_array($model->eservice_id, array(
-                                    \common\models\Eservice::RELIGION_CHANGE
-                                    , common\models\Eservice::PREV_QUALIFICATION_CHANGE, common\models\Eservice::SOCIAL_CATEGORY_CHANGE, common\models\Eservice::DISABILITY_CHANGE))) :
-                            echo \common\models\ListType::getListTypeName($model->previous_details);
-                        elseif ($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
-                            echo \common\models\Medium::getName($model->previous_details);
-                        elseif ($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE):
-                            echo \common\models\StudyCenter::getCode($model->previous_details);
-                        elseif ($model->eservice_id == common\models\Eservice::CHANGE_BOARD):
-                            echo \common\models\Board::getName($model->previous_details);
-                        elseif ($model->eservice_id == common\models\Eservice::CHANGE_PERMANENT_ADDRESS):
-                            ?>
-                            <?php $prev_details = json_decode($model->previous_details); ?>
+                                  <td>
+                                      <?php
+                                      if (in_array($model->eservice_id, array(
+                                                  \common\models\Eservice::RELIGION_CHANGE
+                                                  , common\models\Eservice::PREV_QUALIFICATION_CHANGE, common\models\Eservice::SOCIAL_CATEGORY_CHANGE, common\models\Eservice::DISABILITY_CHANGE))) :
+                                          echo \common\models\ListType::getListTypeName($model->previous_details);
+                                      elseif ($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
+                                          echo \common\models\Medium::getName($model->previous_details);
+                                      elseif ($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE):
+                                          echo \common\models\StudyCenter::getCode($model->previous_details);
+                                      elseif ($model->eservice_id == common\models\Eservice::CHANGE_BOARD):
+                                          echo \common\models\Board::getName($model->previous_details);
+                                      elseif ($model->eservice_id == common\models\Eservice::CHANGE_PERMANENT_ADDRESS):
+                                          ?>
+                                          <?php $prev_details = json_decode($model->previous_details); ?>
 
+                                          <?php
+                                      elseif ($model->eservice_id == \common\models\Eservice::CHANGE_EXAM_CENTER) :
+                                          $examCenter = \common\models\StudentEservice::getExamCenterName($model->previous_details); ?>
+                                          <p>Name: <?= $examCenter['name']; ?></p>
+                                          <p>Code: <?= !empty($examCenter['codes']) ? implode(' / ', $examCenter['codes']) : ''; ?></p>
+                                          <p>Address: <?= $examCenter['address1'].', '; ?><?= $examCenter['address2'].', '; ?><?= $examCenter['districtName'].', '; ?> <?= $examCenter['stateName'].', '; ?><?= $examCenter['pincode']; ?></p>
+                                      <?php
+                                      elseif ($model->eservice_id == \common\models\Eservice::REMOVE_TOC):
+                                      $previousDetails = json_decode($model->previous_details, true);
+                                          foreach($previousDetails as $code => $value ){
+                                            // print_r($previousDetails);
+                                              echo $value."<br>";
+                                          }
+                                      ?>
+                                      <?php else: ?>
+                                        <?php echo $model->previous_details; ?>
+                                      <?php endif;?>     
+                                    </td>
+                                  <td>
+                                    <?php
+                                        if (in_array($model->eservice_id, array(
+                                                    \common\models\Eservice::RELIGION_CHANGE
+                                                    , common\models\Eservice::PREV_QUALIFICATION_CHANGE
+                                                    , common\models\Eservice::DISABILITY_CHANGE
+                                                    , common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) : echo \common\models\ListType::getListTypeName($model->updated_details);
+                                        elseif ($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
+                                            echo \common\models\Medium::getName($model->updated_details);
+                                        elseif ($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE):
+                                            echo \common\models\StudyCenter::getCode($model->updated_details);
+                                        elseif ($model->eservice_id == common\models\Eservice::CHANGE_BOARD):
+                                            echo \common\models\Board::getName($model->updated_details);
+                                        elseif ($model->eservice_id == common\models\Eservice::CHANGE_PERMANENT_ADDRESS):
+                                    ?>
+
+                                    <?php
+                                      elseif ($model->eservice_id == \common\models\Eservice::CHANGE_EXAM_CENTER) :
+                                      $examCenter = \common\models\StudentEservice::getExamCenterName($model->updated_details); ?>
+                                          <p>Name: <?= $examCenter['name']; ?></p>
+                                          <p>Code: <?= !empty($examCenter['codes']) ? implode(' / ', $examCenter['codes']) : ''; ?></p>
+                                          <p>Address: <?= $examCenter['address1'].', '; ?><?= $examCenter['address2'].', '; ?><?= $examCenter['districtName'].', '; ?> <?= $examCenter['stateName'].', '; ?><?= $examCenter['pincode']; ?></p>
+                                      <?php
+                                      else :
+                                          echo $model->updated_details;
+                                      endif;
+                                    ?>
+                                  </td>
+                              </tr>
+                          <?php endif; ?>
                             <?php
-                        elseif ($model->eservice_id == \common\models\Eservice::CHANGE_EXAM_CENTER) :
-                            $examCenter = \common\models\StudentEservice::getExamCenterName($model->previous_details); ?>
-                            <p>Name: <?= $examCenter['name']; ?></p>
-                            <p>Code: <?= !empty($examCenter['codes']) ? implode(' / ', $examCenter['codes']) : ''; ?></p>
-                            <p>Address: <?= $examCenter['address1'].', '; ?><?= $examCenter['address2'].', '; ?><?= $examCenter['districtName'].', '; ?> <?= $examCenter['stateName'].', '; ?><?= $examCenter['pincode']; ?></p>
-                        <?php
-                        elseif ($model->eservice_id == \common\models\Eservice::REMOVE_TOC):
-                        $previousDetails = json_decode($model->previous_details, true);
-                            foreach($previousDetails as $code => $value ){
-                               // print_r($previousDetails);
-                                echo $value."<br>";
-                            }
-                        ?>
-                        <?php
-                        else:
-                            echo $model->previous_details;
-                        endif;
-                        ?>     
-                    </td>
-                    <td>
-                    <?php
-                        if (in_array($model->eservice_id, array(
-                                    \common\models\Eservice::RELIGION_CHANGE
-                                    , common\models\Eservice::PREV_QUALIFICATION_CHANGE
-                                    , common\models\Eservice::DISABILITY_CHANGE
-                                    , common\models\Eservice::SOCIAL_CATEGORY_CHANGE))) : echo \common\models\ListType::getListTypeName($model->updated_details);
-                        elseif ($model->eservice_id == common\models\Eservice::STUDY_MEDIUM_CHANGE):
-                            echo \common\models\Medium::getName($model->updated_details);
-                        elseif ($model->eservice_id == common\models\Eservice::STUDY_CENTER_CHANGE):
-                            echo \common\models\StudyCenter::getCode($model->updated_details);
-                        elseif ($model->eservice_id == common\models\Eservice::CHANGE_BOARD):
-                            echo \common\models\Board::getName($model->updated_details);
-                        elseif ($model->eservice_id == common\models\Eservice::CHANGE_PERMANENT_ADDRESS):
-                    ?>
-
-                    <?php
-                        elseif ($model->eservice_id == \common\models\Eservice::CHANGE_EXAM_CENTER) :
-                        $examCenter = \common\models\StudentEservice::getExamCenterName($model->updated_details); ?>
-                            <p>Name: <?= $examCenter['name']; ?></p>
-                            <p>Code: <?= !empty($examCenter['codes']) ? implode(' / ', $examCenter['codes']) : ''; ?></p>
-                            <p>Address: <?= $examCenter['address1'].', '; ?><?= $examCenter['address2'].', '; ?><?= $examCenter['districtName'].', '; ?> <?= $examCenter['stateName'].', '; ?><?= $examCenter['pincode']; ?></p>
-                        <?php
-                        else :
-                            echo $model->updated_details;
-                        endif;
-                    ?>
-                    </td>
-                </tr>
-                <?php endif; ?>
-                <?php
-                if ($model->eservice_id == common\models\Eservice::PREV_QUALIFICATION_CHANGE): $comments = json_decode($model->comments);
-                    $prevStatusList = common\models\Student::getPrevQualificationStatus();
-                    ?>
-                    <tr>
-                        <td><?= isset($prevStatusList[$comments->previous_status]) ? $prevStatusList[$comments->previous_status] : '' ?></td>
-                        <td><?= isset($prevStatusList[$comments->new_status]) ? $prevStatusList[$comments->new_status] : '' ?></td>
-                    </tr>
-                <?php endif; ?>
-            </tbody>
-        </table>
+                            if ($model->eservice_id == common\models\Eservice::PREV_QUALIFICATION_CHANGE): $comments = json_decode($model->comments);
+                                $prevStatusList = common\models\Student::getPrevQualificationStatus();
+                                ?>
+                                <tr>
+                                    <td><?= isset($prevStatusList[$comments->previous_status]) ? $prevStatusList[$comments->previous_status] : '' ?></td>
+                                    <td><?= isset($prevStatusList[$comments->new_status]) ? $prevStatusList[$comments->new_status] : '' ?></td>
+                                </tr>
+                            <?php endif; ?>
+                          </tbody>
+                    </table>
         </div>
      </div>
     </div>
