@@ -1419,9 +1419,9 @@ class StudentEserviceController extends AdminController
        // print_r($exportData);exit;
         foreach ($exportData as $key => $val) {
             //print_r($data);exit;
-            $address = \common\models\StudentAddress::getpostalAddress($val['student_id']);
+            // $address = \common\models\StudentAddress::getpostalAddress($val['student_id']);
             unset($exportData[$key]['student_id']);
-            $exportData[$key]['address'] = $address;
+            $exportData[$key]['address'] = $val['updated_details']; // it is saved in updated_details instead of postal details
         }
         $headerFields = ['S.No.', 'Eservice', 'Academic Year Code', 'Student Name', 'Course Code', 'Enrollment No', 'Reference No', 'Request Date', 'Request ID',
             'Address'
