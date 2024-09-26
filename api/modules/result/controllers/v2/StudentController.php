@@ -212,6 +212,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
 
             // echo $htmlData;die;
             $mpdf = new \Mpdf\Mpdf(); //['default_font' => 'DejaVuSans']
+            $mpdf->tempDir = '/tmp';
             $mpdf->autoScriptToLang = true;
             $mpdf->autoLangToFont = true;
             $mpdf->use_kwt = true;
