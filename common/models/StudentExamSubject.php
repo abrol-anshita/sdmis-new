@@ -66,6 +66,10 @@ class StudentExamSubject extends BaseStudentExamSubject
             $modelAQ->andWhere($tableName . '.subject_code =:subjectCode', [':subjectCode' => $params['subjectCode']]);
         }
 
+        if(isset($params['inSubjectCodes'])){
+            $modelAQ->andWhere(['IN', $tableName . '.subject_code', $params['inSubjectCodes']]);
+        }
+
         if (isset($params['blockCode'])) {
             $modelAQ->andWhere($tableName . '.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
         }

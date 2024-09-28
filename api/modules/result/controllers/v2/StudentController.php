@@ -2,10 +2,12 @@
 
 namespace api\modules\result\controllers\v2;
 
+use common\models\Block;
 use Yii;
 use common\models\caching\ModelCache;
 use common\models\Course;
 use common\models\ListType;
+use common\models\StudentExamSubject;
 use result\models\ResultSubject;
 use common\models\Subject;
 use components\Helper;
@@ -562,5 +564,105 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
         } catch (Exception $e) {
             return $this->failedResponse('ERR002', $e->getMessage());
         }
+    }
+
+    public function actionGetRecheckRevalSubjects()
+    {
+        try {
+            $postParams = Yii::$app->request->post();
+            // check if extra params
+            if (!isset($postParams['rollNo']) || empty($postParams['rollNo'])) {
+                return $this->failedResponse('ERR001', 'Roll number can not be blank.');
+            }
+            if (!isset($postParams['type']) || empty($postParams['type']) || !is_numeric($postParams['type'])) {
+                return $this->failedResponse('ERR002', 'Result type can not be blank.');
+            }
+            $diff = array_diff(array_keys($postParams), $this->actionParamsAllowed['search']);
+            // print_r($diff);die;
+            if (count($diff) > 0) {
+                return $this->failedResponse('ERR003', 'Extra params not allowed: ' . implode(',', array_values($diff)));
+            }
+            
+            $type = $postParams['type'];
+            $penaltyType = [];
+            $recheckNotification = [];
+            $resultModel = \result\models\Result::find()->innerJoin('student', 'student.enrollment_no = result.enrollment_no')->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*', 'student.date_of_birth', 'student.course_code', 'student.id as student_id'])->asArray()->one();
+            // print_r($resultModel);die;
+
+            if (empty($resultModel) || empty($resultModel['student_id'])) {
+                return $this->failedResponse('ERR004', 'No Result Found');
+            }
+
+            $resultSubjectModels = \result\models\ResultSubject::find()->where('result_id=:resultId and theory_marks >= 0', [':resultId' => $resultModel['id']])->all();
+
+            if (empty($resultSubjectModels)) {
+                return $this->failedResponse('ERR005', 'No Result Subject Found');
+            }
+
+            $resultSubjectCodes = array_map(function($resultSubjectModel) {
+                return $resultSubjectModel->subject_code;
+            }, $resultSubjectModels);
+
+            $recheckRevalSujects = [];
+            if ($type == 1) {
+                $examBlock = 11;
+                if ($resultModel['exam_month'] == 104) {
+                    $examBlock = Block::BLOCK_1CODE;
+                } elseif ($resultModel['exam_month'] == 110) {
+                    $examBlock = Block::BLOCK_2CODE;
+                } else {
+                    // return $this->failedResponse('ERR006', 'Not a valid exam block');
+                }
+                $recheckRevalSujects = StudentExamSubject::findByStudentId($resultModel['student_id'], [
+                    'exam_year' => $resultModel['exam_year'],
+                    // 'exam_block' => $examBlock,
+                    'inSubjectCodes' => $resultSubjectCodes,
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    // 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+            } elseif ($type == 2) {
+                
+            }
+
+            // print_r($recheckRevalSujects);die;
+            
+
+            $resp = [
+                "enrollment_number" => $resultModel['enrollment_no'],
+                "course" => Course::getCourseCodeByName($resultModel['course_code']),
+                // "result_date" => $resultModel['result_date'],
+                "candidate_name" => $resultModel['student_name'],
+                "dob" => $resultModel['date_of_birth'],//"1990-06-27",
+                "mother_name" => $resultModel['father_name'],
+                "father_name" => $resultModel['mother_name'],
+                // "examination_year" => $resultModel['exam_year'],//"April - 2024",
+                // "examination_month" => $resultModel['exam_month']
+            ];
+
+            foreach($recheckRevalSujects as $key=>$recheckRevalSuject) {
+                $subjectName = Subject::getName($recheckRevalSuject['subject_code']);
+                $resp['result_data'][$key] = [
+                    // "id" => $resultSubjectModel->id,
+                    "subject_code" => $recheckRevalSuject['subject_code'],
+                    "subject_name" => $subjectName,
+                    // "theory" => $resultSubjectModel->theory_marks,
+                    // "practical" => $resultSubjectModel->practical_marks,
+                    // "internal" => $resultSubjectModel->tma_marks,
+                    // "total" => $resultSubjectModel->total_marks,
+                    // "result" => ListType::getListTypeName($resultSubjectModel->is_result)
+                ];
+            }
+
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'result' => $resp,
+                    "message" => "Subjects found successfully"
+                ]
+            );
+        } catch(Exception $e) {
+            return $this->failedResponse('ERR005', $e->getMessage());
+        }
+        
     }
 }
