@@ -605,7 +605,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             // print_r($recheckRevalSujects);die;
 
             if (empty($recheckRevalSujects)) {
-                return $this->failedResponse('ERR004', 'No Recheck Reval Record Found');
+                return $this->failedResponse('ERR007', 'No Recheck Reval Record Found');
             }
 
 
@@ -641,7 +641,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 ]
             );
         } catch(Exception $e) {
-            return $this->failedResponse('ERR005', $e->getMessage());
+            return $this->failedResponse('ERR008', $e->getMessage());
         }
         
     }
