@@ -21,8 +21,8 @@ class Result extends BaseResult
     const IS_IMPROVEMENT_YES = 1;
     const IS_IMPROVEMENT_NO = 0;
     
-    const RESULT_TYPE_PUBLIC = 1;
-    const RESULT_TYPE_ONDEMAND = 2;
+    const RESULT_TYPE_PUBLIC = 2;
+    const RESULT_TYPE_ONDEMAND = 1;
     
     public $mediaId = null;
 
