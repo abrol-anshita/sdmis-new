@@ -150,6 +150,8 @@ class Student extends BaseStudent implements IdentityInterface
     const EXAM_FEE_NOT_ELIGIBLE = 0;
     const EXAM_FEE_STREAM  = 6;
     const EXAM_FEE_RW = 5;
+
+    const NOT_SAME_AS_PERMANENT_ADDRESS = 0;
     
     public $jobError;
     public $data = '';

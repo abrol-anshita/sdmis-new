@@ -891,7 +891,14 @@ class StudentEservice extends BaseStudentEservice
         $address->pincode = $newDetails->pincode;
         $address->telephone = $newDetails->telephone;
         $address->std_code = $newDetails->std_code;
-        $address->save();
+        if($address->save()){
+            $studentModal = Student::findById($studentId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+            
+            $studentModal->same_as_permanent_address = Student::NOT_SAME_AS_PERMANENT_ADDRESS;
+            $studentModal->save();
+        }
     }
 
     public static function getRequestYears()
