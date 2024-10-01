@@ -63,9 +63,9 @@ HomeController.Dashboard = (function ($) {
         $('#result_type').change(function(){
             $('#exam_block').html('');
             var html = '<select><option>Select Exam Block</option>';
-            if ($(this).val() == 1) {
+            if ($(this).val() == 2) {
                 html += '<option value="104">April-May (Public Exam)</option><option value="110">October-November (Public Exam)</option>';
-            } else if($(this).val() == 2) {
+            } else if($(this).val() == 1) {
                 var currentYear = new Date().getFullYear();
                 var odeBlocks = {
                     101: 'January (1-15)',
@@ -74,7 +74,6 @@ HomeController.Dashboard = (function ($) {
                     202: 'Februrary (16-28/29)',
                     103: 'March (1-15)',
                     203: 'March (16-31)',
-                    104: 'April-May (Public Exam)',
                     107: 'July (1-15)',
                     207: 'July (16-31)',
                     108: 'August (1-15)',
