@@ -8,6 +8,7 @@ use common\models\caching\ModelCache;
 use common\models\Course;
 use common\models\ListType;
 use common\models\Student;
+use common\models\StudentDocument;
 use common\models\StudentExamSubject;
 use common\models\StudentSubjectRecheck;
 use result\models\ResultSubject;
@@ -369,30 +370,33 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             $type = $postParams['type'];
             $penaltyType = [];
             $recheckNotification = [];
-            $resultModel = \result\models\Result::find()->innerJoin('student', 'student.enrollment_no = result.enrollment_no')->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*', 'student.date_of_birth', 'student.course_code'])->one();
+            $resultModel = \result\models\Result::find()->innerJoin('student', 'student.enrollment_no = result.enrollment_no')->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*', 'student.date_of_birth', 'student.course_code', 'student.id as student_id'])->asArray()->one();
 
             if (empty($resultModel)) {
                 return $this->failedResponse('ERR004', 'No Result Found');
             }
 
-            $resultSubjectModels = \result\models\ResultSubject::find()->where('result_id=:resultId', [':resultId' => $resultModel->id])->all();
+            $resultSubjectModels = \result\models\ResultSubject::find()->where('result_id=:resultId', [':resultId' => $resultModel['id']])->all();
 
             $resp = [
-                "enrollment_number" => $resultModel->enrollment_no,
-                "course" => Course::getCourseCodeByName($resultModel->course_code),
-                "result_date" => $resultModel->result_date,
-                "candidate_name" => $resultModel->student_name,
-                "dob" => $resultModel->date_of_birth,//"1990-06-27",
-                "mother_name" => $resultModel->father_name,
-                "father_name" => $resultModel->mother_name,
-                "examination_year" => $resultModel->exam_year,//"April - 2024",
-                "examination_month" => $resultModel->exam_month,
-                "final_result" => Result::getFinalResult($resultModel->final_result)
+                "enrollment_number" => $resultModel['enrollment_no'],
+                "course" => Course::getCourseCodeByName($resultModel['course_code']),
+                "result_date" => $resultModel['result_date'],
+                "candidate_name" => $resultModel['student_name'],
+                "dob" => $resultModel['date_of_birth'],//"1990-06-27",
+                "mother_name" => $resultModel['father_name'],
+                "father_name" => $resultModel['mother_name'],
+                "examination_year" => $resultModel['exam_year'],//"April - 2024",
+                "examination_month" => $resultModel['exam_month'],
+                "final_result" => Result::getFinalResult($resultModel['final_result']),
+                'photo' => StudentDocument::getStudentPhotoForAttendance($resultModel['student_id'], [
+                    'type' => StudentDocument::PHOTO
+                ])
             ];
 
             foreach($resultSubjectModels as $key=>$resultSubjectModel) {
                 $subjectName = Subject::getName($resultSubjectModel->subject_code);
-                if (!in_array($resultModel->course_code, [Course::SECONDARY,Course::SENIOR_SECONDARY]) && !empty($resultSubjectModel->description)) {
+                if (!in_array($resultModel['course_code'], [Course::SECONDARY,Course::SENIOR_SECONDARY]) && !empty($resultSubjectModel->description)) {
                     $subjectName .= ' ('. $resultSubjectModel->description . ')';
                 }
                 $resp['result_data'][$key] = [
