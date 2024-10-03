@@ -118,6 +118,23 @@ class UserController extends AdminController
         }
         return $this->render('_change-password', ['model' => $model]);
     }
+
+    public function actionDlinkGoogleAuthenticator($guid)
+    {
+        if (!( Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasModulePermission(Permission::USER) )) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $userModel = $this->findByModel($guid);
+        if(!empty($userModel->google_secret_key)){
+            $userModel->google_secret_key = null;
+            if(!$userModel->save(true,['google_secret_key'])){
+                return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
+        }
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
     public function actionProfile()
     {
         $userModel = $this->findByModel(Yii::$app->user->identity->guid);
