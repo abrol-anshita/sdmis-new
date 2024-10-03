@@ -128,7 +128,9 @@ class UserController extends AdminController
         $userModel = $this->findByModel($guid);
         if(!empty($userModel->google_secret_key)){
             $userModel->google_secret_key = null;
-            if(!$userModel->save(true,['google_secret_key'])){
+            $userModel->modified_by = Yii::$app->user->id;
+            $userModel->modified_on = strtotime('now');
+            if(!$userModel->save(true,['google_secret_key','modified_by','modified_on'])){
                 return \components\Helper::outputJsonResponse(['success' => 0]);
             }
         }
