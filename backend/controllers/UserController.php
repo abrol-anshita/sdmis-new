@@ -125,16 +125,19 @@ class UserController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-        $userModel = $this->findByModel($guid);
-        if(!empty($userModel->google_secret_key)){
-            $userModel->google_secret_key = null;
-            $userModel->modified_by = Yii::$app->user->id;
-            $userModel->modified_on = strtotime('now');
-            if(!$userModel->save(true,['google_secret_key','modified_by','modified_on'])){
-                return \components\Helper::outputJsonResponse(['success' => 0]);
+        if (Yii::$app->request->isPost) {
+            $userModel = $this->findByModel($guid);
+            if(!empty($userModel->google_secret_key)){
+                $userModel->google_secret_key = null;
+                $userModel->modified_by = Yii::$app->user->id;
+                $userModel->modified_on = strtotime('now');
+                if(!$userModel->save(true,['google_secret_key','modified_by','modified_on'])){
+                    return \components\Helper::outputJsonResponse(['success' => 0]);
+                }
             }
+            return \components\Helper::outputJsonResponse(['success' => 1]);
         }
-        return \components\Helper::outputJsonResponse(['success' => 1]);
+        return \components\Helper::outputJsonResponse(['success' => 0]);
     }
 
     public function actionProfile()
