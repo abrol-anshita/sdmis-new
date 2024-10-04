@@ -378,9 +378,19 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
 
             $resultSubjectModels = \result\models\ResultSubject::find()->where('result_id=:resultId', [':resultId' => $resultModel['id']])->all();
 
+            $result_type = '';
+            if (!in_array($resultModel['course_code'], [Course::SECONDARY,Course::SENIOR_SECONDARY])) {
+                $result_type = 'obe';
+            } elseif ($resultModel['type'] == Result::RESULT_TYPE_PUBLIC) {
+                $result_type = 'public';
+            } elseif ($resultModel['type'] == Result::RESULT_TYPE_ONDEMAND) {
+                $result_type = 'ondemand';
+            }
+
             $resp = [
                 "enrollment_number" => $resultModel['enrollment_no'],
-                "course" => Course::getCourseCodeByName($resultModel['course_code']),
+                "result_type" => $result_type,
+                "course" => Course::getNameByCode($resultModel['course_code']),
                 "result_date" => $resultModel['result_date'],
                 "candidate_name" => $resultModel['student_name'],
                 "dob" => $resultModel['date_of_birth'],//"1990-06-27",
