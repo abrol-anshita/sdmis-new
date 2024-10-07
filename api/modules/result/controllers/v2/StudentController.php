@@ -133,13 +133,15 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                         'result_pla.mrk_write as marksWriting',
                         'result_pla.mrk_numer as marksNumeracy',
                         'result_pla.mrk_total as total',
-                        'result_pla.result as result'
+                        'result_pla.result as result',
+                        'result_pla.exam_year',
+                        'result_pla.exam_month',
+                        // 'result_pla.program_id',
                     ];
                     $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
                     $postParams['limit'] = $postParams['pageLimit'] ?? 10;
                     $postParams['offset'] = ($postParams['page']-1) ?? 0;
                     $list = $model->getDataWithPagination($postParams);
-                    
 
                 } elseif ($postParams['programId'] == MarksheetSearchModel::NILP_PROGRAME_ID) {
                     $postParams['selectCols'] = ['count(*) as totalCount'];
@@ -161,12 +163,18 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                         'log_pla_result_api.writing as marksWriting',
                         'log_pla_result_api.numeracy as marksNumeracy',
                         'log_pla_result_api.total_marks as total',
-                        'log_pla_result_api.marks_status as result'
+                        'log_pla_result_api.marks_status as result',
+                        'log_pla_result_api.exam_year',
+                        'log_pla_result_api.exam_month',
+                        // $postParams['programId'] . ' as program_id'
                     ];
                     $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
                     $postParams['limit'] = $postParams['pageLimit'] ?? 10;
                     $postParams['offset'] = ($postParams['page']-1) ?? 0;
                     $list = $model->getDataWithPaginationUllas($postParams);
+                    foreach($list as $k=>$val) {
+                        $list[$k]['program_id'] = $postParams['programId'];
+                    }
                 }
                 
                 
