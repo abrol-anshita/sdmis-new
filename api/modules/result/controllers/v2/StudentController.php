@@ -55,8 +55,28 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
         try {
             $postParams = Yii::$app->request->post();
 
-            if (empty($postParams['year']) || !isset($postParams['page']) || !isset($postParams['pageLimit']) || empty($postParams['month'])) {
-                // throw new \yii\web\HttpException(500, 'Roll number can not be blank.');
+            if (empty($postParams['year'])) {
+                throw new \yii\web\HttpException(500, 'Year can not be blank.');
+            }
+
+            if (!isset($postParams['page'])) {
+                throw new \yii\web\HttpException(500, 'Page number can not be blank.');
+            }
+
+            if (!isset($postParams['pageLimit']) || empty($postParams['pageLimit'])) {
+                throw new \yii\web\HttpException(500, 'Page Limit can not be blank.');
+            }
+
+            if (empty($postParams['month'])) {
+                throw new \yii\web\HttpException(500, 'Month can not be blank.');
+            }
+
+            if (empty($postParams['state'])) {
+                throw new \yii\web\HttpException(500, 'State can not be blank.');
+            }
+
+            if (empty($postParams['district'])) {
+                throw new \yii\web\HttpException(500, 'District can not be blank.');
             }
 
             $model = new MarksheetSearchModel();
@@ -89,10 +109,18 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             $model->load($params);
             $list = [];
             // var_dump($a);
+            $totalCount = 0;
             if ($model->load($params) && $model->validate()) {
                 $model->load($postParams);
                 // print_r($postParams);die;
                 if ($postParams['programId'] == MarksheetSearchModel::BLP_PROGRAME_ID) {
+                    $postParams['selectCols'] = ['count(*) as totalCount'];
+                    $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
+                    $resp = $model->getDataWithPagination($postParams);
+                    if ($resp['totalCount'] == 0) {
+                        throw new \yii\web\HttpException(400, 'No Records Found');
+                    } 
+                    $totalCount = $resp['totalCount'];
                     $postParams['selectCols'] = [
                         'result_pla.mhtno as serialNo',
                         'result_pla.roll as rollNo',
@@ -105,13 +133,24 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                         'result_pla.mrk_write as marksWriting',
                         'result_pla.mrk_numer as marksNumeracy',
                         'result_pla.mrk_total as total',
-                        'result_pla.result as result'
+                        'result_pla.result as result',
+                        'result_pla.exam_year',
+                        'result_pla.exam_month',
+                        // 'result_pla.program_id',
                     ];
                     $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
                     $postParams['limit'] = $postParams['pageLimit'] ?? 10;
-                    $postParams['offset'] = $postParams['page'] ?? 0;
+                    $postParams['offset'] = ($postParams['page']-1) ?? 0;
                     $list = $model->getDataWithPagination($postParams);
+
                 } elseif ($postParams['programId'] == MarksheetSearchModel::NILP_PROGRAME_ID) {
+                    $postParams['selectCols'] = ['count(*) as totalCount'];
+                    $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
+                    $resp = $model->getDataWithPaginationUllas($postParams);
+                    if ($resp['totalCount'] == 0) {
+                        throw new \yii\web\HttpException(400, 'No Records Found');
+                    } 
+                    $totalCount = $resp['totalCount'];
                     $postParams['selectCols'] = [
                         'log_pla_result_api.mhtno as serialNo',
                         'log_pla_result_api.enrollment_no as rollNo',
@@ -124,12 +163,18 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                         'log_pla_result_api.writing as marksWriting',
                         'log_pla_result_api.numeracy as marksNumeracy',
                         'log_pla_result_api.total_marks as total',
-                        'log_pla_result_api.marks_status as result'
+                        'log_pla_result_api.marks_status as result',
+                        'log_pla_result_api.exam_year',
+                        'log_pla_result_api.exam_month',
+                        // $postParams['programId'] . ' as program_id'
                     ];
                     $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
                     $postParams['limit'] = $postParams['pageLimit'] ?? 10;
-                    $postParams['offset'] = $postParams['page'] ?? 0;
+                    $postParams['offset'] = ($postParams['page']-1) ?? 0;
                     $list = $model->getDataWithPaginationUllas($postParams);
+                    foreach($list as $k=>$val) {
+                        $list[$k]['program_id'] = $postParams['programId'];
+                    }
                 }
                 
                 
@@ -146,6 +191,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                     'list' => $list,
                     'pageLimit' => $postParams['pageLimit'] ?? 10,
                     'nextPage' => $postParams['page'] + 1,
+                    'totalCount' => $totalCount,
                     "message" => "Results found successfully"
                 ]
             );
@@ -378,17 +424,28 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
 
             $resultSubjectModels = \result\models\ResultSubject::find()->where('result_id=:resultId', [':resultId' => $resultModel['id']])->all();
 
+            // $result_type = '';
+            // if (!in_array($resultModel['course_code'], [Course::SECONDARY,Course::SENIOR_SECONDARY])) {
+            //     $result_type = 'obe';
+            // } elseif ($resultModel['type'] == Result::RESULT_TYPE_PUBLIC) {
+            //     $result_type = 'public';
+            // } elseif ($resultModel['type'] == Result::RESULT_TYPE_ONDEMAND) {
+            //     $result_type = 'ondemand';
+            // }
+            // print_r(ListType::findById($resultModel['final_result']));
             $resp = [
                 "enrollment_number" => $resultModel['enrollment_no'],
-                "course" => Course::getCourseCodeByName($resultModel['course_code']),
+                // "result_type" => $result_type,
+                "course" => Course::getNameByCode($resultModel['course_code']),
                 "result_date" => $resultModel['result_date'],
                 "candidate_name" => $resultModel['student_name'],
                 "dob" => $resultModel['date_of_birth'],//"1990-06-27",
-                "mother_name" => $resultModel['father_name'],
-                "father_name" => $resultModel['mother_name'],
+                "father_name" => $resultModel['father_name'],
+                "mother_name" => $resultModel['mother_name'],
                 "examination_year" => $resultModel['exam_year'],//"April - 2024",
                 "examination_month" => $resultModel['exam_month'],
-                "final_result" => Result::getFinalResult($resultModel['final_result']),
+                // "final_result" => Result::getFinalResult($resultModel['final_result']),
+                "final_result" => ListType::getListTypeName($resultModel['final_result']),
                 'photo' => StudentDocument::getStudentPhotoForAttendance($resultModel['student_id'], [
                     'type' => StudentDocument::PHOTO
                 ])
@@ -620,8 +677,8 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 // "result_date" => $resultModel['result_date'],
                 "candidate_name" => $studentModel['name'],
                 "dob" => $studentModel['date_of_birth'],//"1990-06-27",
-                "mother_name" => $studentModel['father_name'],
-                "father_name" => $studentModel['mother_name'],
+                "father_name" => $studentModel['father_name'],
+                "mother_name" => $studentModel['mother_name'],
                 // "examination_year" => $resultModel['exam_year'],//"April - 2024",
                 // "examination_month" => $resultModel['exam_month']
             ];
