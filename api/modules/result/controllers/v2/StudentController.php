@@ -6,6 +6,7 @@ use common\models\Block;
 use Yii;
 use common\models\caching\ModelCache;
 use common\models\Course;
+use common\models\ExistingStudent;
 use common\models\ListType;
 use common\models\Student;
 use common\models\StudentDocument;
@@ -416,8 +417,22 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             $type = $postParams['type'];
             $penaltyType = [];
             $recheckNotification = [];
-            $resultModel = \result\models\Result::find()->innerJoin('student', 'student.enrollment_no = result.enrollment_no')->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*', 'student.date_of_birth', 'student.course_code', 'student.id as student_id'])->asArray()->one();
+            $resultModel = \result\models\Result::find()->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*'])->asArray()->one();
 
+            $photo = '';
+            $studentModel = Student::findByEnrollment($postParams['rollNo']);
+            if (empty($studentModel)) {
+                $existingStudent = ExistingStudent::findByEnrollmentNo($postParams['rollNo']);
+                if (empty($existingStudent)) {
+                    return $this->failedResponse('ERR004', 'No Result Found');
+                }
+            } else {
+                $photo = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
+                    'type' => StudentDocument::PHOTO
+                ]);
+            }
+
+            
             if (empty($resultModel)) {
                 return $this->failedResponse('ERR004', 'No Result Found');
             }
@@ -446,9 +461,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 "examination_month" => $resultModel['exam_month'],
                 // "final_result" => Result::getFinalResult($resultModel['final_result']),
                 "final_result" => ListType::getListTypeName($resultModel['final_result']),
-                'photo' => StudentDocument::getStudentPhotoForAttendance($resultModel['student_id'], [
-                    'type' => StudentDocument::PHOTO
-                ])
+                'photo' => $photo
             ];
 
             foreach($resultSubjectModels as $key=>$resultSubjectModel) {
