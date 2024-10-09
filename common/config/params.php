@@ -30,6 +30,7 @@ return [
     'aiDomain' => $httpProtocol.'://eaccr.nios.ac.in',
     'examDomain' => $httpProtocol.'://examsadmin.nios.ac.in',
     'examPortalDomain' => $httpProtocol.'://exams.nios.ac.in',
+    'apiDomain' => $httpProtocol.'://sdmisapi.nios.ac.in',
     'httpProtocol' => 'https',
     'brand' => 'National Institute of Open Schooling',
     

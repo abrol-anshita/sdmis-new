@@ -60,7 +60,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 throw new \yii\web\HttpException(500, 'Year can not be blank.');
             }
 
-            if (!isset($postParams['page'])) {
+            if (!isset($postParams['page']) || empty($postParams['page'])) {
                 throw new \yii\web\HttpException(500, 'Page number can not be blank.');
             }
 
@@ -137,12 +137,17 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                         'result_pla.result as result',
                         'result_pla.exam_year',
                         'result_pla.exam_month',
-                        // 'result_pla.program_id',
+                        'result_pla.program_id',
                     ];
                     $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
                     $postParams['limit'] = $postParams['pageLimit'] ?? 10;
                     $postParams['offset'] = ($postParams['page']-1) ?? 0;
                     $list = $model->getDataWithPagination($postParams);
+                    foreach($list as $k=>$val) {
+                        $date = str_replace('/', '-', $val['date']);
+                        $ts = strtotime($date);
+                        $list[$k]['date'] = date('d-m-Y', $ts);
+                    }
 
                 } elseif ($postParams['programId'] == MarksheetSearchModel::NILP_PROGRAME_ID) {
                     $postParams['selectCols'] = ['count(*) as totalCount'];
@@ -175,10 +180,11 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                     $list = $model->getDataWithPaginationUllas($postParams);
                     foreach($list as $k=>$val) {
                         $list[$k]['program_id'] = $postParams['programId'];
+                        $date = str_replace('/', '-', $val['date']);
+                        $ts = strtotime($date);
+                        $list[$k]['date'] = date('d-m-Y', $ts);
                     }
                 }
-                
-                
                 
                 // print_r($list);die;
                 if (empty($list)) {
@@ -418,15 +424,12 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             $penaltyType = [];
             $recheckNotification = [];
             $resultModel = \result\models\Result::find()->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*'])->asArray()->one();
+            // print_r($resultModel);die;
 
             $photo = '';
             $studentModel = Student::findByEnrollment($postParams['rollNo']);
-            if (empty($studentModel)) {
-                $existingStudent = ExistingStudent::findByEnrollmentNo($postParams['rollNo']);
-                if (empty($existingStudent)) {
-                    return $this->failedResponse('ERR004', 'No Result Found');
-                }
-            } else {
+            
+            if (!empty($studentModel)) {
                 $photo = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
                     'type' => StudentDocument::PHOTO
                 ]);
@@ -448,13 +451,14 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             //     $result_type = 'ondemand';
             // }
             // print_r(ListType::findById($resultModel['final_result']));
+
             $resp = [
                 "enrollment_number" => $resultModel['enrollment_no'],
                 // "result_type" => $result_type,
                 "course" => Course::getNameByCode($resultModel['course_code']),
                 "result_date" => $resultModel['result_date'],
                 "candidate_name" => $resultModel['student_name'],
-                "dob" => $resultModel['date_of_birth'],//"1990-06-27",
+                "dob" => date('d-m-Y',strtotime($resultModel['date_of_birth'])),//"1990-06-27",
                 "father_name" => $resultModel['father_name'],
                 "mother_name" => $resultModel['mother_name'],
                 "examination_year" => $resultModel['exam_year'],//"April - 2024",
@@ -481,6 +485,8 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 ];
             }
 
+            $resp['qrcode'] = Yii::$app->params['apiDomain'] . '/result/v2/student/qrcode?params=' . urlencode($this->_generateQrCodeParams($resp));
+
             return $this->successResponse(
                 $this->statusCode,
                 [
@@ -493,6 +499,59 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
         }
         
     }
+
+    private function _generateQrCodeParams($resp) 
+    {
+        $params = [];
+        // $course = \app\models\SearchModel::getCourseName($result->OLROLL);
+        $totalMarks = 0;
+        if (!empty($result['exam_year'])) {
+            $params ['ExamYear'] = $resp['examination_year'];
+        }
+        if (!empty($resp['enrollment_number'])) {
+            $params ['EnrollmentNo'] = $resp['enrollment_number'];
+        }
+        if (!empty($resp['candidate_name'])) {
+            $params ['Name'] = $resp['candidate_name'];
+        }
+        if (!empty($resp['mother_name'])) {
+            $params ['MotherName'] = $resp['mother_name'];
+        }
+        if (!empty($resp['father_name'])) {
+            $params ['FatherName'] = $resp['father_name'];
+        }
+        $totalMarks = 0;
+        foreach($resp['result_data'] as $rk=>$resultSubject) {
+            if(is_numeric($resultSubject['total'])){
+                $totalMarks += $resultSubject['total'];
+            }
+            $params['sub'.($rk+1)] = $resultSubject['subject_code']."-".$resultSubject['total']."-".$resultSubject['result'];
+        }
+        $params['totalMarks'] = 'Total-'.$totalMarks;
+        $params['result'] = $resp['final_result'];
+        return serialize($params);
+    }
+
+    public function actionQrcode($params)
+    {     
+        if (empty($params)) {
+            return;
+        }
+        $text = "";
+        $getParams = unserialize($params);
+        $text = implode('/', $getParams);
+        $qrcode = Yii::$app->get('qr');
+        Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
+        Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
+
+        return $qrcode
+                        ->setText($text)
+                        ->setSize(130)
+                        ->setMargin(5)
+                        ->writeString();
+    }
+
+    
 
     public function actionUfmCertificate()
     {
