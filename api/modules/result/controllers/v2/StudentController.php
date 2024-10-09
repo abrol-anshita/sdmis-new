@@ -60,7 +60,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 throw new \yii\web\HttpException(500, 'Year can not be blank.');
             }
 
-            if (!isset($postParams['page'])) {
+            if (!isset($postParams['page']) || empty($postParams['page'])) {
                 throw new \yii\web\HttpException(500, 'Page number can not be blank.');
             }
 
@@ -137,12 +137,17 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                         'result_pla.result as result',
                         'result_pla.exam_year',
                         'result_pla.exam_month',
-                        // 'result_pla.program_id',
+                        'result_pla.program_id',
                     ];
                     $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
                     $postParams['limit'] = $postParams['pageLimit'] ?? 10;
                     $postParams['offset'] = ($postParams['page']-1) ?? 0;
                     $list = $model->getDataWithPagination($postParams);
+                    foreach($list as $k=>$val) {
+                        $date = str_replace('/', '-', $val['date']);
+                        $ts = strtotime($date);
+                        $list[$k]['date'] = date('d-m-Y', $ts);
+                    }
 
                 } elseif ($postParams['programId'] == MarksheetSearchModel::NILP_PROGRAME_ID) {
                     $postParams['selectCols'] = ['count(*) as totalCount'];
@@ -175,10 +180,11 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                     $list = $model->getDataWithPaginationUllas($postParams);
                     foreach($list as $k=>$val) {
                         $list[$k]['program_id'] = $postParams['programId'];
+                        $date = str_replace('/', '-', $val['date']);
+                        $ts = strtotime($date);
+                        $list[$k]['date'] = date('d-m-Y', $ts);
                     }
                 }
-                
-                
                 
                 // print_r($list);die;
                 if (empty($list)) {
@@ -452,7 +458,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 "course" => Course::getNameByCode($resultModel['course_code']),
                 "result_date" => $resultModel['result_date'],
                 "candidate_name" => $resultModel['student_name'],
-                "dob" => $resultModel['date_of_birth'],//"1990-06-27",
+                "dob" => date('d-m-Y',strtotime($resultModel['date_of_birth'])),//"1990-06-27",
                 "father_name" => $resultModel['father_name'],
                 "mother_name" => $resultModel['mother_name'],
                 "examination_year" => $resultModel['exam_year'],//"April - 2024",
