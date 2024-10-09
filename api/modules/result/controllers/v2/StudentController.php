@@ -418,15 +418,12 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             $penaltyType = [];
             $recheckNotification = [];
             $resultModel = \result\models\Result::find()->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*'])->asArray()->one();
+            // print_r($resultModel);die;
 
             $photo = '';
             $studentModel = Student::findByEnrollment($postParams['rollNo']);
-            if (empty($studentModel)) {
-                $existingStudent = ExistingStudent::findByEnrollmentNo($postParams['rollNo']);
-                if (empty($existingStudent)) {
-                    return $this->failedResponse('ERR004', 'No Result Found');
-                }
-            } else {
+            
+            if (!empty($studentModel)) {
                 $photo = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
                     'type' => StudentDocument::PHOTO
                 ]);
@@ -448,6 +445,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             //     $result_type = 'ondemand';
             // }
             // print_r(ListType::findById($resultModel['final_result']));
+
             $resp = [
                 "enrollment_number" => $resultModel['enrollment_no'],
                 // "result_type" => $result_type,
@@ -481,6 +479,8 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 ];
             }
 
+            $resp['qrcode'] = Yii::$app->params['apiDomain'] . '/result/v2/student/qrcode?params=' . urlencode($this->_generateQrCodeParams($resp));
+
             return $this->successResponse(
                 $this->statusCode,
                 [
@@ -493,6 +493,59 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
         }
         
     }
+
+    private function _generateQrCodeParams($resp) 
+    {
+        $params = [];
+        // $course = \app\models\SearchModel::getCourseName($result->OLROLL);
+        $totalMarks = 0;
+        if (!empty($result['exam_year'])) {
+            $params ['ExamYear'] = $resp['examination_year'];
+        }
+        if (!empty($resp['enrollment_number'])) {
+            $params ['EnrollmentNo'] = $resp['enrollment_number'];
+        }
+        if (!empty($resp['candidate_name'])) {
+            $params ['Name'] = $resp['candidate_name'];
+        }
+        if (!empty($resp['mother_name'])) {
+            $params ['MotherName'] = $resp['mother_name'];
+        }
+        if (!empty($resp['father_name'])) {
+            $params ['FatherName'] = $resp['father_name'];
+        }
+        $totalMarks = 0;
+        foreach($resp['result_data'] as $rk=>$resultSubject) {
+            if(is_numeric($resultSubject['total'])){
+                $totalMarks += $resultSubject['total'];
+            }
+            $params['sub'.($rk+1)] = $resultSubject['subject_code']."-".$resultSubject['total']."-".$resultSubject['result'];
+        }
+        $params['totalMarks'] = 'Total-'.$totalMarks;
+        $params['result'] = $resp['final_result'];
+        return serialize($params);
+    }
+
+    public function actionQrcode($params)
+    {     
+        if (empty($params)) {
+            return;
+        }
+        $text = "";
+        $getParams = unserialize($params);
+        $text = implode('/', $getParams);
+        $qrcode = Yii::$app->get('qr');
+        Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
+        Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
+
+        return $qrcode
+                        ->setText($text)
+                        ->setSize(130)
+                        ->setMargin(5)
+                        ->writeString();
+    }
+
+    
 
     public function actionUfmCertificate()
     {
