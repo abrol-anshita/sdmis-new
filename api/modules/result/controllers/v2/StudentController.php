@@ -141,7 +141,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                     ];
                     $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
                     $postParams['limit'] = $postParams['pageLimit'] ?? 10;
-                    $postParams['offset'] = ($postParams['page']-1) ?? 0;
+                    $postParams['offset'] = ($postParams['page']-1)*$postParams['pageLimit'] ?? 0;
                     $list = $model->getDataWithPagination($postParams);
                     foreach($list as $k=>$val) {
                         $date = str_replace('/', '-', $val['date']);
@@ -176,7 +176,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                     ];
                     $postParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
                     $postParams['limit'] = $postParams['pageLimit'] ?? 10;
-                    $postParams['offset'] = ($postParams['page']-1) ?? 0;
+                    $postParams['offset'] = ($postParams['page']-1)*$postParams['pageLimit'] ?? 0;
                     $list = $model->getDataWithPaginationUllas($postParams);
                     foreach($list as $k=>$val) {
                         $list[$k]['program_id'] = $postParams['programId'];
