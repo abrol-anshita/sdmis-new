@@ -15,6 +15,7 @@ use common\models\StudentSubjectRecheck;
 use result\models\ResultSubject;
 use common\models\Subject;
 use components\Helper;
+use components\Security;
 use result\models\SearchModel;
 use result\models\SecondaryResult;
 use result\models\RecheckResultNotify;
@@ -485,7 +486,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 ];
             }
 
-            $resp['qrcode'] = Yii::$app->params['apiDomain'] . '/result/v2/student/qrcode?params=' . urlencode($this->_generateQrCodeParams($resp));
+            $resp['qrcode'] = Yii::$app->params['domain'] . '/search/qrcode?params=' . urlencode($this->_generateQrCodeParams($resp));
 
             return $this->successResponse(
                 $this->statusCode,
@@ -529,27 +530,10 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
         }
         $params['totalMarks'] = 'Total-'.$totalMarks;
         $params['result'] = $resp['final_result'];
-        return serialize($params);
+        return Security::encrypt(Yii::$app->params['hashKey'],  serialize($params));
     }
 
-    public function actionQrcode($params)
-    {     
-        if (empty($params)) {
-            return;
-        }
-        $text = "";
-        $getParams = unserialize($params);
-        $text = implode('/', $getParams);
-        $qrcode = Yii::$app->get('qr');
-        Yii::$app->response->format = \yii\web\Response::FORMAT_RAW;
-        Yii::$app->response->headers->add('Content-Type', $qrcode->getContentType());
-
-        return $qrcode
-                        ->setText($text)
-                        ->setSize(130)
-                        ->setMargin(5)
-                        ->writeString();
-    }
+    
 
     
 
