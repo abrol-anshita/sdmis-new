@@ -212,14 +212,22 @@ class StudentController extends \backend\controllers\AdminController
                 }
             }
             //print_r($requestParams);die;
-            $dataProvider = $model->search($requestParams); 
+            
 
             if($this->agniveer){
+                
+                $dataProvider = [];
+                if(!empty($requestParams['StudentSearch']['academic_year_code']) && !empty($requestParams['StudentSearch']['stream_code']) 
+                && !empty($requestParams['StudentSearch']['course_code'])){
+                    $dataProvider = $model->search($requestParams); 
+                    
+                }
                 return $this->render('agniveer', [
                     'searchModel' => $model,
                     'dataProvider' => $dataProvider
                 ]);
             }else{
+                $dataProvider = $model->search($requestParams); 
                 return $this->render((!$this->approved ? 'index' : 'approved'), [
                             'searchModel' => $model,
                             'dataProvider' => $dataProvider
