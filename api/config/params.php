@@ -16,6 +16,7 @@ return [
     'authTokenITI' => 'oulRlXS4XEAhLcSbrO2aUtwMTsIQeGfj',
     'authTokenTejasvini' => 'GoqBgjwbCfP3dpjKT0imGo9pmvDxnfjS',
     'authTokenBoi' => 'n6Nu2HjWE1f7p7FzDrV5qwyLPvRBS24G',
+    'authTokenPmVikas' => 'kuY6XWMLFgji0lRfq8CDDsh8v2Jm1G2v',
     //Mobile version
     'android.current.version' => 1,
     'ios.current.version' => 0,

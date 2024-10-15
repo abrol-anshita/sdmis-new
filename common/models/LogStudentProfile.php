@@ -644,6 +644,85 @@ class LogStudentProfile extends BaseLogStudentProfile
         }
     }
 
+    public static function attributeMappingPmVikas()
+    {
+        // personalDetails mapping
+        return [
+            'tejasvini_id' => 'candidateId',
+            'student_name' => 'nameOfCandidate',
+            'father_name' => 'nameOfFather',
+            'mother_name' => 'nameOfMother',
+            'aadhar_number' => 'aadharNumber',
+            // 'email' => 'email',
+            // 'mobile_no' => 'mobileNo',
+            'date_of_birth' => 'dateOfBirth',
+            'gender' => 'gender',
+            // 'course_name' => 'course_code'
+        ];
+    }
+
+    public static function savePmVikasData($dataArr)
+    {
+        try {            
+
+            if (empty($dataArr)) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Data is empty'));
+            }
+
+            foreach ($dataArr as $logStudentData) {
+                $candidateId = $logStudentData['candidateId'];
+
+                // checking if already present 
+                $logStudentProfileModel = self::findById($candidateId, [
+                    'sourceType' => self::SOURCE_TYPE_PM_VIKAS,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
+                    'resultCount' => ModelCache::RETURN_ONE
+                ]);
+                if (!$logStudentProfileModel) {
+                    $logStudentProfileModel = new LogStudentProfile();
+                }
+
+                $personalDetails = $logStudentData['personalDetails'];
+                if (isset($personalDetails['dob'])) {
+                    $logStudentProfileModel->date_of_birth = date('Y-m-d', strtotime($personalDetails['dob']));
+                }
+
+                // setting data from contactDetails
+                $contactDetails = $logStudentData['contactDetails'];
+                $logStudentProfileModel->phone = $contactDetails['phone'];
+                $logStudentProfileModel->email = $contactDetails['email'];
+                
+                // candidate id in tejasvaniId 
+                $logStudentProfileModel->tejasvini_id = $candidateId;
+
+                // saving course code ( note: need to ask PmVikas to include this key and data in post )
+                $logStudentProfileModel->course_name = $logStudentData['courseCode'];
+
+                $attrApiMapping = self::attributeMappingPmVikas();
+                foreach ($attrApiMapping as $modelKey => $dataKey) {
+                    if (array_key_exists($modelKey, $logStudentProfileModel->attributes)) {
+                        $dataVal = $logStudentData[$dataKey] ?? null;
+                        if (is_array($dataVal)) {
+                            $dataVal = json_encode($dataVal);
+                        }
+                        $logStudentProfileModel->{$modelKey} = $dataVal;
+                    }
+                }
+                $logStudentProfileModel->student_id = null;
+                $logStudentProfileModel->source_type = self::SOURCE_TYPE_PM_VIKAS;
+                $logStudentProfileModel->course_name = (int) $logStudentProfileModel->course_name;
+
+                if ($logStudentProfileModel->save()) {
+                    continue;
+                }
+                throw new \Exception(json_encode($logStudentProfileModel->getErrors()));
+            }
+            return true;
+        } catch (\Exception $e) {
+            throw new \Exception($e->getMessage());
+        }
+    }
+
     public static function syncPmVikasData()
     {
         try {
@@ -663,215 +742,30 @@ class LogStudentProfile extends BaseLogStudentProfile
                     $existingStudent = Student::findByUsername($email, [
                         'resultCount' => ModelCache::RETURN_ONE
                     ]);
+
                     $errorMessage = null;
-                    $studentId = null;
-                    $studentGuid = null;
                     $logStatus = self::STATUS_PENDING;
-                    $password = Yii::$app->security->generateRandomString(8);
+                    // $password = Yii::$app->security->generateRandomString(8); // uncomment if required
 
                     if ($existingStudent) {
                         $errorMessage = 'Email: ' . $email . ' already exist';
                     } else {
                         $studentModel = new Student();
-                        $studentModel->setPassword($password);
+                        // $studentModel->setPassword($password); // uncomment 
                         $studentModel->name = $logStudentModel->student_name;
                         $studentModel->father_name = $logStudentModel->father_name;
                         $studentModel->mother_name = $logStudentModel->mother_name;
                         $studentModel->email = $logStudentModel->email;
                         $studentModel->mobile_no = $logStudentModel->mobile_no;
-                        $studentModel->date_of_birth = $logStudentModel->date_of_birth;
+                        $studentModel->date_of_birth = date('Y-m-d',strtotime($logStudentModel->date_of_birth));
                         $studentModel->aadhaar_number = $logStudentModel->aadhar_number;
 
-                        if ($logStudentModel->gender == self::GENDER_MALE) {
+                        if (strtoupper($logStudentModel->gender) == self::GENDER_MALE) {
                             $studentModel->gender = Student::GENDER_MALE;
-                        } elseif ($logStudentModel->gender == self::GENDER_FEMALE) {
-                            $studentModel->gender = Student::GENDER_MALE;
+                        } elseif (strtoupper($logStudentModel->gender) == self::GENDER_FEMALE) {
+                            $studentModel->gender = Student::GENDER_FEMALE;
                         } else {
                             $studentModel->gender = Student::GENDER_TRANSGENDER;
-                        }
-    
-                        $studentModel->identity_type = $logStudentModel->identity_type;
-                        $studentModel->identity_no = $logStudentModel->identity_no;
-                        $medium_of_study = $logStudentModel->medium_of_study;
-                        $mediumCode = '';
-                        if (!empty($medium_of_study)) {
-                            $mediumCode = Medium::getMediumCodeByName($medium_of_study);
-                        }
-                        $studentModel->medium_code = $mediumCode;
-                        $nationality = $logStudentModel->nationality;
-                        $nationality_id = null;
-                        if ($nationality) {
-                            $listModel = ListType::findByListType(ListType::NATIONALITY, [
-                                'name' => $nationality,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            // echo '<pre>'; print_r($religiousModel);die;
-                            if ($listModel) {
-                                $nationality_id = $listModel['id'];
-                            }
-                        }
-                        $studentModel->nationality_id = $nationality_id;
-                        $religious = $logStudentModel->religious;
-                        $religion_id = null;
-                        if ($religious) {
-                            $religiousModel = ListType::findByListType(ListType::RELIGION, [
-                                'name' => $religious,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            // echo '<pre>'; print_r($religiousModel);die;
-                            if ($religiousModel) {
-                                $religion_id = $religiousModel['id'];
-                            }
-                        }
-    
-                        $studentModel->religion_id = $religion_id;
-                        $mother_tongue = $logStudentModel->mother_tongue;
-                        $mother_tongue_id = null;
-                        if ($mother_tongue) {
-                            $motherTongueModel = ListType::findByListType(ListType::MOTHER_TONUGE, [
-                                'name' => $mother_tongue,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            if ($motherTongueModel) {
-                                $mother_tongue_id = $motherTongueModel['id'];
-                            }
-                        }
-    
-                        $studentModel->mother_tongue_id = $mother_tongue_id;
-                        $geographical_area = $logStudentModel->geographical_area;
-                        $geographical_area_id = null;
-                        if ($geographical_area) {
-                            $geoAreaModel = ListType::findByListType(ListType::GEOGRAPHICAL_AREA, [
-                                'name' => $geographical_area,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            if ($geoAreaModel) {
-                                $geographical_area_id = $geoAreaModel['id'];
-                            }
-                        }
-                        $studentModel->geographical_area_id = $geographical_area_id;
-                        $extra_curricular = $logStudentModel->extra_curricular;
-                        $extra_curricular_id = null;
-                        if ($extra_curricular) {
-                            $extraCarricularModel = ListType::findByListType(ListType::CURRICULAR, [
-                                'name' => $extra_curricular,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            if ($extraCarricularModel) {
-                                $extra_curricular_id = $extraCarricularModel['id'];
-                            }
-                        }
-                        $studentModel->extra_curricular_id = $extra_curricular_id;
-                        $economical_backward_class = $logStudentModel->economical_backward_class;
-                        $economically_backward_class_id = null;
-                        if ($extra_curricular) {
-                            $ecoClassModel = ListType::findByListType(ListType::ECONOMICALLY_BACKWORDS, [
-                                'name' => $economical_backward_class,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            if ($ecoClassModel) {
-                                $economically_backward_class_id = $ecoClassModel['id'];
-                            }
-                        }
-                        $studentModel->economically_backward_class_id = $economically_backward_class_id;
-                        $previous_qualification = $logStudentModel->previous_qualification;
-                        $previous_qualification_id = null;
-                        if ($previous_qualification) {
-                            $preQualModel = ListType::findByListType(ListType::PREVIOUS_QUAL, [
-                                'name' => $previous_qualification,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            if ($preQualModel) {
-                                $previous_qualification_id = $preQualModel['id'];
-                            }
-                        }
-                        $studentModel->previous_qualification_id = $previous_qualification_id;
-                        $previous_qualification_status = $logStudentModel->previous_qualification_status;
-                        if ($previous_qualification_status == 'Pass') {
-                            $previous_qualification_status = Student::PREVIOS_QUAL_STATUS_PASS;
-                        } else {
-                            $previous_qualification_status = Student::PREV_QUAL_STATUS_FAIL_COMP;
-                        }
-                        $studentModel->previous_qualification_status = $previous_qualification_status;
-                        $part_admission = $logStudentModel->part_admission;
-                        $part_admission_id = null;
-                        if ($part_admission) {
-                            $partAdmModel = ListType::findByListType(ListType::PART_ADMISSION, [
-                                'name' => $part_admission,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            if ($partAdmModel) {
-                                $previous_qualification_id = $partAdmModel['id'];
-                            }
-                        }
-                        $studentModel->part_admission = $part_admission_id;
-                        $father_educational_qualification = $logStudentModel->father_educational_qualification;
-                        $father_educational_qualification_id = null;
-                        if ($part_admission) {
-                            $qualModel = ListType::findByListType(ListType::EDUCATIONAL_QUALIFICATION, [
-                                'name' => $father_educational_qualification,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            if ($qualModel) {
-                                $father_educational_qualification_id = $qualModel['id'];
-                            }
-                        }
-                        $studentModel->father_educational_qualification_id = $father_educational_qualification_id;
-                        $mother_educational_qualification = $logStudentModel->mother_educational_qualification;
-                        $mother_educational_qualification_id = null;
-                        if ($part_admission) {
-                            $qualModel = ListType::findByListType(ListType::EDUCATIONAL_QUALIFICATION, [
-                                'name' => $mother_educational_qualification,
-                                'resultCount' => ModelCache::RETURN_ONE
-    
-                            ]);
-                            if ($qualModel) {
-                                $mother_educational_qualification_id = $qualModel['id'];
-                            }
-                        }
-                        $studentModel->mother_educational_qualification_id = $mother_educational_qualification_id;
-                        $family_income_per_year = $logStudentModel->family_income_per_year;
-                        $family_income_per_year_id = null;
-                        if ($family_income_per_year) {
-                            $incomeModel = ListType::findByListType(ListType::ANNUAL_FAMILY_INCOME, [
-                                'name' => $family_income_per_year,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            if ($incomeModel) {
-                                $family_income_per_year_id = $incomeModel['id'];
-                            }
-                        }
-                        $studentModel->annual_family_income_id = $family_income_per_year_id;
-                        $category = $logStudentModel->category;
-                        $category_id = null;
-                        if ($category) {
-                            $catModel = ListType::findByListType(ListType::CATEGORY, [
-                                'name' => $category,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            if ($catModel) {
-                                $category_id = $catModel['id'];
-                            }
-                        }
-                        $studentModel->social_class_id = $category_id;
-                        $disability = $logStudentModel->disability;
-                        $disability_id = null;
-                        if ($disability) {
-                            $disModel = ListType::findByListType(ListType::DISABILITY, [
-                                'name' => $disability,
-                                'resultCount' => ModelCache::RETURN_ONE
-                            ]);
-                            if ($disModel) {
-                                $disability_id = $disModel['id'];
-                            }
-                        }
-                        $studentModel->disability_id = $disability_id;
-    
-                        if (!empty($logStudentModel->allocated_study_centre)) {
-                            $studyCenterModel = StudyCenter::findByCode($logStudentModel->allocated_study_centre);
-                            if ($studyCenterModel) {
-                                $studentModel->study_center_id = $studyCenterModel['id'];
-                            }
                         }
     
                         $studentModel->master_name = \components\Helper::convertParamsToString([
@@ -884,29 +778,10 @@ class LogStudentProfile extends BaseLogStudentProfile
     
                         // echo '<pre>'; print_r($studentModel);die;
                         // stream code and block for testing
-                        $studentModel->regional_code = \common\models\Regional::REGION_CODE_RANCHI;
-                        $studentModel->academic_year_code = \common\models\AcademicYear::ACADEMIC_YEAR_2022;
-                        if ($logStudentModel->course_name == self::COURSE_NAME_SENIOR_SECONDARY) {
-                            $studentModel->stream_code = Stream::STREAM_1CODE;
-                            $studentModel->block_code = Block::BLOCK_1CODE;
-                            $studentModel->course_code = Course::SENIOR_SECONDARY;
-                        } elseif ($logStudentModel->course_name == self::COURSE_NAME_SECONDARY) {
-                            $studentModel->stream_code = Stream::STREAM_1CODE;
-                            $studentModel->block_code = Block::BLOCK_1CODE;
-                            $studentModel->course_code = Course::SECONDARY;
-                        } elseif ($logStudentModel->course_name == self::COURSE_NAME_OBE_C) {
-                            $studentModel->stream_code = Stream::STREAM_5CODE;
-                            $studentModel->block_code = Block::BLOCK_1CODE;
-                            $studentModel->course_code = Course::OBE_LEVEL_C;
-                        } elseif ($logStudentModel->course_name == self::COURSE_NAME_OBE_B) {
-                            $studentModel->stream_code = Stream::STREAM_5CODE;
-                            $studentModel->block_code = Block::BLOCK_1CODE;
-                            $studentModel->course_code = Course::OBE_LEVEL_B;
-                        } elseif ($logStudentModel->course_name == self::COURSE_NAME_OBE_A) {
-                            $studentModel->stream_code = Stream::STREAM_5CODE;
-                            $studentModel->block_code = Block::BLOCK_1CODE;
-                            $studentModel->course_code = Course::OBE_LEVEL_A;
-                        }
+                        $studentModel->stream_code = Stream::STREAM_1CODE;
+                        $studentModel->block_code = Block::getActiveBlock($$studentModel->stream_code);
+                        $studentModel->course_code = $logStudentModel->course_name;
+
                         $nameParams = [
                             'name' => strtolower($studentModel->name),
                             'motherName' => strtolower($studentModel->mother_name),
@@ -914,7 +789,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                             'gender' => strtolower($studentModel->gender),
                         ];
-                        $result = Student::checkUniqueStudent($studentModel->course_code, $nameParams);
+                        $result = Student::checkUniqueStudent($studentModel->course_name, $nameParams);
     
                         if ($result === true) {
                             throw new Exception('Student details already exist');
@@ -927,81 +802,35 @@ class LogStudentProfile extends BaseLogStudentProfile
                             'courseCode' => $studentModel->course_code,
                             'academicYearCode' => $studentModel->academic_year_code
                         ]);
-                        $responseData[0] = [
-                            "tejasvini_id" => $logStudentModel->application_no,
-                            "nios_student_id" => null,
-                            "nios_status" => "Pending",
-                            "error" => "",
-                            "reference_no" => "",
-                            "enrollment_no" => null,
-                            "study_center" => "",
-                            "stream" => $studentModel->stream_code,
-                            "block" => $studentModel->block_code,
-                            "payment_status" => "Payment Pending"
-                        ];
-                        // $studentModel->course_code = $logStudentModel->course_name;                    
-                        if ($studentModel->save()) {
-                            // echo $studentModel->id;die;
-                            $studentId = $studentModel->id;
-                            $studentGuid = $studentModel->guid;
-                            $subjectArr = json_decode($logStudentModel->nios_subject);
-                            if (is_array($subjectArr) && count($subjectArr) > 0) {
-                                foreach ($subjectArr as $subjectData) {
-                                    $studentSubjectModel = new StudentSubject();
-                                    $studentSubjectModel->student_id = $studentModel->id;
-                                    $studentSubjectModel->subject_code = $subjectData->niosClassSubjectMaster->subjectCode;
-                                    $studentSubjectModel->course_group_id = CourseGroupSubject::getCode($subjectData->niosClassSubjectMaster->subjectCode);
-                                    // echo '<pre>'; print_r($studentSubjectModel);
-                                    if (!$studentSubjectModel->save()) {
-                                        $errorMessage = Helper::convertModelErrorsToString($studentSubjectModel->getErrors());
-                                        // continue;
-                                        $studentId = null;
-                                        $studentGuid = null;
-                                        $logStatus = self::STATUS_REJECTED;
-                                        $transaction->rollBack();
-                                        break;
-                                    }
-                                }
-                            }
-                        } else {
+        
+                        if (!$studentModel->save()) {
                             $logStatus = self::STATUS_REJECTED;
-                            // print_r(Helper::convertModelErrorsToString($studentModel->getErrors()));die;
                             $errorMessage = Helper::convertModelErrorsToString($studentModel->getErrors());
                             $transaction->rollBack();
-                            // throw new \Exception();
                         }
                     }
     
                     if ($errorMessage === null) {
                         $transaction->commit();
-                        Yii::$app->email->sendRegistrationSuccessEmail($studentId, $password);
+                        // Yii::$app->email->sendRegistrationSuccessEmail($studentId, $password);
                         $logStatus = self::STATUS_ACCEPTED;
-                        $referenceNo = Student::generateReferenceNumber($studentId, true);
-                        if ($referenceNo) {
-                            $responseData[0]['reference_no'] = $referenceNo;
-                        }
-                        $responseData[0]['nios_status'] = 'Accepted';
-                        $responseData[0]['nios_student_id'] = $studentGuid;
                     }
-                    $responseData[0]['error'] = $errorMessage;
+                    $responseData['error'] = $errorMessage;
     
-\]                    $logStudentModel->student_id = $studentId;
+                    $logStudentModel->student_id = $studentModel->id;
                     $logStudentModel->error = $errorMessage;
                     $logStudentModel->status = $logStatus;
                     $logStudentModel->save(false, ['student_id', 'error', 'status']);
                 } catch (\Exception $ex) {
                     // saving the failed status 
                     $logStudentModel->error = $ex->getMessage();
-                    $logStudentModel->staus = self::STATUS_REJECTED;
+                    $logStudentModel->status = self::STATUS_REJECTED;
                     $logStudentModel->save(['error','status']);
                    // continuing to the next one 
                 }
             }
-            return true;
+            return $responseData;
         } catch (\Exception $e) {
-            $responseData[0]['error'] = $e->getMessage();
-            $tejasviniApi->postStudentData($responseData);
-            // echo $e->getMessage();die;
             throw new \Exception($e->getMessage());
         }
     }

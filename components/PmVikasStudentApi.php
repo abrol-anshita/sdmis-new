@@ -21,6 +21,7 @@ class PmVikasStudentApi
 
     private $studentRequestOptions = [];
     private $studyCenterRequestOptions = [];
+    private $isPost = false;
 
     public function init($config = [])
     {
@@ -64,6 +65,20 @@ class PmVikasStudentApi
             return ['status' => 400, 'message' => ['not a valid request']];
         } catch (\GuzzleHttp\Exception\InvalidArgumentException $e) {
             return ['status' => 400, 'message' => ['Argument provided not valid']];
+        }
+    }
+
+    public function addStudentsData($postData)
+    {
+        try {
+            $this->apiResp = $postData;
+            if($this->logApiData('LogStudentApi', LogStudentApi::SOURCE_PM_VIKAS_STUDENT_API)){
+                // saving data to the Log Student Profile table for processing later
+                \common\models\LogStudentProfile::savePmVikasData( $postData );
+            }
+            return true;
+        } catch (\Exception $e) {
+            return ['status' => 500, 'message' => [$e->getMessage()]];
         }
     }
 
