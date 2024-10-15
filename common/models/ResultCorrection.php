@@ -12,7 +12,7 @@ use common\models\base\ResultCorrection as BaseResultCorrection;
 class ResultCorrection  extends BaseResultCorrection
 {
     
-    const APPLICATION_FEE = 50;
+    const APPLICATION_FEE = 70;
     const INTERNATIONAL_APPLICATION_FEE = 20;
     const IS_FORWARD_YES = 1;
     const IS_FORWARD_NO = 0;
