@@ -1,6 +1,6 @@
 <?php
 $searchParams = Yii::$app->request->queryParams;
-$showSearchCls = (isset($searchParams['AgniveerSearch']) && array_filter($searchParams['AgniveerSearch'])) ? "" : "hide";
+// $showSearchCls = (isset($searchParams['AgniveerSearch']) && array_filter($searchParams['AgniveerSearch'])) ? "" : "hide";
 
 $form = yii\bootstrap\ActiveForm::begin([
     'action' => \yii\helpers\Url::toRoute(['student/agniveer-students']),
@@ -11,7 +11,7 @@ $form = yii\bootstrap\ActiveForm::begin([
     ]
 ]);
 ?>
-<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
+<div class="filters-wrapper adm-u-pad7_10">
     
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton studentSummaryFilters">
         <div class="form-grider design1">
