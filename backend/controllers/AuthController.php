@@ -2803,4 +2803,66 @@ class AuthController extends AdminController
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+
+    public function actionUserActivityReport()
+    {
+        
+        $queryParams = Yii::$app->request->queryParams;
+        $params = [];
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (!isset($queryParams['streamCode'])) {
+            $params['streamCode'] = \common\models\Stream::STREAM_1CODE;
+        }elseif (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
+            $params['streamCode'] = $queryParams['streamCode'];
+        }
+
+        if (!isset($queryParams['blockCode'])) {
+            $params['blockCode'] = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
+        } elseif (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (!isset($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+        } elseif (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['studentActivityCreatedOn']) && !empty($queryParams['studentActivityCreatedOn'])) {
+            $params['studentActivityCreatedOn'] = $queryParams['studentActivityCreatedOn'];
+        }
+
+        if (isset($queryParams['username']) && !empty($queryParams['username'])) {
+            $params['username'] = $queryParams['username'];
+        }
+
+        if (isset($queryParams['applicationType']) && !empty($queryParams['applicationType'])) {
+            $params['applicationType'] = $queryParams['applicationType'];
+        }
+
+        $params['forceCache'] = true;
+        $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $recordCountAll = \common\models\Student::getUserActivityData($recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\Student::getUserActivityData($params);
+        return $this->render('user-activity-report.php', [
+            'records' =>  $records,
+            'pages' =>  $pages,
+            'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
+            'params' => $params
+        ]);
+    }
 }
