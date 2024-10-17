@@ -71,6 +71,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
                                         </div>
                                     </div>
                                 </div>
+                                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                         <div class="form-group ">
@@ -85,6 +86,7 @@ $this->registerJs('AcademicYearController.createUpdate();');
                                         </div>            
                                     </div>
                                 </div>
+                                <?php } ?>
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                         <div class="form-group">
@@ -132,7 +134,6 @@ $this->registerJs('AcademicYearController.createUpdate();');
                                     <th>APPLICATION TYPE</th>
                                     <th>DATE OF ACTIVITY</th>
                                     <th>IP ADDRESS</th>
-                                    <th>APPLICATION STATUS</th>
                                     <th>TOTAL REFERANCE NO. PROCESSED</th>
                                 </tr>
                             </thead>
@@ -145,14 +146,13 @@ $this->registerJs('AcademicYearController.createUpdate();');
                                 ?>
                                 <tr>
                                     <td align="right"><?= $count++; ?></td>
-                                    <td><?= $record['username']; ?></td>
+                                    <td><a target="_blank" style="color:#0000FF" href="/auth/drill-down-user-activity-report?<?= empty($queryString) ? '' : $queryString.'&' ?>dateofActivity=<?= $record['DateofActivity'] ?>&userName=<?= $record['username'] ?>&applicationType=<?= $record['application_type'] ?>"><?= $record['username']; ?></a></td>
                                     <td><?= $record['academic_year_code']; ?></td>
                                     <td><?= $record['streamName']; ?></td>
                                     <td><?= $record['blockName']; ?></td>
                                     <td><?= $record['application_type']; ?></td>
                                     <td><?= $record['DateofActivity']; ?></td>
                                     <td><?= $record['ip_address']; ?></td>
-                                    <td><?= $record['ApplicationStatus']; ?></td>
                                     <td align="right"><?= $record['TotRecProcessed']; ?></td>
                                 </tr>
                                 <?php endforeach; else: ?>

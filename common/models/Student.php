@@ -662,6 +662,13 @@ class Student extends BaseStudent implements IdentityInterface
                     $modelAQ->andWhere('student_activity.created_on >= :studentActivityCreatedOn', [':studentActivityCreatedOn' => strtotime(date('Y-m-d H:i:s', strtotime($params['studentActivityCreatedOn'])))]);
                 }
 
+                if (isset($params['studentActivityDate'])) {
+                    $modelAQ->andWhere('student_activity.created_on >= :studentActivityDateStart AND student_activity.created_on <= :studentActivityDateEnd', [
+                        ':studentActivityDateStart' => strtotime(date('Y-m-d 00:00:00', strtotime($params['studentActivityDate']))),
+                        ':studentActivityDateEnd' => strtotime(date('Y-m-d 23:59:59', strtotime($params['studentActivityDate'])))
+                    ]);
+                }
+
                 if (isset($params['studentActivityApplicationStatus'])) {
                     $modelAQ->andWhere('student_activity.application_status <>:studentActivityApplicationStatus', [':studentActivityApplicationStatus' => $params['studentActivityApplicationStatus']]);
                 }
@@ -5893,10 +5900,48 @@ class Student extends BaseStudent implements IdentityInterface
             'groupBy' => [
                 'student_activity.user_by',
                 'student_activity.application_type',
-                'DATE(FROM_UNIXTIME(student_activity.created_on))',
                 new \yii\db\Expression('DATE(FROM_UNIXTIME(student_activity.created_on))'),
                 'student_activity.ip_address',
             ],
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ];
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+
+    public static function getUserActivityDataOfStudent($params = [], $dateofActivity, $userName, $applicationType)
+    {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT user.username'),
+                'student.academic_year_code',
+                'stream.name streamName',
+                'block.name blockName',
+                'student_activity.application_type',
+                'student.name stuName',
+                'student.reference_no refNo',
+                new \yii\db\Expression('DATE(FROM_UNIXTIME(student_activity.created_on)) DateofActivity'),
+                
+                new \yii\db\Expression("CASE WHEN student_activity.application_status = 0 THEN 'Pending'
+                    WHEN student_activity.application_status = 1 THEN 'Confirmed'
+                    WHEN student_activity.application_status = 2 THEN 'Rejected'
+                    WHEN student_activity.application_status = 3 THEN 'Document Required'
+                    WHEN student_activity.application_status = 4 THEN 'Verified'
+                    WHEN student_activity.application_status = 5 THEN 'Provisional Confirmed' END ApplicationStatus"
+                ),
+                
+            ],
+            'joinStudentActivity' => 'innerJoin',
+            'joinUser' => 'innerJoin',
+            'joinBlock' => 'innerJoin',
+            'joinStream' => 'innerJoin',
+            'payStatus' => Student::PAY_STATUS_PAID,
+            'studentActivityApplicationStatus' => 0,
+            'studentActivityDate' => $dateofActivity,
+            'username' => $userName,
+            'applicationType' => $applicationType,
             'resultCount' => caching\ModelCache::RETURN_ALL,
         ];
 
