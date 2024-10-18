@@ -6,6 +6,7 @@ use Yii;
 use common\models\caching\ModelCache;
 use common\models\location\District;
 use Exception;
+use result\models\ResultSetting;
 
 class TaxonomyController extends \api\modules\result\controllers\TaxonomyController
 {
@@ -70,4 +71,35 @@ class TaxonomyController extends \api\modules\result\controllers\TaxonomyControl
             return $this->failedResponse('ERR002', $e->getMessage());
         }
     }
+
+    public function actionSettings()
+    {
+        try {
+            $settings = ResultSetting::findByTypes([
+                ResultSetting::TYPE_PUBLIC_EXAM,
+                ResultSetting::TYPE_ODE,
+                ResultSetting::TYPE_OBE,
+                ResultSetting::TYPE_PREVIOUS_EXAM_RESULT,
+                ResultSetting::TYPE_BLP,
+                ResultSetting::TYPE_ULLAS,
+                ResultSetting::TYPE_VOCATIONAL,
+                ResultSetting::TYPE_UFM
+            ], [
+                'selectCols' => ['result_setting.type', 'result_setting.search_result_heading','result_setting.result_detail_heading', 'result_setting.content'],
+                'orderBy' => 'type',
+                'resultCount' => ModelCache::RETURN_ALL
+            ]);
+            
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    "settings" => $settings,
+                    "message" => "Data found successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR002', $e->getMessage());
+        }
+    }
+
 }
