@@ -585,6 +585,11 @@ class AuthItem extends BaseAuthItem
     const TEJAVINI_EXPORT = 'TEJAVINI_EXPORT';
     const TEJASVINI_SYNC_DATA = 'TEJASVINI_SYNC_DATA';
 
+    const STUDENT_API_DATA = 'STUDENT_API_DATA';
+    const STUDENT_API_DATA_VIEW = 'STUDENT_API_DATA_VIEW';
+    const STUDENT_API_DATA_EXPORT = 'STUDENT_API_DATA_EXPORT';
+    const STUDENT_API_DATA_SYNC_DATA = 'STUDENT_API_DATA_SYNC_DATA';
+
     const TEMPLATE = 'TEMPLATE';
     const TEMPLATE_VIEW = 'TEMPLATE_VIEW';
     const TEMPLATE_ADD = 'TEMPLATE_ADD';
@@ -1725,6 +1730,18 @@ class AuthItem extends BaseAuthItem
             self::TEJASVINI_VIEW => 'TEJASVINI VIEW',
             self::TEJAVINI_EXPORT => 'TEJAVINI EXPORT',
             self::TEJASVINI_SYNC_DATA => 'TEJASVINI SYNC DATA',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getStudentApiDataPermissionArr($key = null)
+    {
+        $permission = [
+            self::STUDENT_API_DATA => 'STUDENT API DATA',
+            self::STUDENT_API_DATA_VIEW => 'STUDENT API DATA VIEW',
+            self::STUDENT_API_DATA_EXPORT => 'STUDENT API_DATA EXPORT',
+            self::STUDENT_API_DATA_SYNC_DATA => 'STUDENT API DATA SYNC DATA',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

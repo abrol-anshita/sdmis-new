@@ -626,4 +626,30 @@ class LogStudentApi extends BaseLogStudentApi
             throw new \Exception($e->getMessage());
         }
     }
+
+    public static function sourceType()
+    {
+        return [
+            self::SOURCE_PM_VIKAS_STUDENT_API => self::TYPE_PM_VIKAS
+        ];
+    } 
+
+    public function logApiData($source, $data, $type = null) 
+    {
+        $sources = self::sourceType();
+
+        try {
+            $model = new LogStudentApi();
+            if(array_key_exists($source, $sources)){
+                $type = $sources[ $source ];
+            } 
+            $model->type = $type;
+            $model->source = $source;
+            $model->response = json_encode($data);
+    
+            return $model->save() ? true : ['status' => 500, 'message' => $model->getErrors()] ;
+        } catch (\Exception $ex) {
+            return ['status' => 500, 'message' => [$ex->getMessage()]];
+        }
+    }
 }

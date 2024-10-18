@@ -670,6 +670,7 @@ class RegistrationForm extends \yii\base\Model
 
     public static function getIdentityType()
     {
+        $specialIdentity = self::getIdentityTypesByCategory(isset($_GET['special_category']) ? $_GET['special_category'] : null);
         if(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY)){
             return [
                'aadhar' => 'Aadhaar',
@@ -684,6 +685,12 @@ class RegistrationForm extends \yii\base\Model
             return [
                 Student::AGNIVEER_ID_AIRFORCE => 'Agniveer Id - Airforce',
             ];
+        } 
+        elseif(!empty($_GET['special_category']) && !empty($specialIdentity)){
+            $list = self::getIdentityTypesByCategory();
+            $specialCategoryId = $_GET['special_category'];
+            $list = array_filter($list, function($key) use($specialCategoryId) { return $key == $specialCategoryId;},ARRAY_FILTER_USE_KEY);
+            return $list;
         }  
         else{
         return [
@@ -711,6 +718,17 @@ class RegistrationForm extends \yii\base\Model
         return [
             Student::IDENTITY_TYPE_TEJASVANI => 'Tejaswini Enrollment No'
         ];
+    }
+
+    public static function getIdentityTypesByCategory($specialCategoryId = null)
+    {
+        $list = [
+            Student::IDENTITY_TYPE_PM_VIKAS => 'PM Vikas Candidate No'
+        ];
+        if(!empty($specialCategoryId) && array_key_exists($specialCategoryId,$list)){
+            return $list[ $specialCategoryId ];
+        }
+        return $list;
     }
 
     public static function getCCIIdentityType()
@@ -1282,7 +1300,7 @@ class RegistrationForm extends \yii\base\Model
             // clearing double spaces
             $this->name = preg_replace('/[ ]{2,}/',' ',$this->name);
             $this->father_name = preg_replace('/[ ]{2,}/',' ',$this->father_name);
-            $this->mother_name = preg_replace('/[ ]{2,}/',' ',$this->mother_name);
+           $this->mother_name = preg_replace('/[ ]{2,}/',' ',$this->mother_name);
 
             $student->stream_code = $this->stream_code;
             $student->block_code = $this->block_code;

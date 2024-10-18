@@ -68,19 +68,19 @@ class PmVikasStudentApi
         }
     }
 
-    public function addStudentsData($postData)
-    {
-        try {
-            $this->apiResp = $postData;
-            if($this->logApiData('LogStudentApi', LogStudentApi::SOURCE_PM_VIKAS_STUDENT_API)){
-                // saving data to the Log Student Profile table for processing later
-                \common\models\LogStudentProfile::savePmVikasData( $postData );
-            }
-            return true;
-        } catch (\Exception $e) {
-            return ['status' => 500, 'message' => [$e->getMessage()]];
-        }
-    }
+    // public function addStudentsData($postData)
+    // {
+    //     try {
+    //         $this->apiResp = $postData;
+    //         if($this->logApiData('LogStudentApi', LogStudentApi::SOURCE_PM_VIKAS_STUDENT_API)){
+    //             // saving data to the Log Student Profile table for processing later
+    //             \common\models\LogStudentProfile::savePmVikasData( $postData );
+    //         }
+    //         return true;
+    //     } catch (\Exception $e) {
+    //         return ['status' => 500, 'message' => [$e->getMessage()]];
+    //     }
+    // }
 
     public function getStudyCenters($options = [])
     {
