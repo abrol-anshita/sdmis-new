@@ -25,6 +25,7 @@ class AcademicYearController extends AdminController
 
     public function actionIndex()
     {
+ //       \common\models\Transaction::processBoiScheduler(10054611, 'BOI');exit;
         if (!Yii::$app->user->can(AuthItem::ACADEMIC_YEAR_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

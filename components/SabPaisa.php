@@ -4,6 +4,7 @@ namespace components;
 
 use Exception;
 use Yii;
+use common\models\Transaction;
 
 /**
  * Description of SabPaisa
@@ -372,12 +373,17 @@ class SabPaisa extends \yii\base\Component
             // print_r($respArr);die;
             return $respArr;
         } catch (\GuzzleHttp\Exception\ClientException $e) {
+           // echo "hh";exit;
+           Transaction::updateAll(['is_processed' => \common\models\Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]);
             echo "Client Error: " . $e->getMessage();
         } catch (\GuzzleHttp\Exception\ServerException $e) {
+            Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]);
             echo "Server Error: " . $e->getMessage();
         } catch (\GuzzleHttp\Exception\BadResponseException $e) {
+            Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]);
             echo "Bad Response: " . $e->getMessage();
         } catch (Exception $e) {
+           Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]); //echo "jj";exit;
             echo "Exeption" . $e->getMessage();
         }
     }
