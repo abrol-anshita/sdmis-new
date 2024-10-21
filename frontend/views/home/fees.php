@@ -32,16 +32,16 @@ $this->title = 'Fee';
                                                         </tr>
                                                         <tr>
                                                             <td>(i) for 5 subjects</td>
-                                                            <td>Rs.1800</td>
-                                                            <td>Rs.1450</td>
-                                                            <td>Rs.1200</td>
-                                                            <td>Rs. 180/- per subject</td>
+                                                            <td>Rs.2340</td>
+                                                            <td>Rs.1890</td>
+                                                            <td>Rs.1560</td>
+                                                            <td>Rs. 230/- per subject</td>
                                                         </tr>
                                                         <tr>
                                                             <td>(ii) for an additional Subject</td>
-                                                            <td>Rs.720</td>
-                                                            <td>Rs.720</td>
-                                                            <td>Rs.720</td>
+                                                            <td>Rs.940</td>
+                                                            <td>Rs.940</td>
+                                                            <td>Rs.940</td>
                                                             <td>-</td>
                                                         </tr>
                                                         <tr>
@@ -49,22 +49,22 @@ $this->title = 'Fee';
                                                         </tr>
                                                         <tr>
                                                             <td>(i) for 5 subjects</td>
-                                                            <td>Rs.2000</td>
-                                                            <td>Rs.1650</td>
-                                                            <td>Rs.1300</td>
-                                                            <td>Rs.180/- per subject</td>
+                                                            <td>Rs.2600</td>
+                                                            <td>Rs.2150</td>
+                                                            <td>Rs.1690</td>
+                                                            <td>Rs.230/- per subject</td>
                                                         </tr>
                                                         <tr>
                                                             <td>(ii) for an additional Subject </td>
-                                                            <td>Rs.720</td>
-                                                            <td>Rs.720</td>
-                                                            <td>Rs.720</td>
+                                                            <td>Rs.940</td>
+                                                            <td>Rs.940</td>
+                                                            <td>Rs.940</td>
                                                             <td>-</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
                                             </div>
-                                            <div class="fees__wrapper__block--additional-text">In addition to above fees Rs. 50 will be added as Cost of the Online application form.</div>
+                                            <div class="fees__wrapper__block--additional-text">In addition to above fees Rs. 70 will be added as Cost of the Online application form.</div>
                                         </div>
                                         <div class="fees__wrapper__block">
                                             <div class="fees__wrapper__block--title mb-2">Fee Structure - (With Late Fee) for Stream 1 Block I</div>
@@ -77,15 +77,15 @@ $this->title = 'Fee';
                                                         </tr>
                                                         <tr>
                                                             <td>From 1st August to 15th August</td>
-                                                            <td>With Late Fee of Rs. 200</td>
+                                                            <td>With Late Fee of Rs. 260</td>
                                                         </tr>
                                                         <tr>
                                                             <td>From 16th August to 31st August</td>
-                                                            <td>With Late Fee of Rs. 400</td>
+                                                            <td>With Late Fee of Rs. 520</td>
                                                         </tr>
                                                         <tr>
                                                             <td>From 1st Sept. to 15th Sept.</td>
-                                                            <td>With Late Fee of Rs. 700</td>
+                                                            <td>With Late Fee of Rs. 910</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -102,15 +102,15 @@ $this->title = 'Fee';
                                                         </tr>
                                                         <tr>
                                                             <td>From 1st January to 15th February</td>
-                                                            <td>With Late Fee of Rs. 200</td>
+                                                            <td>With Late Fee of Rs. 260</td>
                                                         </tr>
                                                         <tr>
                                                             <td>From 16th February to 28th February</td>
-                                                            <td>With Late Fee of Rs. 400</td>
+                                                            <td>With Late Fee of Rs. 520</td>
                                                         </tr>
                                                         <tr>
                                                             <td>From 1st March. to 15th March.</td>
-                                                            <td>With Late Fee of Rs. 700</td>
+                                                            <td>With Late Fee of Rs. 910</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -132,24 +132,24 @@ $this->title = 'Fee';
                                                     <tbody>
                                                         <tr>
                                                             <td>Secondary/Sr.Secondary (under Stream 2)Online admission</td>
-                                                            <td>Rs.480 per subject</td>
+                                                            <td>Rs.620 per subject</td>
                                                             <td>Rs. 250/- per subject for Theory, Additional Rs. 120/-for Practical per subject</td>
-                                                            <td>Rs. 180/- per subject</td>
-                                                            <td>Rs. 720/- per Subject</td>
+                                                            <td>Rs. 230/- per subject</td>
+                                                            <td>Rs. 940/- per Subject</td>
                                                         </tr>
                                                         <tr>
                                                             <td>Secondary (under Stream 3) Online admission</td>
-                                                            <td>Rs.480 per subject</td>
+                                                            <td>Rs.620 per subject</td>
                                                             <td>Rs. 500/- per subject for Theory, Additional Rs. 200/-for Practical per subject</td>
-                                                            <td>Rs. 200/- per subject</td>
-                                                            <td>Rs. 720/- per Subject</td>
+                                                            <td>Rs. 230/- per subject</td>
+                                                            <td>Rs. 940/- per Subject</td>
                                                         </tr>
                                                         <tr>
                                                             <td>Sr. Secondary (under Stream 4) Online admission</td>
-                                                            <td>Rs.480 per subject</td>
+                                                            <td>Rs.620 per subject</td>
                                                             <td>Rs. 500/- per subject for Theory, Additional Rs. 200/-for Practical per subject</td>
-                                                            <td>Rs. 200/- per subject</td>
-                                                            <td>Rs. 720/- per Subject</td>
+                                                            <td>Rs. 230/- per subject</td>
+                                                            <td>Rs. 940/- per Subject</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -170,23 +170,23 @@ $this->title = 'Fee';
                                                     <tbody>
                                                         <tr>
                                                             <td>Secondary For 5 subjects</td>
-                                                            <td>$810 + $ 30 (will be added as cost of online application form)</td>
-                                                            <td>NC 5400 + NC 30 (will be added as cost of online application form)</td>
+                                                            <td>$1040 + $ 50 (will be added as cost of online application form)</td>
+                                                            <td>NC 7020 + NC 50 (will be added as cost of online application form)</td>
                                                         </tr>
                                                         <tr>
                                                             <td>For each Additional subject</td>
-                                                            <td>$ 40</td>
-                                                            <td>NC 540</td>
+                                                            <td>$ 80</td>
+                                                            <td>NC 700</td>
                                                         </tr>
                                                         <tr>
                                                             <td>Sr. Secondary For 5 Subjects</td>
-                                                            <td>$ 950 + $ 30 (will be added as cost of online application form)</td>
+                                                            <td>$ 1240 + $ 70 (will be added as cost of online application form)</td>
                                                             <td>NC 6480 + NC 30 (will be added as cost of online application form)</td>
                                                         </tr>
                                                         <tr>
                                                             <td>For each Additional subject</td>
-                                                            <td>$ 55</td>
-                                                            <td>NC 650</td>
+                                                            <td>$ 80</td>
+                                                            <td>NC 845</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -218,24 +218,24 @@ $this->title = 'Fee';
                                                         <tr>
                                                             <td>Middle East</td>
                                                             <td>Normal fee</td>
-                                                            <td>$120</td>
-                                                            <td>$240</td>
-                                                            <td>$420</td>
+                                                            <td>$160</td>
+                                                            <td>$310</td>
+                                                            <td>$550</td>
                                                             <td>Normal fee</td>
-                                                            <td>$120</td>
-                                                            <td>$240</td>
-                                                            <td>$420</td>
+                                                            <td>$160</td>
+                                                            <td>$310</td>
+                                                            <td>$550</td>
                                                         </tr>
                                                         <tr>
                                                             <td>Nepal</td>
                                                             <td>Normal fee</td>
-                                                            <td>NC800</td>
-                                                            <td>NC1600</td>
-                                                            <td>NC2800</td>
+                                                            <td>NC1040</td>
+                                                            <td>NC2080</td>
+                                                            <td>NC3640</td>
                                                             <td>Normal fee</td>
-                                                            <td>NC1600</td>
-                                                            <td>NC1600</td>
-                                                            <td>NC2800</td>
+                                                            <td>NC1040</td>
+                                                            <td>NC2080</td>
+                                                            <td>NC3640</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
@@ -255,18 +255,18 @@ $this->title = 'Fee';
                                                     <tbody>
                                                         <tr>
                                                             <td>Stream 2</td>
-                                                            <td>$ 340</td>
-                                                            <td>NC 2160</td>
+                                                            <td>$ 440</td>
+                                                            <td>NC 2810</td>
                                                         </tr>
                                                         <tr>
                                                             <td>Stream 3</td>
-                                                            <td>$ 340</td>
-                                                            <td>NC 2160</td>
+                                                            <td>$ 440</td>
+                                                            <td>NC 2810</td>
                                                         </tr>
                                                         <tr>
                                                             <td>Stream 4</td>
-                                                            <td>$ 340</td>
-                                                            <td>NC 2160</td>
+                                                            <td>$ 440</td>
+                                                            <td>NC 2810</td>
                                                         </tr>
                                                     </tbody>
                                                 </table>
