@@ -694,6 +694,20 @@ class LogStudentProfile extends BaseLogStudentProfile
         // "studyCenterCode" : 82919
     }
 
+    public static function genderOptions($gender = null, $flip = false)
+    {
+        $list = [
+            'male' => 'm',
+            'female' => 'f',
+            'transgender' => 'o',
+        ];
+        $list = $flip ? array_flip($list) : $list;
+        if(!empty($gender)){
+            return array_key_exists($gender,$list) ? $list[$gender] : '';
+        }
+        return $list;
+    }
+
     public static function saveStudentApiData($sourceId, $dataArr)
     {
         try {            
@@ -720,23 +734,32 @@ class LogStudentProfile extends BaseLogStudentProfile
                 }
                 
                 $logStudentProfileModel = new LogStudentProfile();
+                $logStudentProfileModel->student_id = null;
                 $logStudentProfileModel->source_type = $sourceType;
                 
                 $attrApiMapping = self::attributeMappingPmVikas();
+                $saveAttributes = [
+                    'student_id',
+                    'source_type'
+                ];
                 foreach ($attrApiMapping as $modelKey => $dataKey) {
                     if (array_key_exists($modelKey, $logStudentProfileModel->attributes)) {
                         $dataVal = $logStudentData[$dataKey] ?? null;
                         if ($dataKey == 'dob') {
                             $dataVal = date('Y-m-d', strtotime($logStudentData[ $dataKey ]));
                         }
+                        if ($dataKey == 'gender') {
+                            $dataVal = self::genderOptions($logStudentData[ $dataKey ]);
+                        }
                         if (is_array($dataVal)) {
                             $dataVal = json_encode($dataVal);
                         }
                         $logStudentProfileModel->{$modelKey} = $dataVal;
+                        $saveAttributes[] = $modelKey;
                     }
                 }
 
-                if ($logStudentProfileModel->save()) {
+                if ($logStudentProfileModel->save(false,$saveAttributes)) {
                     continue;
                 }
                 $dataFailedIds[$identityNo] = $logStudentProfileModel->getErrors();
@@ -799,7 +822,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                         $studentModel->mobile_no = $logStudentModel->mobile_no;
                         $studentModel->date_of_birth = date('Y-m-d',strtotime($logStudentModel->date_of_birth));
                         $studentModel->aadhaar_number = $logStudentModel->aadhar_number;
-                        $studentModel->gender = $logStudentModel->gender;
+                        $studentModel->gender = self::genderOptions($logStudentModel->gender,true);
 
                         $studentModel->is_special_category = $sourceId;
 

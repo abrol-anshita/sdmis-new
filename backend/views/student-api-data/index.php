@@ -68,11 +68,11 @@ $this->registerJs("StudentApiData.syncData();");
                                 ['class' => 'yii\grid\SerialColumn'],
                                 [
                                     'attribute' => 'source_type',
-                                    'label' => 'Name',
+                                    'label' => 'Source',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return str_replace('_', ' ', $model->name);
+                                        return strtoupper(str_replace('_', ' ', $model->source_type));
                                     },
                                 ],
                                 [
@@ -90,7 +90,7 @@ $this->registerJs("StudentApiData.syncData();");
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return !empty($model->name) ? $model->name : '-';
+                                        return !empty($model->student_name) ? $model->student_name : '-';
                                     },
                                 ],
                                 [

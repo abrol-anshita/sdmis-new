@@ -356,7 +356,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
     public function actionPushStudentsData()
     {
         $postData = Yii::$app->request->post();
-        if (empty($postParams)) {
+        if (empty($postData)) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid data.']);
         }
 
@@ -377,22 +377,20 @@ class DataController extends \api\controllers\service\base\BaseApiController
             if($status === true){
                 $savingStatus = \common\models\LogStudentProfile::saveStudentApiData($postData['sourceId'] , $postData['data'] );
                 $message = !empty($savingStatus['success']) ? 'Data Upload Successful' : 'No data saved';
-                $output = [
-                    'message' => $message,
-                ];
+                $output = [];
                 if(!empty($savingStatus['failed'])){
                     $output['failed'] = $savingStatus['failed'];
                 }
-                return $this->outputResponse($this->success, $output);
+                return $this->outputResponse($this->success, $output, [ 'message' => $message]);
             }
     
-            return $this->outputResponse($status['status'], [
+            return $this->outputResponse($status['status'],[], [
                 'message' => $status['message']
             ]);
             
         } catch (\Exception $ex) {
             return $this->outputResponse($this->internalServerError, [
-                'message' => $ex->getMessage()
+                'error' => $ex->getMessage()
             ]); 
         }
     }

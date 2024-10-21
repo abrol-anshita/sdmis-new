@@ -18,7 +18,8 @@ class LogStudentApi extends BaseLogStudentApi
     const SOURCE_ITI_API = 'ITI';
 
     const TYPE_PM_VIKAS = 'PM-VIKAS';
-    const SOURCE_PM_VIKAS_STUDENT_API = 'SOURCE_PM_VIKAS_STUDENT_API';
+    const SOURCE_PM_VIKAS_STUDENT_API = LogStudentProfile::SOURCE_TYPE_PM_VIKAS;
+    const SOURCE_LSC_STUDENT_API = LogStudentProfile::SOURCE_TYPE_LSC;
     
     /**
      * @inheritdoc
@@ -634,12 +635,21 @@ class LogStudentApi extends BaseLogStudentApi
         ];
     } 
 
-    public function logApiData($source, $data, $type = null) 
+    public static function sourceIds()
     {
-        $sources = self::sourceType();
+        return [
+            \common\models\Student::SPECIAL_CATEGORY_PM_VIKAS =>  self::SOURCE_PM_VIKAS_STUDENT_API,
+            \common\models\Student::SPECIAL_CATEGORY_LSC =>  self::SOURCE_PM_VIKAS_STUDENT_API,
+        ];
+    } 
+
+    public function logApiData($sourceId, $data, $type = '') 
+    {
+        $sources = self::sourceIds();
 
         try {
             $model = new LogStudentApi();
+            $source = $type = $sources[$sourceId];
             if(array_key_exists($source, $sources)){
                 $type = $sources[ $source ];
             } 
