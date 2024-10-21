@@ -40,11 +40,21 @@ class StudentApiDataController extends AdminController
         if (!Yii::$app->user->can(AuthItem::STUDENT_API_DATA_SYNC_DATA)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+      
         try {
             if(Yii::$app->request->isPost){
                 $sourceId = Yii::$app->request->post('sourceId');
                 $resp = LogStudentProfile::syncStudentApiData($sourceId);
-                return \components\Helper::outputJsonResponse(['success' => 1, 'response' => $resp]);
+                $output = [
+                    'success' => 1, 
+                    'message' => 'All entires processed successfully.'
+                ];
+                if(!empty($resp['error'])){
+                    $output['success'] = 2;
+                    $output['message'] = 'Process Completed. Please check the error for failed entries';
+                    $output['errors'] = $resp['error'];
+                }
+                return \components\Helper::outputJsonResponse($output);
             }
         } catch (Exception $e) {
             throw new \components\exceptions\AppException(Yii::t('app', 'Error: ' . $e->getMessage()));

@@ -830,7 +830,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                         $studentModel->identity_type = $identityType;
                         $studentModel->identity_no = $logStudentModel->tejasvini_id; // tejasvani id stores sources's candidate/student id
           
-                        $studyCenterCode = (int)$logStudentModel->study_centre_preference_1;
+                        $studyCenterCode = $logStudentModel->study_centre_preference_1;
                         if(!array_key_exists($studyCenterCode, $studyCentersCodeIds)){
                             $studyCenter = \common\models\StudyCenter::findByCode($studyCenterCode,[
                                 'selectCols' => ['id'],
@@ -856,6 +856,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                         $studentModel->stream_code = Stream::STREAM_1CODE;
                         $studentModel->block_code = Block::getActiveBlock($studentModel->stream_code);
                         $studentModel->course_code = $logStudentModel->course_name;
+                        $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode( $studentModel->stream_code);
 
                         $nameParams = [
                             'name' => strtolower($studentModel->name),
@@ -864,7 +865,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
                             'gender' => strtolower($studentModel->gender),
                         ];
-                        $result = Student::checkUniqueStudent($studentModel->course_name, $nameParams);
+                        $result = Student::checkUniqueStudent($studentModel->course_code, $nameParams);
     
                         if ($result === true) {
                             throw new Exception('Student details already exist');
@@ -889,8 +890,9 @@ class LogStudentProfile extends BaseLogStudentProfile
                     if ($errorMessage === null) {
                         // Yii::$app->email->sendRegistrationSuccessEmail($studentId, $password);
                         $logStatus = self::STATUS_ACCEPTED;
+                    } else {
+                        $responseData['error'][ $logStudentModel->tejasvini_id ] = $errorMessage;
                     }
-                    $responseData['error'][ $logStudentModel->tejasvini_id ] = $errorMessage;
 
                     $logStudentModel->error = $errorMessage;
                     $logStudentModel->status = $logStatus;

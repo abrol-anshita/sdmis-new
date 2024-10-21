@@ -5849,7 +5849,7 @@ class Student extends BaseStudent implements IdentityInterface
         ];
         if(!empty($search)){
             $list = (!$returnType) ? array_flip($list) : $list;
-            return in_array($search, $list) ? $list[$search] : '';
+            return array_key_exists($search, $list) ? $list[$search] : '';
         }
         return $list;
     }

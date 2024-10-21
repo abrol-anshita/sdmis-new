@@ -34,9 +34,24 @@ var StudentApiData = (function ($) {
                                 url: baseHttpPath + '/student-api-data/sync-data',
                                 data: {sourceId: sourceId,  _csrf: yii.getCsrfToken()},
                                 success: function (data, textStatus, jqXHR) {
-                                    if (data.success == "1") {
-                                        window.location = window.location;
-                                    }
+                                    if (data.success == "2") {
+                                        var errors = "";
+                                        $.each(data.errors, function(key, val) {
+                                            errors = (errors + key +' : '+ val + '<br>');
+                                        });
+                                        $().General_ShowErrorMessage({
+                                            title: data.message,
+                                            message: errors
+                                        });
+                                    } else if (data.success == "1") {
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Process Completed',
+                                            message: data.message,
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });
+                                    } 
                                 },
                                 error: function (jqXHR, textStatus, errorThrown) {
                                     $().General_ShowErrorMessage({message: jqXHR.responseText});
