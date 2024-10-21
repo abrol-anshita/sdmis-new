@@ -15,12 +15,12 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 if(!empty($searchModel->source_type)){
     $url =  Url::toRoute(['student-api-data/sync-data','sourceId' => $searchModel->source_type ]);
-    $this->params['breadcrumbMenu'][] = ['label' => 'Process Pending Data', 'icon' => 'fa fa-plus btn btn-success', 'url' => $url];
+    // $this->params['breadcrumbMenu'][] = ['label' => 'Process Pending Data', 'icon' => 'fa fa-sync', 'url' => $url,'class' => 'btn btn-success'];
 }
 ?>
 <?php
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
-$this->registerJs("SubjectExpertController.createUpdate()");
+$this->registerJs("StudentApiData.syncData();");
 ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -35,6 +35,15 @@ $this->registerJs("SubjectExpertController.createUpdate()");
             </div>
 
             <div class="adm-c-tableGrid__container">
+                <?php if(!empty($searchModel->source_type)):?>
+                <?php   $url =  Url::toRoute(['student-api-data/sync-data','sourceId' => $searchModel->source_type ]); ?>
+                    <div class="adm-c-tableGrid__box table-responsive">
+                        <a href="javascript:;" data-source-id="<?=$searchModel->source_type ?>" data-guid="/student-api-data/sync-data?sourceId=pm_vikas" class="adm-c-pageHeader__action-item-link btn btn-success js-startDataApiProcess">
+                            <span class="adm-c-pageHeader__action-item-icon fa fa-sync"></span>
+                            <span class="adm-c-pageHeader__action-item-value">Process Pending Data</span>
+                        </a>
+                    </div>
+                <?php endif;?>
                 <div class="adm-c-tableGrid__box table-responsive">
                     <div class="table__structure table__structure-scrollable">
                         <div class="table__structure__head"></div>
