@@ -27,7 +27,7 @@ class Eservice extends BaseEservice {
     
     const POSTAL_FEE = 50;
     const TRANSCRIPT_POSTAL_FEE = 1250;
-    const APPLICATION_FEE = 50;
+    const APPLICATION_FEE = 70;
     const INTERNATIONAL_APPLICATION_FEE = 20;
     
     const NAME_CORRECTION = 7;
