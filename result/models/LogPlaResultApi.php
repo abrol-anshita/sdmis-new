@@ -5,6 +5,9 @@ use \common\models\base\LogPlaResultApi as BaseLogPlaResultApi;
 
 class LogPlaResultApi extends BaseLogPlaResultApi
 {
+    const STATUS_PENDING = 0;
+    const STATUS_VERIFIED = 1;
+    const STATUS_REJECTED = 2;
 
     private static function findByParams($params = [])
     {
@@ -42,5 +45,23 @@ class LogPlaResultApi extends BaseLogPlaResultApi
     public static function findByMobileNo($mobileNo, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['mobileNo' => $mobileNo], $params));
+    }
+
+    public static function getLogResultPlaStatusArr() 
+    {
+        return [
+            self::STATUS_PENDING => 'Pending',
+            self::STATUS_VERIFIED => 'Verified',
+            self::STATUS_REJECTED => 'Rejected'
+        ];
+    }
+    
+    public static function getLogResultPlaStatusTitle($status = false) 
+    {
+        $statusArr = self::getLogResultPlaStatusArr();
+        if (isset($statusArr[$status])) {
+            return $statusArr[$status];
+        }
+        return '';
     }
 }

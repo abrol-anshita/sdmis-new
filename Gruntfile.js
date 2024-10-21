@@ -119,7 +119,8 @@ module.exports = function (grunt) {
                         "backend/web/static/dev/js/pcp-allocation/pcp-allocation.js",
                         "backend/web/static/dev/js/subject-expert/subject-expert.js",
                         "backend/web/static/dev/js/dashboard-notification/index.js",
-                        "backend/web/static/dev/js/agniveer/agniveer.js",                   
+                        "backend/web/static/dev/js/agniveer/agniveer.js",
+                        "backend/web/static/dev/js/log-result-pla/index.js"                 
                     ],
                     'frontend/web/static/dist/deploy/app.min.js': [
                         "frontend/web/static/dist/plugins/jquery/js/jquery.min.js",
