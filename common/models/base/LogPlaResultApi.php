@@ -10,8 +10,15 @@ use Yii;
  * @property int $id
  * @property string|null $nic_result_id
  * @property string|null $learner_id
+ * @property string|null $enrollment_no
+ * @property string|null $mhtno
  * @property string|null $first_name
  * @property string|null $last_name
+ * @property string|null $father_name
+ * @property string|null $mother_name
+ * @property int|null $age
+ * @property string|null $state
+ * @property string|null $district
  * @property string|null $mobile
  * @property string|null $exam_id
  * @property string|null $exam_title
@@ -28,7 +35,11 @@ use Yii;
  * @property float|null $numeracy_grace_mark
  * @property int|null $exam_year
  * @property int|null $exam_month
+ * @property string|null $result
  * @property string|null $result_date
+ * @property int|null $status
+ * @property string|null $discrepancy_details
+ * @property string|null $nic_api_error
  * @property int|null $created_on
  */
 class LogPlaResultApi extends \yii\db\ActiveRecord
@@ -47,10 +58,13 @@ class LogPlaResultApi extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['age', 'exam_year', 'exam_month', 'status', 'created_on'], 'integer'],
             [['total_marks', 'reading', 'writing', 'numeracy', 'reading_grace_mark', 'writing_grace_mark', 'numeracy_grace_mark'], 'number'],
-            [['exam_year', 'exam_month', 'created_on'], 'integer'],
             [['result_date'], 'safe'],
-            [['nic_result_id', 'learner_id', 'first_name', 'last_name', 'mobile', 'exam_id', 'exam_title', 'exam_date', 'financial_year', 'marks_status', 'status_key'], 'string', 'max' => 100],
+            [['nic_result_id', 'learner_id', 'first_name', 'last_name', 'father_name', 'mother_name', 'state', 'district', 'mobile', 'exam_id', 'exam_title', 'exam_date', 'financial_year', 'marks_status', 'status_key'], 'string', 'max' => 100],
+            [['enrollment_no', 'result'], 'string', 'max' => 50],
+            [['mhtno'], 'string', 'max' => 20],
+            [['discrepancy_details', 'nic_api_error'], 'string', 'max' => 512],
         ];
     }
 
@@ -63,8 +77,15 @@ class LogPlaResultApi extends \yii\db\ActiveRecord
             'id' => 'ID',
             'nic_result_id' => 'Nic Result ID',
             'learner_id' => 'Learner ID',
+            'enrollment_no' => 'Enrollment No',
+            'mhtno' => 'Mhtno',
             'first_name' => 'First Name',
             'last_name' => 'Last Name',
+            'father_name' => 'Father Name',
+            'mother_name' => 'Mother Name',
+            'age' => 'Age',
+            'state' => 'State',
+            'district' => 'District',
             'mobile' => 'Mobile',
             'exam_id' => 'Exam ID',
             'exam_title' => 'Exam Title',
@@ -81,7 +102,11 @@ class LogPlaResultApi extends \yii\db\ActiveRecord
             'numeracy_grace_mark' => 'Numeracy Grace Mark',
             'exam_year' => 'Exam Year',
             'exam_month' => 'Exam Month',
+            'result' => 'Result',
             'result_date' => 'Result Date',
+            'status' => 'Status',
+            'discrepancy_details' => 'Discrepancy Details',
+            'nic_api_error' => 'Nic Api Error',
             'created_on' => 'Created On',
         ];
     }

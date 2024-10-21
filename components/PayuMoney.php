@@ -2,6 +2,7 @@
 
 namespace components;
 
+use common\models\LogTransaction;
 use Yii;
 
 /**
@@ -143,7 +144,9 @@ class PayuMoney extends \yii\base\Component
         $postQueryString = http_build_query($postParams);
         $url = $this->verifyPaymentUrl;
 
-        return $this->apiRequest($url, $postQueryString, 'Verify Payment');
+        $resp = $this->apiRequest($url, $postQueryString, 'Verify Payment');
+        LogTransaction::savePgResponse(null, null, $transactionId, $this->response);
+        return $resp;
     }
 
     public function refundPayment($payuId, $merchantTxn, $amount)
