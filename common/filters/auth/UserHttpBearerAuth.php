@@ -22,6 +22,8 @@ class UserHttpBearerAuth extends HttpBearerAuth
     public $sabpaisaAuthorization = FALSE;
     public $dataApiAuthorization = FALSE;
 
+    public $sourceType = null;
+
     public function authenticate($user, $request, $response)
     {
         $authToken = $request->getHeaders()->get('authToken');
@@ -65,6 +67,7 @@ class UserHttpBearerAuth extends HttpBearerAuth
             if(!array_key_exists($authToken, $tokens)){
                 $this->handleFailure($response);
             }
+            $this->sourceType = $tokens[ $authToken ];
 
             return true;
         }

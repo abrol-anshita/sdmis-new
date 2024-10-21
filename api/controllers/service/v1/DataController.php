@@ -5,6 +5,7 @@ namespace api\controllers\service\v1;
 use common\models\caching\ModelCache;
 use common\models\Student;
 use common\models\LogStudentApi;
+use common\models\LogStudentProfile;
 use Yii;
 
 /**
@@ -19,7 +20,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
 
     public function beforeAction($action)
     {
-        if (Yii::$app->controller->action->id != 'push-students-data' ) {
+        if (Yii::$app->controller->action->id == 'push-students-data' ) {
             $this->studentDataApiAuthentication = true;
         }
         return parent::beforeAction($action);
@@ -354,22 +355,22 @@ class DataController extends \api\controllers\service\base\BaseApiController
 
     public function actionPushStudentsData()
     {
-        $postParams = Yii::$app->request->post();
+        $postData = Yii::$app->request->post();
         if (empty($postParams)) {
             return $this->outputResponse($this->badRequest, ['message' => 'Invalid data.']);
         }
 
         try {
-            $postData = json_decode($postParams, true);
+            // $postData = json_decode($postParams, true);
 
             $model = new LogStudentApi();
             if (empty($postData['sourceId'])) {
                 return $this->outputResponse($this->badRequest, ['message' => 'Source Id is required.']);
             }
 
-            $sourceIds = Student::getSpecialCategoryDropDown(true);
-            if (in_array($postData['sourceId'],$sourceIds)) {
-                return $this->outputResponse($this->badRequest, ['message' => 'Invalid Source.']);
+            $sourceIds = LogStudentProfile::sourceTypeIds();
+            if ((!in_array($postData['sourceId'],$sourceIds )) || ($postData['sourceId'] != $this->sourceType)) {
+                return $this->outputResponse($this->badRequest, ['message' => 'Invalid Source Id.']);
             }
 
             $status = $model->logApiData($postData['sourceId'],$postData['data']);
