@@ -30,7 +30,7 @@ class BasePaymentController extends \frontend\controllers\AppController
     protected $currencyRate = 1;
     protected $logTransactionId = null;
     private $obj;
-    private $sessionKey = '_payment';
+    public $sessionKey = '_payment';
 
     const GATEWAY_PAYU = 'payu';
     const GATEWAY_CSC = 'csc';

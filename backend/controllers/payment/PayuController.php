@@ -2,6 +2,7 @@
 
 namespace backend\controllers\payment;
 
+use common\models\LogTransaction;
 use Yii;
 use components\exceptions\AppException;
 use common\models\StudentFee;
@@ -46,6 +47,12 @@ class PayuController extends BasePaymentController
     public function actionSuccess($postParams = null)
     {
         $postParams = Yii::$app->request->post();
+        $transactionId = 1;
+        if (\Yii::$app->session->has($this->sessionKey)) {
+            $sessionTransaction = \Yii::$app->session->get($this->sessionKey);
+            $transactionId = $sessionTransaction['transactionId'];
+        }
+        LogTransaction::savePgResponse(LogTransaction::TYPE_BULK_TRANSACTION, $transactionId, '', $postParams);
         if (empty($postParams)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
@@ -56,6 +63,12 @@ class PayuController extends BasePaymentController
     public function actionFailed($postParams = null)
     {
         $postParams = Yii::$app->request->post();
+        $transactionId = 1;
+        if (\Yii::$app->session->has($this->sessionKey)) {
+            $sessionTransaction = \Yii::$app->session->get($this->sessionKey);
+            $transactionId = $sessionTransaction['transactionId'];
+        }
+        LogTransaction::savePgResponse(LogTransaction::TYPE_BULK_TRANSACTION, $transactionId, '', $postParams);
         // print_r($postParams);die;
         if (empty($postParams)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
