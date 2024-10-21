@@ -129,6 +129,15 @@ class LogStudentProfile extends BaseLogStudentProfile
         ];
     }
 
+    public static function getDataStatus()
+    {
+        return [
+            self::STATUS_PENDING => 'Pending',
+            self::STATUS_ACCEPTED => 'Successful',
+            self::STATUS_FAILED => 'Failed',
+        ];
+    }
+
     public static function getStatusName($status)
     {
         $statusArr = self::getStatusArr();
@@ -762,6 +771,9 @@ class LogStudentProfile extends BaseLogStudentProfile
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
+            if(empty($logStudentProfileModels)){
+                throw new Exception('No Pending Data Found.');
+            }
             $responseData = $studyCentersCodeIds = [];
             foreach ($logStudentProfileModels as $lsk => $logStudentModel) {
                 $transaction = Yii::$app->db->beginTransaction();
@@ -885,8 +897,16 @@ class LogStudentProfile extends BaseLogStudentProfile
         ];
         if(!empty($search)){
             $list = $returnType ? array_flip($list) : $list;
-            return in_array($search, $list) ? $list[$search] : '';
+            return array_key_exists($search, $list) ? $list[$search] : '';
         }
+        return $list;
+    }    
+
+    public static function sourceTypesList(){
+        $list = [
+            self::SOURCE_TYPE_PM_VIKAS => 'PM Vikas',
+            self::SOURCE_TYPE_LSC => 'LSC'
+        ];
         return $list;
     }
     

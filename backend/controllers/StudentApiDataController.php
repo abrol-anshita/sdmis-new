@@ -8,7 +8,7 @@ use Exception;
 use common\models\AuthItem;
 
 
-class StudentApiData extends AdminController
+class StudentApiDataController extends AdminController
 {
     public function beforeAction($action)
     {
@@ -26,12 +26,29 @@ class StudentApiData extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $searchModel = new \common\models\search\LogStudentProfileSearch();
+        $searchModel->forStudentApiData = true;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
+    }
+
+    public function actionSyncData()
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDENT_API_DATA_SYNC_DATA)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        try {
+            if(Yii::$app->request->isPost){
+                $sourceId = Yii::$app->request->post('sourceId');
+                $resp = LogStudentProfile::syncStudentApiData($sourceId);
+                return \components\Helper::outputJsonResponse(['success' => 1, 'response' => $resp]);
+            }
+        } catch (Exception $e) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Error: ' . $e->getMessage()));
+        }
     }
 
     public function actionExport()
@@ -42,6 +59,7 @@ class StudentApiData extends AdminController
         ini_set('memory_limit', '-1');
         set_time_limit(-1);
         $searchModel = new \common\models\search\LogStudentProfileSearch();
+        $searchModel->forStudentApiData = true;
 
         $exportData = $searchModel->search(\Yii::$app->request->queryParams, true);
         // echo '<pre>'; print_r($exportData);die;
@@ -86,21 +104,5 @@ class StudentApiData extends AdminController
         //output all remaining data on a file pointer
         fpassthru($fileObj);
         exit();
-    }
-
-    public function actionSyncData($sourceId)
-    {
-        if (!Yii::$app->user->can(AuthItem::STUDENT_API_DATA_SYNC_DATA)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
-        try {
-            $resp = LogStudentProfile::syncStudentApiData($sourceId);
-            if (!$resp) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'Some error in data sync'));
-            }
-            return $this->redirect(\yii\helpers\Url::toRoute(['tejasvini/index']));
-        } catch (Exception $e) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'Error: ' . $e->getMessage()));
-        }
     }
 }
