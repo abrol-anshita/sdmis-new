@@ -41,7 +41,10 @@ var StudentApiData = (function ($) {
                                         });
                                         $().General_ShowErrorMessage({
                                             title: data.message,
-                                            message: errors
+                                            message: errors,
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
                                         });
                                     } else if (data.success == "1") {
                                         $.fn.General_ShowErrorMessage({

@@ -27,21 +27,21 @@ $showSearchCls = (isset($searchParams['LogStudentProfileSearch']) && array_filte
             </div>
         <?php endif; ?>
        
-        <!-- <div class="form-grider design1">
+        <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?= ''
-                    // $form->field($model, 'status', [
-                    //     'template' => "{label}\n{input}\n{hint}\n{error}",
-                    // ])
-                    //     ->dropDownList(
-                    //         common\models\LogStudentProfile::getDataStatus(),
-                    //         ['class' => 'chzn-select', 'prompt' => 'Select Status']
-                    //     )->label(FALSE);
-                    // ?>
+                    <?= 
+                    $form->field($model, 'status', [
+                        'template' => "{label}\n{input}\n{hint}\n{error}",
+                    ])
+                        ->dropDownList(
+                            common\models\LogStudentProfile::getDataStatus(),
+                            ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                        )->label(FALSE);
+                    ?>
                 </div>
             </div>
-        </div> -->
+        </div>
 
         <div class="filters-wrapper__action">
             <div class="adm-c-button cml-10">

@@ -87,6 +87,10 @@ class LogStudentProfile extends BaseLogStudentProfile
         if (!empty($params['tejasviniId'])) {
             $modelAQ->andWhere($tableName . '.tejasvini_id =:tejasviniId', [':tejasviniId' => $params['tejasviniId']]);
         }
+        
+        if (!empty($params['identityNo'])) {
+            $modelAQ->andWhere($tableName . '.identity_no =:identityNo', [':identityNo' => $params['identityNo']]);
+        }
 
         if (isset($params['sourceType'])) {
             $modelAQ->andWhere($tableName . '.source_type =:sourceType', [':sourceType' => $params['sourceType']]);
@@ -112,7 +116,7 @@ class LogStudentProfile extends BaseLogStudentProfile
 
     public static function findByIdentityNo($identityNo, $params = [])
     {
-        return self::findByParams(\yii\helpers\ArrayHelper::merge(['tejasviniId' => $identityNo], $params));
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['identityNo' => $identityNo], $params));
     }
 
     public static function findByStudentId($studentId, $params = [])
@@ -667,7 +671,7 @@ class LogStudentProfile extends BaseLogStudentProfile
     {
         // mapping
         return [
-            'tejasvini_id' => 'identityNo',
+            'identity_no' => 'identityNo',
             'student_name' => 'nameOfStudent',
             'father_name' => 'fatherName',
             'mother_name' => 'motherName',
@@ -828,7 +832,7 @@ class LogStudentProfile extends BaseLogStudentProfile
 
                         $identityType = \common\models\Student::sourceIdentityType($sourceId);
                         $studentModel->identity_type = $identityType;
-                        $studentModel->identity_no = $logStudentModel->tejasvini_id; // tejasvani id stores sources's candidate/student id
+                        $studentModel->identity_no = $logStudentModel->identity_no; // identity_no id stores sources's candidate/student id
           
                         $studyCenterCode = $logStudentModel->study_centre_preference_1;
                         if(!array_key_exists($studyCenterCode, $studyCentersCodeIds)){
@@ -837,7 +841,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                                 'resultCount' => ModelCache::RETURN_ONE
                             ]);
                             if(empty($studyCenter)){
-                                throw new Exception('Study Center does not exist');
+                                throw new Exception('Study Center( '.$studyCenterCode.' ) does not exist');
                             }
                             $studyCentersCodeIds[ $studyCenterCode ] = $studyCenter['id'];
                         }
@@ -891,7 +895,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                         // Yii::$app->email->sendRegistrationSuccessEmail($studentId, $password);
                         $logStatus = self::STATUS_ACCEPTED;
                     } else {
-                        $responseData['error'][ $logStudentModel->tejasvini_id ] = $errorMessage;
+                        $responseData['error'][ $logStudentModel->identity_no ] = $errorMessage;
                     }
 
                     $logStudentModel->error = $errorMessage;
@@ -899,13 +903,14 @@ class LogStudentProfile extends BaseLogStudentProfile
                     $logStudentModel->save(false, ['student_id', 'error', 'status']);
 
                     $transaction->commit();
-                } catch (\Exception $ex) {
+                } catch (\Exception $ex) {          
+                    $transaction->rollBack();
                     // saving the failed status 
                     $logStudentModel->error = $ex->getMessage();
                     $logStudentModel->status = self::STATUS_FAILED;
                     $logStudentModel->save(false,['error','status']);
 
-                    $responseData['error'][ $logStudentModel->tejasvini_id ] = $logStudentModel->error;
+                    $responseData['error'][ $logStudentModel->identity_no ] = $logStudentModel->error;
                 }
             }
             return $responseData;

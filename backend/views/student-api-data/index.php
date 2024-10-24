@@ -76,12 +76,12 @@ $this->registerJs("StudentApiData.syncData();");
                                     },
                                 ],
                                 [
-                                    'attribute' => 'tejasvini_id',
+                                    'attribute' => 'identity_no',
                                     'label' => 'Reference No/Candidate Id',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return !empty($model->tejasvini_id) ? $model->tejasvini_id : '-';
+                                        return !empty($model->identity_no) ? $model->identity_no : '-';
                                     },
                                 ],
                                 [
@@ -102,6 +102,16 @@ $this->registerJs("StudentApiData.syncData();");
                                     'value' => function ($model) {
                                         $statues = LogStudentProfile::getDataStatus();
                                         return $statues[$model->status];
+                                    },
+                                ],
+                                [
+                                    'attribute' => 'error',
+                                    'label' => 'Error',
+                                    'format' => 'raw',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'value' => function ($model) {
+                                        return !empty($model->error) ? $model->error : '';
                                     },
                                 ],
                                 // [
