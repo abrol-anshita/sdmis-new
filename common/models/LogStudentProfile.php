@@ -733,7 +733,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                     'resultCount' => ModelCache::RETURN_ONE
                 ]);
                 if (!empty($logStudentProfileModel)) {
-                    $dataFailedIds[$identityNo] = 'Id '.$identityNo.' already exists.';
+                    $dataFailedIds[$identityNo] = 'Entry for Identity No('.$identityNo.') already exists.';
                     continue ;
                 }
                 
