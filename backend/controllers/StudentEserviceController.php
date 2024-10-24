@@ -1206,7 +1206,7 @@ class StudentEserviceController extends AdminController
             $type = \common\models\StudentDocument::PHOTO;
         }
         if ($model->eservice_id == \common\models\Eservice::CHANGE_STUDENT_SIGNATURE) {
-            $type = \common\models\StudentDocument::PHOTO;
+            $type = \common\models\StudentDocument::SIGNATURE;
         }
         if ($model->eservice_id == \common\models\Eservice::DOB_CORRECTION) {
             $type = \common\models\StudentDocument::BIRTH_CERTIFICATE;
