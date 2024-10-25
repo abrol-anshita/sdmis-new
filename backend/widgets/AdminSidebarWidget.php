@@ -963,6 +963,14 @@ class AdminSidebarWidget extends Widget
                 ],
             ];
         }
+        if(Yii::$app->user->hasModulePermission(AuthItem::USER_ACTIVITY_REPORT)) {
+            $this->menu['user-activity'] = [
+                'icon' => 'fa fa-angle-double-right',
+                'url' => Url::toRoute(['/auth/user-activity-report']),
+                'name' => '
+                User Activity',
+            ];
+        }
         if (Yii::$app->user->hasModulePermission(AuthItem::TMA)) {
             $this->menu['tma_reallocation'] = [
                 'icon' => 'fa fa-list',
@@ -1235,7 +1243,7 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/activity-report']),
+                        'url' => Url::toRoute(['/auth/user-activity-report']),
                         'name' => 'User Activity',
                     ],
                     [
@@ -2216,6 +2224,11 @@ class AdminSidebarWidget extends Widget
                     //                        'url' => Url::toRoute(['/modules/maker/tma-list']),
                     //                        'name' => 'TMA Marking',
                     //                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/user-activity-report']),
+                        'name' => 'User Activity',
+                    ],
 
                 ],
             ];
@@ -2553,6 +2566,11 @@ class AdminSidebarWidget extends Widget
                     //                        'url' => Url::toRoute(['/modules/verifier/tma-list']),
                     //                        'name' => 'TMA Marking',
                     //                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/user-activity-report']),
+                        'name' => 'User Activity',
+                    ],
 
                 ],
             ];
@@ -3610,7 +3628,7 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/activity-report']),
+                        'url' => Url::toRoute(['/auth/user-activity-report']),
                         'name' => 'User Activity',
                     ],
                     [

@@ -200,6 +200,7 @@ class AuthItem extends BaseAuthItem
     const STUDENT_TMA_SUBJECT_WISE = 'STUDENT_TMA_SUBJECT_WISE';
     const SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT = 'SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT';
     const TMA_STATUS_REPORT = 'TMA_STATUS_REPORT';
+    const USER_ACTIVITY_REPORT = 'USER_ACTIVITY_REPORT';
         
     const FEES = 'FEES';
     const FEES_VIEW = 'FEES_VIEW';
@@ -1118,7 +1119,8 @@ class AuthItem extends BaseAuthItem
                 self::TMA_REPORT_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::TMA_REPORT_SUBJECT_WISE))),
                 self::STUDENT_TMA_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TMA_SUBJECT_WISE))),
                 self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))),
-                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),               
+                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),  
+                self::USER_ACTIVITY_REPORT => ucwords(strtolower(str_replace('_', ' ', self::USER_ACTIVITY_REPORT))),             
                 ],
             self::ROLE => [
                 self::ROLE => ucwords(strtolower(str_replace('_', ' ', self::ROLE))),
