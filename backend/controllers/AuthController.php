@@ -10,6 +10,7 @@ use components\Security;
 use common\models\User;
 use common\models\Regional;
 use common\models\AuthItem;
+use components\exceptions\AppException;
 
 /**
  * Description of AuthController
@@ -2806,6 +2807,10 @@ class AuthController extends AdminController
 
     public function actionUserActivityReport()
     {
+
+        if(!Yii::$app->user->can(AuthItem::USER_ACTIVITY_REPORT)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
         
         $params = [];
         $queryParams = Yii::$app->request->queryParams;
@@ -2872,6 +2877,9 @@ class AuthController extends AdminController
 
     public function actionDrillDownUserActivityReport($dateofActivity, $userName, $applicationType)
     {
+        if(!Yii::$app->user->can(AuthItem::USER_ACTIVITY_REPORT)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
         $params = [];
         $queryParams = Yii::$app->request->queryParams;
         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
