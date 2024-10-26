@@ -139,11 +139,11 @@ class MarksheetSearchModel extends \yii\base\Model
         }
 
         if (isset($this->state_code)) {
-            $modelAQ->andWhere('state=:state',[':state' => $this->state_code]);
+            $modelAQ->andWhere('nios_state_code=:stateCode',[':stateCode' => $this->state_code]);
         }
 
         if (isset($this->district_code)) {
-            $modelAQ->andWhere('district=:distname',[':distname' => $this->district_code]);
+            $modelAQ->andWhere('nios_district_code=:districtCode',[':districtCode' => $this->district_code]);
         }
 
         if (isset($this->exam_month)) {
