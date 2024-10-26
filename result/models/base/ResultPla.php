@@ -1,6 +1,6 @@
 <?php
 
-namespace common\models\base;
+namespace result\models\base;
 
 use Yii;
 

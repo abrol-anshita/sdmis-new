@@ -210,7 +210,7 @@ table.text-content td {
 
           <tr>
             <td class="w60" style="width:70%;  font-size: 13px; padding-bottom: 6mm; font-weight: bold; color: #333;">
-              दिनांक/Date: <?= date('d-m-Y', strtotime($studentDataModel->date_dec)) ?><br /> नोएडा/NOIDA </td>
+              दिनांक/Date: <?= date('d-m-Y', strtotime(str_replace('/', '-',$studentDataModel->date_dec))) ?><br /> नोएडा/NOIDA </td>
             <td class="w40" style="text-align:left; width:30%; padding-bottom: 6mm;  font-size: 13px; font-weight: bold; color: #333;">
             </td>
           </tr>
