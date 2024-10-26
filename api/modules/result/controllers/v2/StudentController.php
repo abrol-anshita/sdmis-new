@@ -85,8 +85,10 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             $model->program_id = $postParams['programId'];
             // echo base64_decode('Mg==');
             $params = ['MarksheetSearchModel' => [
-                'state' => $postParams['state'],
-                'distname' => $postParams['district'],
+                // 'state' => $postParams['state'],
+                // 'distname' => $postParams['district'],
+                'state_code' => $postParams['state'],
+                'district_code' => $postParams['district'],
                 'exam_year' => (int) $postParams['year'],
                 'exam_month' => (int) $postParams['month'],
                 // 'exam_month' => MarksheetSearchModel::getMonthCode($postParams['month']),
@@ -291,7 +293,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             //     ]
             // );
         } catch (Exception $e) {
-            echo $e->getMessage();die;
+            // echo $e->getMessage();die;
             return $this->failedResponse('ERR005', $e->getMessage());
         }
     }
@@ -534,10 +536,6 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
         return Security::encrypt(Yii::$app->params['hashKey'],  serialize($params));
     }
 
-    
-
-    
-
     public function actionUfmCertificate()
     {
         $postParams = Yii::$app->request->post();
@@ -702,6 +700,9 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             if (!isset($postParams['examBlock']) || empty($postParams['examBlock'])) {
                 return $this->failedResponse('ERR003', 'Exam Block can not be blank.');
             }
+            if (!isset($postParams['courseCode']) || empty($postParams['courseCode'])) {
+                return $this->failedResponse('ERR003', 'Course Code can not be blank.');
+            }
             if (!isset($postParams['examType']) || empty($postParams['examType']) || !is_numeric($postParams['examType'])) {
                 return $this->failedResponse('ERR004', 'Exam type can not be blank.');
             }
@@ -715,7 +716,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             $penaltyType = [];
             $recheckNotification = [];
 
-            $studentModel = Student::findByEnrollment($postParams['rollNo']);
+            $studentModel = Student::findByEnrollment($postParams['rollNo'], ['courseCode' => $postParams['courseCode']]);
             if (empty($studentModel) || empty($studentModel['id'])) {
                 return $this->failedResponse('ERR006', 'No Student Found with this roll no');
             }

@@ -42,18 +42,27 @@ class TaxonomyController extends \api\modules\result\controllers\TaxonomyControl
             foreach ($districts as $district) {
                 $found = false;
                 if ($prevStateCode !== $district['state_code']) {
-                    if (isset($stateData['name'])) {
+                    if (isset($stateData['state_name'])) {
                         $stateList[] = $stateData;
                         $stateData = [];
                     }
                     $stateData = [
-                        'name' => $district['state_name'],
-                        'districts' => [$district['name']]
+                        'state_code' => $district['state_code'],
+                        'state_name' => $district['state_name'],
+                        'districts' => [
+                            [
+                                'dist_code' => $district['code'],
+                                'dist_name' => $district['name']
+                            ]
+                        ]
                     ];
                     $prevStateCode = $district['state_code'];
                     continue;
                 }
-                $stateData['districts'][] = $district['name'];
+                $stateData['districts'][] = [
+                    'dist_code' => $district['code'],
+                    'dist_name' => $district['name']
+                ];
             }
             $stateList[] = $stateData;
             // print_r($stateList);die;

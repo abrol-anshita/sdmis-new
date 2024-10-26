@@ -10,6 +10,8 @@ class MarksheetSearchModel extends \yii\base\Model
     public $captcha;
     public $state;
     public $distname;
+    public $state_code;
+    public $district_code;
     public $exam_year;
     public $exam_month;
     public $program_id;
@@ -28,7 +30,7 @@ class MarksheetSearchModel extends \yii\base\Model
             [['roll_number'], 'string', 'max' => 14],
             [['mobile_no'], 'string', 'max' => 10],
             [['state','distname'], 'string'],
-            [['exam_year','exam_month','program_id'], 'integer'],
+            [['exam_year','exam_month','program_id', 'state_code', 'district_code'], 'integer'],
             [['captcha'], 'required', 'except' => self::SCENARIO_RESULT_API],
             [['captcha'], 'captcha',
                 'captchaAction' => \yii\helpers\Url::toRoute('literacy-program/captcha'),
@@ -91,12 +93,20 @@ class MarksheetSearchModel extends \yii\base\Model
             $modelAQ->andWhere('state=:state',[':state' => $this->state]);
         }
 
-        if (isset($this->distname)) {
-            $modelAQ->andWhere('distt=:distname',[':distname' => $this->distname]);
+        // if (isset($this->distname)) {
+        //     $modelAQ->andWhere('distt=:distname',[':distname' => $this->distname]);
+        // }
+
+        // if (isset($this->exam_month)) {
+        //     $modelAQ->andWhere('exam_month=:exam_month',[':exam_month' => $this->exam_month]); 
+        // }
+
+        if (isset($this->state_code)) {
+            $modelAQ->andWhere('state_code=:stateCode',[':stateCode' => $this->state_code]);
         }
 
-        if (isset($this->exam_month)) {
-            $modelAQ->andWhere('exam_month=:exam_month',[':exam_month' => $this->exam_month]); 
+        if (isset($this->district_code)) {
+            $modelAQ->andWhere('district_code=:districtCode',[':districtCode' => $this->district_code]);
         }
 
         if (isset($params['startWith'])) {
@@ -128,12 +138,12 @@ class MarksheetSearchModel extends \yii\base\Model
             $modelAQ->andWhere('exam_year=:exam_year',[':exam_year' => $this->exam_year]);
         }
 
-        if (isset($this->state)) {
-            $modelAQ->andWhere('state=:state',[':state' => $this->state]);
+        if (isset($this->state_code)) {
+            $modelAQ->andWhere('state=:state',[':state' => $this->state_code]);
         }
 
-        if (isset($this->distname)) {
-            $modelAQ->andWhere('district=:distname',[':distname' => $this->distname]);
+        if (isset($this->district_code)) {
+            $modelAQ->andWhere('district=:distname',[':distname' => $this->district_code]);
         }
 
         if (isset($this->exam_month)) {
