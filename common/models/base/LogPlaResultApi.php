@@ -41,6 +41,10 @@ use Yii;
  * @property string|null $discrepancy_details
  * @property string|null $nic_api_error
  * @property int|null $created_on
+ * @property int|null $nios_state_code
+ * @property int|null $nios_district_code
+ *
+ * @property District $niosStateCode
  */
 class LogPlaResultApi extends \yii\db\ActiveRecord
 {
@@ -58,13 +62,14 @@ class LogPlaResultApi extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['age', 'exam_year', 'exam_month', 'status', 'created_on'], 'integer'],
+            [['age', 'exam_year', 'exam_month', 'status', 'created_on', 'nios_state_code', 'nios_district_code'], 'integer'],
             [['total_marks', 'reading', 'writing', 'numeracy', 'reading_grace_mark', 'writing_grace_mark', 'numeracy_grace_mark'], 'number'],
             [['result_date'], 'safe'],
             [['nic_result_id', 'learner_id', 'first_name', 'last_name', 'father_name', 'mother_name', 'state', 'district', 'mobile', 'exam_id', 'exam_title', 'exam_date', 'financial_year', 'marks_status', 'status_key'], 'string', 'max' => 100],
             [['enrollment_no', 'result'], 'string', 'max' => 50],
             [['mhtno'], 'string', 'max' => 20],
             [['discrepancy_details', 'nic_api_error'], 'string', 'max' => 512],
+            [['nios_state_code', 'nios_district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::class, 'targetAttribute' => ['nios_state_code' => 'state_code', 'nios_district_code' => 'code']],
         ];
     }
 
@@ -108,6 +113,18 @@ class LogPlaResultApi extends \yii\db\ActiveRecord
             'discrepancy_details' => 'Discrepancy Details',
             'nic_api_error' => 'Nic Api Error',
             'created_on' => 'Created On',
+            'nios_state_code' => 'Nios State Code',
+            'nios_district_code' => 'Nios District Code',
         ];
+    }
+
+    /**
+     * Gets query for [[NiosStateCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getNiosStateCode()
+    {
+        return $this->hasOne(District::class, ['state_code' => 'nios_state_code', 'code' => 'nios_district_code']);
     }
 }
