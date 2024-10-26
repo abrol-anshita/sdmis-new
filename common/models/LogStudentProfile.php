@@ -885,6 +885,15 @@ class LogStudentProfile extends BaseLogStudentProfile
         
                         if ($studentModel->save()) {
                             $logStudentModel->student_id = $studentModel->id;
+                            // Creating entry for student study center
+                            $studentStudyCenter = new \common\models\StudentStudyCenter();
+                            $studentStudyCenter->student_id = $studentModel->id;
+                            $studentStudyCenter->study_center_id = $studentModel->study_center_id;
+                            $studentStudyCenter->perference = \common\models\StudentStudyCenter::PREFERENCE_1;
+                            if(!$studentStudyCenter->save()){
+                                $logStatus = self::STATUS_FAILED;
+                                $errorMessage = Helper::convertModelErrorsToString($studentStudyCenter->getErrors());
+                            }
                         } else {
                             $logStatus = self::STATUS_FAILED;
                             $errorMessage = Helper::convertModelErrorsToString($studentModel->getErrors());
