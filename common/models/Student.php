@@ -4005,10 +4005,12 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE => 'AGNIVEER - AIRFORCE',
             self::SPECIAL_CATEGORY_ITI_ODISHA => 'ITI - ODISHA',
             self::SPECIAL_CATEGORY_JAIN_SHWETAMBER => 'JAIN SHWETAMBER',
-            self::SPECIAL_CATEGORY_PM_VIKAS => 'PM-Vikas'
+            self::SPECIAL_CATEGORY_PM_VIKAS => 'PM-Vikas',
+            self::SPECIAL_CATEGORY_LSC => 'LSC'
         ];
         $apiCategories = [
             self::SPECIAL_CATEGORY_PM_VIKAS,
+            self::SPECIAL_CATEGORY_LSC
         ];
         if($apiCategoriesOnly){
             $list = array_filter($list, function($key) use($apiCategories) { return in_array($key,$apiCategories);},ARRAY_FILTER_USE_KEY);
