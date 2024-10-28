@@ -424,9 +424,21 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             }
             
             $type = $postParams['type'];
+            
+            $result_type = '';
+            $courseCode = [];
+            if ($type == 3) {
+                $result_type = 'obe';
+                $type = 2;
+                $courseCode = [Course::OBE_LEVEL_A, Course::OBE_LEVEL_B, Course::OBE_LEVEL_C];
+            }
             $penaltyType = [];
             $recheckNotification = [];
-            $resultModel = \result\models\Result::find()->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type])->select(['result.*'])->asArray()->one();
+            $resultModel = \result\models\Result::find()->where('result.enrollment_no=:rollNo AND result.type=:type', [':rollNo' => $postParams['rollNo'], ':type' => $type]);
+            if ($result_type == 'obe') {
+                $resultModel->andWhere(['IN', 'result.course_code', $courseCode]);
+            }
+            $resultModel = $resultModel->select(['result.*'])->asArray()->one();
             // print_r($resultModel);die;
 
             $photo = '';
@@ -437,7 +449,6 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                     'type' => StudentDocument::PHOTO
                 ]);
             }
-
             
             if (empty($resultModel)) {
                 return $this->failedResponse('ERR004', 'No Result Found');
@@ -459,7 +470,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 "enrollment_number" => $resultModel['enrollment_no'],
                 // "result_type" => $result_type,
                 "course" => Course::getNameByCode($resultModel['course_code']),
-                "result_date" => date('d-m-Y',strtotime($resultModel['result_date'])),
+                "result_date" =>(!empty($resultModel['result_date'])) ? date('d-m-Y',strtotime($resultModel['result_date'])) : null,
                 "print_date" => date('d-m-Y'),
                 "candidate_name" => $resultModel['student_name'],
                 "dob" => date('d-m-Y',strtotime($resultModel['date_of_birth'])),//"1990-06-27",
@@ -721,6 +732,15 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 return $this->failedResponse('ERR006', 'No Student Found with this roll no');
             }
 
+            $photo = '';
+            $studentModel = Student::findByEnrollment($postParams['rollNo']);
+            
+            if (!empty($studentModel)) {
+                $photo = StudentDocument::getStudentPhotoForAttendance($studentModel['id'], [
+                    'type' => StudentDocument::PHOTO
+                ]);
+            }
+
             $recheckRevalSujects = StudentSubjectRecheck::find()->where('student_subject_recheck.student_id=:studentId AND student_subject_recheck.exam_type=:examType AND student_subject_recheck.exam_year=:examYear AND student_subject_recheck.exam_block=:examBlock', [':studentId' => $studentModel['id'], ':examType' => $examType, ':examYear' => $postParams['examYear'], ':examBlock' => $postParams['examBlock']])->asArray()->all();
             // print_r($recheckRevalSujects);die;
 
@@ -737,6 +757,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 "dob" => $studentModel['date_of_birth'],//"1990-06-27",
                 "father_name" => $studentModel['father_name'],
                 "mother_name" => $studentModel['mother_name'],
+                "photo" => $photo,
                 // "examination_year" => $resultModel['exam_year'],//"April - 2024",
                 // "examination_month" => $resultModel['exam_month']
             ];
