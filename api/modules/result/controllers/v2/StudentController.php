@@ -770,6 +770,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 "dob" => $studentModel['date_of_birth'],//"1990-06-27",
                 "father_name" => $studentModel['father_name'],
                 "mother_name" => $studentModel['mother_name'],
+                "print_date" => date('d-m-Y'),
                 "photo" => $photo,
                 // "examination_year" => $resultModel['exam_year'],//"April - 2024",
                 // "examination_month" => $resultModel['exam_month']
