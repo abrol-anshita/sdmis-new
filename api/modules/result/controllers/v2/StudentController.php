@@ -266,7 +266,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                         return $this->failedResponse('ERR004', 'NO RECORD FOUND');
                         //throw new \yii\web\HttpException(400, 'No Records Found');
                     } else {
-                        $htmlData = $this->renderPartial('@result/views/home/nios-certificate-blp', ['studentDataModel' => $studentDataModel]);
+                        $htmlData = $this->renderPartial('@result/views/home/nios-certificate-blp-2', ['studentDataModel' => $studentDataModel]);
                         $fileName .= $studentDataModel->roll;
                     }
                 }
