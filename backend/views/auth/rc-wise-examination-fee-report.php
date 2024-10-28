@@ -334,11 +334,11 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown(['parentCo
                                                 <td align="right"><?= $count++; ?></td>
                                                 <td>
                                                     <?php if (!isset($queryParam['regionalCode'])): ?>
-                                                        <?php if (Yii::$app->user->isGuest): ?>
-                                                            <?= $record['regional']; ?>
-                                                        <?php else: ?>
+                                                        <!-- </?php if (Yii::$app->user->isGuest): ?>
+                                                            </?= $record['regional']; ?>
+                                                        </?php else: ?> -->
                                                             <a style="color: #337ab7" href="<?= $queryString . 'regionalCode=' . $record['code'] ?>"><?= $record['regional']; ?></a>
-                                                        <?php endif; ?>
+                                                        <!-- </?php endif; ?> -->
                                                     <?php else: ?>
                                                         <?= $record['studyCenterName']; ?>
                                                     <?php endif; ?>

@@ -776,7 +776,9 @@ class EserviceController extends AppController
                     $this->setSession($params);
                     if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
                         $this->redirect('/payment/icici/eservice');
-                    }else{
+                    } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
+                        $this->redirect('/payment/sab-paisa/eservice');
+                    } else{
                         $this->redirect('/payment/payu/eservice');
                     }
                 }else{
@@ -2926,7 +2928,9 @@ class EserviceController extends AppController
             Yii::$app->session->close();
             if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
                 $this->redirect('/payment/icici/eservice');
-            }else{
+            } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
+                $this->redirect('/payment/sab-paisa/eservice');
+            } else{
                 $this->redirect('/payment/payu/eservice');
             }
         }

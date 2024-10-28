@@ -90,10 +90,52 @@ class StudentEserviceSearch extends StudentEservice {
         }
         
          if($addressArr){
-            $query->select('eservice.title, student.academic_year_code, student.name, course.name as course_name, student.enrollment_no, '
-                    . 'student.reference_no, FROM_UNIXTIME(student_eservice.created_on), student_eservice.request_id, '
-                    .', student_eservice.student_id'
-                    );
+            $postAddressEServicesIds = \common\models\Eservice::byPostAddressRequiredServicesList();
+            $postAddressEServicesIds = implode(',',$postAddressEServicesIds); 
+            // updated_details
+            $query->select([
+                'eservice.title', 'student.academic_year_code', 'student.name', 'course.name as course_name', 
+                'student.enrollment_no', 'student.reference_no', 
+                new \yii\db\Expression('FROM_UNIXTIME(student_eservice.created_on)'), 
+                'student_eservice.request_id', 
+                'student_eservice.student_id', 
+                new \yii\db\Expression('
+                   CASE WHEN student_eservice.eservice_id IN ('.$postAddressEServicesIds.') THEN student_eservice.updated_details 
+                   ELSE (
+                        CASE WHEN `correspondenceAddress`.id THEN 
+                            CONCAT_WS(", ",
+                                NULLIF( `correspondenceAddress`.house_number ,""),
+                                NULLIF( `correspondenceAddress`.street ,""),
+                                NULLIF( `correspondenceAddress`.village ,""),
+                                NULLIF( `correspondenceDistrict`.name ,""),
+                                NULLIF( `correspondenceState`.name ,""),
+                                NULLIF( `correspondenceCountry`.name ,""),
+                                NULLIF( `correspondenceAddress`.pincode ,"")
+                           )
+                        ELSE 
+                            CONCAT_WS(", ",
+                                NULLIF( `permanentAddress`.house_number ,""),
+                                NULLIF( `permanentAddress`.street ,""),
+                                NULLIF( `permanentAddress`.village ,""),
+                                NULLIF( `permanentDistrict`.name ,""),
+                                NULLIF( `permanentState`.name ,""),
+                                NULLIF( `permanentCountry`.name ,""),
+                                NULLIF( `permanentAddress`.pincode ,"")
+                           )
+                        END
+                    ) END AS postalAddress
+                ')
+            ]);
+            
+            $query->leftJoin('student_address correspondenceAddress', 'correspondenceAddress.student_id = student_eservice.student_id AND correspondenceAddress.address_type = 1');
+            $query->leftJoin('district correspondenceDistrict', 'correspondenceDistrict.code = correspondenceAddress.district_code');
+            $query->leftJoin('state correspondenceState', 'correspondenceState.code = correspondenceAddress.state_code');
+            $query->leftJoin('country correspondenceCountry', 'correspondenceCountry.code = correspondenceAddress.country_code');
+
+            $query->leftJoin('student_address permanentAddress', 'permanentAddress.student_id = student_eservice.student_id AND permanentAddress.address_type = 0');
+            $query->leftJoin('district permanentDistrict', 'permanentDistrict.code = permanentAddress.district_code');
+            $query->leftJoin('state permanentState', 'permanentState.code = permanentAddress.state_code');
+            $query->leftJoin('country permanentCountry', 'permanentCountry.code = permanentAddress.country_code');
         }
         
         $dataProvider = new ActiveDataProvider([

@@ -375,12 +375,12 @@ $this->title = 'Dashboard';
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)):  ?>
                                                         <li><a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Public Exam Fee <?= Yii::$app->params['public.exam.label'] ?> <span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif; ?>
-                                                    <?php if(common\models\StudentSubjectRecheck::checkResult($studentModel->enrollment_no, true, false)): ?>
+                                                    <?php //if(common\models\StudentSubjectRecheck::checkResult($studentModel->enrollment_no, true, false)): ?>
                                                         <!--<li><a href="<?= Url::toRoute(['/home/view-public-exam-recheck', 'guid' => $studentModel->guid])?>"><strong>Recheck/Revaluation Oct-Nov 2019<span class="new--highlighterV2">New</span></strong></a></li>-->
-                                                    <?php endif; ?>
-                                                    <?php if(common\models\StudentSubjectRecheck::checkResult($studentModel->enrollment_no) && Student::isTmaEligible($studentModel->id)): ?>
-                                                        <li><a href="<?php echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>
-                                                    <?php endif; ?>
+                                                    <?php //endif; ?>
+                                                    <?php //if(common\models\StudentSubjectRecheck::checkResult($studentModel->enrollment_no) && Student::isTmaEligible($studentModel->id)): ?>
+                                                        <!--<li><a href="<?php echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>-->
+                                                    <?php //endif; ?>
                                                 </ul>
                                             </div>
                                         </div>

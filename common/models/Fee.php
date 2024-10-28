@@ -61,6 +61,10 @@ class Fee extends BaseFee
             $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
         }
         
+        if (isset($params['blockCode'])) {
+            $modelAQ->andWhere($tableName.'.block_code =:blockCode', [':blockCode' => $params['blockCode']]);
+        }
+        
         if (isset($params['admissionType'])) {
             $modelAQ->andWhere($tableName.'.admission_type =:admissionType', [':admissionType' => $params['admissionType']]);
         }

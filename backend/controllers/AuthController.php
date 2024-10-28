@@ -10,6 +10,7 @@ use components\Security;
 use common\models\User;
 use common\models\Regional;
 use common\models\AuthItem;
+use components\exceptions\AppException;
 
 /**
  * Description of AuthController
@@ -27,16 +28,20 @@ class AuthController extends AdminController
         return [
             'access' => [
                 'class' => \yii\filters\AccessControl::className(),
-                'only' => ['logout'],
+                'only' => ['logout','test-info'],
                 'rules' => [
                     [
-                        'actions' => ['logout'],
+                        'actions' => ['logout','test-info'],
                         'allow' => true,
                         'roles' => ['@'],
                     ],
                 ],
             ],
         ];
+    }
+
+    public function actionTestInfo(){
+        phpinfo();exit;
     }
 
     // /**
@@ -2798,5 +2803,131 @@ class AuthController extends AdminController
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
+    }
+
+    public function actionUserActivityReport()
+    {
+
+        if(!Yii::$app->user->can(AuthItem::USER_ACTIVITY_REPORT)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $params = [];
+        $queryParams = Yii::$app->request->queryParams;
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $params['regionalCode'] = $userConnectionModel['regional_code'];
+        }
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
+            $params['streamCode'] = $queryParams['streamCode'];
+        }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['studentActivityCreatedOn']) && !empty($queryParams['studentActivityCreatedOn'])) {
+            $params['studentActivityCreatedOn'] = $queryParams['studentActivityCreatedOn'];
+        }
+
+        if (isset($queryParams['username']) && !empty($queryParams['username'])) {
+            $params['username'] = $queryParams['username'];
+        }
+
+        if (isset($queryParams['applicationType']) && !empty($queryParams['applicationType'])) {
+            $params['applicationType'] = $queryParams['applicationType'];
+        }
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $pages = null;
+        if ((isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) && (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) && (isset($queryParams['blockCode']) && !empty($queryParams['blockCode']))) {
+            
+            $recordCountAll = \common\models\Student::getUserActivityData($recordCountParams);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
+
+            $records = \common\models\Student::getUserActivityData($params);
+        }
+
+        return $this->render('user-activity-report.php', [
+            'records' =>  $records,
+            'pages' =>  $pages,
+            'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
+            'params' => $params
+        ]);
+    }
+
+    public function actionDrillDownUserActivityReport($dateofActivity, $userName, $applicationType)
+    {
+        if(!Yii::$app->user->can(AuthItem::USER_ACTIVITY_REPORT)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $params = [];
+        $queryParams = Yii::$app->request->queryParams;
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $params['regionalCode'] = $userConnectionModel['regional_code'];
+        }
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
+            $params['streamCode'] = $queryParams['streamCode'];
+        }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $pages = null;
+        if ((isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) && (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) && (isset($queryParams['blockCode']) && !empty($queryParams['blockCode']))) {
+            
+            $recordCountAll = \common\models\Student::getUserActivityDataOfStudent($recordCountParams, $dateofActivity, $userName, $applicationType);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
+
+            $records = \common\models\Student::getUserActivityDataOfStudent($params, $dateofActivity, $userName, $applicationType);
+        }
+
+        return $this->render('drilldown-user-activity-report.php', [
+            'records' =>  $records,
+            'pages' =>  $pages,
+            'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
+            'params' => $params
+        ]);
     }
 }

@@ -2375,13 +2375,14 @@ class RegistrationController extends AppController
    public function actionExamFeeReceipt()
     {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-//         $activeExamBlock = [
-//             'academicYearCode' => 2022,
-//             'blockCode' => 12,
-//             'examStartDate' => '2022-09-15',
-//             'examEndDate' => '2022-10-31',
-//             'examExtensionDate' => '2022-10-31',
-//         ];
+      //  print_r($activeExamBlock);exit;
+         $activeExamBlock = [
+             'academicYearCode' => 2024,
+             'blockCode' => 12,
+             'examStartDate' => '2024-06-07',
+             'examEndDate' => '2024-10-31',
+             'examExtensionDate' => '2024-10-31',
+         ];
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }

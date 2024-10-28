@@ -70,6 +70,57 @@ var UserController = (function ($) {
                 });
             });
         },
+        delinkGoogleAuthenticator:function(){
+            $('.delinkGoogleAuthKeyConfirmation').off('click').on('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                var elem = $(this);
+                var url = elem.attr('href');
+                if (typeof url === 'undefined' || url === '') {
+                    return;
+                }
+                bootbox.confirm({
+                    title: "Confirm",
+                   message: 'Are you sure you want to Delink Google Authenticator for this user?',
+                    className: "modal__wrapper adm-u-bootbox-customizedV2 design2",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'btn c-button c-button-rounded c-button-success bootbox-accept btn-primary'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'btn c-button c-button-rounded c-button-inverse bootbox-cancel btn-default '
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            $.ajax({type: 'post',
+                                url: url,
+                                dataType: 'json',
+                                data: {_csrf: yii.getCsrfToken()},
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        elem.remove();
+                                        $().ShowFlashMessages({type: 'success', message: "Google Authenticator Key De-Linked Successfully."});
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $.fn.ShowFlashMessages({type: 'error', message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $.fn.showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    $.fn.hideScreenLoader();
+                                }
+                            });
+                        }
+        
+                    }
+                });
+            });
+        }
     };
 }(jQuery));
 

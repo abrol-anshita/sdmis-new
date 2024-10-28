@@ -11,6 +11,7 @@ $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute([
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
+$this->registerJs('UserController.delinkGoogleAuthenticator();');
 ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -115,13 +116,16 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'visibleButtons'=>[
                                                     'changePassword' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole()),
-                                                    'autoLogin' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())
+                                                    'autoLogin' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                                    'delinkGoogleAuthenticator' =>  function ($model) { 
+                                                        return Yii::$app->user->hasSuperAdminRole() && !empty($model->google_secret_key);
+                                                    }
                                                 ],
 //                                              
                                                 'template' => '<div class="action-bars dropdown show">'
                                                 .'<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                                 . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                                . '{update} {autoLogin} {delete} {changePassword}'
+                                                . '{update} {autoLogin} {delete} {changePassword} {delinkGoogleAuthenticator}'
                                                 . '</ul>'
                                                 . '</div>',
                                                 'buttons' => [
@@ -148,6 +152,12 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                     'delete' => function ($url, $model, $key) {
                                                         return '<li class="red"><a  class="dropdown-item deleteConfirmation" href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '"><i class="icon fa fa-trash"></i> Delete</a></li>';
                                                     },
+                                                    'delinkGoogleAuthenticator' => function ($url, $model, $key) {
+                                                        return '<li>'.Html::a('<i class="fa fa-unlink"></i> Delink Google Authenticator', yii\helpers\Url::toRoute(['user/dlink-google-authenticator', 'guid' => $model->guid]), [
+                                                            'title' => Yii::t('yii', 'Delink Google Authenticator'),
+                                                            'class' => 'dropdown-item delinkGoogleAuthKeyConfirmation'
+                                                        ]).'</li>';
+                                                    }
                                                 ],
                                                 'headerOptions' => [
                                                     'width' => '15%',

@@ -2,8 +2,10 @@
 
 namespace components;
 
+use common\models\LogTransaction;
 use Exception;
 use Yii;
+use common\models\Transaction;
 
 /**
  * Description of SabPaisa
@@ -369,16 +371,26 @@ class SabPaisa extends \yii\base\Component
             // echo '<pre>'; print_r($decrResponse);
             // $respArr = explode("&", $decrResponse);
             parse_str($decrResponse, $respArr);
+            LogTransaction::savePgResponse(null, null, $txnid, $respArr);
             // print_r($respArr);die;
             return $respArr;
         } catch (\GuzzleHttp\Exception\ClientException $e) {
-            echo "Client Error: " . $e->getMessage();
+           // echo "hh";exit;
+           LogTransaction::savePgResponse(null, null, $txnid, "Client Error: " . $e->getMessage());
+           Transaction::updateAll(['is_processed' => \common\models\Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]);
+            // echo "Client Error: " . $e->getMessage();
         } catch (\GuzzleHttp\Exception\ServerException $e) {
-            echo "Server Error: " . $e->getMessage();
+            LogTransaction::savePgResponse(null, null, $txnid, "Server Error: " . $e->getMessage());
+            Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]);
+            // echo "Server Error: " . $e->getMessage();
         } catch (\GuzzleHttp\Exception\BadResponseException $e) {
-            echo "Bad Response: " . $e->getMessage();
+            LogTransaction::savePgResponse(null, null, $txnid, "Bad Response: " . $e->getMessage());
+            Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]);
+            // echo "Bad Response: " . $e->getMessage();
         } catch (Exception $e) {
-            echo "Exeption" . $e->getMessage();
+            LogTransaction::savePgResponse(null, null, $txnid, "Exception: " . $e->getMessage());
+            Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]); //echo "jj";exit;
+            // echo "Exeption" . $e->getMessage();
         }
     }
 

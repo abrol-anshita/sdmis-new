@@ -12,6 +12,7 @@ use Yii;
  * @property int|null $admission_type
  * @property int $academic_year_code
  * @property int $stream_code
+ * @property int|null $block_code
  * @property int $category_id
  * @property int $course_code
  * @property int $is_active
@@ -22,6 +23,7 @@ use Yii;
  * @property int|null $modified_by
  *
  * @property AcademicYear $academicYearCode
+ * @property Block $blockCode
  * @property Course $courseCode
  * @property User $createdBy
  * @property FeeDetail[] $feeDetails
@@ -45,10 +47,11 @@ class Fee extends \yii\db\ActiveRecord
     {
         return [
             [['guid', 'academic_year_code', 'stream_code', 'course_code', 'created_by'], 'required'],
-            [['admission_type', 'academic_year_code', 'stream_code', 'category_id', 'course_code', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['admission_type', 'academic_year_code', 'stream_code', 'block_code', 'category_id', 'course_code', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
             [['guid'], 'string', 'max' => 40],
             [['guid'], 'unique'],
             [['academic_year_code', 'stream_code', 'course_code', 'admission_type', 'category_id'], 'unique', 'targetAttribute' => ['academic_year_code', 'stream_code', 'course_code', 'admission_type', 'category_id']],
+            [['block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['block_code' => 'code']],
             [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
             [['course_code'], 'exist', 'skipOnError' => true, 'targetClass' => Course::className(), 'targetAttribute' => ['course_code' => 'code']],
             [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
@@ -68,6 +71,7 @@ class Fee extends \yii\db\ActiveRecord
             'admission_type' => 'Admission Type',
             'academic_year_code' => 'Academic Year Code',
             'stream_code' => 'Stream Code',
+            'block_code' => 'Block Code',
             'category_id' => 'Category ID',
             'course_code' => 'Course Code',
             'is_active' => 'Is Active',
@@ -87,6 +91,16 @@ class Fee extends \yii\db\ActiveRecord
     public function getAcademicYearCode()
     {
         return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
+    }
+
+    /**
+     * Gets query for [[BlockCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getBlockCode()
+    {
+        return $this->hasOne(Block::className(), ['code' => 'block_code']);
     }
 
     /**

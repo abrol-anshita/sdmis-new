@@ -241,6 +241,8 @@ class StudentFee extends BaseStudentFee
             'academicYearCode' => $studentModel->academic_year_code,
             'streamCode' => $studentModel->stream_code,
             'courseCode' => $studentModel->course_code,
+            'blockCode' => $studentModel->block_code,
+            'categoryId' => 0
         ];
         if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             if ($studentModel->course_code == Course::SECONDARY) {
@@ -253,6 +255,8 @@ class StudentFee extends BaseStudentFee
                 'streamCode' => $streamCode,
                 'courseCode' => $studentModel->course_code,
                 'admissionType' => $studentModel->admission_type,
+                'blockCode' => $studentModel->block_code,
+                'categoryId' => 0
             ];
         }
         if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC) {
@@ -261,21 +265,22 @@ class StudentFee extends BaseStudentFee
                 'streamCode' => $studentModel->stream_code,
                 'courseCode' => $studentModel->course_code,
                 'admissionType' => $studentModel->admission_type,
-                'categoryId' => $studentModel->is_special_category
+                'categoryId' => $studentModel->is_special_category,
+               'blockCode' => $studentModel->block_code
             ];
         }
-
         $fees = \common\models\Fee::findByKeys($feeParams);
-
+       //print_r($fees);exit;
         if (empty($fees)) {
             throw new \components\exceptions\AppException('Fees data Not found !!');
         }
 
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
             'resultCount' => 'all',
+             'joinFee' => true
         ]);
 
-        // echo '<pre>'; print_r($feeDetail);die;
+        //echo '<pre>'; print_r($feeDetail);die;
 
         if (empty($feeDetail)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
@@ -2316,6 +2321,8 @@ class StudentFee extends BaseStudentFee
             'streamCode' => $studentModel->stream_code,
             'courseCode' => $studentModel->course_code,
             'admissionType' => $studentModel->admission_type,
+            'blockCode' => $studentModel->block_code,
+            'categoryId' => 0
         ]);
 
         if (empty($fees)) {
@@ -2324,6 +2331,7 @@ class StudentFee extends BaseStudentFee
 
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
             'resultCount' => 'all',
+            'joinFee' => true
         ]);
 
         if (empty($feeDetail)) {

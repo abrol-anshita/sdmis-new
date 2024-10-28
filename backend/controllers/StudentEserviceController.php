@@ -1206,7 +1206,7 @@ class StudentEserviceController extends AdminController
             $type = \common\models\StudentDocument::PHOTO;
         }
         if ($model->eservice_id == \common\models\Eservice::CHANGE_STUDENT_SIGNATURE) {
-            $type = \common\models\StudentDocument::PHOTO;
+            $type = \common\models\StudentDocument::SIGNATURE;
         }
         if ($model->eservice_id == \common\models\Eservice::DOB_CORRECTION) {
             $type = \common\models\StudentDocument::BIRTH_CERTIFICATE;
@@ -1356,9 +1356,8 @@ class StudentEserviceController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-       if (!Yii::$app->user->hasAdminRole()
-               && !Yii::$app->user->hasSubAdminRole()) {
-           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+       if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
        }
 
         ini_set('memory_limit', '-1');
@@ -1417,12 +1416,12 @@ class StudentEserviceController extends AdminController
         $searchModel->regional_code = $this->regionalCode;
         $exportData = $searchModel->search(\Yii::$app->request->queryParams, [], false, TRUE);
        // print_r($exportData);exit;
-        foreach ($exportData as $key => $val) {
-            //print_r($data);exit;
-            $address = \common\models\StudentAddress::getpostalAddress($val['student_id']);
-            unset($exportData[$key]['student_id']);
-            $exportData[$key]['address'] = $address;
-        }
+        // foreach ($exportData as $key => $val) {
+        //     //print_r($data);exit;
+            // $address = \common\models\StudentAddress::getpostalAddress($val['student_id']);
+        //     unset($exportData[$key]['student_id']);
+        //     $exportData[$key]['address'] = $val['updated_details']; // it is saved in updated_details instead of postal details
+        // }
         $headerFields = ['S.No.', 'Eservice', 'Academic Year Code', 'Student Name', 'Course Code', 'Enrollment No', 'Reference No', 'Request Date', 'Request ID',
             'Address'
         ];
@@ -1437,6 +1436,7 @@ class StudentEserviceController extends AdminController
 
         $i = 1;
         foreach ($exportData as $data) {
+            unset($data['student_id']);
             array_unshift($data, $i);
             fputcsv($fileObj, $data, $delimiter);
             $i++;

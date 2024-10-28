@@ -963,11 +963,26 @@ class AdminSidebarWidget extends Widget
                 ],
             ];
         }
+        if(Yii::$app->user->hasModulePermission(AuthItem::USER_ACTIVITY_REPORT)) {
+            $this->menu['user-activity'] = [
+                'icon' => 'fa fa-angle-double-right',
+                'url' => Url::toRoute(['/auth/user-activity-report']),
+                'name' => '
+                User Activity',
+            ];
+        }
         if (Yii::$app->user->hasModulePermission(AuthItem::TMA)) {
             $this->menu['tma_reallocation'] = [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/student/rc-and-ai-wise-re-allocate-tma']),
                 'name' => 'TMA Re-Allocation Process',
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::AGNIVEER_STUDENT)) {
+            $this->menu['award-entry-agniveer'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/agniveer-students']),
+                    'name' => 'Award Entry Agniveer',
             ];
         }
         if (Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT)) {
@@ -1228,7 +1243,7 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/activity-report']),
+                        'url' => Url::toRoute(['/auth/user-activity-report']),
                         'name' => 'User Activity',
                     ],
                     [
@@ -1586,6 +1601,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Uploaded File Summary',
                     ],
                 ],
+            ],
+            'award-entry-agniveer' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/agniveer-students']),
+                'name' => 'Award Entry Agniveer',
             ],
             'toc-manager' => [
                 'icon' => 'fa fa-list',
@@ -2216,6 +2236,11 @@ class AdminSidebarWidget extends Widget
                     //                        'url' => Url::toRoute(['/modules/maker/tma-list']),
                     //                        'name' => 'TMA Marking',
                     //                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/user-activity-report']),
+                        'name' => 'User Activity',
+                    ],
 
                 ],
             ];
@@ -2305,6 +2330,13 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Summary',
                     ],
                 ],
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::AGNIVEER_STUDENT)) {
+            $this->menu['award-entry-agniveer'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/agniveer-students']),
+                    'name' => 'Award Entry Agniveer',
             ];
         }
         if (Yii::$app->user->hasModulePermission(AuthItem::STUDENT)) {
@@ -2546,6 +2578,11 @@ class AdminSidebarWidget extends Widget
                     //                        'url' => Url::toRoute(['/modules/verifier/tma-list']),
                     //                        'name' => 'TMA Marking',
                     //                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/user-activity-report']),
+                        'name' => 'User Activity',
+                    ],
 
                 ],
             ];
@@ -2631,6 +2668,13 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/report/ode/attendance']),
                 'name' => 'ODE Attendance Report',
                 'target' => '_blank',
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::AGNIVEER_STUDENT)) {
+            $this->menu['award-entry-agniveer'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/agniveer-students']),
+                    'name' => 'Award Entry Agniveer',
             ];
         }
         if (Yii::$app->user->hasModulePermission(AuthItem::SUBJECT_EXPERT)) {
@@ -2838,6 +2882,13 @@ class AdminSidebarWidget extends Widget
             'icon' => 'fa fa-list',
             'url' => Url::toRoute(['/modules/study-center/study-center-list']),
             'name' => 'Study Center List',
+        ];
+    }
+    if (Yii::$app->user->hasModulePermission(AuthItem::AGNIVEER_STUDENT)) {
+        $this->menu['award-entry-agniveer'] = [
+            'icon' => 'fa fa-list',
+            'url' => Url::toRoute(['/student/agniveer-students']),
+                'name' => 'Award Entry Agniveer',
         ];
     }
     if (Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE)) {
@@ -3589,7 +3640,7 @@ class AdminSidebarWidget extends Widget
                     ],
                     [
                         'icon' => 'fa fa-angle-double-right',
-                        'url' => Url::toRoute(['/student/activity-report']),
+                        'url' => Url::toRoute(['/auth/user-activity-report']),
                         'name' => 'User Activity',
                     ],
                     [

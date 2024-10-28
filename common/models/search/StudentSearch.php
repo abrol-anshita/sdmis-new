@@ -673,7 +673,10 @@ class StudentSearch extends \common\models\Student
                     $query->andWhere('student_subject.practical_marks IS NOT NULL');
                 }
             }
-            
+
+            if(empty($this->academic_year_code) || empty($this->course_code) || empty($this->stream_code)){
+                throw new \components\exceptions\AppException('Please select Academic Year, Stream Code and Course Code');
+            }
         }
 
         // echo $query->createCommand()->getRawSql();die;

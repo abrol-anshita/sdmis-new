@@ -8,7 +8,11 @@ use common\models\Subject;
     use yii\bootstrap\ActiveForm;
     
     $this->registerJs('AgniveerController.createUpdate()');
-    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+    $noDataClass = ' no-data';
+    if(!empty($dataProvider)){
+        $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+    }
+    
     
     $queryString = '';
     
@@ -25,6 +29,7 @@ use common\models\Subject;
 <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
     <div class="table__structure table__structure-scrollable">
         <div class="table__structure__head"></div>
+        <?php if(!empty($dataProvider)): ?>
             <?php
                 $gridView = GridView::begin([
                     'tableOptions' => [
@@ -179,6 +184,9 @@ use common\models\Subject;
                     ]);
                 $gridView->end();
             ?>
+            <?php else: ?>
+                <p style="text-align: center;"> Note : Please select Academic Year, Stream Code and Course Code </p>
+            <?php endif; ?>
         </div>
     </div> 
 </div>

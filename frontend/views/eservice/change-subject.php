@@ -213,7 +213,7 @@ foreach ($subjects as $key => $val) {
                                             </div>
                                         </div>
                                         <div class="data--table">
-                                            <table class="table table-bordered table-responsive">
+                                            <table class="table table-bordered table-responsive" style="width:100%;height:400px">
                                                 <tbody>
                                                     <tr>
                                                         <td> Subject to change</td>

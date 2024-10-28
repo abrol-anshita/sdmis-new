@@ -1,0 +1,114 @@
+<?php
+
+namespace api\modules\result\controllers\v2;
+
+use Yii;
+use common\models\caching\ModelCache;
+use common\models\location\District;
+use Exception;
+use result\models\ResultSetting;
+
+class TaxonomyController extends \api\modules\result\controllers\TaxonomyController
+{
+    public function beforeAction($action)
+    {
+        $noAuthenticationActions = [
+            'list'
+        ];
+        if (in_array($action->id, $noAuthenticationActions)) {
+            $this->roleDetails = FALSE;
+            $this->basicAuthorization = false;
+        }
+        if (\Yii::$app->params['applicationEnv'] != 'PROD') {
+            $this->encryption = false;
+        }
+        return parent::beforeAction($action);
+    }
+
+    public function actionList()
+    {
+        try {
+            $districts = District::getDitsrictList([
+                'selectCols' => ['district.*', 'state.name as state_name'],
+                'joinState' => 'innerJoin',
+                // 'stateCode' => 9107,
+                'orderBy' => 'district.state_code',
+                'resultCount' => ModelCache::RETURN_ALL
+            ]);
+            // print_r($districts);die;
+            $stateList = [];
+            $prevStateCode = null;
+            $stateData = [];
+            foreach ($districts as $district) {
+                $found = false;
+                if ($prevStateCode !== $district['state_code']) {
+                    if (isset($stateData['state_name'])) {
+                        $stateList[] = $stateData;
+                        $stateData = [];
+                    }
+                    $stateData = [
+                        'state_code' => $district['state_code'],
+                        'state_name' => $district['state_name'],
+                        'districts' => [
+                            [
+                                'dist_code' => $district['code'],
+                                'dist_name' => $district['name']
+                            ]
+                        ]
+                    ];
+                    $prevStateCode = $district['state_code'];
+                    continue;
+                }
+                $stateData['districts'][] = [
+                    'dist_code' => $district['code'],
+                    'dist_name' => $district['name']
+                ];
+            }
+            $stateList[] = $stateData;
+            // print_r($stateList);die;
+            
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'stateList' => $stateList,
+                    'year' => [date('Y', strtotime('-2 years')), date('Y', strtotime('-1 years')), date('Y')],
+                    'month' => [ 1 => 'January', 2 => 'February', 3 => 'March', 4 => 'April', 5 => 'May', 6 => 'June', 7 => 'July', 8 => 'August', 9 => 'September', 10 => 'October', 11 => 'November', 12 => 'December'],
+                    "message" => "Data found successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR002', $e->getMessage());
+        }
+    }
+
+    public function actionSettings()
+    {
+        try {
+            $settings = ResultSetting::findByTypes([
+                ResultSetting::TYPE_PUBLIC_EXAM,
+                ResultSetting::TYPE_ODE,
+                ResultSetting::TYPE_OBE,
+                ResultSetting::TYPE_PREVIOUS_EXAM_RESULT,
+                ResultSetting::TYPE_BLP,
+                ResultSetting::TYPE_ULLAS,
+                ResultSetting::TYPE_VOCATIONAL,
+                ResultSetting::TYPE_UFM
+            ], [
+                'selectCols' => ['result_setting.type', 'result_setting.search_result_heading','result_setting.result_detail_heading', 'result_setting.content'],
+                'orderBy' => 'type',
+                'resultCount' => ModelCache::RETURN_ALL
+            ]);
+            
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    "settings" => $settings,
+                    "message" => "Data found successfully"
+                ]
+            );
+        } catch (Exception $e) {
+            return $this->failedResponse('ERR002', $e->getMessage());
+        }
+    }
+
+}

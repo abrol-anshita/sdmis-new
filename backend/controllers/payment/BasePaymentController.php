@@ -34,7 +34,7 @@ class BasePaymentController extends \backend\controllers\HomeController
     protected $studyCentreId = null;
     protected $logTransactionId = null;
     private $obj;
-    private $sessionKey = '_payment';
+    public $sessionKey = '_payment';
 
     const GATEWAY_PAYU = 'payu';
     const GATEWAY_CSC = 'csc';

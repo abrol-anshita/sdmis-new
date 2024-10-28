@@ -585,7 +585,7 @@ class Transaction extends BaseTransaction
                   //  self::TYPE_STATUS_FAILED,
 //                    self::TYPE_STATUS_FOR_APPROVAL
                 ],
-               // 'type' => $paymentGateway,
+                'type' => $paymentGateway,
                 'joinStudentFee' => 'innerJoin',
                 'inModule' => [
                     StudentFee::MODULE_REGISTRATION,

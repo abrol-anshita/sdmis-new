@@ -56,6 +56,7 @@ class BleapPaymentController extends PaymentController
 
     public function beforeAction($action)
     {
+        return $this->redirect(['/home/dashboard'])->send();
         $this->enableCsrfValidation = false;
         $parentAction = parent::beforeAction($action);
         // if(!in_array($action->id, ['csc-connect', 'csc-wallet-success', 'csc-wallet-failed', 'csc-connect-response', 'csc-payment'])){

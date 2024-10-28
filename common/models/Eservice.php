@@ -27,7 +27,7 @@ class Eservice extends BaseEservice {
     
     const POSTAL_FEE = 50;
     const TRANSCRIPT_POSTAL_FEE = 1250;
-    const APPLICATION_FEE = 50;
+    const APPLICATION_FEE = 70;
     const INTERNATIONAL_APPLICATION_FEE = 20;
     
     const NAME_CORRECTION = 7;
@@ -464,6 +464,21 @@ class Eservice extends BaseEservice {
             self::REVISED_MIGRATION_CERTIFICATE,
             self::CHANGE_STUDENT_SIGNATURE,
             self::ORIGINAL_IMPROVEMENT_MARKSHEET
+        ];
+    }
+
+    public static function byPostAddressRequiredServicesList()
+    {
+        return [ 
+            self::PASS_CERTIFICATE,
+            self::MIGRATION_CERTIFICATE,
+            self::MARK_SHEET,
+            self::PROVISIONAL_CERTIFICATE,
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION,
+            self::REVISED_MARK_SHEET,
+            self::REVISED_PASSING_CERTIFICATE,
+            self::REVISED_MIGRATION_CERTIFICATE,
+            self::ORIGINAL_IMPROVEMENT_MARKSHEET 
         ];
     }
 

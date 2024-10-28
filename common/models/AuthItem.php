@@ -200,6 +200,7 @@ class AuthItem extends BaseAuthItem
     const STUDENT_TMA_SUBJECT_WISE = 'STUDENT_TMA_SUBJECT_WISE';
     const SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT = 'SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT';
     const TMA_STATUS_REPORT = 'TMA_STATUS_REPORT';
+    const USER_ACTIVITY_REPORT = 'USER_ACTIVITY_REPORT';
         
     const FEES = 'FEES';
     const FEES_VIEW = 'FEES_VIEW';
@@ -796,6 +797,12 @@ class AuthItem extends BaseAuthItem
 
     const UN_MASK_DETAILS = 'UN_MASK_DETAILS';
     const UN_MASK_DETAILS_WITHOUT_AUTHENTICATION = 'UN_MASK_DETAILS_WITHOUT_AUTHENTICATION';
+
+    const LOG_PLA_RESULT = 'LOG_PLA_RESULT';
+    const LOG_PLA_RESULT_VIEW = 'LOG_PLA_RESULT_VIEW';
+    const LOG_PLA_RESULT_ADD = 'LOG_PLA_RESULT_ADD';
+    const LOG_PLA_RESULT_EDIT = 'LOG_PLA_RESULT_EDIT';
+    const LOG_PLA_RESULT_DELETE = 'LOG_PLA_RESULT_DELETE';
  
     public function behaviors()
     {
@@ -1117,7 +1124,8 @@ class AuthItem extends BaseAuthItem
                 self::TMA_REPORT_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::TMA_REPORT_SUBJECT_WISE))),
                 self::STUDENT_TMA_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TMA_SUBJECT_WISE))),
                 self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))),
-                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),               
+                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),  
+                self::USER_ACTIVITY_REPORT => ucwords(strtolower(str_replace('_', ' ', self::USER_ACTIVITY_REPORT))),             
                 ],
             self::ROLE => [
                 self::ROLE => ucwords(strtolower(str_replace('_', ' ', self::ROLE))),
@@ -1605,6 +1613,11 @@ class AuthItem extends BaseAuthItem
             self::STUDENT_RESULT => 'STUDENT RESULT',
             self::STUDENT_RESULT_VIEW => 'STUDENT RESULT VIEW',
             self::STUDENT_RESULT_EXPORT => 'STUDENT RESULT EXPORT',
+            self::LOG_PLA_RESULT => 'LOG PLA RESULT',
+            self::LOG_PLA_RESULT_ADD => 'LOG PLA RESULT ADD',
+            self::LOG_PLA_RESULT_EDIT => 'LOG PLA RESULT EDIT',
+            self::LOG_PLA_RESULT_DELETE => 'LOG PLA RESULT DELETE',
+            self::LOG_PLA_RESULT_VIEW => 'LOG PLA RESULT VIEW',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

@@ -47,35 +47,35 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                         <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/DateSheet-2019(Aprtil-May)revised.pdf" target="_blank">Date Sheet for Secondary/SR.Secondary Examinations, March-May-2019</a> 
                     </div> -->
                     <?php if (Yii::$app->student->isGuest) : ?>
-<!--                        <div class="quick__links">
+                        <div class="quick__links">
                             <a href ="<?= Url::toRoute(['/registration/home-notifications']); ?>">
                             <div class="quick__links-items item--caption"> 
                                 <span>All Notifications</span>
-                            </div></a>-->
+                            </div></a>
                             
                             <?php 
-//                                $newsEvent = MstEvent::findCurrentNews(\common\models\MstEvent::MARQUEE_NOTIFICATION, 
-//                                ['limit' => 1, 'orderBy' => ['start_date' => SORT_DESC]]); 
-//                                //print_r($newsEvent); die();
-//                                foreach($newsEvent as $news):
-                                                        
+                                $newsEvent = MstEvent::findCurrentNews(\common\models\MstEvent::MARQUEE_NOTIFICATION, 
+                                ['limit' => 1, 'orderBy' => ['start_date' => SORT_DESC]]); 
+                                
+                                foreach($newsEvent as $news):
+                                 //echo "<pre>";print_r($news['external_link']);                        
                             ?>
 
-<!--                            <div class="marquee-content">
+                            <div class="marquee-content">
                                 <marquee behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();" scrolldelay="100">
-                                <a href="<?php //$news['external_link']?>" target="_blank"><p class="text"><?php //$news['name']?> <span class="textlink"></span> </p></a>
+                                <a href="<?php $news['external_link']?>" target="_blank"><p class="text text-white"><?php echo $news['name']?> <span class="textlink"></span> </p></a>
                                 
                                 </marquee>
-                            </div>-->
-                            <!-- <div class="quick__links-items item--main">
-                                </?php 
-                                if(!empty($news['cdn_path'])):
-                                    $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
-                                    ?>
-                                    <a href="</?=$mediaUrl?>" target="_blank"></?=$news['name']?></a>
-                                </?php endif; ?>
-                            </div> -->
-                            <?php //endforeach;?>
+                            </div>
+                             <div class="quick__links-items item--main">
+                                <?php 
+//                                if(!empty($news['cdn_path'])):
+//                                    $mediaUrl = Yii::$app->amazons3->getPrivateMediaUrl($news['cdn_path']);
+//                                    ?>
+                               <!--     <a href="</?=$mediaUrl?>" target="_blank"></?=$news['name']?></a>-->
+                                <?php //endif; ?>
+                            </div> 
+                            <?php endforeach;?>
                             <!-- <div class="quick__links-items item--main">
                                 <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/pdf/Notification_DateExtension_Adm_TMA.pdf" target="_blank">Extension of last date for Admission and TMA submission</a>
                             </div> -->
@@ -107,7 +107,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                 </div>
                 <!--Important Notice -->
               
-              <div class="quick__links">
+<!--              <div class="quick__links">
                             
                             <div class="quick__links-items item--caption"> 
                                 <span>Important Notice</span>
@@ -121,7 +121,7 @@ $academicYearCode = !empty($academicYearCode) ? $academicYearCode : date('Y');
                             
                            
                        
-                        </div>
+                        </div>-->
               
                     <?php endif; ?>
 <!--                <div class="marquee__wrapper">

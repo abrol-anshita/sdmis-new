@@ -30,6 +30,7 @@ return [
     'aiDomain' => $httpProtocol.'://eaccr.nios.ac.in',
     'examDomain' => $httpProtocol.'://examsadmin.nios.ac.in',
     'examPortalDomain' => $httpProtocol.'://exams.nios.ac.in',
+    'apiDomain' => $httpProtocol.'://sdmisapi.nios.ac.in',
     'httpProtocol' => 'https',
     'brand' => 'National Institute of Open Schooling',
     
@@ -39,7 +40,7 @@ return [
     
     'applicationEnv' => 'PROD',
 
-    'cacheBustingTimestamp' => '2024043016', 
+    'cacheBustingTimestamp' => '2024043018', 
 
     'master.password' => 'ispl@nios!@12',
     
@@ -183,7 +184,7 @@ return [
     'public.exam.hallticketlabel' => 'Oct/Nov 2024',
     'public.exam.year' => '2023',
     'public.exam.block' => '12',
-    'hall.ticket.theory' => false,
+    'hall.ticket.theory' => true,
     'hall.ticket.practical' => true,
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',
     'currencyApi' => 'https://api.exchangeratesapi.io/latest?base=USD',
@@ -238,7 +239,7 @@ return [
     'awardEntryAgniveer' => [
         'entry' => [
             'startDate' => '2024-07-25',
-            'endDate' => '2024-08-30',
+            'endDate' => '2024-10-20',
         ],
     ],
 ];
