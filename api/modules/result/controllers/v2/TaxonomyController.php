@@ -32,7 +32,7 @@ class TaxonomyController extends \api\modules\result\controllers\TaxonomyControl
                 'selectCols' => ['district.*', 'state.name as state_name'],
                 'joinState' => 'innerJoin',
                 // 'stateCode' => 9107,
-                'orderBy' => 'district.state_code',
+                'orderBy' => 'state.name',
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
             // print_r($districts);die;
