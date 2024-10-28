@@ -20,6 +20,9 @@ class UserHttpBearerAuth extends HttpBearerAuth
     public $publicExamAuthorization = FALSE;
     public $studentAuthorization = FALSE;
     public $sabpaisaAuthorization = FALSE;
+    public $dataApiAuthorization = FALSE;
+
+    public $sourceType = null;
 
     public function authenticate($user, $request, $response)
     {
@@ -55,6 +58,16 @@ class UserHttpBearerAuth extends HttpBearerAuth
             if($authToken != Yii::$app->params['authTokenBoi']){
                 $this->handleFailure($response);
             }
+
+            return true;
+        }
+
+        if($this->dataApiAuthorization){
+            $tokens = Yii::$app->params['authStudentDataApiTokens'];
+            if(!array_key_exists($authToken, $tokens)){
+                $this->handleFailure($response);
+            }
+            $this->sourceType = $tokens[ $authToken ];
 
             return true;
         }

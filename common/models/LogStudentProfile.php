@@ -18,6 +18,8 @@ class LogStudentProfile extends BaseLogStudentProfile
     const STATUS_ACCEPTED = 1;
     const STATUS_REJECTED = 2;
     const STATUS_APPROVED = 3;
+    const STATUS_FAILED = 4;
+
     const GENDER_MALE = 'M';
     const GENDER_FEMALE = 'F';
     const COURSE_NAME_SECONDARY = 10;
@@ -25,7 +27,11 @@ class LogStudentProfile extends BaseLogStudentProfile
     const COURSE_NAME_OBE_A = 3;
     const COURSE_NAME_OBE_B = 5;
     const COURSE_NAME_OBE_C = 8;
+
+    // source type
     const SOURCE_TYPE_TEJASVINI = 'tejasvini';    
+    const SOURCE_TYPE_PM_VIKAS = 'pm_vikas';    
+    const SOURCE_TYPE_LSC = 'lsc';    
 
     /**
      * @inheritdoc
@@ -77,6 +83,18 @@ class LogStudentProfile extends BaseLogStudentProfile
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
+        
+        if (!empty($params['tejasviniId'])) {
+            $modelAQ->andWhere($tableName . '.tejasvini_id =:tejasviniId', [':tejasviniId' => $params['tejasviniId']]);
+        }
+        
+        if (!empty($params['identityNo'])) {
+            $modelAQ->andWhere($tableName . '.identity_no =:identityNo', [':identityNo' => $params['identityNo']]);
+        }
+
+        if (isset($params['sourceType'])) {
+            $modelAQ->andWhere($tableName . '.source_type =:sourceType', [':sourceType' => $params['sourceType']]);
+        }
 
         if (isset($params['statusVal'])) {
             if(is_array($params['statusVal'])){
@@ -96,6 +114,11 @@ class LogStudentProfile extends BaseLogStudentProfile
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
 
+    public static function findByIdentityNo($identityNo, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['identityNo' => $identityNo], $params));
+    }
+
     public static function findByStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
@@ -107,6 +130,15 @@ class LogStudentProfile extends BaseLogStudentProfile
             self::STATUS_PENDING => 'Pending',
             self::STATUS_APPROVED => 'Approved',
             self::STATUS_REJECTED => 'Rejected'
+        ];
+    }
+
+    public static function getDataStatus()
+    {
+        return [
+            self::STATUS_PENDING => 'Pending',
+            self::STATUS_ACCEPTED => 'Successful',
+            self::STATUS_FAILED => 'Failed',
         ];
     }
 
@@ -280,6 +312,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                     self::STATUS_PENDING, 
                     // self::STATUS_REJECTED
                 ],
+                'sourceType' => self::SOURCE_TYPE_PM_VIKAS,
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
@@ -633,4 +666,287 @@ class LogStudentProfile extends BaseLogStudentProfile
             throw new \Exception($e->getMessage());
         }
     }
+
+    public static function attributeMappingPmVikas()
+    {
+        // mapping
+        return [
+            'identity_no' => 'identityNo',
+            'student_name' => 'nameOfStudent',
+            'father_name' => 'fatherName',
+            'mother_name' => 'motherName',
+            'aadhar_number' => 'aadhaarNumber',
+            'email' => 'email',
+            'mobile_no' => 'mobileNo',
+            'date_of_birth' => 'dob',
+            'gender' => 'gender',
+            'course_name' => 'courseCode',
+            'study_centre_preference_1' => 'studyCenterCode',
+        ];
+
+        // sample data & keys
+        // "identityNo": "CAN_20808609", // CandidateId for PM Vikas
+        // "nameOfStudent": "Shailendra Kumar Patel",
+        // "fatherName": "S.D. Patel",
+        // "motherName": "MAYA Patel",
+        // "aadhaarNumber": "422183946048",
+        // "email": "shailendracs2011@gmail.com",
+        // "mobileNo": 8076227430,
+        // "dob": "2016-01-17",
+        // "gender": "male", // 'male','female','transgender'
+        // "courseCode": 2, // 2,
+        // "studyCenterCode" : 82919
+    }
+
+    public static function genderOptions($gender = null, $flip = false)
+    {
+        $list = [
+            'male' => 'm',
+            'female' => 'f',
+            'transgender' => 'o',
+        ];
+        $list = $flip ? array_flip($list) : $list;
+        if(!empty($gender)){
+            return array_key_exists($gender,$list) ? $list[$gender] : '';
+        }
+        return $list;
+    }
+
+    public static function saveStudentApiData($sourceId, $dataArr)
+    {
+        try {            
+
+            if (empty($dataArr)) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'Data is empty'));
+            }
+
+            $dataIds = $dataFailedIds = [];
+            $sourceType = self::sourceTypeIds($sourceId);
+            foreach ($dataArr as $logStudentData) {
+                $identityNo = $logStudentData['identityNo'];
+                $dataIds[] = $identityNo;
+
+                // checking if already present 
+                $logStudentProfileModel = self::findByIdentityNo($identityNo, [
+                    'sourceType' => $sourceType,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
+                    'resultCount' => ModelCache::RETURN_ONE
+                ]);
+                if (!empty($logStudentProfileModel)) {
+                    $dataFailedIds[$identityNo] = 'Entry for Identity No('.$identityNo.') already exists.';
+                    continue ;
+                }
+                
+                $logStudentProfileModel = new LogStudentProfile();
+                $logStudentProfileModel->student_id = null;
+                $logStudentProfileModel->source_type = $sourceType;
+                
+                $attrApiMapping = self::attributeMappingPmVikas();
+                $saveAttributes = [
+                    'student_id',
+                    'source_type'
+                ];
+                foreach ($attrApiMapping as $modelKey => $dataKey) {
+                    if (array_key_exists($modelKey, $logStudentProfileModel->attributes)) {
+                        $dataVal = $logStudentData[$dataKey] ?? null;
+                        if ($dataKey == 'dob') {
+                            $dataVal = date('Y-m-d', strtotime($logStudentData[ $dataKey ]));
+                        }
+                        if ($dataKey == 'gender') {
+                            $dataVal = self::genderOptions($logStudentData[ $dataKey ]);
+                        }
+                        if (is_array($dataVal)) {
+                            $dataVal = json_encode($dataVal);
+                        }
+                        $logStudentProfileModel->{$modelKey} = $dataVal;
+                        $saveAttributes[] = $modelKey;
+                    }
+                }
+
+                if ($logStudentProfileModel->save(false,$saveAttributes)) {
+                    continue;
+                }
+                $dataFailedIds[$identityNo] = $logStudentProfileModel->getErrors();
+                // throw new \Exception(json_encode($logStudentProfileModel->getErrors()));
+            }
+            return [
+                'success' => $dataIds,
+                'failed' => $dataFailedIds
+            ];
+        } catch (\Exception $e) {
+            throw new \Exception($e->getMessage());
+        }
+    }
+
+    public static function syncStudentApiData($sourceType, $addedStatus = [])
+    {
+        try {
+            $sourceId = self::sourceTypeIds($sourceType, false);
+            if(empty($sourceId)){
+                throw new Exception('Source Type Missing or Invalid');
+            }
+
+            $entityStatus = [
+                self::STATUS_PENDING,
+            ];
+            if(!empty($addedStatus)){
+                $entityStatus = array_merge($entityStatus,$addedStatus);
+            }
+            $logStudentProfileModels = self::findByParams([
+                'statusVal' => $entityStatus,
+                'sourceType' => $sourceType,
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'resultCount' => ModelCache::RETURN_ALL
+            ]);
+            if(empty($logStudentProfileModels)){
+                throw new Exception('No Pending Data Found.');
+            }
+            $responseData = $studyCentersCodeIds = [];
+            foreach ($logStudentProfileModels as $lsk => $logStudentModel) {
+                $transaction = Yii::$app->db->beginTransaction();
+                try {
+                    $email = $logStudentModel->email;
+                    $existingStudent = Student::findByUsername($email, [
+                        'resultCount' => ModelCache::RETURN_ONE
+                    ]);
+
+                    $errorMessage = null;
+                    $logStatus = self::STATUS_PENDING;
+                    // $password = Yii::$app->security->generateRandomString(8); // uncomment if required
+
+                    if ($existingStudent) {
+                        $errorMessage = 'Email: ' . $email . ' already exist';
+                    } else {
+                        $studentModel = new Student();
+                        // $studentModel->setPassword($password); // uncomment 
+                        $studentModel->name = $logStudentModel->student_name;
+                        $studentModel->father_name = $logStudentModel->father_name;
+                        $studentModel->mother_name = $logStudentModel->mother_name;
+                        $studentModel->email = $logStudentModel->email;
+                        $studentModel->mobile_no = $logStudentModel->mobile_no;
+                        $studentModel->date_of_birth = date('Y-m-d',strtotime($logStudentModel->date_of_birth));
+                        $studentModel->aadhaar_number = $logStudentModel->aadhar_number;
+                        $studentModel->gender = self::genderOptions($logStudentModel->gender,true);
+
+                        $studentModel->is_special_category = $sourceId;
+
+                        $identityType = \common\models\Student::sourceIdentityType($sourceId);
+                        $studentModel->identity_type = $identityType;
+                        $studentModel->identity_no = $logStudentModel->identity_no; // identity_no id stores sources's candidate/student id
+          
+                        $studyCenterCode = $logStudentModel->study_centre_preference_1;
+                        if(!array_key_exists($studyCenterCode, $studyCentersCodeIds)){
+                            $studyCenter = \common\models\StudyCenter::findByCode($studyCenterCode,[
+                                'selectCols' => ['id'],
+                                'resultCount' => ModelCache::RETURN_ONE
+                            ]);
+                            if(empty($studyCenter)){
+                                throw new Exception('Study Center( '.$studyCenterCode.' ) does not exist');
+                            }
+                            $studyCentersCodeIds[ $studyCenterCode ] = $studyCenter['id'];
+                        }
+                        $studyCenterId = $studyCentersCodeIds[ $studyCenterCode ];
+                        
+                        $studentModel->study_center_id = $studyCenterId;
+                        $studentModel->master_name = \components\Helper::convertParamsToString([
+                            'name' => strtolower($studentModel->name),
+                            'motherName' => strtolower($studentModel->mother_name),
+                            'fatherName' => strtolower($studentModel->father_name),
+                            'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                            'gender' => strtolower($studentModel->gender)
+                        ]);
+    
+                        // stream code and block for testing
+                        $studentModel->stream_code = Stream::STREAM_1CODE;
+                        $studentModel->block_code = Block::getActiveBlock($studentModel->stream_code);
+                        $studentModel->course_code = $logStudentModel->course_name;
+                        $studentModel->academic_year_code = AcademicYear::getActiveAcademicYearCode( $studentModel->stream_code);
+
+                        $nameParams = [
+                            'name' => strtolower($studentModel->name),
+                            'motherName' => strtolower($studentModel->mother_name),
+                            'fatherName' => strtolower($studentModel->father_name),
+                            'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                            'gender' => strtolower($studentModel->gender),
+                        ];
+                        $result = Student::checkUniqueStudent($studentModel->course_code, $nameParams);
+    
+                        if ($result === true) {
+                            throw new Exception('Student details already exist');
+                        }
+    
+                        Student::ValidateDateOfBirth([
+                            'dob' => date('Y-m-d', strtotime($studentModel->date_of_birth)),
+                            'streamCode' => $studentModel->stream_code,
+                            'blockCode' => $studentModel->block_code,
+                            'courseCode' => $studentModel->course_code,
+                            'academicYearCode' => $studentModel->academic_year_code
+                        ]);
+        
+                        if ($studentModel->save()) {
+                            $logStudentModel->student_id = $studentModel->id;
+                            // Creating entry for student study center
+                            $studentStudyCenter = new \common\models\StudentStudyCenter();
+                            $studentStudyCenter->student_id = $studentModel->id;
+                            $studentStudyCenter->study_center_id = $studentModel->study_center_id;
+                            $studentStudyCenter->perference = \common\models\StudentStudyCenter::PREFERENCE_1;
+                            if(!$studentStudyCenter->save()){
+                                $logStatus = self::STATUS_FAILED;
+                                $errorMessage = Helper::convertModelErrorsToString($studentStudyCenter->getErrors());
+                            }
+                        } else {
+                            $logStatus = self::STATUS_FAILED;
+                            $errorMessage = Helper::convertModelErrorsToString($studentModel->getErrors());
+                        }
+                    }
+    
+                    if ($errorMessage === null) {
+                        // Yii::$app->email->sendRegistrationSuccessEmail($studentId, $password);
+                        $logStatus = self::STATUS_ACCEPTED;
+                    } else {
+                        $responseData['error'][ $logStudentModel->identity_no ] = $errorMessage;
+                    }
+
+                    $logStudentModel->error = $errorMessage;
+                    $logStudentModel->status = $logStatus;
+                    $logStudentModel->save(false, ['student_id', 'error', 'status']);
+
+                    $transaction->commit();
+                } catch (\Exception $ex) {          
+                    $transaction->rollBack();
+                    // saving the failed status 
+                    $logStudentModel->error = $ex->getMessage();
+                    $logStudentModel->status = self::STATUS_FAILED;
+                    $logStudentModel->save(false,['error','status']);
+
+                    $responseData['error'][ $logStudentModel->identity_no ] = $logStudentModel->error;
+                }
+            }
+            return $responseData;
+        } catch (\Exception $e) {
+            throw new \Exception($e->getMessage());
+        }
+    }
+
+    public static function sourceTypeIds($search = null, $returnType = true)
+    {
+        $list = [
+            self::SOURCE_TYPE_PM_VIKAS => \common\models\Student::SPECIAL_CATEGORY_PM_VIKAS,
+            self::SOURCE_TYPE_LSC => \common\models\Student::SPECIAL_CATEGORY_LSC
+        ];
+        if(!empty($search)){
+            $list = $returnType ? array_flip($list) : $list;
+            return array_key_exists($search, $list) ? $list[$search] : '';
+        }
+        return $list;
+    }    
+
+    public static function sourceTypesList(){
+        $list = [
+            self::SOURCE_TYPE_PM_VIKAS => 'PM Vikas',
+            self::SOURCE_TYPE_LSC => 'LSC'
+        ];
+        return $list;
+    }
+    
 }

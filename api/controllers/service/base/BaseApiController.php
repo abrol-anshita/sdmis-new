@@ -18,6 +18,7 @@ class BaseApiController extends \yii\rest\Controller
     protected $internalServerError = 500;
     protected $authentication = TRUE;   // disable authentication for particular action
     protected $studentAuthentication = FALSE;
+    protected $studentDataApiAuthentication = FALSE;
     protected $success = 1;
     protected $failed = 0;
     protected $hashKey;
@@ -29,6 +30,13 @@ class BaseApiController extends \yii\rest\Controller
             $behaviors['authenticator'] = [
                 'class' => \common\filters\auth\UserHttpBearerAuth::className(),
                 'publicExamAuthorization' => TRUE,
+            ];
+        }
+
+        if ($this->studentDataApiAuthentication) {
+            $behaviors['authenticator'] = [
+                'class' => \common\filters\auth\UserHttpBearerAuth::className(),
+                'dataApiAuthorization' => TRUE,
             ];
         }
         if ($this->studentAuthentication) {

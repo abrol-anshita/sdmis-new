@@ -2047,6 +2047,18 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'student_api_data' => [
+                'icon' => 'fa fa fa-sync',
+                'url' => 'javascript:void()',
+                'name' => 'Student Api Data',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/student-api-data/index']),
+                        'name' => 'Student Api Data Summary',
+                    ],
+                ],
+            ],
             // 'tejasvini-integration' => [
             //     'icon' => 'fa fa-user',
             //     'url' => 'javascript:void(0)',

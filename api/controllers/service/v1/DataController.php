@@ -4,6 +4,8 @@ namespace api\controllers\service\v1;
 
 use common\models\caching\ModelCache;
 use common\models\Student;
+use common\models\LogStudentApi;
+use common\models\LogStudentProfile;
 use Yii;
 
 /**
@@ -12,9 +14,17 @@ use Yii;
  * @author Nitish Mallick
  */
 class DataController extends \api\controllers\service\base\BaseApiController
-
 {
     protected $authentication = false;
+    protected $studentDataApiAuthentication = false;
+
+    public function beforeAction($action)
+    {
+        if (Yii::$app->controller->action->id == 'push-students-data' ) {
+            $this->studentDataApiAuthentication = true;
+        }
+        return parent::beforeAction($action);
+    }
 
     public function actionIndex()
     {
@@ -341,5 +351,47 @@ class DataController extends \api\controllers\service\base\BaseApiController
 
         unset($list['id']);
         return $this->outputResponse(200, null, $list);
+    }
+
+    public function actionPushStudentsData()
+    {
+        $postData = Yii::$app->request->post();
+        if (empty($postData)) {
+            return $this->outputResponse($this->badRequest, ['message' => 'Invalid data.']);
+        }
+
+        try {
+            // $postData = json_decode($postParams, true);
+
+            $model = new LogStudentApi();
+            if (empty($postData['sourceId'])) {
+                return $this->outputResponse($this->badRequest, ['message' => 'Source Id is required.']);
+            }
+
+            $sourceIds = LogStudentProfile::sourceTypeIds();
+            if ((!in_array($postData['sourceId'],$sourceIds )) || ($postData['sourceId'] != $this->sourceType)) {
+                return $this->outputResponse($this->badRequest, ['message' => 'Invalid Source Id.']);
+            }
+
+            $status = $model->logApiData($postData['sourceId'],$postData['data']);
+            if($status === true){
+                $savingStatus = \common\models\LogStudentProfile::saveStudentApiData($postData['sourceId'] , $postData['data'] );
+                $message = !empty($savingStatus['success']) ? 'Data Upload Successful' : 'No data saved';
+                $output = [];
+                if(!empty($savingStatus['failed'])){
+                    $output['failed'] = $savingStatus['failed'];
+                }
+                return $this->outputResponse($this->success, $output, [ 'message' => $message]);
+            }
+    
+            return $this->outputResponse($status['status'],[], [
+                'message' => $status['message']
+            ]);
+            
+        } catch (\Exception $ex) {
+            return $this->outputResponse($this->internalServerError, [
+                'error' => $ex->getMessage()
+            ]); 
+        }
     }
 }

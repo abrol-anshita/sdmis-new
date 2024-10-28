@@ -16,6 +16,11 @@ class LogStudentApi extends BaseLogStudentApi
 {
     const TYPE_STUDENT_ITI = 'STUDENT-ITI';
     const SOURCE_ITI_API = 'ITI';
+
+    const TYPE_PM_VIKAS = 'PM-VIKAS';
+    const SOURCE_PM_VIKAS_STUDENT_API = LogStudentProfile::SOURCE_TYPE_PM_VIKAS;
+    const SOURCE_LSC_STUDENT_API = LogStudentProfile::SOURCE_TYPE_LSC;
+    
     /**
      * @inheritdoc
      */
@@ -620,6 +625,41 @@ class LogStudentApi extends BaseLogStudentApi
             $tejasviniApi->postStudentData($responseData);
             // echo $e->getMessage();die;
             throw new \Exception($e->getMessage());
+        }
+    }
+
+    public static function sourceType()
+    {
+        return [
+            self::SOURCE_PM_VIKAS_STUDENT_API => self::TYPE_PM_VIKAS
+        ];
+    } 
+
+    public static function sourceIds()
+    {
+        return [
+            \common\models\Student::SPECIAL_CATEGORY_PM_VIKAS =>  self::SOURCE_PM_VIKAS_STUDENT_API,
+            \common\models\Student::SPECIAL_CATEGORY_LSC =>  self::SOURCE_PM_VIKAS_STUDENT_API,
+        ];
+    } 
+
+    public function logApiData($sourceId, $data, $type = '') 
+    {
+        $sources = self::sourceIds();
+
+        try {
+            $model = new LogStudentApi();
+            $source = $type = $sources[$sourceId];
+            if(array_key_exists($source, $sources)){
+                $type = $sources[ $source ];
+            } 
+            $model->type = $type;
+            $model->source = $source;
+            $model->response = json_encode($data);
+    
+            return $model->save() ? true : ['status' => 500, 'message' => $model->getErrors()] ;
+        } catch (\Exception $ex) {
+            return ['status' => 500, 'message' => [$ex->getMessage()]];
         }
     }
 }

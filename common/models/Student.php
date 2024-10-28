@@ -66,6 +66,7 @@ class Student extends BaseStudent implements IdentityInterface
     const PE_RECHECK_REGISRTATION = 4;
     const EXAM_REGISRTATION_FA = 5;
     const TMA_END_DATE = '2019-12-31';
+
     const SPECIAL_CATEGORY_GENERAL = 0;
     const SPECIAL_CATEGORY_JAIL = 1;
     const SPECIAL_CATEGORY_NEPIA = 2;
@@ -87,6 +88,8 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE = 19;
     const SPECIAL_CATEGORY_ITI_ODISHA = 21;
     const SPECIAL_CATEGORY_JAIN_SHWETAMBER = 22;
+    const SPECIAL_CATEGORY_PM_VIKAS = 23;
+    const SPECIAL_CATEGORY_LSC= 24;
      
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
@@ -136,6 +139,8 @@ class Student extends BaseStudent implements IdentityInterface
     const IS_APPEAR_NO = 0;
     
     const IDENTITY_TYPE_TEJASVANI = 'tejasvani_no';
+    const IDENTITY_TYPE_PM_VIKAS = 'pm_vikas';
+    const IDENTITY_TYPE_LSC = 'LSC';
     
     const IDENTITY_TYPE_CCI = 'cci_tracking_id';
     const AGNIVEER_ID_ARMY = 'angiveer_id_army';
@@ -3977,9 +3982,9 @@ class Student extends BaseStudent implements IdentityInterface
         }
     }
 
-    public static function getSpecialCategoryDropDown()
+    public static function getSpecialCategoryDropDown($apiCategoriesOnly = false)
     {
-        return [
+        $list = [
             self::SPECIAL_CATEGORY_GENERAL => 'GENERAL',
             self::SPECIAL_CATEGORY_JAIL => 'Jail',
             self::SPECIAL_CATEGORY_NEPIA => 'NEPIA',
@@ -3999,8 +4004,18 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY => 'AGNIVEER - NAVY',
             self::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE => 'AGNIVEER - AIRFORCE',
             self::SPECIAL_CATEGORY_ITI_ODISHA => 'ITI - ODISHA',
-            self::SPECIAL_CATEGORY_JAIN_SHWETAMBER => 'JAIN SHWETAMBER'
+            self::SPECIAL_CATEGORY_JAIN_SHWETAMBER => 'JAIN SHWETAMBER',
+            self::SPECIAL_CATEGORY_PM_VIKAS => 'PM-Vikas',
+            self::SPECIAL_CATEGORY_LSC => 'LSC'
         ];
+        $apiCategories = [
+            self::SPECIAL_CATEGORY_PM_VIKAS,
+            self::SPECIAL_CATEGORY_LSC
+        ];
+        if($apiCategoriesOnly){
+            $list = array_filter($list, function($key) use($apiCategories) { return in_array($key,$apiCategories);},ARRAY_FILTER_USE_KEY);
+        }
+        return $list;
     }
 
     public static function getSelectedSpecialCategoryDropDown()
@@ -5948,6 +5963,19 @@ class Student extends BaseStudent implements IdentityInterface
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
         return $records;
+    }
+
+    public static function sourceIdentityType($search = null, $returnType = true)
+    {
+        $list = [
+            self::SPECIAL_CATEGORY_PM_VIKAS => self::IDENTITY_TYPE_PM_VIKAS,
+            self::SPECIAL_CATEGORY_LSC => self::IDENTITY_TYPE_LSC
+        ];
+        if(!empty($search)){
+            $list = (!$returnType) ? array_flip($list) : $list;
+            return array_key_exists($search, $list) ? $list[$search] : '';
+        }
+        return $list;
     }
 
 }
