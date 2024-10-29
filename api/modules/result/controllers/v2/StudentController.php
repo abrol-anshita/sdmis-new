@@ -536,14 +536,27 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
             $params ['FatherName'] = $resp['father_name'];
         }
         $totalMarks = 0;
-        foreach($resp['result_data'] as $rk=>$resultSubject) {
-            if(is_numeric($resultSubject['total'])){
-                $totalMarks += $resultSubject['total'];
+        if (isset($resp['result_data']) && !empty($resp['result_data'])) {
+            foreach($resp['result_data'] as $rk=>$resultSubject) {
+                if(is_numeric($resultSubject['total'])){
+                    $totalMarks += $resultSubject['total'];
+                }
+                $params['sub'.($rk+1)] = $resultSubject['subject_code']."-".$resultSubject['total']."-".$resultSubject['result'];
             }
-            $params['sub'.($rk+1)] = $resultSubject['subject_code']."-".$resultSubject['total']."-".$resultSubject['result'];
+            $params['totalMarks'] = 'Total-'.$totalMarks;
         }
-        $params['totalMarks'] = 'Total-'.$totalMarks;
-        $params['result'] = $resp['final_result'];
+
+        if (isset($resp['subjects']) && !empty($resp['subjects'])) {
+            foreach($resp['subjects'] as $rk=>$resultSubject) {
+                $total = (isset($resultSubject['total'])) ? $resultSubject['total'] : '';
+                $params['sub'.($rk+1)] = $resultSubject['subject_code']."-".$total."-".$resultSubject['recheck_result'];
+            }
+            $params['totalMarks'] = 'Total-'.$totalMarks;
+        }
+        
+        if (!empty($resp['final_result']))
+            $params['result'] = $resp['final_result'];
+
         return Security::encrypt(Yii::$app->params['hashKey'],  serialize($params));
     }
 
@@ -757,6 +770,7 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 "dob" => $studentModel['date_of_birth'],//"1990-06-27",
                 "father_name" => $studentModel['father_name'],
                 "mother_name" => $studentModel['mother_name'],
+                "print_date" => date('d-m-Y'),
                 "photo" => $photo,
                 // "examination_year" => $resultModel['exam_year'],//"April - 2024",
                 // "examination_month" => $resultModel['exam_month']
@@ -773,6 +787,8 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                     "recheck_result" => $recheckRevalSuject['recheck_result']
                 ];
             }
+
+            $resp['qrcode'] = Yii::$app->params['domain'] . '/search/qrcode?params=' . urlencode($this->_generateQrCodeParams($resp));
 
             return $this->successResponse(
                 $this->statusCode,
