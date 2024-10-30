@@ -761,7 +761,6 @@ class StudentController extends \api\modules\result\controllers\StudentControlle
                 return $this->failedResponse('ERR007', 'No Recheck Reval Record Found');
             }
 
-
             $resp = [
                 "enrollment_number" => $studentModel['enrollment_no'],
                 "course" => Course::getNameByCode($studentModel['course_code']),

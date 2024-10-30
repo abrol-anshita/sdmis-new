@@ -37,6 +37,8 @@ class LogPlaResultApi extends BaseLogPlaResultApi
             $modelAQ->andWhere($tableName.'.mobile =:mobileNo', [':mobileNo' => $params['mobileNo']]);
         }
 
+        // echo $modelAQ->createCommand()->getRawSql();die;
+
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
