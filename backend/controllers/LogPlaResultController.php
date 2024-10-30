@@ -6,6 +6,7 @@ use Yii;
 use result\models\LogPlaResultApi;
 use common\models\caching\ModelCache;
 use common\models\AuthItem;
+use components\UllasApi;
 
 /**
  * Description of LogPlaResultApiController
@@ -64,26 +65,40 @@ class LogPlaResultController extends AdminController
         return $this->render('save', ['model' => $model]);
     }
 
-    public function actionDelete($guid)
+    public function actionUpdateStatus()
     {
-        if (!Yii::$app->user->can(AuthItem::STREAM_DELETE)) {
+        if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $model = Stream::findByGuid($guid, [
+        $postParams = Yii::$app->request->post();
+        // print_r($postParams);die;
+        $model = LogPlaResultApi::findByLearnerId($postParams['guid'], [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
+        // print_r($model);die;
 
         if ($model === NULL) {
-            throw new \yii\web\HttpException("Invalid Stream!");
+            throw new \yii\web\HttpException("Invalid Learner ID!");
         }
             
         try {
-            $model->is_deleted = ModelCache::IS_DELETED_YES;
-            $model->modified_by = Yii::$app->user->id;
-            $model->save(TRUE, ['is_deleted', 'modified_by']);
+            $model->status = $postParams['status'];
+            $model->discrepancy_details = $postParams['message'];
+            // $model->modified_by = Yii::$app->user->id;
+            if ($model->save(TRUE, ['status', 'discrepancy_details'])) {
+                if ($postParams['status'] == LogPlaResultApi::STATUS_REJECTED) {
+                    $ullasApiObj = new UllasApi();
+                    $ullasApiObj->updateDiscrepancyRecords([
+                        [
+                            "nic_result_id" => $model->nic_result_id,
+                            "discrepancy_details" => $postParams['message']
+                        ]
+                    ]);
+                }
+            }
 
-            $this->setSuccessMessage('Stream deleted successfully.');
-            return $this->redirect(\yii\helpers\Url::toRoute(['stream/index']));
+            $this->setSuccessMessage('Log Pla Result updated successfully.');
+            return $this->redirect(\yii\helpers\Url::toRoute(['log-pla-result/index']));
         }
         catch (\Exception $ex) {
             throw new \yii\web\HttpException($ex->getMessage());
@@ -96,7 +111,7 @@ class LogPlaResultController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
-            $model = Stream::findByGuid($guid, [
+            $model = LogPlaResultApi::findByLearnerId($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             
@@ -117,7 +132,7 @@ class LogPlaResultController extends AdminController
     
     private function findByModel($guid)
     {
-        $model = Stream::findByGuid($guid, [
+        $model = LogPlaResultApi::findByLearnerId($guid, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 

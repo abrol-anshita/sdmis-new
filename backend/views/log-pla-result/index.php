@@ -13,7 +13,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 $actions = '{update}{reject}{view}';
-$this->registerJs('StudyCenterController.updateLogResultPlaStatus();');
+$this->registerJs('LogResultPlaController.updateLogResultPlaStatus();');
 ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -146,5 +146,5 @@ $this->registerJs('StudyCenterController.updateLogResultPlaStatus();');
                 </div> 
             </div>
         </div>
-    
 </div>
+<?= $this->render('partials/_result-pla-update-action-modal.php')?>
