@@ -38,31 +38,31 @@ class LogPlaResultController extends AdminController
         ]);
     }
 
-    public function actionSave($guid = NULL)
+    public function actionView($id)
     {
-        if (!Yii::$app->user->can(AuthItem::STREAM_ADD)) {
+        if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
-        if ($guid !== NULL) {
-            $model = $this->findByModel($guid);
-            $model->modified_by = Yii::$app->user->id;
-        }
-        else {
-            $model = new LogPlaResultApi();
-            $model->created_by = Yii::$app->user->id;
-            $model->modified_by = Yii::$app->user->id;
-        }
-
-        if (Yii::$app->request->isPost) {
-            if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
-                $this->setSuccessMessage('Stream saved successfully.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['stream/index']));
+        try {
+            $model = LogPlaResultApi::findByLearnerId($id, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            // echo '<pre>'; print_r($model);die;
+            
+            if ($model === NULL) {
+                throw new \yii\web\HttpException("Invalid Log PLA Result!");
             }
-            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            
+            return $this->render('view', [
+                'model' => $model
+            ]);
+
+            // return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         }
-        
-        return $this->render('save', ['model' => $model]);
+        catch (\Exception $ex) {
+            echo $ex->getMessage();die;
+            throw new \yii\web\HttpException("Invalid request.");
+        }
     }
 
     public function actionUpdateStatus()
@@ -72,7 +72,7 @@ class LogPlaResultController extends AdminController
         }
         $postParams = Yii::$app->request->post();
         // print_r($postParams);die;
-        $model = LogPlaResultApi::findByLearnerId($postParams['guid'], [
+        $model = LogPlaResultApi::findByLearnerId($postParams['id'], [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
         // print_r($model);die;
