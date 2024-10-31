@@ -1,8 +1,8 @@
 <?php
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'StreamSearchForm',
-    'action' => \yii\helpers\Url::toRoute(['stream/index']),
+    'id' => 'LogPlaResultApiSearchForm',
+    'action' => \yii\helpers\Url::toRoute(['log-pla-result/index']),
     'method' => 'GET',
 ]);
 $showSearchCls = (isset($searchParams['StreamSearch']) && array_filter($searchParams['StreamSearch'])) ? "" : "hide";
