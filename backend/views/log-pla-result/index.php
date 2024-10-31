@@ -125,7 +125,7 @@ $this->registerJs('LogResultPlaController.updateLogResultPlaStatus();');
                                                 return '<li><a class="dropdown-item action-bars__link updateLogResultPlaAction" href="javascript:void(0)" data-action="2" data-id="' . $model->id . '" data-newstatus="' .LogPlaResultApi::getLogResultPlaStatusTitle($model->status). '" data-statusreason="'.'"><i class="fa fa-times"></i> Reject </a></li>'; 
                                             },
                                             'view' => function ($url, $model, $key) {
-                                                return '<li><a class="dropdown-item action-bars__link view" href="' . yii\helpers\Url::toRoute(['log-pla-result/view', 'guid' => $model->learner_id]) . '" target="_blank"><i class="fa fa-eye"></i> View </a></li>';
+                                                return '<li><a class="dropdown-item action-bars__link view" href="' . yii\helpers\Url::toRoute(['log-pla-result/view', 'id' => $model->id]) . '" target="_blank"><i class="fa fa-eye"></i> View </a></li>';
                                             },
                                         ],
                                         'visibleButtons' => [
