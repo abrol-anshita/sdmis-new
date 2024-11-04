@@ -188,7 +188,7 @@ var StudentEserviceController = (function($) {
                     return;
                 }
                 if(name != ''){
-                    bootbox.alert('Eservice will be suspended as Master Name ' + name + ' already exists with student id = ' + id);
+                    bootbox.alert('Eservice will be suspended as Master Name ' + name + ' already exists with student id - ' + id);
                 }else{
                      bootbox.alert('No Suspension');
                 }
