@@ -180,6 +180,7 @@ var StudentEserviceController = (function($) {
                 var url = 'student-eservice';
                 var guid = $(this).data("guid");
                 var name = $(this).data("name");
+                var id = $(this).data("id");
                 if (typeof guid === 'undefined' || guid === '') {
                     var guid = $(elem).closest('ul').data('guid');
                 }
@@ -187,7 +188,7 @@ var StudentEserviceController = (function($) {
                     return;
                 }
                 if(name != ''){
-                    bootbox.alert('Eservice will be suspended as Master Name ' + name + 'already exists');
+                    bootbox.alert('Eservice will be suspended as Master Name ' + name + ' already exists with student id = ' + id);
                 }else{
                      bootbox.alert('No Suspension');
                 }

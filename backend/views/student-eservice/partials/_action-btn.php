@@ -5,6 +5,7 @@ use common\models\Student;
 
 $params['selectCols'] = array('id', 'guid');
 $studentModel = \common\models\Student::findById($model->student_id, $params);
+$studentId = $studentModel['id'];
 ?>
 <?php if (
     Yii::$app->user->hasAdminRole()
@@ -167,7 +168,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             if ($model->status != StudentEservice::STATUS_APPROVED && $model->status != StudentEservice::STATUS_REJECTED) :
             ?>
                 <li>
-                    <a class="dropdown-item checkEserviceSuspension" href="javascript:;" data-name="<?= $existMastername ?>">
+                    <a class="dropdown-item checkEserviceSuspension" href="javascript:;" data-name="<?= $existMastername ?>" data-id="<?= $studentId ?>">
                         <i class="fa fa-check"></i>&nbsp;&nbsp;Check Eservice Suspension
                     </a>
                 </li>
