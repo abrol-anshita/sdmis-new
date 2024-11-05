@@ -132,7 +132,7 @@ class TaxonomyController extends \api\modules\result\controllers\TaxonomyControl
             return $this->successResponse(
                 $this->statusCode,
                 [
-                    'news_details' => $newsDetails,
+                    'notifications' => $newsDetails,
                 ]
             );
         }
