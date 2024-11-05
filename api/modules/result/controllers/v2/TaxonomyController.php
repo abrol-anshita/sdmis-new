@@ -111,4 +111,33 @@ class TaxonomyController extends \api\modules\result\controllers\TaxonomyControl
         }
     }
 
+    public function actionNotifications()
+    {
+        $newsEventModels = \common\models\MstEvent::findCurrentNews(\common\models\MstEvent::RESULT_NOTIFICATION);
+
+        $newsDetails = [];
+        foreach ($newsEventModels as $nk => $newsEventModel) {
+            $newsDetails[$nk] = [
+                'guid' => $newsEventModel['guid'],
+                'name' => $newsEventModel['name'],
+                'external_link' => $newsEventModel['external_link'],
+                'cdn_path' => Yii::$app->amazons3->getPrivateMediaUrl($newsEventModel['cdn_path']),
+                'modified_on' => date('D M Y h:i:s A', $newsEventModel['modified_on'])
+            ];
+        }
+        // print_r($tmaStatusDetails);
+        // print_r($subjectModels);die;
+
+        if (count($newsDetails) > 0) {
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'news_details' => $newsDetails,
+                ]
+            );
+        }
+
+        return $this->failedResponse('ERR120', 'No news & event found');
+    }
+
 }
