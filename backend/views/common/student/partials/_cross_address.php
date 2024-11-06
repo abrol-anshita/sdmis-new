@@ -115,13 +115,6 @@ $studentAddress = \common\models\StudentAddress::getStudentAddress($model->id);
           <div class="field-value">
                       </div>
         </li>
-        
-        <li class="adm-c-readOnly__screen__container__list">
-          <div class="field-label">Nearest Post Office</div>
-          <div class="field-value">
-            
-          </div>
-        </li>
       </ul>
     </div>
   </div>
