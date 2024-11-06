@@ -137,7 +137,7 @@ class TaxonomyController extends \api\modules\result\controllers\TaxonomyControl
             );
         }
 
-        return $this->failedResponse('ERR120', 'No news & event found');
+        return $this->failedResponse('ERR120', 'No Notifcation found');
     }
 
 }
