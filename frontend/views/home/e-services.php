@@ -34,6 +34,9 @@ $this->title = 'Student Eservices';
                                                                         if ($eservice['id'] == common\models\Eservice::REMOVE_TOC) {
                                                                             $url = "/eservice/remove-toc?guid=" . $eservice['guid'];
                                                                         }
+                                                                        if ($eservice['id'] == common\models\Eservice::REMOVE_SUBJECT) {
+                                                                            $url = "/eservice/remove-subject?guid=" . $eservice['guid'];
+                                                                        }
                                                                         if ($eservice['id'] == common\models\Eservice::CHANGE_PART_ADMISSION) {
                                                                             $url = "/eservice/change-part-admission?guid=" . $eservice['guid'];
                                                                         }

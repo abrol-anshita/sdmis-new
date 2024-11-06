@@ -108,6 +108,7 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_PART_ADMISSION = 51;
     const RESULT_CORRECTION_FEE = 52;
     const TYPE_AGNIVEER_REGISTRATION_FEE = 53;
+    const REMOVE_SUBJECT = 54;
     //recheck : 300 : reval - 800
     
     /**
