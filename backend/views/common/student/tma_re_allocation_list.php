@@ -61,7 +61,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'attribute' => 'regional_code',
                                                 'header' => 'Regional Code',
                                                 'filter' => false,
-                                                'visible' => (\Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()),
+                                                'visible' => ((\Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && ($searchModel->rc_level != 2)),
                                                 'value'=>function($model){
                                                     // echo "<pre>";
                                                     // print_r($model);

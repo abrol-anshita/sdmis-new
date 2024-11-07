@@ -39,7 +39,11 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 <li>
                     <span class="is__review-section__list--field "><input type="radio" name="TmaReAllocationSearch[rc_level]" value="0" id="AI" > AI Wise </span>
                     
-                </li>                
+                </li> 
+                <li>
+                    <span class="is__review-section__list--field "><input type="radio" name="TmaReAllocationSearch[rc_level]" value="2" id="SUBJECT" > Subject And Medium Wise </span>
+                    
+                </li>               
             </ul>           
         </div>
 
