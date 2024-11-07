@@ -301,8 +301,8 @@ class FeeDetail extends BaseFeeDetail
             self::TOC_LATE_FEE => 'TOC Late Fee',
             self::CHANGE_SIGNATURE => 'Change Student Signature',
             self::REMOVE_TOC => 'Remove TOC',
-            self::CHANGE_COURSE => 'Change Course'
-            
+            self::CHANGE_COURSE => 'Change Course',
+            self::REMOVE_SUBJECT => 'Remove Subject'
         ];
     }
 }

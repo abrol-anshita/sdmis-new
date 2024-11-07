@@ -1970,7 +1970,6 @@ class EserviceController extends AppController
         $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_SUBJECT]);
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\RemoveSubject;
-        $model = new \frontend\models\eservices\RemoveSubject;
         $subjectParams = [
        'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
        'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,     
