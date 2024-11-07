@@ -208,7 +208,8 @@ class AcademicYear extends BaseAcademicYear
         $params['forceCache'] = true;
         $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
                             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-                            'resultCount' => caching\ModelCache::RETURN_ALL
+                            'resultCount' => caching\ModelCache::RETURN_ALL,
+                            'orderBy' => ['name' => SORT_DESC]
                         ], $params));
 
         $academicYearArr = [];
