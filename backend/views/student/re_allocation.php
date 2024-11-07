@@ -58,10 +58,12 @@ $this->registerJs('TmaAllocationController.createUpdate();');
             <div class="adm-c-readOnly__screen__container">
                     
                 <ul class="is__review-section__list">
+                    <?php if (!empty($regionalCode)): ?>
                     <li>
                         <span class="is__review-section__list--field "><input type="radio" name="radio" value="self" id="selfRC" class="js-tmaChecked" checked = "true"> Self RC</span>
                         
-                    </li>            
+                    </li> 
+                    <?php endif; ?>           
                     <li>
                         <span class="is__review-section__list--field "><input type="radio" name="radio" value="other" id="otherRC" class="js-tmaChecked"  data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>" > Other RC</span>
                         
