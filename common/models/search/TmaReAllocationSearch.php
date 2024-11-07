@@ -27,6 +27,9 @@ class TmaReAllocationSearch extends Student
     public $rc_level;
 
     const TMA_ALLOCATION_STATUS_NO_SELECTION = 2;
+    const RC_LEVEL = 1;
+    const AI_LEVEL = 0;
+    const SUBJECT_MEDIUM_LEVEL = 2;
     
     /**
      * @inheritdoc
@@ -81,10 +84,10 @@ class TmaReAllocationSearch extends Student
         $query->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
         $query->innerJoin('regional', 'regional.code = student.regional_code');
         $query->innerJoin('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code and student_subject.student_id = student_subject_tma_log.student_id');
-        if(!empty($this->rc_level) && $this->rc_level == 2){
+        if(!empty($this->rc_level) && $this->rc_level == self::SUBJECT_MEDIUM_LEVEL){
             // subject and medium wise level
             $query->groupBy(['student_subject.subject_code','student_subject.tma_medium_code']);
-        }else if(!empty($this->rc_level) && $this->rc_level == 1){
+        }else if(!empty($this->rc_level) && $this->rc_level == self::RC_LEVEL){
             // rc level 
             $selectParams[] =  'student.regional_code';
             $selectParams[] = 'regional.name AS RCName';
