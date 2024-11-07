@@ -41,7 +41,6 @@ include("includes/core/_global-header.php");
                         <h3 class="head">Prof. Pankaj Arora</h3>
                         <h3 class="subhead">Chairperson, National Institute of Open Schooling, </h3>
                         <p class="detail">A 24/25, Sector-62, NOIDA 201309 (UP), India</p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-prof-saroj-sharma.aspx" target="_blank">  https://www.nios.ac.in/about-us/staff-list/brief-profile-prof-saroj-sharma.aspx</a></p>
                     </div>
                 </div>
                 <div class="c-martyrs__listitem-item">
