@@ -21,7 +21,7 @@ include("includes/core/_global-header.php");
                 
                 <div class="oosctext__section">
                     
-                    <p class="text" style="text-align: center;">International Journal of Open Schooling (IJOS) </br> Volume 1, Number 1, January 2022</p>
+                    <p class="text" style="text-align: center;">International Journal of Open Schooling (IJOS) </br> Volume 1, Issue 1, January 2024</p>
                     <div class="c-issuelist">
                         <div class="c-issuelist__listitem">
                             <div class="c-issuelist__listitem-contentname">
@@ -80,6 +80,8 @@ include("includes/core/_global-header.php");
                                 </a>
                             </div>
                         </div>
+                        <br>
+                        <p class="text" style="text-align: center;"> Volume 2, Issue 2, January 2024</p>
                         <div class="c-issuelist__listitem">
                             <div class="c-issuelist__listitem-contentname">
                                 <h2 class="issuehead">Use of Online Tools in School Education during the Covid-19 Pandemic: A Paradigm Shift</h2>
@@ -93,7 +95,7 @@ include("includes/core/_global-header.php");
                                     <div class="view">View</div>
                                 </a>
                             </div>
-                        </div>
+                        </div>                    
                         <div class="c-issuelist__listitem">
                             <div class="c-issuelist__listitem-contentname">
                                 <h2 class="issuehead">Evaluating Offshore Open School Learners of Bangladesh Open University: Challenges and Problems</h2>
