@@ -49,7 +49,7 @@ include("includes/core/_global-header.php");
                         <h3 class="head">Prof. Sadia Afroze Sultana</h3>
                         <h3 class="subhead">Professor</h3>
                         <p class="detail">Bangladesh Open University,Board Bazar, Gazipur-1705, Bangladesh </p>
-                        <p class="detail">Email:sadia_afroze@yahoo.com </p>
+                        <p class="detail">Email:sadia.os@bou.ac.bd </p>
                         <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://bou.ac.bd/images/cv/os/cv_os_sadia.pdf" target="_blank"> https://bou.ac.bd/images/cv/os/<br>cv_os_sadia.pdf</a></p>
                     </div>
                 </div>
@@ -86,7 +86,7 @@ include("includes/core/_global-header.php");
                         <p class="detail">College of Open Schooling, Botswana Open University,
                             Block 6, 37807 D'Kar, Gaborone, Botswana
                         </p>
-                        <p class="detail">Email:tommiehams@gmail.com  </p>
+                        <p class="detail">Email:thamaluba@staff.bou.ac.bw  </p>
                         </div>
                 </div>
                 <div class="c-martyrs__listitem-item">
