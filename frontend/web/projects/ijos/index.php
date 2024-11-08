@@ -45,8 +45,55 @@ include("includes/core/_global-header.php");
         </div>
     </div>
 </div>
-<div>
-    <div class="implementation__content">
+
+    <div class="oosctext__section container mt-3">
+  <h2 class="head">JOURNAL PARTICULARS</h2>            
+  <table class="table table-bordered w-50">
+    
+      <tr>
+        <th>Frequency</th>
+        <th>Biannual</th>
+      </tr> 
+      <tr>
+       <th>Publisher</th>
+        <td>The National Institute of Open Schooling</td>       
+      </tr>
+      <tr>
+        <th>Chief Editor</th>
+        <td>Dr. Rajiv Kumar Singh</td>      
+      </tr>
+      <tr>
+        <th>Starting Year</th>
+        <td>2024</td>        
+      </tr>
+      <tr>
+        <th>Subject</th>
+        <td>Education</td>        
+      </tr>
+      <tr>
+        <th>Language</th>
+        <td>English</td>        
+      </tr>
+      <tr>
+        <th>Publication Format </th>
+        <td>Online</td>        
+      </tr>
+      <tr>
+        <th>Email Id </th>
+        <td>ijos@nios.ac.in</td>        
+      </tr>
+      <tr>
+        <th>Website</th>
+        <td>www.nios.ac.in</td>        
+      </tr>
+      <tr>
+        <th>Address</th>
+        <td>National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India</td>        
+      </tr>
+  </table>
+</div>
+
+   <!-- <div class="implementation__content">
         <div class="container mt-4">
             <div class="row">
                 <div class="col-12">
@@ -214,7 +261,7 @@ include("includes/core/_global-header.php");
             </div>
         </div>
     </div>
-</div>
+</div>-->
 <div class="implementation">
     <div class="implementation__content">
         <div class="container">
