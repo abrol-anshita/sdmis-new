@@ -67,7 +67,7 @@ class ResultSetting extends BaseResultSetting
         }
 
         if (isset($params['resultDetailHeading'])) {
-            $modelAQ->andWhere(self::tableName() . '.result_detail_heading =:resultDetailHeading', [':resultDetailHeading' => $params['resultDetailHeading']]);
+            $modelAQ->andWhere(self::tableName() . '.result_detail_heading1 =:resultDetailHeading', [':resultDetailHeading' => $params['resultDetailHeading']]);
         }
 
         // echo $modelAQ->createCommand()->getRawSql(); die;
