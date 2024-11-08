@@ -94,8 +94,8 @@ class TaxonomyController extends \api\modules\result\controllers\TaxonomyControl
                 ResultSetting::TYPE_VOCATIONAL,
                 ResultSetting::TYPE_UFM
             ], [
-                'selectCols' => ['result_setting.type', 'result_setting.search_result_heading','result_setting.result_detail_heading', 'result_setting.content'],
-                'orderBy' => 'type',
+                'selectCols' => ['result_setting.type', 'result_setting.search_result_heading','result_setting.result_detail_heading1', 'result_setting.result_detail_heading2', 'result_setting.display_order', 'result_setting.exam_year', 'result_setting.content'],
+                'orderBy' => 'display_order',
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
             
