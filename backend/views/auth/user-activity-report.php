@@ -90,14 +90,21 @@ $this->registerJs('AcademicYearController.createUpdate();');
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                         <div class="form-group">
-                                            <input type="text" value="<?=!empty($queryParam['username']) ? $queryParam['username']:''?>" name="username" class="cop-form--container-field fs14__regular adm-u-fieldHeight48" placeholder="Username">
+                                            <input type="text" value="<?=!empty($queryParams['username']) ? $queryParams['username']:''?>" name="username" class="cop-form--container-field fs14__regular adm-u-fieldHeight48" placeholder="Username">
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                         <div class="form-group">
-                                            <input type="text" value="<?=!empty($queryParam['studentActivityCreatedOn']) ? $queryParam['studentActivityCreatedOn']:''?>" name="studentActivityCreatedOn" class="cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date" placeholder="Date">
+                                            <input type="text" value="<?=!empty($queryParams['studentActivityCreatedOnFromDate']) ? $queryParams['studentActivityCreatedOnFromDate']:''?>" name="studentActivityCreatedOnFromDate" class="cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date" placeholder="From Date">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-grider design1">
+                                    <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                                        <div class="form-group">
+                                            <input type="text" value="<?=!empty($queryParams['studentActivityCreatedOnToDate']) ? $queryParams['studentActivityCreatedOnToDate']:''?>" name="studentActivityCreatedOnToDate" class="cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date" placeholder="To Date">
                                         </div>
                                     </div>
                                 </div>

@@ -2839,8 +2839,12 @@ class AuthController extends AdminController
             $params['academicYearCode'] = $queryParams['academicYearCode'];
         }
 
-        if (isset($queryParams['studentActivityCreatedOn']) && !empty($queryParams['studentActivityCreatedOn'])) {
-            $params['studentActivityCreatedOn'] = $queryParams['studentActivityCreatedOn'];
+        if (isset($queryParams['studentActivityCreatedOnFromDate']) && !empty($queryParams['studentActivityCreatedOnFromDate'])) {
+            $params['studentActivityCreatedOnFromDate'] = $queryParams['studentActivityCreatedOnFromDate'];
+        }
+
+        if (isset($queryParams['studentActivityCreatedOnToDate']) && !empty($queryParams['studentActivityCreatedOnToDate'])) {
+            $params['studentActivityCreatedOnToDate'] = $queryParams['studentActivityCreatedOnToDate'];
         }
 
         if (isset($queryParams['username']) && !empty($queryParams['username'])) {

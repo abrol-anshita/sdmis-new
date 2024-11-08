@@ -804,7 +804,7 @@ trait StudentTmaTrait
         }
     }
 
-    public function actionReAllocation($subjectCode, $mediumCode,  $regionalCode, $studyCentre = null, $unAllocatedStudents = null)
+    public function actionReAllocation($subjectCode, $mediumCode,  $regionalCode= null, $studyCentre = null, $unAllocatedStudents = null)
     {
         if (!Yii::$app->user->can(AuthItem::STUDENT_REALLOCATE_TMA)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));

@@ -24,9 +24,12 @@ class TmaReAllocationSearch extends Student
     public $academicYearCode;
     public $blockCode;
 
-    public $rc_level = false;
+    public $rc_level;
 
     const TMA_ALLOCATION_STATUS_NO_SELECTION = 2;
+    const RC_LEVEL = 1;
+    const AI_LEVEL = 0;
+    const SUBJECT_MEDIUM_LEVEL = 2;
     
     /**
      * @inheritdoc
@@ -52,8 +55,6 @@ class TmaReAllocationSearch extends Student
        // print_r($params);
         $this->load($params);
         $selectParams = [
-            'student.regional_code', 
-            'regional.name AS RCName',
             'student_subject.subject_code',
            // 'student.study_center_id',
             'subject.name subjectName',
@@ -83,11 +84,18 @@ class TmaReAllocationSearch extends Student
         $query->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
         $query->innerJoin('regional', 'regional.code = student.regional_code');
         $query->innerJoin('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code and student_subject.student_id = student_subject_tma_log.student_id');
-       
-        if(!empty($this->rc_level)){
+        if(!empty($this->rc_level) && $this->rc_level == self::SUBJECT_MEDIUM_LEVEL){
+            // subject and medium wise level
+            $query->groupBy(['student_subject.subject_code','student_subject.tma_medium_code']);
+        }else if(!empty($this->rc_level) && $this->rc_level == self::RC_LEVEL){
             // rc level 
+            $selectParams[] =  'student.regional_code';
+            $selectParams[] = 'regional.name AS RCName';
             $query->groupBy(['student.regional_code','student_subject.subject_code','student_subject.tma_medium_code']);
         } else {
+            // ai level
+            $selectParams[] =  'student.regional_code';
+            $selectParams[] = 'regional.name AS RCName';
             $selectParams[] =  'student.study_center_id';
             $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
             $query->groupBy(['student.regional_code','student.study_center_id','student_subject.subject_code','student_subject.tma_medium_code']);

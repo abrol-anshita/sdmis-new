@@ -4,6 +4,7 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
 use yii\widgets\Pjax;
+use common\models\search\TmaReAllocationSearch;
 
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 
@@ -61,7 +62,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'attribute' => 'regional_code',
                                                 'header' => 'Regional Code',
                                                 'filter' => false,
-                                                'visible' => (\Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()),
+                                                'visible' => ((\Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && ($searchModel->rc_level != TmaReAllocationSearch::SUBJECT_MEDIUM_LEVEL)),
                                                 'value'=>function($model){
                                                     // echo "<pre>";
                                                     // print_r($model);
