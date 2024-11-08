@@ -169,13 +169,13 @@ var TmaAllocationController = (function ($) {
 //                }
 
                 var regionalCode = elem.data('regional-code');
-                if (typeof regionalCode === 'regional-code' || regionalCode === "") {
-                   $.fn.General_ShowErrorMessage({
-                        title: 'Error',
-                        message: 'Regional Centre cannot be blank.'
-                    });
-                    return;
-                }
+                // if (typeof regionalCode === 'regional-code' || regionalCode === "") {
+                //    $.fn.General_ShowErrorMessage({
+                //         title: 'Error',
+                //         message: 'Regional Centre cannot be blank.'
+                //     });
+                //     return;
+                // }
                 
                 var subjectExperts = [];
                 $.each($('.js-subjectExpert option:selected'), function (indx, obj) {
