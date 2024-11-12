@@ -133,6 +133,7 @@ var TmaAllocationController = (function ($) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = elem.data('url');
+                var allocationValue = $('input[name="allocation"]:checked').val();
                 if (typeof url === 'undefined' || url === "") {
                     $.fn.General_ShowErrorMessage({
                         title: 'Error',
@@ -193,6 +194,7 @@ var TmaAllocationController = (function ($) {
                     studyCentre: studyCentre,
                     regionalCode: regionalCode,
                     subjectExperts: subjectExperts,
+                    allocationValue: allocationValue,
                     _csrf: yii.getCsrfToken()
                 };
 
