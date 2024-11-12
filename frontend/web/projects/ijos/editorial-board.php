@@ -39,7 +39,7 @@ include("includes/core/_global-header.php");
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
                     <div class="content">
                         <h3 class="head">Prof. Pankaj Arora</h3>
-                        <h3 class="subhead">Chairperson, National Institute of Open Schooling, </h3>
+                        <h3 class="subhead">Chairperson,NCTE </h3>
                         <p class="detail">A 24/25, Sector-62, NOIDA 201309 (UP), India</p>
                     </div>
                 </div>
@@ -71,7 +71,7 @@ include("includes/core/_global-header.php");
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
                     <div class="content">
                         <h3 class="head">Dr. Rajiv Kumar Singh</h3>
-                        <h3 class="subhead">Director (Academic)</h3>
+                        <h3 class="subhead">Director and Chief Editor(Academic)</h3>
                         <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
                         </p>
                         <p class="detail">Email:diracad@nios.ac.in  </p>
@@ -92,13 +92,12 @@ include("includes/core/_global-header.php");
                 <div class="c-martyrs__listitem-item">
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
                     <div class="content">
-                        <h3 class="head">Dr. Sandhya Kumar </h3>
+                        <h3 class="head">Dr. Tarun </h3>
                         <h3 class="subhead">Deputy Director(Academic)</h3>
                         <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
                         </p>
-                        <p class="detail">Email:sandhyakumar@nios.ac.in  </p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sandhya.aspx" target="_blank"> https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sandhya.aspx</a> </p>
-                    </div>
+                        <p class="detail">Email:tarun@nios.ac.in </p>
+                        </div>
                 </div>
                 <div class="c-martyrs__listitem-item">
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
@@ -111,6 +110,36 @@ include("includes/core/_global-header.php");
                         <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/bkrai.aspx" target="_blank"> https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/bkrai.aspx </a> </p>
                     </div>
                 </div> 
+                <div class="c-martyrs__listitem-item">
+                    <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
+                    <div class="content">
+                        <h3 class="head">Dr. Azmat Noori</h3>
+                        <h3 class="subhead">Assistant Director (Academic)</h3>
+                        <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
+                        </p>
+                        <p class="detail">azmatnoori@nios.ac.in </p>
+                    </div>
+                </div> 
+                <div class="c-martyrs__listitem-item">
+                    <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
+                    <div class="content">
+                        <h3 class="head">Dr. Sanghmitra Suryapani</h3>
+                        <h3 class="subhead">Assistant Director (Academic)</h3>
+                        <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
+                        </p>
+                        <p class="detail">drsanghmitra@nios.ac.in </p>
+                    </div>
+                </div>
+                <div class="c-martyrs__listitem-item">
+                    <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
+                    <div class="content">
+                        <h3 class="head">Ms. Anshul Kharbanda</h3>
+                        <h3 class="subhead">Assistant Director (Academic)</h3>
+                        <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
+                        </p>
+                        <p class="detail">anshul@nios.ac.in </p>
+                    </div>
+                </div>
           <div class="c-martyrs__listitem-item">
             <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
             <div class="content">
@@ -120,28 +149,8 @@ include("includes/core/_global-header.php");
               <p class="detail">Contact No-0120-4089890, Email:manjuchrungu@nios.ac.in'</p>
             </div>
           </div>
-          <div class="c-martyrs__listitem-item">
-                    <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
-                    <div class="content">
-                        <h3 class="head">Dr. Sukanta Kumar Mahapatra</h3>
-                        <h3 class="subhead">Assistant Director (Academic)</h3>
-                        <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
-                        </p>
-                        <p class="detail">Email:sukantamahapatra@nios.ac.in </p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/> <a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sukanta.aspx" target="_blank">https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/sukanta.aspx</a>   </p>
-                    </div>
-                </div>
-                <div class="c-martyrs__listitem-item">
-                    <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
-                    <div class="content">
-                        <h3 class="head">Ms. Anshul Kharbanda</h3>
-                        <h3 class="subhead">Academic Officer (Accountancy)</h3>
-                        <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
-                        </p>
-                        <p class="detail">Email:anshul@nios.ac.in  </p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/anshulkharbanda.aspx" target="_blank"> https://www.nios.ac.in/about-us/staff-list/brief-profile-academic/anshulkharbanda.aspx</a> </p>
-                    </div>
-                </div>
+          
+                
                 <div class="c-martyrs__listitem-item">
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
                     <div class="content">
@@ -171,7 +180,17 @@ include("includes/core/_global-header.php");
                         </p>
                         <p class="detail">Email:aoeng@nios.ac.in </p>
                         </div>
-                </div>        
+                </div>  
+                <div class="c-martyrs__listitem-item">
+                    <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
+                    <div class="content">
+                        <h3 class="head">Sh.Shravan kumar Pendyala</h3>
+                        <h3 class="subhead">Academic Officer (Fine Art)</h3>
+                        <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
+                        </p>
+                        <p class="detail">Email:aofineart@nios.ac.in </p>
+                        </div>
+                </div>  
         </div>
       </div>
      

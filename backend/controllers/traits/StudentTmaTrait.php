@@ -944,7 +944,7 @@ trait StudentTmaTrait
             $subjectExperts[$k]['subject_expert_id'] = $subject_expert_id;
             $k++;
         }
-        if (empty($regionalCode  || $mediumCode || $subjectCode)) {
+        if (empty($mediumCode || $subjectCode)) {
             throw new \components\exceptions\AppException("Missing Required Parameters");
         }
        try {
@@ -952,7 +952,7 @@ trait StudentTmaTrait
             $params['mediumCode'] = $mediumCode;
             if(!empty($studyCentreId)){
                 $params['studyCentreId'] = $studyCentreId;
-            }else{
+            }else if(!empty($regionalCode)){
                 $params['regionalCode'] = $regionalCode;
             }
             $studentSubjects = $this->_getTmaPending($params);
