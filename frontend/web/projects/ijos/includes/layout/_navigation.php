@@ -37,7 +37,7 @@
                                     </ul>
                                 </li>
                                 <li><a href="guidelines-authors.php">Authors’ Guidelines</a></li>
-                                <li><a href="issues.php">Archives</a></li>
+                                <li><a href="issues.php">Current/Archives</a></li>
                                 <li><a href="announcement.php">Announcement</a></li>
                                 <li><a href="contact.php">Contact</a></li>
                             </ul>

@@ -38,8 +38,8 @@ include("includes/core/_global-header.php");
                 <div class="c-martyrs__listitem-item">
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
                     <div class="content">
-                        <h3 class="head">Prof. Pankaj Arora</h3>
-                        <h3 class="subhead">Chairperson,NCTE </h3>
+                        <h3 class="head">Prof. Saroj Sharma</h3>
+                        <h3 class="subhead">Chairperson,National Institute of Open Schooling </h3>
                         <p class="detail">A 24/25, Sector-62, NOIDA 201309 (UP), India</p>
                     </div>
                 </div>
@@ -71,7 +71,10 @@ include("includes/core/_global-header.php");
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
                     <div class="content">
                         <h3 class="head">Dr. Rajiv Kumar Singh</h3>
-                        <h3 class="subhead">Director and Chief Editor(Academic)</h3>
+                        <h3 class="subhead">Chief Editor &nbsp;&nbsp;&nbsp;&nbsp;
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            Director(Academic)
+                        </h3>
                         <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
                         </p>
                         <p class="detail">Email:diracad@nios.ac.in  </p>
