@@ -121,11 +121,11 @@ class TaxonomyController extends \api\modules\result\controllers\TaxonomyControl
                 'guid' => $newsEventModel['guid'],
                 'name' => $newsEventModel['name'],
                 'external_link' => $newsEventModel['external_link'],
-                'cdn_path' => Yii::$app->amazons3->getPrivateMediaUrl($newsEventModel['cdn_path']),
+                'cdn_path' => (!empty($newsEventModel['cdn_path'])) ? Yii::$app->amazons3->getPrivateMediaUrl($newsEventModel['cdn_path']): '',
                 'modified_on' => date('D M Y h:i:s A', $newsEventModel['modified_on'])
             ];
         }
-        // print_r($tmaStatusDetails);
+        // print_r($newsDetails);die;
         // print_r($subjectModels);die;
 
         if (count($newsDetails) > 0) {
