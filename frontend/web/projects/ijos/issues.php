@@ -29,7 +29,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuehead">Pre Pages</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/Pre Pages.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/IJOS_Pre_Pages_July 2024.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -43,7 +43,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuehead">Paradigm Shift in Open Schooling-Open and Distance Learning (ODL)-Bringing Learning to People</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/1. Paradigm Shift in Open Schooling-Open and Distance Learning (ODL)-Bringing Learning to People.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/1. Paradigm Shift in Open Schooling-Open and Distance Learning (ODL)-Bringing Learning to People-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -57,7 +57,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuehead">Open Schooling for Systemic Resilience</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/2. Open Schooling for Systemic Resilience.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/2. Open Schooling for Systemic Resilience-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -71,7 +71,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuehead">Learners Perceptions about Teaching Methods and Technological status in Bangladesh, India and Nepal - Policy Recommendations for Bangladesh Open University</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/3. Learners Perceptions about Teaching Methods and Technological status in Bangladesh, India and Nepal - Policy Recommendations for Bangladesh Open University.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/3. Learners Perceptions about Teaching Methods and Technological status in Bangladesh, India and Nepal-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -85,7 +85,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuehead">Handling Student Grievances in Distance Education - A Challenge or Opportunity</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/4. Handling Student Grievances in Distance Education - A Challenge or Opportunity.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/4. Handling Student Grievances in Distance Education - A Challenge or Opportunity-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -99,7 +99,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuehead">Teachers Perceptions of the Effectiveness of Remote Learning Materials on Causing Self-Learning during the Covid 19 Lockdown in Uganda</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/5. Teachers Perceptions of the Effectiveness of Remote Learning Materials on Causing Self-Learning during the Covid 19 Lockdown in Uganda.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/5. Teachers Perceptions of the Effectiveness of Remote Learning Materials on Causing Self-Learning durin-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -113,7 +113,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuehead">The Catalytic Role of Digital and Online Learning in the ODL institutions of Assam -The Case of GRC IGNOU and KKHSOU</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/6. The Catalytic Role of Digital and Online Learning in the ODL institutions of Assam -The Case of GRC IGNOU and KKHSOU.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/6. The Catalytic Role of Digital and Online Learning in the ODL institutions of Assam -The Case of GRC I-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -127,7 +127,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuehead">The Transition from Face-to-Face (f2f) to RemoteProctoring Examination - Evidence from Bangladesh Open University (BOU)</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/7. The Transition from Face-to-Face (f2f) to RemoteProctoring Examination - Evidence from Bangladesh Open University (BOU).pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/7. The Transition from Face-to-Face (f2f) to RemoteProctoring Examination - Evidence from Bangladesh Ope-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -141,7 +141,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuehead">From Emergency Remote Teaching to HyFlex Teaching - Are Openness and Flexibility the New Normal</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/8. From Emergency Remote Teaching to HyFlex Teaching - Are Openness and Flexibility the New Normal.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/8. From Emergency Remote Teaching to HyFlex Teaching - Are Openness and Flexibility the New Normal-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -155,7 +155,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuehead">Transforming Education with a Blended Learning Model to Overcome the Digital Divide</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/9. Transforming Education with a Blended Learning Model to Overcome the Digital Divide.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/9. Transforming Education with a Blended Learning Model to Overcome the Digital Divide--updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
