@@ -176,6 +176,10 @@ class StudentSubject extends BaseStudentSubject
             if (isset($params['academicYearCode'])) {
                 $modelAQ->andWhere('tmaUploadAcademicYear.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
             }
+
+            if (isset($params['blockCodeTmaLog'])) {
+                $modelAQ->andWhere('tmaUploadAcademicYear.block_code =:blockCodeTmaLog', [':blockCodeTmaLog' => $params['blockCodeTmaLog']]);
+            }
         }
         
         if (isset($params['isToc'])) {
@@ -340,6 +344,11 @@ class StudentSubject extends BaseStudentSubject
     public static function findByRegionalCode($regionalCode, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode], $params));
+    }
+
+    public static function findBySubjectCode($subjectCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectCode], $params));
     }
     
     public static function findByKeys($params = [])

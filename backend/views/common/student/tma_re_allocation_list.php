@@ -126,24 +126,21 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 },
                                             ],
                                             [
-                                                'attribute' => 'TotEvaluatedSubjects',
-                                                'label' => 'Total Evaluated Students',
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return !empty($model->TotEvaluatedSubjects) ? $model->TotEvaluatedSubjects :0;
-                                                },
-                                            ],
-
-                                            [
                                                 'attribute' => 'TotAllocated_UnEvaluatedSubjects',
-                                                'label' => 'Total Allocated Un-Evaluated Students',
+                                                'label' => 'Total Allocated But Un-Evaluated Students',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return !empty($model->TotAllocated_UnEvaluatedSubjects) ? $model->TotAllocated_UnEvaluatedSubjects : 0;
                                                 },
                                             ],
-
-                                            
+                                            // [
+                                            //     'attribute' => 'TotEvaluatedSubjects',
+                                            //     'label' => 'Total Evaluated Students',
+                                            //     'sortLinkOptions' => ['class' => 'sort'],
+                                            //     'value' => function ($model) {
+                                            //         return !empty($model->TotEvaluatedSubjects) ? $model->TotEvaluatedSubjects :0;
+                                            //     },
+                                            // ],                                  
                                         ],
                                     ]);
 

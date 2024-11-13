@@ -818,6 +818,8 @@ trait StudentTmaTrait
         ];
         $data = $model->search($params);
         $unAllocatedStudents = $data['TotUnAllocatedSubjects'];
+        $unAllocatedbutUnEvaluatedStudents = $data['TotAllocated_UnEvaluatedSubjects'];
+
         //print_r($unAllocatedStudents);die;
         $studyCenterDropdownParams = [];
         if(!empty($regionalCode)){
@@ -838,7 +840,8 @@ trait StudentTmaTrait
             'mediumCode' => $mediumCode,
             'subjectCode' => $subjectCode,
             'studyCentre' => $studyCentre,
-            'unAllocatedStudents' => $unAllocatedStudents
+            'unAllocatedStudents' => $unAllocatedStudents,
+            'unAllocatedbutUnEvaluatedStudents' => $unAllocatedbutUnEvaluatedStudents
         ]);
        
     }
@@ -934,6 +937,7 @@ trait StudentTmaTrait
         $studyCentreId = Yii::$app->request->post('studyCentre');
         $regionalCode = Yii::$app->request->post('regionalCode');
         $subjectExpertDetails = Yii::$app->request->post('subjectExperts');
+        $allocationValue = Yii::$app->request->post('allocationValue');
         $subjectExperts = [];
         $k = 0;
         foreach($subjectExpertDetails as $val){
@@ -947,7 +951,7 @@ trait StudentTmaTrait
         if (empty($mediumCode || $subjectCode)) {
             throw new \components\exceptions\AppException("Missing Required Parameters");
         }
-       try {
+        try {
             $params['subjectCode'] = $subjectCode;
             $params['mediumCode'] = $mediumCode;
             if(!empty($studyCentreId)){
@@ -955,8 +959,10 @@ trait StudentTmaTrait
             }else if(!empty($regionalCode)){
                 $params['regionalCode'] = $regionalCode;
             }
+            $params['allocationValue'] = $allocationValue;
             $studentSubjects = $this->_getTmaPending($params);
             $studentsCount = count($studentSubjects);
+                     
             $n = 0;
             while($n < $studentsCount){
                 foreach($subjectExperts as $se){
@@ -997,9 +1003,7 @@ trait StudentTmaTrait
                             'block_code' => \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE),
                             
                         ];
-                        //print_r($loggingParams);die;
                         (new \common\models\StudentSubjectTmaLog)->saveLog($loggingParams);
-                        //\common\models\StudentSubjectTmaLog::saveLog($loggingParams);
                     }
                 }
             }
@@ -1072,26 +1076,50 @@ trait StudentTmaTrait
     }
     
     private function _getTmaPending($params){
+        $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
         $queryParams = [
            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-           'selectCols' => ['student_id','subject_code','tma_medium_code','tma_evaluation_status','tma_allocation_status'],
+           'selectCols' => ['student_subject.student_id','student_subject.subject_code','tma_medium_code','tma_evaluation_status','tma_allocation_status'],
            'subjectCode' => $params['subjectCode'],
            'tmaMediumCode' => $params['mediumCode'],
            'joinWithStudent' => 'innerJoin',
+           'joinWithStudentSubjectTmaLog' => 'innerJoin',
            //'studyCenterId' => $params['studyCentreId'],
-           'inTmaReceived' => [\common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
-           'isTmaEvaluated' => 0
+           'blockCodeTmaLog' => $blockData['blockCode'],
+           'academicYearCode' => $blockData['academicYearCode'],
+           'inTmaReceived' => [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
            
         ];
+        if(isset($params['allocationValue']) && !empty($params['allocationValue'])){
+            if($params['allocationValue'] == 'unAlloc'){
+                //get data for unallocated tma
+                $queryParams['inTmaEvaluated'] = [StudentSubject::IS_TMA_EVALUATED_NO, null];
+                $queryParams['inTmaAllocated'] = [StudentSubject::IS_TMA_ALLOCATED_NO, null];
+
+            }else if($params['allocationValue'] == 'AllocUnEval'){
+                //get data for allocated but un-evaluated tma
+                $queryParams['inTmaEvaluated'] = [StudentSubject::IS_TMA_EVALUATED_NO, null];
+                $queryParams['isTmaAllocated'] = StudentSubject::IS_TMA_ALLOCATED_YES;
+            }else{
+                //get data for both unallocated and for allocated but un-evaluated
+                $queryParams['inTmaEvaluated'] = [StudentSubject::IS_TMA_EVALUATED_NO, null];
+            }
+        }
         $studentSubjects = array();
+        //get data for ai level
         if(isset($params['studyCentreId']) && !empty($params['studyCentreId'])){
             $queryParams['studyCenterId'] =  $params['studyCentreId'];
             $studentSubjects = \common\models\StudentSubject::findByStudyCenterId($params['studyCentreId'], $queryParams);
         }
+        //get data for Rc level
         if(isset($params['regionalCode']) && !empty($params['regionalCode'])){
             $queryParams['regionalCode'] =  $params['regionalCode'];
             $studentSubjects = \common\models\StudentSubject::findByRegionalCode($params['regionalCode'], $queryParams);
+        }
+        //get data for for subject and medium level
+        if((!isset($params['regionalCode']) && empty($params['regionalCode'])) && (!isset($params['studyCentreId']) && empty($params['studyCentreId']))){
+            $studentSubjects = \common\models\StudentSubject::findBySubjectCode($params['subjectCode'], $queryParams);
         }
        
         return $studentSubjects;

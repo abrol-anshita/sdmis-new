@@ -663,8 +663,12 @@ class Student extends BaseStudent implements IdentityInterface
                     }
                 }
 
-                if (isset($params['studentActivityCreatedOn'])) {
-                    $modelAQ->andWhere('student_activity.created_on >= :studentActivityCreatedOn', [':studentActivityCreatedOn' => strtotime(date('Y-m-d H:i:s', strtotime($params['studentActivityCreatedOn'])))]);
+                if (isset($params['studentActivityCreatedOnFromDate'])) {
+                    $modelAQ->andWhere('student_activity.created_on >= :studentActivityCreatedOnFromDate', [':studentActivityCreatedOnFromDate' => strtotime(date('Y-m-d H:i:s', strtotime($params['studentActivityCreatedOnFromDate'])))]);
+                }
+
+                if (isset($params['studentActivityCreatedOnToDate'])) {
+                    $modelAQ->andWhere('student_activity.created_on <= :studentActivityCreatedOnToDate', [':studentActivityCreatedOnToDate' => strtotime(date('Y-m-d H:i:s', strtotime($params['studentActivityCreatedOnToDate'])))]);
                 }
 
                 if (isset($params['studentActivityDate'])) {
