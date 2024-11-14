@@ -6,7 +6,10 @@ use \yii\helpers\Url;
 use yii\widgets\Pjax;
 use common\models\search\TmaReAllocationSearch;
 
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+if(!empty($dataProvider)){
+    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+}
+
 
 $this->registerJs('TmaAllocationController.createUpdate();');
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / TMA Re-Allocated', 'url' => Url::toRoute(['student/tma-student-re-allocation-subject-list'])];
@@ -26,8 +29,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
             </div>
             <div class="adm-c-tableGrid__container">
                     <div class="adm-c-tableGrid__box table-responsive">
-                            <?php
-                            $gridView = GridView::begin([
+                            <?php if(!empty($dataProvider)): ?>
+                                <?php
+                                    $gridView = GridView::begin([
                                         'tableOptions' => [
                                             'class' => 'table'
                                         ],
@@ -92,7 +96,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             [
                                                 'attribute' => 'mediumName',
                                                 'label' => 'Medium',
-                                //                'filter' => false,
+                                                //  'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
                                                 'value' => function ($model) {
@@ -102,7 +106,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             [
                                                 'attribute' => 'TotStudents',
                                                 'label' => 'Total Students',
-                                //                'filter' => false,
+                                                // 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
                                                 'value' => function ($model) {
@@ -145,7 +149,10 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     ]);
 
                                     $gridView->end();
-                                    ?>
+                                ?>
+                                <?php else: ?>
+                                    <p style = "text-align: center; padding: 14px; font-weight: 600;"> Please select Subject Code </p>
+                                <?php endif; ?>
                                 <div id="ShowModal" class="modal modal__wrapper modal__wrapper--large fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>
                         </div>
                     </div>
