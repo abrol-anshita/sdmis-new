@@ -28,7 +28,8 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ?>
 <div class="filters-wrapper adm-u-pad7_10" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "": "hide" ?>>
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
-        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
+        <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && ($model->rc_level != 2)): ?>
+            <?= yii\bootstrap\Html::hiddenInput("TmaReAllocationSearch[rc_level]", $model->rc_level); ?>
             <div class="form-grider design1">
                 <div class="cop-form--container">
                     <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -62,32 +63,6 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <?=
-                        $form->field($model, 'academicYearCode', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($academicList, ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
-                        )->label(FALSE);
-                    ?>
-                </div>
-            </div>
-        </div>
-        <div class="form-grider design1">
-            <div class="cop-form--container">
-                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?=
-                        $form->field($model, 'blockCode', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList($blockCodeList, ['class' => 'chzn-select', 'prompt' => 'Select Block']
-                        )->label(FALSE);
-                    ?>
-                </div>
-            </div>
-        </div>
-        <div class="form-grider design1">
-            <div class="cop-form--container">
-                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?=
                         $form->field($model, 'subject_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
@@ -110,10 +85,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
-        <div class="form-grider design1">
+        <!-- <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?=
+                    </?=
                             $form->field($model, 'tma_allocation_status', [
                                 'template' => "{label}\n{input}\n{hint}\n{error}",
                             ])
@@ -122,7 +97,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     ?>
                 </div>
             </div>
-        </div>
+        </div> -->
         
         <div class="adm-c-button cml-10">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
