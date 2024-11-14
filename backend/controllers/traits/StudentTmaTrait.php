@@ -790,9 +790,13 @@ trait StudentTmaTrait
                 }
                 $regionalCenterCode = $model->regional_code;
             }
-            //print_r($requestParams['regional_code']);die;
-            $dataProvider = $model->reAllocationSearch($requestParams);
-           
+            
+            if(!empty($requestParams ['TmaReAllocationSearch']['subject_code'])){
+                $dataProvider = $model->reAllocationSearch($requestParams);
+            }else{
+                $dataProvider = [];
+            }
+            
             return $this->render('tma_re_allocation_list', [
                 'searchModel' => $model,
                 'dataProvider' => $dataProvider,
