@@ -23,7 +23,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                         $form->field($model, 'academic_year_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                        ->dropDownList(\common\models\AcademicYear::getAcademicYearsForFilter([
                             'disallowStatus' => true,
                             'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                         )->label(FALSE);
@@ -159,7 +159,9 @@ $form = yii\bootstrap\ActiveForm::begin([
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                            common\models\Subject::getSubjectDropdown(null,['isAgniveerOnly'=> \common\models\Subject::IS_AGNIVEER_SUBJECT]), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                            common\models\Subject::getSubjectDropdown(null,[
+                                'isAgniveerSecAndSrSec'=> true,
+                            ]), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
                        )->label(FALSE);
                   ?>
                   

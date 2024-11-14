@@ -231,6 +231,244 @@ var AgniveerController = (function ($) {
                 });
             });
         },
+        uncheckAllStudent: function () {
+            $('.select-on-check-all').prop('checked', false);
+            $.each($('.checkboxMessages'), function (index, obj) {
+                $(obj).prop('checked', false);
+            });
+        },
+        agniveerAwardEntry: function() {
+            $('.js-triggerAction').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var studentSubjectIds = [];
+                
+                $('.checkboxMessages:checked').each(function () {
+                    studentSubjectIds.push(this.value);
+                });
+
+                if (studentSubjectIds.length <= 0) {
+                    $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
+                    return;
+                }
+                
+                var selected = $('.selectAction :selected').val();
+                if (selected === 'agniveerVerify') {
+                    AgniveerController.bulkVerifyAgniveerAwardEntry(studentSubjectIds);
+                }else if(selected === 'agniveerReject'){
+                    AgniveerController.bulkRejectAgniveerAwardEntry(studentSubjectIds);
+                }
+                
+            });
+        },
+        bulkVerifyAgniveerAwardEntry: function (studentSubjectIds) {
+            bootbox.confirm({
+                title: "Confirm",
+                message: 'Do you really want to verify selected students Award Entry?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        
+                        $.ajax({
+                            type: 'POST',
+                            url: baseHttpPath + '/student/bulk-verify-agniveer-award-entry',
+                            dataType: 'json',
+                            data: {
+                                studentSubjectIds: studentSubjectIds, 
+                                _csrf: yii.getCsrfToken()
+                            },
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    AgniveerController.uncheckAllStudent();
+                                    $(".selectAction").val('').trigger("liszt:updated");
+                                    
+                                    $.fn.ShowFlashMessages({
+                                        type: 'success',
+                                        message: "Student(s) Award Entry Verified successfully."
+                                    });
+                                    window.location = window.location;
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                setTimeout(function () {
+                                    $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
+                                    $().hideScreenLoader();
+                                }, 500);
+                            }
+                        });
+                    }
+                }
+            });
+        },
+        bulkRejectAgniveerAwardEntry: function (studentSubjectIds) {
+            var  message = '<div class="form-group has-margin-top-20">'+
+                            '<textarea class="form-conrol message" placeholder="Write a reason..."></textarea>'+
+                        '</div>';
+            bootbox.confirm({
+                title: "Do you really want to Reject selected students Award Entry?",
+                message: message,
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                         
+                        
+                        var message = $('.message').val();
+                        if(typeof message === "undefined" || message === "") {
+                           $().General_ShowErrorMessage({message: "Sorry, Reason cannot be empty."}); 
+                           return;
+                        }
+                        messageLenght = $('.message').val().length;
+                        if(messageLenght > 90) {
+                            $().General_ShowErrorMessage({message: "Sorry, Reason cannot be more then 90 characters."}); 
+                            return;
+                        }
+                        
+                        $.ajax({
+                            type: 'POST',
+                            url: baseHttpPath + '/student/bulk-reject-agniveer-award-entry',
+                            dataType: 'json',
+                            data: {
+                                studentSubjectIds: studentSubjectIds, 
+                                message: message, 
+                                _csrf: yii.getCsrfToken()
+                            },
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    AgniveerController.uncheckAllStudent();
+                                    $(".selectAction").val('').trigger("liszt:updated");
+                                    
+                                    $.fn.ShowFlashMessages({
+                                        type: 'success',
+                                        message: "Student(s) Award Entry Rejected successfully."
+                                    });
+                                    window.location = window.location;
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                setTimeout(function () {
+                                    $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
+                                    $().hideScreenLoader();
+                                }, 500);
+                            }
+                        });
+                    }
+                }
+            });
+        },
+        rejectAgniveerAwardEntry: function() {
+            $('.js-rejectAwardEntry').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var url = elem.data('url');
+                if (typeof url === 'undefined' || url === '') {
+                    return;
+                }
+                var studentId = elem.data('student-id');
+                if (typeof studentId === 'undefined' || studentId === '') {
+                    return;
+                }
+                var subjectCode = elem.data('subject-code');
+                if (typeof subjectCode === 'undefined' || subjectCode === '') {
+                    return;
+                }
+                var  message = '<div class="form-group has-margin-top-20">'+
+                            '<textarea class="form-conrol message" placeholder="Write a reason..."></textarea>'+
+                        '</div>';
+                bootbox.confirm({
+                    title: "Do you really want to Reject this student Award Entry?",
+                    message: message,
+                    className: "modal__wrapper",
+                    buttons: {
+                        confirm: {
+                            label: 'Yes',
+                            className: 'button blue small'
+                        },
+                        cancel: {
+                            label: 'Cancel',
+                            className: 'button grey small'
+                        }
+                    },
+                    callback: function (result) {
+                        if (result == true) {
+                            var message = $('.message').val();
+                            if(typeof message === "undefined" || message === "") {
+                                $().General_ShowErrorMessage({message: "Sorry, Reason cannot be empty."}); 
+                                return;
+                            }
+                            messageLenght = $('.message').val().length;
+                            if(messageLenght > 90) {
+                                $().General_ShowErrorMessage({message: "Sorry, Reason cannot be more then 90 characters."}); 
+                                return;
+                            }
+                            $.ajax({
+                                type: 'POST',
+                                url: baseHttpPath + '/student/reject-award-entry',
+                                dataType: 'json',
+                                data: {
+                                    studentId: studentId, 
+                                    subjectCode: subjectCode, 
+                                    message: message, 
+                                    _csrf: yii.getCsrfToken()
+                                },
+                                success: function (data, textStatus, jqXHR) {
+                                    if (data.success == "1") {
+                                        $.fn.ShowFlashMessages({
+                                            type: 'success',
+                                            message: "Student Award Entry Rejected successfully."
+                                        });
+                                        window.location = window.location;
+                                    }
+                                },
+                                error: function (jqXHR, textStatus, errorThrown) {
+                                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                                },
+                                beforeSend: function (jqXHR, settings) {
+                                    $().showScreenLoader();
+                                },
+                                complete: function (jqXHR, textStatus) {
+                                    setTimeout(function () {
+                                        $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
+                                        $().hideScreenLoader();
+                                    }, 500);
+                                }
+                            });
+                        }
+                    }
+                });
+            });
+        },
     };
 }(jQuery));
 
@@ -242,6 +480,8 @@ AgniveerController.CreateUpdate = (function ($) {
         AgniveerController.checkNumber();
         AgniveerController.changeStudyCenter();
         AgniveerController.markAttendance();
+        AgniveerController.agniveerAwardEntry();
+        AgniveerController.rejectAgniveerAwardEntry();
         
     };
     return {

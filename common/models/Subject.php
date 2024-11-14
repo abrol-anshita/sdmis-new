@@ -5,6 +5,7 @@ namespace common\models;
 use common\models\base\Subject as BaseSubject;
 use Yii;
 use yii\helpers\ArrayHelper;
+use common\models\Course;
 
 /**
  * Description of Subject
@@ -172,6 +173,16 @@ class Subject extends BaseSubject
             $modelAQ->{$params['joinWithCourse']}('course', 'course.code = subject.course_code');
         }
 
+        if (isset($params['isAgniveerSecAndSrSec'])) {
+            $modelAQ->andWhere(['OR', 
+                ['OR',
+                    ['IN', $tableName .'.course_code', [Course::SECONDARY, Course::SENIOR_SECONDARY]],
+                    ['=', $tableName .'.is_agneevir', self::IS_AGNIVEER_SUBJECT]
+                ],
+                
+            ]);
+        }
+
         // echo $modelAQ->createCommand()->getRawSql();die;
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -257,6 +268,10 @@ class Subject extends BaseSubject
 
         if (isset($options['isAgniveerOnly'])) {
             $params['isAgniveerOnly'] = $options['isAgniveerOnly'];
+        }
+
+        if (isset($options['isAgniveerSecAndSrSec'])) {
+            $params['isAgniveerSecAndSrSec'] = $options['isAgniveerSecAndSrSec'];
         }
 
         $subjects = self::findByParams($params);

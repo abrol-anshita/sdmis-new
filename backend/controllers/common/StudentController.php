@@ -21,6 +21,7 @@ use common\models\AuthItem;
 use common\models\StudyCenter;
 use common\models\LogUnmask;
 use common\models\User;
+use common\models\LogAwdStudentSubject;
 
 /**
  * Description of StudentController
@@ -2667,12 +2668,10 @@ class StudentController extends \backend\controllers\AdminController
                 2 => 'ENROLLMENT NO',
                 3 => 'SUBJECT',
                 4 => 'MARK ATTENDANCE',
-                5 => 'TMA MAX MARKS',
+                5 => 'MAX MARKS',
                 6 => 'TMA MARKS',
-                7 => 'THEORY MAX MARKS',
-                8 => 'THEORY MARKS',
-                9 => 'PRACTICAL MAX MARKS',
-                10 => 'PRACTICAL MARKS',
+                7 => 'THEORY MARKS',
+                8 => 'PRACTICAL MARKS',
             ];
            
             $output = "";
@@ -2688,12 +2687,10 @@ class StudentController extends \backend\controllers\AdminController
                     $output .= '"' . $data['name'] . '",';
                     $output .= '"' . $data['enrollment_no'] . '",';
                     $output .= '"' . $data['subject_code'].'-'.$data['subjectName'] . '",';
-                    $output .= '"' . $data['is_appear'] . '",';
-                    $output .= '"' . $data['tmaMaxMarks'] . '",';
+                    $output .= '"' . ($data['is_appear'] == StudentSubject::ABSENT_IN_BOTH ? 'Absent in Both' : ($data['is_appear'] == StudentSubject::ABSENT_IN_THEORY ? 'Absent in Theory' : ($data['is_appear'] == StudentSubject::ABSENT_IN_PRACTICAL ? 'Absent in Practical' : 'Please Select'))) . '",';
+                    $output .= '"' . 'TMA-'.$data['tmaMaxMarks'] .', TH-' . $data['theoryMaxMarks'] .', Pr-' . $data['practMaxMarks'] .'",';
                     $output .= '"' . $data['tma_marks'] . '",';
-                    $output .= '"' . $data['theoryMaxMarks'] . '",';
                     $output .= '"' . $data['theory_marks'] . '",';
-                    $output .= '"' . $data['practMaxMarks'] . '",';
                     $output .= '"' . $data['practical_marks'] . '",';
                     $output .= "\r\n";
                 }
@@ -2827,6 +2824,175 @@ class StudentController extends \backend\controllers\AdminController
     private function unmaskSessionUserKey()
     {
         return User::UNMASK_VERIFICATION_CODE_SESSION_KEY . '_' .Yii::$app->user->id;
+    }
+
+    public function actionBulkVerifyAgniveerAwardEntry()
+    {
+        if (!Yii::$app->user->can(AuthItem::BULK_VERIFY_AGNIVEER_AWARD_ENTRY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['studentSubjectIds']) || empty($postParams['studentSubjectIds'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        $messages = [];
+        foreach ($postParams['studentSubjectIds'] as $studentSubjectId) {
+            
+            $studentSubjectModel = StudentSubject::findById($studentSubjectId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            if ($studentSubjectModel == NULL) {
+                $messages[] = "Student Subject ID - $studentSubjectId doesn't exist.";
+                continue;
+            }
+            
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+
+                $studentSubjectModel->awd_status = StudentSubject::AGNIVEER_AWARD_ENTRY_APPROVED;
+                $studentSubjectModel->awd_comments = null;
+                $studentSubjectModel->awd_status_on = time();
+                $studentSubjectModel->awd_status_by = Yii::$app->user->id;
+                
+                if($studentSubjectModel->save(TRUE, ['awd_status','awd_comments','awd_status_on','awd_status_by'])) {
+                    $data = [
+                        'student_id' => $studentSubjectModel->student_id,
+                        'subject_code' => $studentSubjectModel->subject_code,
+                        'theory_marks' => $studentSubjectModel->theory_marks,
+                        'practical_marks' => $studentSubjectModel->practical_marks,
+                        'tma_marks' => $studentSubjectModel->tma_marks,
+                        'awd_status' => StudentSubject::AGNIVEER_AWARD_ENTRY_APPROVED,
+                        'awd_comments' => null,
+                        'awd_status_by' => Yii::$app->user->id,
+                    ];
+                    (new LogAwdStudentSubject)->saveLog($data);
+                }
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student Subject ID :- $studentSubjectId raised error:-" . $ex->getMessage();
+                continue;
+            } 
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
+
+    public function actionBulkRejectAgniveerAwardEntry()
+    {
+        if (!Yii::$app->user->can(AuthItem::BULK_REJECT_AGNIVEER_AWARD_ENTRY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $postParams = Yii::$app->request->post();
+        if (!isset($postParams['studentSubjectIds']) || empty($postParams['studentSubjectIds'])) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        if (!isset($postParams['message']) || empty($postParams['message'])) {
+            throw new \components\exceptions\AppException("Student reject award entry reason can not be empty.");
+        }
+
+        $messages = [];
+        foreach ($postParams['studentSubjectIds'] as $studentSubjectId) {
+
+            $studentSubjectModel = StudentSubject::findById($studentSubjectId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if ($studentSubjectModel == NULL) {
+                $messages[] = "Student Subject ID - $studentSubjectId doesn't exist.";
+                continue;
+            }
+            $transaction = \Yii::$app->db->beginTransaction();
+            try {
+
+                $studentSubjectModel->awd_status = StudentSubject::AGNIVEER_AWARD_ENTRY_REJECTED;
+                $studentSubjectModel->awd_comments = $postParams['message'];
+                $studentSubjectModel->awd_status_on = time();
+                $studentSubjectModel->awd_status_by = Yii::$app->user->id;
+                
+                if($studentSubjectModel->save(TRUE, ['awd_status','awd_comments','awd_status_on','awd_status_by'])) {
+                    $data = [
+                        'student_id' => $studentSubjectModel->student_id,
+                        'subject_code' => $studentSubjectModel->subject_code,
+                        'theory_marks' => $studentSubjectModel->theory_marks,
+                        'practical_marks' => $studentSubjectModel->practical_marks,
+                        'tma_marks' => $studentSubjectModel->tma_marks,
+                        'awd_status' => StudentSubject::AGNIVEER_AWARD_ENTRY_REJECTED,
+                        'awd_comments' => $postParams['message'],
+                        'awd_status_by' => Yii::$app->user->id,
+                    ];
+                    (new LogAwdStudentSubject)->saveLog($data);
+                }
+                $transaction->commit();
+            }
+            catch (\Exception $ex) {
+                $transaction->rollBack();
+                $messages[] = "Student Subject ID :- $studentSubjectId raised error:-" . $ex->getMessage();
+                continue;
+            }
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
+    }
+
+    public function actionRejectAwardEntry()
+    {
+        if (!Yii::$app->user->can(AuthItem::REJECT_AGNIVEER_AWARD_ENTRY)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $postParams = Yii::$app->request->post();
+        $studentId = $postParams['studentId'];
+        $subjectCode = $postParams['subjectCode'];
+        $message = $postParams['message'];
+
+        if (!isset($studentId) || empty($studentId)) {
+            throw new \components\exceptions\AppException("Oops! You trying to reject student doesn't exist.");
+        }
+        if (!isset($subjectCode) || empty($subjectCode)) {
+            throw new \components\exceptions\AppException("Oops! You trying to reject student doesn't exist.");
+        }
+        if (!isset($message) || empty($message)) {
+            throw new \components\exceptions\AppException("Student reject award entry reason can not be empty.");
+        }
+        $studentSubjectModel = StudentSubject::findByStudentId($studentId, [
+            'subjectCode' => $subjectCode,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        if(empty($studentSubjectModel)){
+            throw new \components\exceptions\AppException("Oops! No data found to reject this award entry.");
+        }
+
+        try {
+            $transaction = \Yii::$app->db->beginTransaction();
+
+            $studentSubjectModel->awd_status = StudentSubject::AGNIVEER_AWARD_ENTRY_REJECTED;
+            $studentSubjectModel->awd_comments = $message;
+            $studentSubjectModel->awd_status_on = time();
+            $studentSubjectModel->awd_status_by = Yii::$app->user->id;
+
+            if($studentSubjectModel->save(TRUE, ['awd_status','awd_comments','awd_status_on','awd_status_by'])) {
+                $data = [
+                    'student_id' => $studentId,
+                    'subject_code' => $subjectCode,
+                    'theory_marks' => $studentSubjectModel->theory_marks,
+                    'practical_marks' => $studentSubjectModel->practical_marks,
+                    'tma_marks' => $studentSubjectModel->tma_marks,
+                    'awd_status' => StudentSubject::AGNIVEER_AWARD_ENTRY_REJECTED,
+                    'awd_comments' => $message,
+                    'awd_status_by' => Yii::$app->user->id,
+                ];
+                (new LogAwdStudentSubject)->saveLog($data);
+            }
+            $transaction->commit();
+        }
+        catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+
+        return \components\Helper::outputJsonResponse(['success' => 1]);
     }
       
 }
