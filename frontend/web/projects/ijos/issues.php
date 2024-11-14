@@ -171,7 +171,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead"> Juan Carlos Romero Diaz</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_V1_I1_1_Impact of Online Education on Academic Performance of Beginners Spanish Students at the Uni-updated.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/IJOS_V1_I1_1_Impact of Online Education on Academic Performance of Beginners Spanish Students at the Uni-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -186,7 +186,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">Cristina Rosamaria Cadena Figueroa, Julieta Flores Michel</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_V1_I1_2_Implementation of Media and Information Literacy in the Educational-updated.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/IJOS_V1_I1_2_Implementation of Media and Information Literacy in the Educational-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -200,7 +200,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">Peter Kisusi Charles</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_V1_I1_3_Andragogical Assumptions and Integration of Philosophies in-updated.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/IJOS_V1_I1_3_Andragogical Assumptions and Integration of Philosophies in-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -214,7 +214,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">Chrissi Nerantzi</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_V1_I1_4_Towards defining uncreative teaching as an act of normalised-updated.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/IJOS_V1_I1_4_Towards defining uncreative teaching as an act of normalised-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -228,7 +228,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead"> Narendra D Deshmukh, Vinita A Shrouty</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_V1_I1_5_Use of Online Tools in School Education during the COVID-19-updated.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/IJOS_V1_I1_5_Use of Online Tools in School Education during the COVID-19-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -242,7 +242,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">Syed Humayun Akhter, Md. Mizanoor Rahman</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_V1_I1_6_Evaluating Offshore Open School Learners of Bangladesh Open-updated.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/IJOS_V1_I1_6_Evaluating Offshore Open School Learners of Bangladesh Open-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -256,7 +256,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">David Egbe Ola & Christian Udno Osiah</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_V1_I1_7_Critical Evaluation of Barriers Inhibiting the Successful Implementation of e-learning-updated.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/IJOS_V1_I1_7_Critical Evaluation of Barriers Inhibiting the Successful Implementation of e-learning-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
@@ -271,7 +271,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuesubhead">Patricia Rayón Villela, Nelly Rigaud Téllez</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="../dist/images/pdf/IJOS_V1_I1_8_Business Processes Management and Knowledge Management System-updated.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/IJOS_V1_I1_8_Business Processes Management and Knowledge Management System-updated.pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
