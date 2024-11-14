@@ -38,9 +38,15 @@ include("includes/core/_global-header.php");
                 <div class="c-martyrs__listitem-item">
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
                     <div class="content">
-                        <h3 class="head">Prof. Saroj Sharma</h3>
-                        <h3 class="subhead">Chairperson,National Institute of Open Schooling </h3>
-                        <p class="detail">A 24/25, Sector-62, NOIDA 201309 (UP), India</p>
+                        <h3 class="head">Dr. Rajiv Kumar Singh</h3>
+                        <h3 class="subhead">Chief Editor &nbsp;&nbsp;&nbsp;&nbsp;
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                            Director(Academic)
+                        </h3>
+                        <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
+                        </p>
+                        <p class="detail">Email:diracad@nios.ac.in  </p>
+                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/director-academic.aspx" target="_blank"> https://www.nios.ac.in/about-us/staff-list/director-academic.aspx </a></p>
                     </div>
                 </div>
                 <div class="c-martyrs__listitem-item">
@@ -67,20 +73,7 @@ include("includes/core/_global-header.php");
                         <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://aud.ac.in/faculty/dr-ramesh-chander-sharma-1" target="_blank"> https://aud.ac.in/faculty/dr-ramesh-chander-sharma-1 </a></p>
                     </div>
                 </div>
-                <div class="c-martyrs__listitem-item">
-                    <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
-                    <div class="content">
-                        <h3 class="head">Dr. Rajiv Kumar Singh</h3>
-                        <h3 class="subhead">Chief Editor &nbsp;&nbsp;&nbsp;&nbsp;
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                            Director(Academic)
-                        </h3>
-                        <p class="detail">National Institute of Open Schooling,A 24/25, Sector-62, NOIDA 201309 (UP), India 
-                        </p>
-                        <p class="detail">Email:diracad@nios.ac.in  </p>
-                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.nios.ac.in/about-us/staff-list/director-academic.aspx" target="_blank"> https://www.nios.ac.in/about-us/staff-list/director-academic.aspx </a></p>
-                    </div>
-                </div>
+                
                 <div class="c-martyrs__listitem-item">
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
                     <div class="content">
