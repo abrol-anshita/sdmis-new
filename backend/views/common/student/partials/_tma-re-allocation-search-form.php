@@ -28,8 +28,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ?>
 <div class="filters-wrapper adm-u-pad7_10" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "": "hide" ?>>
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
-        <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && ($model->rc_level != 2)): ?>
-            <?= yii\bootstrap\Html::hiddenInput("TmaReAllocationSearch[rc_level]", $model->rc_level); ?>
+    <?= yii\bootstrap\Html::hiddenInput("TmaReAllocationSearch[rc_level]", $model->rc_level); ?>    
+    <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && ($model->rc_level != 2)): ?>
+           
             <div class="form-grider design1">
                 <div class="cop-form--container">
                     <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
