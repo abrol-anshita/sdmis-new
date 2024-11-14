@@ -794,6 +794,7 @@ trait StudentTmaTrait
             if(!empty($requestParams ['TmaReAllocationSearch']['subject_code'])){
                 $dataProvider = $model->reAllocationSearch($requestParams);
             }else{
+                $model->load($requestParams);
                 $dataProvider = [];
             }
             

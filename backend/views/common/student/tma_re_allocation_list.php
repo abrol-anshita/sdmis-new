@@ -113,17 +113,17 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                     return !empty($model->TotStudents) ? $model->TotStudents : 0;
                                                 },
                                             ],
-                                            [
-                                                'attribute' => 'TotAllocatedSubjects',
-                                                'label' => 'Total Allocated Students',
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return !empty($model->TotAllocatedSubjects) ? $model->TotAllocatedSubjects : 0;
-                                                },
-                                            ],
+                                            // [
+                                            //     'attribute' => 'TotAllocatedSubjects',
+                                            //     'label' => 'Total Allocated Students',
+                                            //     'sortLinkOptions' => ['class' => 'sort'],
+                                            //     'value' => function ($model) {
+                                            //         return !empty($model->TotAllocatedSubjects) ? $model->TotAllocatedSubjects : 0;
+                                            //     },
+                                            // ],
                                             [
                                                 'attribute' => 'TotUnAllocatedSubjects',
-                                                'label' => 'Total Unallocated Students',
+                                                'label' => 'Unallocated Students',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return !empty($model->TotUnAllocatedSubjects) ? $model->TotUnAllocatedSubjects : 0;
@@ -131,7 +131,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             ],
                                             [
                                                 'attribute' => 'TotAllocated_UnEvaluatedSubjects',
-                                                'label' => 'Total Allocated But Un-Evaluated Students',
+                                                'label' => 'Allocated But Un-Evaluated Students',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return !empty($model->TotAllocated_UnEvaluatedSubjects) ? $model->TotAllocated_UnEvaluatedSubjects : 0;
