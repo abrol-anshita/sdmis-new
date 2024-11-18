@@ -62,6 +62,17 @@ include("includes/core/_global-header.php");
                 <div class="c-martyrs__listitem-item">
                     <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
                     <div class="content">
+                        <h3 class="head">Dr. Tony Mays</h3>
+                        <h3 class="subhead">Education Specialist : Open Schooling</h3>
+                        <p class="detail">Commonwealth of Learning, Canada
+                        </p>
+                        <p class="detail">Email:tmays@col.org</p>
+                        <p class="detail"><img class="u-img" src="../dist/images/icons/check-orange.svg" class="u-img"/><a href="https://www.col.org/" target="_blank"> https://www.col.org/ </a></p>
+                    </div>
+                </div>
+                <div class="c-martyrs__listitem-item">
+                    <div class="imgwrap orange"> <img class="u-img" src="../dist/images/board-image2.png" class="u-img"/> </div>
+                    <div class="content">
                         <h3 class="head">Dr. Ramesh C. Sharma</h3>
                         <h3 class="subhead">Associate Professor</h3>
                         <p class="detail">School of Global Affairs, 

@@ -29,7 +29,7 @@ include("includes/core/_global-header.php");
                                 <h2 class="issuehead">Pre Pages</h2>
                             </div>
                             <div class="c-issuelist__listitem-viewdata">
-                                <a href="dist/images/pdf/IJOS_Pre_Pages_July 2024.pdf" target="_blank" class="linkview">
+                                <a href="dist/images/pdf/IJOS_Pre_Pages_July 2024 (1).pdf" target="_blank" class="linkview">
                                     <div class="imageswrap">
                                         <img class="u-img" src="../dist/images/pdf-icon.png"/>
                                     </div>
