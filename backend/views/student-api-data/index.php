@@ -13,8 +13,8 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
-if(!empty($searchModel->source_type)){
-    $url =  Url::toRoute(['student-api-data/sync-data','sourceId' => $searchModel->source_type ]);
+if (!empty($searchModel->source_type)) {
+    $url =  Url::toRoute(['student-api-data/sync-data', 'sourceId' => $searchModel->source_type]);
     // $this->params['breadcrumbMenu'][] = ['label' => 'Process Pending Data', 'icon' => 'fa fa-sync', 'url' => $url,'class' => 'btn btn-success'];
 }
 ?>
@@ -35,18 +35,28 @@ $this->registerJs("StudentApiData.syncData();");
             </div>
 
             <div class="adm-c-tableGrid__container">
-                <?php if(!empty($searchModel->source_type)):?>
-                <?php   $url =  Url::toRoute(['student-api-data/sync-data','sourceId' => $searchModel->source_type ]); ?>
+                <?php if (!empty($searchModel->source_type)): ?>
+                    <?php $url =  Url::toRoute(['student-api-data/sync-data', 'sourceId' => $searchModel->source_type]); ?>
                     <div class="adm-c-tableGrid__box table-responsive">
-                        <a href="javascript:;" data-source-id="<?=$searchModel->source_type ?>" data-guid="/student-api-data/sync-data?sourceId=pm_vikas" class="adm-c-pageHeader__action-item-link btn btn-success js-startDataApiProcess">
-                            <span class="adm-c-pageHeader__action-item-icon fa fa-sync"></span>
-                            <span class="adm-c-pageHeader__action-item-value">Process Pending Data</span>
+                        <a href="javascript:;" data-source-id="<?= $searchModel->source_type ?>" data-guid="/student-api-data/sync-data?sourceId=pm_vikas" class="adm-c-pageHeader__action-item-link btn btn-success js-startDataApiProcess mt-2 ml-2">
+                            <span class="adm-c-pageHeader__action-item-icon fa fa-sync text-white"></span>
+                            <span class="adm-c-pageHeader__action-item-value text-default text-white">Process Pending Data</span>
                         </a>
                     </div>
-                <?php endif;?>
+                <?php endif; ?>
                 <div class="adm-c-tableGrid__box table-responsive">
                     <div class="table__structure table__structure-scrollable">
-                        <div class="table__structure__head"></div>
+                        <div class="table__structure__head">
+                            <?php if (empty($searchModel->source_type)): ?>
+                                <div class="row">
+                                    <div class="col-12 text-center mt-1">
+                                        <strong class=" label label-default text-primary fs16">
+                                            Note: Select Source Filter To Process Pending Data
+                                        </strong>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                        </div>
                         <?php
                         $gridView = GridView::begin([
                             'tableOptions' => [
