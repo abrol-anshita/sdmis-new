@@ -2593,7 +2593,7 @@ class StudentController extends \backend\controllers\AdminController
 
         if (!Yii::$app->user->hasAdminRole()){
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-            if(Yii::$app->user->hasStudyCenterRole()){
+            if(Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasAgniveerVerifierRole()){
                 if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
