@@ -10,6 +10,7 @@ use Yii;
  * @property int $id
  * @property int $student_id
  * @property int $subject_code
+ * @property int|null $is_appear
  * @property int|null $theory_marks
  * @property int|null $practical_marks
  * @property int|null $tma_marks
@@ -41,7 +42,7 @@ class LogAwdStudentSubject extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'subject_code'], 'required'],
-            [['student_id', 'subject_code', 'theory_marks', 'practical_marks', 'tma_marks', 'awd_status', 'awd_status_on', 'awd_status_by'], 'integer'],
+            [['student_id', 'subject_code', 'is_appear', 'theory_marks', 'practical_marks', 'tma_marks', 'awd_status', 'awd_status_on', 'awd_status_by'], 'integer'],
             [['device_type'], 'string', 'max' => 20],
             [['ip_address'], 'string', 'max' => 15],
             [['useragent', 'awd_comments'], 'string', 'max' => 255],
@@ -59,6 +60,7 @@ class LogAwdStudentSubject extends \yii\db\ActiveRecord
             'id' => 'ID',
             'student_id' => 'Student ID',
             'subject_code' => 'Subject Code',
+            'is_appear' => 'Is Appear',
             'theory_marks' => 'Theory Marks',
             'practical_marks' => 'Practical Marks',
             'tma_marks' => 'Tma Marks',

@@ -2859,6 +2859,7 @@ class StudentController extends \backend\controllers\AdminController
                     $data = [
                         'student_id' => $studentSubjectModel->student_id,
                         'subject_code' => $studentSubjectModel->subject_code,
+                        'is_appear' => $studentSubjectModel->is_appear,
                         'theory_marks' => $studentSubjectModel->theory_marks,
                         'practical_marks' => $studentSubjectModel->practical_marks,
                         'tma_marks' => $studentSubjectModel->tma_marks,
@@ -2916,6 +2917,7 @@ class StudentController extends \backend\controllers\AdminController
                     $data = [
                         'student_id' => $studentSubjectModel->student_id,
                         'subject_code' => $studentSubjectModel->subject_code,
+                        'is_appear' => $studentSubjectModel->is_appear,
                         'theory_marks' => $studentSubjectModel->theory_marks,
                         'practical_marks' => $studentSubjectModel->practical_marks,
                         'tma_marks' => $studentSubjectModel->tma_marks,
@@ -2976,6 +2978,7 @@ class StudentController extends \backend\controllers\AdminController
                 $data = [
                     'student_id' => $studentId,
                     'subject_code' => $subjectCode,
+                    'is_appear' => $studentSubjectModel->is_appear,
                     'theory_marks' => $studentSubjectModel->theory_marks,
                     'practical_marks' => $studentSubjectModel->practical_marks,
                     'tma_marks' => $studentSubjectModel->tma_marks,

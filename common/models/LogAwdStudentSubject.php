@@ -30,7 +30,7 @@ class LogAwdStudentSubject extends BaseLogAwdStudentSubject
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['theory_marks', 'practical_marks', 'tma_marks']
+                'attributes' => ['theory_marks', 'practical_marks', 'tma_marks','is_appear']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
@@ -39,11 +39,13 @@ class LogAwdStudentSubject extends BaseLogAwdStudentSubject
                         'theory_marks' => 'cleanEncodeUTF8',
                         'practical_marks' => 'cleanEncodeUTF8',
                         'tma_marks' => 'cleanEncodeUTF8',
+                        'is_appear' => 'cleanEncodeUTF8',
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'theory_marks' => 'cleanEncodeUTF8',
                         'practical_marks' => 'cleanEncodeUTF8',
                         'tma_marks' => 'cleanEncodeUTF8',
+                        'is_appear' => 'cleanEncodeUTF8',
                     ]
                 ]
             ],
