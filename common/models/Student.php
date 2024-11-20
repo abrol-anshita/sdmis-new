@@ -5793,11 +5793,11 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_PAID){
             // throw new \components\exceptions\AppException($msg . 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result');
-            $msg = 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result';
+            $msg = 'You were registered for Oct 2024 exam. You will be able to pay the exam fee after the declaration of the result';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_ADMISSION){
         //  throw new \components\exceptions\AppException($msg .'Current admission block 1: You are registered for next admission session');
-            $msg = 'Current admission block 1: You are registered for next admission session';
+            $msg = 'Current admission block 2: You are registered for next admission session';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RW){
         //  throw new \components\exceptions\AppException($msg .'RW: Result withheld');
