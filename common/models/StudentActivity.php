@@ -181,7 +181,7 @@ class StudentActivity extends BaseStudentActivity
                 return $model->student_id;
             }
         }
-        catch (Exception $ex) {
+        catch (\Exception $ex) {
             throw $ex;
         }
         return false;

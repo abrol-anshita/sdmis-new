@@ -182,6 +182,7 @@ class Student extends BaseStudent implements IdentityInterface
     public $practMaxMarks;
     public $is_vocational;
     public $is_practical;
+    public $studentSubjectId;
     
     /**
      * @inheritdoc

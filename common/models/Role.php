@@ -64,6 +64,7 @@ class Role extends BaseRole
 
     const ROLE_RESULT_MANAGER = 48;
     const ROLE_ADMIN_VIEW = 49;
+    const ROLE_AGNIVEER_VERIFIER = 50;
 
     
     

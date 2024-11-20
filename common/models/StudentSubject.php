@@ -77,6 +77,9 @@ class StudentSubject extends BaseStudentSubject
     const ABSENT_IN_PRACTICAL = 8;
     const ABSENT_IN_BOTH = 9;
     const REMOVE_ATTENDANCE = 0;
+
+    const AGNIVEER_AWARD_ENTRY_APPROVED = 1;
+    const AGNIVEER_AWARD_ENTRY_REJECTED = 2;
     
     public $total_students;
     public $total_teachers;
@@ -125,6 +128,10 @@ class StudentSubject extends BaseStudentSubject
         }
         else {
             $modelAQ->select($tableName . '.*');
+        }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
         }
 
         if (isset($params['studentId'])) {
@@ -324,6 +331,11 @@ class StudentSubject extends BaseStudentSubject
             throw new \components\exceptions\AppException('Student Subject Model parameter empty case.');
         }
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
 
     public static function findByStudentId($studentId, $params = [])

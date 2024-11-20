@@ -610,7 +610,7 @@ class StudentSearch extends \common\models\Student
 
         if ($this->agniveer) {
             $selectParams = [
-                
+                'student_subject.id',
                 'student.guid',
                 'student.name',
                 'enrollment_no',
