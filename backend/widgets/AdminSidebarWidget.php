@@ -103,6 +103,8 @@ class AdminSidebarWidget extends Widget
             $this->DevRoleMenu();
         }else if (Yii::$app->user->hasAdminViewRole()) {
             $this->AdminViewRoleMenu();
+        }else if (Yii::$app->user->hasAgniveerVerifierRole()) {
+            $this->AgniveerVerifierRoleMenu();
         }
         
 
@@ -4379,5 +4381,15 @@ class AdminSidebarWidget extends Widget
                 ],
             ],
         ];
+    }
+    public function AgniveerVerifierRoleMenu(){
+        if (Yii::$app->user->hasModulePermission(AuthItem::AGNIVEER_STUDENT)) {
+        $this->menu['agniveer-students-award-entry'] = [
+            'icon' => 'fa fa-list',
+            'url' => Url::toRoute(['/student/agniveer-students']),
+            'name' => 'Award Entry Agniveer',
+        ];
+        }
+        return $this->menu;
     }
 }

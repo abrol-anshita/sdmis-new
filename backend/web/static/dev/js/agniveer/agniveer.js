@@ -264,7 +264,7 @@ var AgniveerController = (function ($) {
         bulkVerifyAgniveerAwardEntry: function (studentSubjectIds) {
             bootbox.confirm({
                 title: "Confirm",
-                message: 'Do you really want to verify selected students Award Entry?',
+                message: 'Do you really want to verify the awards of selected students?',
                 className: "modal__wrapper",
                 buttons: {
                     confirm: {
@@ -321,7 +321,7 @@ var AgniveerController = (function ($) {
                             '<textarea class="form-conrol message" placeholder="Write a reason..."></textarea>'+
                         '</div>';
             bootbox.confirm({
-                title: "Do you really want to Reject selected students Award Entry?",
+                title: "Do you really want to reject the awards of selected students?",
                 message: message,
                 className: "modal__wrapper",
                 buttons: {
@@ -344,8 +344,8 @@ var AgniveerController = (function ($) {
                            return;
                         }
                         messageLenght = $('.message').val().length;
-                        if(messageLenght > 90) {
-                            $().General_ShowErrorMessage({message: "Sorry, Reason cannot be more then 90 characters."}); 
+                        if(messageLenght > 255) {
+                            $().General_ShowErrorMessage({message: "Sorry, Reason cannot be more then 255 characters."}); 
                             return;
                         }
                         
@@ -407,7 +407,7 @@ var AgniveerController = (function ($) {
                             '<textarea class="form-conrol message" placeholder="Write a reason..."></textarea>'+
                         '</div>';
                 bootbox.confirm({
-                    title: "Do you really want to Reject this student Award Entry?",
+                    title: "Do you really want to reject the awards of selected student?",
                     message: message,
                     className: "modal__wrapper",
                     buttons: {
@@ -428,8 +428,8 @@ var AgniveerController = (function ($) {
                                 return;
                             }
                             messageLenght = $('.message').val().length;
-                            if(messageLenght > 90) {
-                                $().General_ShowErrorMessage({message: "Sorry, Reason cannot be more then 90 characters."}); 
+                            if(messageLenght > 255) {
+                                $().General_ShowErrorMessage({message: "Sorry, Reason cannot be more then 255 characters."}); 
                                 return;
                             }
                             $.ajax({

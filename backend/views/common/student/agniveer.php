@@ -21,10 +21,9 @@
     } 
 
     $actionDropdown = '';
-    if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasAgniveerVerifierRole()) {
+    if (\Yii::$app->user->hasAgniveerVerifierRole()) {
    
-   
-       $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
+        $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
                . "<select class='chzn-select selectAction'>"
                . "<option value=''>Select Action</option>"
                . "<option value='agniveerVerify'>Verify</option>"
@@ -72,7 +71,7 @@
                                 'class' => 'yii\grid\CheckboxColumn',
                                 'name' => 'id',
                                 'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
-                                'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAgniveerVerifierRole()),
+                                'visible' => (Yii::$app->user->hasAgniveerVerifierRole()),
                                 'header' => Html::checkBox('id_all', false, [
                                     'class' => 'select-on-check-all',
                                     'label' => '<span></span>',
@@ -188,7 +187,7 @@
                                 'header' => 'Action',
                                 'class' => 'yii\grid\ActionColumn',
                                 'visibleButtons'=>[
-                                    'reject' => Yii::$app->user->hasAgniveerVerifierRole() || Yii::$app->user->hasAdminRole(),
+                                    'reject' => Yii::$app->user->hasAgniveerVerifierRole(),
                                 ],
                                 'template' => '<div class="action-bars dropdown show">'
                                 . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
