@@ -159,7 +159,7 @@ include("includes/core/_global-header.php");
             <div class="content">
               <h3 class="head">Prof. Pankaj Arora</h3>
               <h3 class="subhead">Chairperson,NCTE</h3>
-              <p class="detail">University of Delhi, India </p>
+              <p class="detail">New Delhi, India </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">
