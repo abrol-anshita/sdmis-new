@@ -123,10 +123,10 @@ use yii\helpers\Url;
                     </div>
                 </div> -->
               <a href="javascript:;" class="js-view-english-file">
-                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Eligibility_Conditions_to_appear_in_public_exam_Oct_Nov2024_02072024_Eng.jpg" title="" style="width: 800px;height: 900px;" >
+                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/instructions_english.jpeg" title="" style="width: 800px;height: 900px;" >
               </a>
               <a href="javascript:;" class="js-view-hindi-file hide">
-                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/Eligibility_Conditions_to_appear_in_public_exam_Oct_Nov2024_02072024_Hindi.jpg" title="" style="width: 800px;height: 900px;" >
+                <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/instructions_hindi.jpeg" title="" style="width: 800px;height: 900px;" >
               </a>
             </div>
             
