@@ -115,7 +115,7 @@ $form = ActiveForm::begin([
                                                     <span>Dear Learners of Senior Secondary Course (Class 12th),</span></br></br>
 
 <span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence,
-    it is the responsibility of the learners (who have passed class 10th after October 2022 (April 2023, Oct 2023 or April 2024) and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in October-November 2024 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
+    it is the responsibility of the learners (who have passed class 10th after April 2023 (Oct 2023, April 2024 or Oct 2024) and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2025 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
                                                 </div> 
                                             </div> 
 <!--                                            <div class="page__head m-0 mb-4"> 
@@ -124,7 +124,7 @@ $form = ActiveForm::begin([
                                                 </div> 
                                             </div> -->
                                             <div class="data--table">
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/ExamFeeSchedule_02July2024.png" class="img-fluid">
+                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/instructions_english_instruct.jpeg" class="img-fluid">
                                                
 <!--                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>  
