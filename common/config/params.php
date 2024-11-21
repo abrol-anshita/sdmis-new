@@ -180,7 +180,7 @@ return [
     'practical.attendance.url' => "https://examsapi.nios.ac.in/v1/student/get-attendance",
     'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password",
     'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
-    'public.exam.label' => 'April/May 2024',
+    'public.exam.label' => 'April/May 2025',
     'public.exam.hallticketlabel' => 'Oct/Nov 2024',
     'public.exam.year' => '2023',
     'public.exam.block' => '12',
