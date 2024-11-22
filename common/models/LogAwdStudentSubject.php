@@ -95,14 +95,11 @@ class LogAwdStudentSubject extends BaseLogAwdStudentSubject
             $model = new LogAwdStudentSubject;
             $model->isNewRecord = TRUE;
             $model->setAttributes($params);
-            if ($model->save()) {
-                return $model->student_id;
-            }
+            $model->save();
         }
         catch (\Exception $ex) {
             throw $ex;
         }
-        return false;
     }
 
     /**
