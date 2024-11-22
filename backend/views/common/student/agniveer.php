@@ -51,7 +51,7 @@
                     ],
                     'dataProvider' => $dataProvider,
                     'summary' => "<div class='summary'>Showing <strong>{begin} - {end}</strong> of <strong>{totalCount}</strong> items.</div>",
-                    'layout' => "<div class='adm-u-flexed adm-u-align-center flex-column flex-md-row adm-u-justify-btw'><div class='w100p col-12 col-md-5'>$actionDropdown</div></div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='clearfix'></div><div class='adm-c-tableGrid__box table-responsive withScroll  clearfix withrowcolor $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
+                    'layout' => "<div class='adm-u-flexed adm-u-align-center flex-column flex-md-row adm-u-justify-btw'><div class='w100p col-12 col-md-5'>$actionDropdown</div><div class='badges w100p adm-u-flexed flex-column flex-md-row adm-u-justify-end'><span class='bg__green badge_color__element'>Verified</span><span class='bg__red badge_color__element'>Rejected</span></div></div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div><div class='clearfix'></div><div class='adm-c-tableGrid__box table-responsive withScroll  clearfix withrowcolor $noDataClass'>{items}</div><div class='summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15'><div class='grid__results-summary'>{summary}</div><div class='summary-actions'>{pager}</div></div>",
                     'emptyTextOptions' => ['class' => 'empty text-center'],
                     'formatter' => ['class' => 'yii\i18n\Formatter', 'nullDisplay' => ''],
                     'pager' => [
@@ -61,6 +61,17 @@
                         'linkOptions' => ['class' => 'page-link'],
                         'linkContainerOptions' => ['class' => 'page-item']
                     ],
+                    'rowOptions' => function ($model) {
+
+                        if ($model->awd_status == StudentSubject::AGNIVEER_AWARD_ENTRY_APPROVED) {
+                            return ['class' => 'bg__green'];
+                        }
+                        elseif ($model->awd_status == StudentSubject::AGNIVEER_AWARD_ENTRY_REJECTED) {
+                            return ['class' => 'bg__red'];
+                        }else {
+                            return ['class' => ''];
+                        }
+                    },
                         
                         'columns' => [
                             [
