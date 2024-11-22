@@ -49,7 +49,6 @@ class LogAwdStudentSubject extends BaseLogAwdStudentSubject
                     ]
                 ]
             ],
-            \components\behaviors\GuidBehavior::className()
         ];
     }
     
