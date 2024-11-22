@@ -13,7 +13,7 @@ include("includes/core/_global-header.php");
 
 <div class="ooscbanner">
     <div class="ooscbanner__imgsection">
-            <img class="u-img" src="../dist/images/banner/journal-banner-updated.jpg"/>
+            <img class="u-img" src="dist/images/banner/journal-banner-updated.jpg"/>
     </div>
    <!-- <div class="ooscbanner__imgsection">
             <img class="u-img" src="../dist/images/banner/journal-banner2.jpg"/>
