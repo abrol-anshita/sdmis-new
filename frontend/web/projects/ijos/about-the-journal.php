@@ -21,7 +21,7 @@ include("includes/core/_global-header.php");
                 
                 <div class="oosctext__section">
                     
-                    <p class="text">The International Journal of Open Schooling  is an international, peer reviewed journal. It aspires to publish high-quality original research papers, articles, review articles, and case studies, in the various fields of Distance Learning, Open Education, E-learning, Integrated education and Hybrid learning, which have not been published or considered for publication elsewhere.</p>
+                    <p class="text">International Journal of Open Schooling  is an international, peer reviewed journal. It aspires to publish high-quality original research papers, articles, review articles, and case studies, in the various fields of Distance Learning, Open Education, E-learning, Integrated education and Hybrid learning, which have not been published or considered for publication elsewhere.</p>
 
                     <p class="text">The journal is published by National Institute of Open Schooling (NIOS), one of the national boards in India under the Ministry of Education,Government of India and the largest open schooling in the world with a cumulative enrolment of 2.8 million (approx.) and approximately 0.5 million learners admitted every year.</p>
 
