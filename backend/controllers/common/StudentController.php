@@ -2945,11 +2945,11 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $postParams = Yii::$app->request->post();
-        $studentId = $postParams['studentId'];
+        $studentSubjectId = $postParams['studentId'];
         $subjectCode = $postParams['subjectCode'];
         $message = $postParams['message'];
 
-        if (!isset($studentId) || empty($studentId)) {
+        if (!isset($studentSubjectId) || empty($studentSubjectId)) {
             throw new \components\exceptions\AppException("Oops! You trying to reject student doesn't exist.");
         }
         if (!isset($subjectCode) || empty($subjectCode)) {
@@ -2958,9 +2958,8 @@ class StudentController extends \backend\controllers\AdminController
         if (!isset($message) || empty($message)) {
             throw new \components\exceptions\AppException("Student reject award entry reason can not be empty.");
         }
-        $studentSubjectModel = StudentSubject::findByStudentId($studentId, [
-            'subjectCode' => $subjectCode,
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        $studentSubjectModel = StudentSubject::findById($studentSubjectId, [
+           'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
         if(empty($studentSubjectModel)){
             throw new \components\exceptions\AppException("Oops! No data found to reject this award entry.");
@@ -2976,7 +2975,7 @@ class StudentController extends \backend\controllers\AdminController
 
             if($studentSubjectModel->save(TRUE, ['awd_status','awd_comments','awd_status_on','awd_status_by'])) {
                 $data = [
-                    'student_id' => $studentId,
+                    'student_id' => $studentSubjectModel->student_id,
                     'subject_code' => $subjectCode,
                     'is_appear' => $studentSubjectModel->is_appear,
                     'theory_marks' => $studentSubjectModel->theory_marks,
