@@ -21,6 +21,7 @@ class AcademicYear extends BaseAcademicYear
     const ACADEMIC_YEAR_2022 = 2022;
     const ACADEMIC_YEAR_2023 = 2023;
     const ACADEMIC_YEAR_2024 = 2024;
+    const ACADEMIC_YEAR_2025 = 2025;
 
     public function rules()
     {

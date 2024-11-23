@@ -194,7 +194,7 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown(['parentCo
                                         <div class="form-group">
                                             <select name="academicYearCode" class="form-control" required="required">
                                                 <option value="">Select Column</option>
-                                                <?php foreach (\common\models\StudentExamSubject::getAcademicYearArr(AcademicYear::ACADEMIC_YEAR_2024) as $code => $name): ?>
+                                                <?php foreach (\common\models\StudentExamSubject::getAcademicYearArr(AcademicYear::ACADEMIC_YEAR_2025) as $code => $name): ?>
                                                     <option value="<?= $code ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
                                                 <?php endforeach; ?>
 
