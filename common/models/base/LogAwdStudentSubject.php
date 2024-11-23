@@ -44,8 +44,7 @@ class LogAwdStudentSubject extends \yii\db\ActiveRecord
             [['student_id', 'subject_code'], 'required'],
             [['student_id', 'subject_code', 'is_appear', 'theory_marks', 'practical_marks', 'tma_marks', 'awd_status', 'awd_status_on', 'awd_status_by'], 'integer'],
             [['device_type'], 'string', 'max' => 20],
-            [['ip_address'], 'string', 'max' => 15],
-            [['useragent', 'awd_comments'], 'string', 'max' => 255],
+            [['ip_address', 'useragent', 'awd_comments'], 'string', 'max' => 255],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::class, 'targetAttribute' => ['student_id' => 'id']],
             [['subject_code'], 'exist', 'skipOnError' => true, 'targetClass' => Subject::class, 'targetAttribute' => ['subject_code' => 'code']],
         ];
