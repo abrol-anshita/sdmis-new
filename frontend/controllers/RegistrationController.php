@@ -2376,13 +2376,13 @@ class RegistrationController extends AppController
     {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
       //  print_r($activeExamBlock);exit;
-         $activeExamBlock = [
-             'academicYearCode' => 2024,
-             'blockCode' => 12,
-             'examStartDate' => '2024-06-07',
-             'examEndDate' => '2024-10-31',
-             'examExtensionDate' => '2024-10-31',
-         ];
+//         $activeExamBlock = [
+//             'academicYearCode' => 2024,
+//             'blockCode' => 12,
+//             'examStartDate' => '2024-06-07',
+//             'examEndDate' => '2024-10-31',
+//             'examExtensionDate' => '2024-10-31',
+//         ];
         if (empty($activeExamBlock)) {
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
