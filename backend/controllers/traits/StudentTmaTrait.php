@@ -15,6 +15,7 @@ use common\models\StudentSubjectTmaLog;
 use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
 use common\models\AuthItem;
+use common\models\search\TmaReAllocationSearch;
 
 /**
  *
@@ -791,7 +792,7 @@ trait StudentTmaTrait
                 $regionalCenterCode = $model->regional_code;
             }
             
-            if(!empty($requestParams ['TmaReAllocationSearch']['subject_code'])){
+            if(!empty($requestParams ['TmaReAllocationSearch']['subject_code']) || !empty($requestParams ['TmaReAllocationSearch']['tma_medium_code'])){
                 $dataProvider = $model->reAllocationSearch($requestParams);
             }else{
                 $model->load($requestParams);

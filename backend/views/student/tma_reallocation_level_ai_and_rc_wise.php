@@ -44,6 +44,10 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 <li>
                     <span class="is__review-section__list--field "><input type="radio" name="TmaReAllocationSearch[rc_level]" value="<?= TmaReAllocationSearch::SUBJECT_MEDIUM_LEVEL ?>" id="SUBJECT" > Subject And Medium Wise </span>
                     
+                </li>
+                <li>
+                    <span class="is__review-section__list--field "><input type="radio" name="TmaReAllocationSearch[rc_level]" value="<?= TmaReAllocationSearch::MEDIUM_LEVEL ?>" id="MEDIUM" >Medium Wise </span>
+                    
                 </li>               
             </ul>           
         </div>
