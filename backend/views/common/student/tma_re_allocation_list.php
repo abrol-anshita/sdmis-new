@@ -66,7 +66,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'attribute' => 'regional_code',
                                                 'header' => 'Regional Code',
                                                 'filter' => false,
-                                                'visible' => ((\Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && ($searchModel->rc_level != TmaReAllocationSearch::SUBJECT_MEDIUM_LEVEL)),
+                                                'visible' => ((\Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && ($searchModel->rc_level != TmaReAllocationSearch::SUBJECT_MEDIUM_LEVEL && $searchModel->rc_level != TmaReAllocationSearch::MEDIUM_LEVEL)),
                                                 'value'=>function($model){
                                                     // echo "<pre>";
                                                     // print_r($model);
@@ -150,6 +150,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 
                                     $gridView->end();
                                 ?>
+                                <?php elseif(empty($dataProvider) && $searchModel->rc_level == TmaReAllocationSearch::MEDIUM_LEVEL): ?>
+                                    <p style = "text-align: center; padding: 14px; font-weight: 600;"> Please select Medium Code </p>
                                 <?php else: ?>
                                     <p style = "text-align: center; padding: 14px; font-weight: 600;"> Please select Subject Code </p>
                                 <?php endif; ?>

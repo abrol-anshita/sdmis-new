@@ -1,4 +1,6 @@
 <?php
+use common\models\search\TmaReAllocationSearch;
+
 $searchParams = Yii::$app->request->queryParams;
 
 $studyCenterDropdownParams = [];
@@ -29,7 +31,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 <div class="filters-wrapper adm-u-pad7_10" <?= (isset($searchParams['BlockDateSearch']) && !empty($searchParams['BlockDateSearch'])) ? "": "hide" ?>>
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
     <?= yii\bootstrap\Html::hiddenInput("TmaReAllocationSearch[rc_level]", $model->rc_level); ?>    
-    <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && ($model->rc_level != 2)): ?>
+    <?php if ((Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && ($model->rc_level != TmaReAllocationSearch::SUBJECT_MEDIUM_LEVEL && $model->rc_level != TmaReAllocationSearch::MEDIUM_LEVEL)): ?>
            
             <div class="form-grider design1">
                 <div class="cop-form--container">
@@ -60,6 +62,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                   </div>
                 </div>
         <?php endif; ?>
+        <?php if ($model->rc_level != TmaReAllocationSearch::MEDIUM_LEVEL): ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -73,6 +76,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
+        <?php endif; ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
