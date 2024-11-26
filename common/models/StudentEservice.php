@@ -196,7 +196,7 @@ class StudentEservice extends BaseStudentEservice
                     $model->eservice_id = $val->eservice_id;
                     $model->student_id = $val->student_id;
                     $model->updated_details = isset($val->updated_details) ? $val->updated_details : '';
-                    $model->previous_details = isset($val->previous_details) ?  json_encode($val->previous_details) : '';
+                    $model->previous_details = isset($val->previous_details) ?  $val->previous_details : '';
                     $model->media_id = isset($val->media_id) ? $val->media_id : '';
                     $model->previous_media_id = isset($val->previous_media_id) ? $val->previous_media_id : '';
                     $model->comments = isset($val->comments) ? $val->comments : '';
