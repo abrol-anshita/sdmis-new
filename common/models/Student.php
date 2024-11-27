@@ -4351,8 +4351,8 @@ class Student extends BaseStudent implements IdentityInterface
         
         $blockDateModel = BlockDate::findByStreamCode($studentModel['stream_code'], [
                     // 'blockCode' => (($activeBlockCode == Block::BLOCK_2CODE) ? Block::BLOCK_1CODE : Block::BLOCK_2CODE),
-                    'blockCode' => $activeBlockCode,
-                    'academicYearCode' => $activeYearCode,
+                    'blockCode' => $studentBlockCode,
+                    'academicYearCode' => $studentYearCode,
         ]);
         
         $currentDate = date('Y-m-d');
