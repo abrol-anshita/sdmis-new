@@ -84,16 +84,7 @@ class TaxonomyController extends \api\modules\result\controllers\TaxonomyControl
     public function actionSettings()
     {
         try {
-            $settings = ResultSetting::findByTypes([
-                ResultSetting::TYPE_PUBLIC_EXAM,
-                ResultSetting::TYPE_ODE,
-                ResultSetting::TYPE_OBE,
-                ResultSetting::TYPE_PREVIOUS_EXAM_RESULT,
-                ResultSetting::TYPE_BLP,
-                ResultSetting::TYPE_ULLAS,
-                ResultSetting::TYPE_VOCATIONAL,
-                ResultSetting::TYPE_UFM
-            ], [
+            $settings = ResultSetting::getAllSettings([
                 'selectCols' => ['result_setting.type', 'result_setting.search_result_heading','result_setting.result_detail_heading1', 'result_setting.result_detail_heading2', 'result_setting.display_order', 'result_setting.exam_year', 'result_setting.content'],
                 'orderBy' => 'display_order',
                 'resultCount' => ModelCache::RETURN_ALL
