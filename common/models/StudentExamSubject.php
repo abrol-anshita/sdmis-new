@@ -190,6 +190,15 @@ class StudentExamSubject extends BaseStudentExamSubject
             13 => [243, 249, 250],
         ];
     }
+    
+    public static function getPublicExamSubjectGroups()
+    {
+        return [
+            1  => [204, 205, 207, 208, 210, 228, 230, 231, 232, 233, 235, 236, 237, 238],
+            2  => [245, 246, 247, 248, 285],
+            3  => [303, 304, 305, 307, 310, 341, 342, 343, 344],
+        ];
+    }
 
     public static function saveData($params)
     {
