@@ -80,9 +80,9 @@ class ResultSetting extends BaseResultSetting
         return self::find()->where('id =:id', [':id' => $id])->one();
     }
 
-    public static function getAllSettings()
+    public static function getAllSettings($params = [])
     {
-        return self::findByParams();
+        return self::findByParams($params);
     }
 
     public static function findById($id, $params=[])
