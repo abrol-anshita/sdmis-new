@@ -2935,4 +2935,128 @@ class AuthController extends AdminController
             'params' => $params
         ]);
     }
+
+    /** 
+     * testing code for ccavenue - comment/remove it after testing 
+     * */ 
+    public function actionTesting()
+    {
+        $accKey = 'ATIJ31LK95AW64JIWA';
+        $encKey = '1D4EBFC380B43F5362580CA5D51E03A2';
+        $testUrl = 'https://test.ccavenue.com/transaction/transaction.do?command=initiateTransaction';
+        $data = [
+            "tid"              =>       strtotime('now'),
+            "merchant_id"      =>       3941811,
+            "order_id"         =>       'ORD_'.strtotime('now'),
+            "amount"           =>       1,
+            "currency"         =>       'INR',
+            "redirect_url"     =>       'https://sdmis.nios.ac.in/auth/testing-response',
+            "cancel_url"       =>       'https://sdmis.nios.ac.in/auth/testing-cancel',
+            "language"         =>       'EN',
+        ];
+
+        $merchant_data = '';
+        foreach ($data as $key => $value){
+            $merchant_data.=$key.'='.$value.'&';
+        }
+
+        $encRequest = $this->encrypt($merchant_data,$encKey);
+
+        // echo '<form method="post" name="redirect" action="https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction">';
+        echo "<form method='post' name='redirect' action='$testUrl'>";
+            echo "<input type='hidden' name='encRequest' value=$encRequest>";
+            echo "<input type='hidden' name='access_code' value=$accKey>";
+        echo '</form>';
+        echo '<script language="javascript">document.redirect.submit();</script>';
+    }
+
+    public function actionTestingResponse(){
+
+        list($dataSize, $decryptValues) = $this->processResponse(Yii::$app->request->post()) ;
+        return $this->render('testing', [
+            'dataSize' => $dataSize,
+            'decryptValues' => $decryptValues,
+        ]);
+    }
+
+    public function actionTestingCancel(){
+        list($dataSize, $decryptValues) = $this->processResponse(Yii::$app->request->post()) ;
+        return $this->render('testing', [
+            'model' => $dataSize,
+            'model' => $decryptValues,
+        ]);
+    }
+
+    private function processResponse($post = null)
+    {
+        if(empty($post['encResp'])){
+            return [[],[]];
+        }
+        $workingKey = '1D4EBFC380B43F5362580CA5D51E03A2';
+        $encResponse=$post["encResp"];			//This is the response sent by the CCAvenue Server
+        $rcvdString=$this->decrypt($encResponse,$workingKey);		//Crypto Decryption used as per the specified working key.
+        $decryptValues=explode('&', $rcvdString);
+
+        echo "<br><br>";
+        echo $rcvdString;
+        echo "<br><br>";
+        echo "<pre>";
+        print_r($decryptValues);
+        echo "</pre>";
+
+        $dataSize=sizeof($decryptValues);
+        return [
+            $dataSize,
+            $decryptValues
+        ];
+    }
+
+    // from integration kit 
+    private function encrypt($plainText,$key)
+    {
+        $key = $this->hextobin(md5($key));
+        $initVector = pack("C*", 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f);
+        $openMode = openssl_encrypt($plainText, 'AES-128-CBC', $key, OPENSSL_RAW_DATA, $initVector);
+        $encryptedText = bin2hex($openMode);
+        return $encryptedText;
+    }
+
+    /*
+    * from integration kit
+    * @param1 : Encrypted String
+    * @param2 : Working key provided by CCAvenue
+    * @return : Plain String
+    */
+    function decrypt($encryptedText,$key)
+    {
+        $key = $this->hextobin(md5($key));
+        $initVector = pack("C*", 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f);
+        $encryptedText = $this->hextobin($encryptedText);
+        $decryptedText = openssl_decrypt($encryptedText, 'AES-128-CBC', $key, OPENSSL_RAW_DATA, $initVector);
+        return $decryptedText;
+    }
+
+    // from integration kit 
+    private function hextobin($hexString) 
+    { 
+       $length = strlen($hexString); 
+       $binString="";   
+       $count=0; 
+       while($count<$length) 
+       {       
+           $subString =substr($hexString,$count,2);           
+           $packedString = pack("H*",$subString); 
+           if ($count==0)
+           {
+               $binString=$packedString;
+           }
+           else 
+           {
+               $binString.=$packedString;
+           } 
+           
+           $count+=2; 
+       } 
+        return $binString; 
+    }
 }
