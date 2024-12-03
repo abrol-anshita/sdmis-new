@@ -206,13 +206,7 @@ class EserviceController extends AppController
                 }
                 Yii::$app->session['eserviceParams'] = $params;
                 Yii::$app->session->close();
-                if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                    $this->redirect('/payment/icici/eservice');
-                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                    $this->redirect('/payment/sab-paisa/eservice');
-                } else {
-                    $this->redirect('/payment/payu/eservice');
-                }
+                $this->redirectByPaymentMethod($postParams['paymentMethod']);
             }
         } else {
             // to show value in INR for Foreign Student only before submit 
@@ -383,13 +377,7 @@ class EserviceController extends AppController
             $params['payment_method'] = $postParams['paymentMethod'];
             $params['fees'] = $eserviceFees['totalFees'];
             $this->setSession($params);
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                $this->redirect('/payment/icici/eservice');
-            } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                $this->redirect('/payment/sab-paisa/eservice');
-            } else {
-                $this->redirect('/payment/payu/eservice');
-            }
+            $this->redirectByPaymentMethod($postParams['paymentMethod']);
         }
         return $this->render('duplicate-document', [
             'model' => $model,
@@ -649,13 +637,7 @@ class EserviceController extends AppController
                         $params['payment_method'] = $postParams['paymentMethod'];
                         $params['fees'] = $eserviceFees['totalFees'];
                         $this->setSession($params);
-                        if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                            $this->redirect('/payment/icici/eservice');
-                        } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                            $this->redirect('/payment/sab-paisa/eservice');
-                        } else {
-                            $this->redirect('/payment/payu/eservice');
-                        }
+                        $this->redirectByPaymentMethod($postParams['paymentMethod']);
                     } else {
                         $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                     }
@@ -800,13 +782,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                        $this->redirect('/payment/icici/eservice');
-                    } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                        $this->redirect('/payment/sab-paisa/eservice');
-                    } else {
-                        $this->redirect('/payment/payu/eservice');
-                    }
+                    $this->redirectByPaymentMethod($postParams['paymentMethod']);
                 } else {
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -898,13 +874,7 @@ class EserviceController extends AppController
                 $params['payment_method'] = $postParams['paymentMethod'];
                 $params['fees'] = $eserviceFees['totalFees'];
                 $this->setSession($params);
-                if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                    $this->redirect('/payment/icici/eservice');
-                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                    $this->redirect('/payment/sab-paisa/eservice');
-                } else {
-                    $this->redirect('/payment/payu/eservice');
-                }
+                $this->redirectByPaymentMethod($postParams['paymentMethod']);
             } else {
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
@@ -1059,13 +1029,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                        $this->redirect('/payment/icici/eservice');
-                    } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                        $this->redirect('/payment/sab-paisa/eservice');
-                    } else {
-                        $this->redirect('/payment/payu/eservice');
-                    }
+                    $this->redirectByPaymentMethod($postParams['paymentMethod']);
                 } else {
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -1153,13 +1117,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                        $this->redirect('/payment/icici/eservice');
-                    } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                        $this->redirect('/payment/sab-paisa/eservice');
-                    } else {
-                        $this->redirect('/payment/payu/eservice');
-                    }
+                    $this->redirectByPaymentMethod($postParams['paymentMethod']);
                 } else {
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -1283,13 +1241,7 @@ class EserviceController extends AppController
                         $params['payment_method'] = $postParams['paymentMethod'];
                         $params['fees'] = $eserviceFees['totalFees'];
                         $this->setSession($params);
-                        if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                            $this->redirect('/payment/icici/eservice');
-                        } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                            $this->redirect('/payment/sab-paisa/eservice');
-                        } else {
-                            $this->redirect('/payment/payu/eservice');
-                        }
+                        $this->redirectByPaymentMethod($postParams['paymentMethod']);
                     } else {
                         $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                     }
@@ -1443,13 +1395,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                        $this->redirect('/payment/icici/eservice');
-                    } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                        $this->redirect('/payment/sab-paisa/eservice');
-                    } else {
-                        $this->redirect('/payment/payu/eservice');
-                    }
+                    $this->redirectByPaymentMethod($postParams['paymentMethod']);
                 } else {
                     $this->setErrorMessage('ssss' . \yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -1545,13 +1491,7 @@ class EserviceController extends AppController
                 $params['payment_method'] = $postParams['paymentMethod'];
                 $params['fees'] = $eserviceFees['totalFees'];
                 $this->setSession($params);
-                if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                    $this->redirect('/payment/icici/eservice');
-                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                    $this->redirect('/payment/sab-paisa/eservice');
-                } else {
-                    $this->redirect('/payment/payu/eservice');
-                }
+                $this->redirectByPaymentMethod($postParams['paymentMethod']);
             } else {
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
@@ -1648,13 +1588,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                        $this->redirect('/payment/icici/eservice');
-                    } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                        $this->redirect('/payment/sab-paisa/eservice');
-                    } else {
-                        $this->redirect('/payment/payu/eservice');
-                    }
+                    $this->redirectByPaymentMethod($postParams['paymentMethod']);
                 } else {
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -1867,13 +1801,7 @@ class EserviceController extends AppController
             }
             Yii::$app->session['eserviceParams'] = $params;
             Yii::$app->session->close();
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                $this->redirect('/payment/icici/eservice');
-            } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                $this->redirect('/payment/sab-paisa/eservice');
-            } else {
-                $this->redirect('/payment/payu/eservice');
-            }
+            $this->redirectByPaymentMethod($postParams['paymentMethod']);
         }
         return $this->render('change-course', [
             'model' => $model,
@@ -1963,13 +1891,7 @@ class EserviceController extends AppController
             }
             Yii::$app->session['eserviceParams'] = $params;
             Yii::$app->session->close();
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                $this->redirect('/payment/icici/eservice');
-            } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                $this->redirect('/payment/sab-paisa/eservice');
-            } else {
-                $this->redirect('/payment/payu/eservice');
-            }
+            $this->redirectByPaymentMethod($postParams['paymentMethod']);
         }
         return $this->render('remove-toc', [
             'model' => $model,
@@ -2046,13 +1968,7 @@ class EserviceController extends AppController
                 }
                 Yii::$app->session['eserviceParams'] = $params;
                 Yii::$app->session->close();
-                if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                    $this->redirect('/payment/icici/eservice');
-                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                    $this->redirect('/payment/sab-paisa/eservice');
-                } else {
-                    $this->redirect('/payment/payu/eservice');
-                }
+                $this->redirectByPaymentMethod($postParams['paymentMethod']);
             }
         }
         return $this->render('remove-subject', [
@@ -2173,13 +2089,7 @@ class EserviceController extends AppController
                 }
                 Yii::$app->session['eserviceParams'] = $params;
                 Yii::$app->session->close();
-                if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                    $this->redirect('/payment/icici/eservice');
-                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                    $this->redirect('/payment/sab-paisa/eservice');
-                } else {
-                    $this->redirect('/payment/payu/eservice');
-                }
+                $this->redirectByPaymentMethod($postParams['paymentMethod']);
             }
         } else {
             // to show value in INR for Foreign Student only before submit 
@@ -2360,13 +2270,7 @@ class EserviceController extends AppController
                         }
                         Yii::$app->session['eserviceParams'] = $params;
                         Yii::$app->session->close();
-                        if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                            $this->redirect('/payment/icici/eservice');
-                        } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                            $this->redirect('/payment/sab-paisa/eservice');
-                        } else {
-                            $this->redirect('/payment/payu/eservice');
-                        }
+                        $this->redirectByPaymentMethod($postParams['paymentMethod']);
                     }
                 }
             } else {
@@ -2458,13 +2362,7 @@ class EserviceController extends AppController
                 $params['payment_method'] = $postParams['paymentMethod'];
                 $params['fees'] = $eserviceFees['totalFees'];
                 $this->setSession($params);
-                if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                    $this->redirect('/payment/icici/eservice');
-                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                    $this->redirect('/payment/sab-paisa/eservice');
-                } else {
-                    $this->redirect('/payment/payu/eservice');
-                }
+                $this->redirectByPaymentMethod($postParams['paymentMethod']);
             } else {
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
@@ -2602,13 +2500,7 @@ class EserviceController extends AppController
                 $params['payment_method'] = $postParams['paymentMethod'];
                 $params['fees'] = $eserviceFees['totalFees'];
                 $this->setSession($params);
-                if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                    $this->redirect('/payment/icici/eservice');
-                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                    $this->redirect('/payment/sab-paisa/eservice');
-                } else {
-                    $this->redirect('/payment/payu/eservice');
-                }
+                $this->redirectByPaymentMethod($postParams['paymentMethod']);
             } else {
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
@@ -2866,13 +2758,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                        $this->redirect('/payment/icici/eservice');
-                    } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                        $this->redirect('/payment/sab-paisa/eservice');
-                    } else {
-                        $this->redirect('/payment/payu/eservice');
-                    }
+                    $this->redirectByPaymentMethod($postParams['paymentMethod']);
                 } else {
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -2947,13 +2833,7 @@ class EserviceController extends AppController
                     $params['payment_method'] = $postParams['paymentMethod'];
                     $params['fees'] = $eserviceFees['totalFees'];
                     $this->setSession($params);
-                    if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                        $this->redirect('/payment/icici/eservice');
-                    } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                        $this->redirect('/payment/sab-paisa/eservice');
-                    } else {
-                        $this->redirect('/payment/payu/eservice');
-                    }
+                    $this->redirectByPaymentMethod($postParams['paymentMethod']);
                 } else {
                     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
                 }
@@ -3036,13 +2916,7 @@ class EserviceController extends AppController
             }
             Yii::$app->session['eserviceParams'] = $params;
             Yii::$app->session->close();
-            if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                $this->redirect('/payment/icici/eservice');
-            } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                $this->redirect('/payment/sab-paisa/eservice');
-            } else {
-                $this->redirect('/payment/payu/eservice');
-            }
+            $this->redirectByPaymentMethod($postParams['paymentMethod']);
         }
         return $this->render('change-mobile-number', [
             'mobile_no' => $mobileNo,
@@ -3052,6 +2926,7 @@ class EserviceController extends AppController
 
     public function actionTocLateFee($guid)
     {
+        // echo $this->studentId; die;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::TOC_LATE_FEE]);
         $eserviceId = $eserviceModel['id'];
         $model = new \frontend\models\eservices\TocLateFee;
@@ -3121,13 +2996,7 @@ class EserviceController extends AppController
                 }
                 Yii::$app->session['eserviceParams'] = $params;
                 Yii::$app->session->close();
-                if ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-                    $this->redirect('/payment/icici/eservice');
-                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI) {
-                    $this->redirect('/payment/sab-paisa/eservice');
-                } else {
-                    $this->redirect('/payment/payu/eservice');
-                }
+                $this->redirectByPaymentMethod($postParams['paymentMethod']);
             } else {
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
@@ -3210,5 +3079,21 @@ class EserviceController extends AppController
             $paramsArray,
             $dataToAdd
         );
+    }
+
+    /**
+     * Redirects as per the payment method selected. Defaults to payu if selected payment method has no matching condition within the method
+     */
+    private function redirectByPaymentMethod($paymentMethod)
+    {
+        if ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
+            $this->redirect('/payment/icici/eservice');
+        } elseif ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_BOI) {
+            $this->redirect('/payment/sab-paisa/eservice');
+        } elseif ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_CCAVENUE) {
+            $this->redirect('/payment/ccavenue/eservice');
+        } else {
+            $this->redirect('/payment/payu/eservice');
+        } 
     }
 }
