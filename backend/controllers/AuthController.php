@@ -2935,4 +2935,17 @@ class AuthController extends AdminController
             'params' => $params
         ]);
     }
+
+    public function actionDynamicReport()
+    {
+        $reportCat = 1;
+        $reportSubCat = 1;
+        $reportId = 1;
+
+        $records = \common\models\DynamicReports::getDynamicReportData($reportCat, $reportSubCat, $reportId);
+
+        return $this->render('dynamic-report.php', [
+            'records' =>  $records,
+        ]);
+    }
 }
