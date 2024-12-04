@@ -20,6 +20,10 @@ return [
         'kuY6XWMLFgji0lRfq8CDDsh8v2Jm1G2v' => 23,
         'TTZafJIFmAUwWU33yxbWLQuJyH0yu5tu' => 24
     ],
+    'studentDataApiCronProcessSourceIds' => [
+        \common\models\Student::SPECIAL_CATEGORY_LSC,
+        // \common\models\Student::SPECIAL_CATEGORY_PM_VIKAS // commented for now
+    ],
     //Mobile version
     'android.current.version' => 1,
     'ios.current.version' => 0,
