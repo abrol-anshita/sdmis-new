@@ -2950,8 +2950,8 @@ class AuthController extends AdminController
             "order_id"         =>       'ORD_'.strtotime('now'),
             "amount"           =>       1,
             "currency"         =>       'INR',
-            "redirect_url"     =>       'https://sdmis.nios.ac.in/auth/testing-response',
-            "cancel_url"       =>       'https://sdmis.nios.ac.in/auth/testing-cancel',
+            "redirect_url"     =>       'https://sdmisadmin.nios.ac.in/auth/testing-response',
+            "cancel_url"       =>       'https://sdmisadmin.nios.ac.in/auth/testing-cancel',
             "language"         =>       'EN',
         ];
 

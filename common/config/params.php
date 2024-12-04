@@ -236,6 +236,12 @@ return [
             'transactionFee' => 50,
         ]
     ],
+    "ccavenue" => [
+        'url' => 'https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction',        
+        'merchantId' => '',
+        'workingKey' => '',
+        'accessCode' => ''
+    ],
     'awardEntryAgniveer' => [
         'entry' => [
             'startDate' => '2024-07-25',

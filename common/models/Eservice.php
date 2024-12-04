@@ -768,7 +768,8 @@ class Eservice extends BaseEservice {
             \common\models\StudentFee::PAYMENT_MODE_UBI,
             \common\models\StudentFee::PAYMENT_MODE_BOI,
             \common\models\StudentFee::PAYMENT_MODE_HDFC,
-            \common\models\StudentFee::PAYMENT_MODE_ICICI
+            \common\models\StudentFee::PAYMENT_MODE_ICICI,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
         ];
         shuffle($paymentOptions);
         return $paymentOptions;

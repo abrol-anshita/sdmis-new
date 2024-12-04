@@ -36,8 +36,16 @@ class BasePaymentController extends \frontend\controllers\AppController
     const GATEWAY_CSC = 'csc';
     const GATEWAY_ICICI = 'icici';
     const GATEWAY_SABPAISA = 'sab-paisa';
+    const GATEWAY_CCAVENUE = 'ccavenue';
     const PAYMENT_SUCCESS = 'success';
     const ICICI_SUCCESS_CODE = 'E000';
+
+    // ccavenue response order statuses
+    const CCAVENUE_SUCCESS = 'Success';
+    const CCAVENUE_FAILURE  = 'Failure';
+    const CCAVENUE_ABORTED  = 'Aborted';
+    const CCAVENUE_INVALID  = 'Invalid';
+    const CCAVENUE_TIMEOUT = 'Timeout';
 
     public function beforeAction($action)
     {
@@ -131,6 +139,8 @@ class BasePaymentController extends \frontend\controllers\AppController
                 $this->__responseTransactionOther($responseTransactionId, $postParams['status'], $postParams);
             } elseif ($this->integration === self::GATEWAY_SABPAISA) {
                 $this->__responseTransactionOther($responseTransactionId, strtolower($postParams['status']), $postParams);
+            } elseif ($this->integration === self::GATEWAY_CCAVENUE) {
+                $this->__responseTransactionOther($responseTransactionId, strtolower($postParams['order_status']), $postParams);
             }
         } catch (\Exception $ex) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
@@ -153,6 +163,8 @@ class BasePaymentController extends \frontend\controllers\AppController
             $responseTransactionId = isset($postParams["ReferenceNo"]) ? $postParams["ReferenceNo"] : null;
         } elseif ($this->integration === self::GATEWAY_SABPAISA) {
             $responseTransactionId = isset($postParams["clientTxnId"]) ? $postParams["clientTxnId"] : null;
+        } elseif ($this->integration === self::GATEWAY_CCAVENUE) {
+            $responseTransactionId = isset($postParams["tracking_id"]) ? $postParams["tracking_id"] : null;
         }
         return $responseTransactionId;
     }
@@ -190,6 +202,8 @@ class BasePaymentController extends \frontend\controllers\AppController
                 //                if (!empty($sessionTransaction) && $responseTransactionId !== $sessionTransaction['transactionId']) {
                 //                    throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
                 //                }
+                $this->__responseTransactionOther($responseTransactionId, strtolower($postParams['status']), $postParams);
+            } elseif ($this->integration === self::GATEWAY_CCAVENUE) {
                 $this->__responseTransactionOther($responseTransactionId, strtolower($postParams['status']), $postParams);
             }
         } catch (\Exception $ex) {
@@ -421,6 +435,19 @@ class BasePaymentController extends \frontend\controllers\AppController
             ]);
         }
 
+        if ($this->integration === self::GATEWAY_CCAVENUE) {
+            $requestedParams = $this->_setCCAvenueRequestedParams($orderId, $amount, $accountSubHead);
+       
+            $this->obj->set_params($requestedParams);
+            $encRequest = $this->obj->get_parameter_string();
+            $this->_saveLogTransaction($transactionId, $requestedParams);
+            return $this->renderPartial('ccavenue-redirect', [
+                'encRequest' => $encRequest,
+                'accessCode' =>  $this->obj->accessCode,
+                'action' => $this->obj->url
+            ]);
+        }
+
 
         // clear session information
         //        $this->clearTransaction();
@@ -615,6 +642,24 @@ class BasePaymentController extends \frontend\controllers\AppController
         return $requestedParams;
     }
 
+    private function _setCCAvenueRequestedParams($orderId, $amount, $accountSubHead)
+    {
+        $requestedParams = [
+            'order_id' => $orderId,
+            'amount' => $amount,
+            'currency' => $this->obj->currency,
+            'redirect_url' => Yii::$app->params['rootHttpPath'] . '/payment/ccavenue/response',
+            'cancel_url' => Yii::$app->params['rootHttpPath'] . '/payment/ccavenue/response',
+            'language' => $this->obj->language,
+            'merchant_param1' => $this->_studentModel->academic_year_code . '-' . $this->_studentModel->block_code,
+            'merchant_param2' => $accountSubHead,
+            'merchant_param3' => $this->_studentModel->course_code,
+            'merchant_param4' => $this->_studentModel->father_name,
+            'merchant_param5' => Transaction::PORTAL_SDMIS
+        ];
+        return $requestedParams;
+    }
+
     private function __responseTransaction($transactionId, $status, $responseParams = [])
     {
         $transactionModel = Transaction::findByTransactionId($transactionId, [
@@ -772,6 +817,15 @@ class BasePaymentController extends \frontend\controllers\AppController
                     $transStatus = Transaction::TYPE_STATUS_PENDING;
                 }
             }
+            if ($this->integration == self::GATEWAY_CCAVENUE) {
+                $transactionModel->response_amount = !empty($responseParams['Amount']) ? $responseParams['Amount'] : NULL;
+                $transactionModel->gateway_id = !empty($responseParams['tracking_id']) ? $responseParams['tracking_id'] : NULL;
+                if($responseParams['order_status'] == self::CCAVENUE_SUCCESS){
+                    $transactionModel->failed_msg = !empty($responseParams['status_message'])  ? $responseParams['status_message'] : $responseParams['order_status'];
+                } else {
+                    $transactionModel->failed_msg = !empty($responseParams['failure_message']) ? $responseParams['failure_message'] : $responseParams['order_status'];
+                }
+            }
 
             $transactionModel->status = $transStatus;
             $responseData = \yii\helpers\Json::encode($responseParams);
@@ -867,6 +921,8 @@ class BasePaymentController extends \frontend\controllers\AppController
             $this->_setIciciConfig($paymentMethod);
         } else if ($this->integration === self::GATEWAY_SABPAISA) {
             $this->_setSabpaisaConfig($paymentMethod);
+        } else if ($this->integration === self::GATEWAY_CCAVENUE) {
+            $this->_setCCAvenueConfig($paymentMethod);
         }
     }
 
@@ -884,6 +940,14 @@ class BasePaymentController extends \frontend\controllers\AppController
     private function _setPayuConfig($paymentMethod)
     {
         $this->obj = new \components\PayuMoney(['paymentMethod' => $paymentMethod]);
+    }
+
+    /**
+     * Set ccavenue configuration
+     */
+    private function _setCCAvenueConfig($paymentMethod)
+    {
+        $this->obj = new \components\CCAvenue(['paymentMethod' => $paymentMethod]);
     }
 
     /**
