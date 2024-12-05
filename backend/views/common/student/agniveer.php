@@ -131,7 +131,7 @@
 
                             [
                                 'attribute' => 'maxMarks',
-                                'label' => 'Marks', 
+                                'label' => 'Maximum Marks', 
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'contentOptions' => ['style' => 'text-align: right;'],
