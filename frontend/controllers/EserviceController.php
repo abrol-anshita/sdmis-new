@@ -1953,19 +1953,15 @@ class EserviceController extends AppController
     
     public function actionRemoveSubject($guid)
     {   
-//                \common\models\StudentEservice::processAfterEServicePayment([
-//                    'studentId' => 265102,
-//                    'studentFeeId' => 8849456
-//                ]);exit;   
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
         $streamCode = Yii::$app->student->identity->stream_code;
         $payStatus = Yii::$app->student->identity->pay_status;
         $isresult = Yii::$app->student->identity->is_result;
         
-       if((Yii::$app->student->identity->is_appear == Student::IS_APPEAR_YES) || ($isresult == Student::IS_RESULT_PASS)){
-           throw new \components\exceptions\AppException('You are not allowed to apply this eservice');
-       }
+        if((Yii::$app->student->identity->is_appear == Student::IS_APPEAR_YES) || ($isresult == Student::IS_RESULT_PASS)){
+            throw new \components\exceptions\AppException('You are not allowed to apply this eservice');
+        }
        
         $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_SUBJECT]);
         $eserviceId = $eserviceModel['id'];
@@ -1977,7 +1973,7 @@ class EserviceController extends AppController
         $studentSubjects = \common\models\StudentSubject::findByStudentId($this->studentId, $subjectParams);        
 
         $registeredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
-      // echo "<pre>"; print_r($result);exit;
+      
         $eligibleSubjects = \common\models\StudentSubject::getSubjectsEligibleForRemove($this->studentId);
         if (Yii::$app->request->isPost) {
 
@@ -1985,6 +1981,13 @@ class EserviceController extends AppController
             if($otpValidation == true){
                 $postParams = Yii::$app->request->post();
                 $removeSubject = $postParams['remove_subject'];
+                
+                //elegibility check for exam fee paid 
+                $examSubjects = \common\models\StudentExamSubject::getStudentExamSubjects($this->studentId);
+                if (in_array($removeSubject, $examSubjects)){
+                    throw new \components\exceptions\AppException('Not Elegible to remove this subject. As you have already paid the Exam Fee for this subject');
+                }
+                
                 $eserviceId = Eservice::REMOVE_SUBJECT;
                 $noOfUnits = 1;
                 $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [

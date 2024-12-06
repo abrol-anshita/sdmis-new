@@ -316,5 +316,28 @@ class StudentExamSubject extends BaseStudentExamSubject
         return $publicRecords['exam_date'];
     }
 
+    public static function getStudentExamSubjects($studentId)
+    {
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        if (empty($activeExamBlock)) {
+            return false;
+        }
+        $examSubjects = self::findByParams([
+            'selectCols' => [
+                'subject_code'
+            ],
+            'studentId' => $studentId,
+            'academicYearCode' => $activeExamBlock['academicYearCode'],
+            'blockCode' => $activeExamBlock['blockCode'],
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
 
+        $subjectList = [];
+        if ($examSubjects !== NULL) {
+            foreach ($examSubjects as $subject) {
+                $subjectList[] = $subject['subject_code'];
+            }
+        }
+        return $subjectList;
+    }
 }
