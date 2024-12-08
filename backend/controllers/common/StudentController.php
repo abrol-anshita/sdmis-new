@@ -2996,5 +2996,14 @@ class StudentController extends \backend\controllers\AdminController
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-      
+    public function actionAgniveerViewDetails($guid)
+    {
+        if (!Yii::$app->user->can(AuthItem::AGNIVEER_VIEW_STUDENT_DETAILS)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $model = $this->findByModel($guid);
+        return $this->render('agniveer-view-details', [
+                    'model' => $model
+        ]);
+    }  
 }

@@ -131,7 +131,7 @@
 
                             [
                                 'attribute' => 'maxMarks',
-                                'label' => 'Marks', 
+                                'label' => 'Maximum Marks', 
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'contentOptions' => ['style' => 'text-align: right;'],
@@ -203,11 +203,13 @@
                                 'template' => '<div class="action-bars dropdown show">'
                                 . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                 . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                . '{reject}'
+                                . '{view}{reject}'
                                 . '</ul>'
                                 . '</div>',
                                 'buttons' => [
-                                    
+                                    'view' => function ($url, $model, $key) use($actionUrl) {
+                                        return '<li><a  class="dropdown-item" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'"><i class="icon fa fa-eye"></i> View Details</a></li>';
+                                    },
                                     'reject' => function ($url, $model, $key) {
                                         $rejectUrl = Url::toRoute(['reject-award-entry']);
                                         return '<li class="red"><a  class="dropdown-item js-rejectAwardEntry" data-url='.$rejectUrl.' data-student-id = '.$model->id.' data-subject-code = '.$model->subject_code.'><i class="icon fa fa-key"></i> Reject</a></li>';

@@ -268,6 +268,7 @@ class AuthItem extends BaseAuthItem
     const BULK_VERIFY_AGNIVEER_AWARD_ENTRY = 'BULK_VERIFY_AGNIVEER_AWARD_ENTRY';
     const BULK_REJECT_AGNIVEER_AWARD_ENTRY = 'BULK_REJECT_AGNIVEER_AWARD_ENTRY';
     const REJECT_AGNIVEER_AWARD_ENTRY = 'REJECT_AGNIVEER_AWARD_ENTRY';
+    const AGNIVEER_VIEW_STUDENT_DETAILS = 'AGNIVEER_VIEW_STUDENT_DETAILS';
 
     const STUDENT_CONNECTION = 'STUDENT_CONNECTION';
     const STUDENT_CONNECTION_VIEW = 'STUDENT_CONNECTION_VIEW';
@@ -1408,6 +1409,7 @@ class AuthItem extends BaseAuthItem
             self::BULK_VERIFY_AGNIVEER_AWARD_ENTRY => 'Bulk Verify Agniveer Award Entry',
             self::BULK_REJECT_AGNIVEER_AWARD_ENTRY => 'Bulk Reject Agniveer Award Entry',
             self::REJECT_AGNIVEER_AWARD_ENTRY => 'Reject Agniveer Award Entry',
+            self::AGNIVEER_VIEW_STUDENT_DETAILS => 'Agniveer View Details',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -2125,11 +2127,10 @@ class AuthItem extends BaseAuthItem
             self::ROLE_DD_EVALUATION => "DD Evaluation",
             self::ROLE_RCELL_STAFF => "RCell Staff",
             self::ROLE_SPOT_EVALUATION_CENTRE => "Spot Evaluation Centre",
-
             self::ROLE_DEV => "Dev",
-
             self::ROLE_RESULT_MANAGER => 'Result Manager',
             self::ROLE_ADMIN_VIEW => "Admin View",
+            self::ROLE_AGNIVEER_VERIFIER => "Agniveer Verifier",
 
         ];
     }
