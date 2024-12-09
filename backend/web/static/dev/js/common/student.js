@@ -1783,6 +1783,37 @@ var CommonStudentController = (function ($) {
                 });
             });
         },
+        getAgniveerSubject: function() {
+            $('.js-agniveer-courseCode').on('change', function (){
+                var elem = $(this);
+                var courseCode = elem.val();
+                if (typeof courseCode === "undefined" || courseCode === "") {
+                    return;
+                }
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/common/dropdown-list/get-agniveer-subject',
+                    dataType: 'json',
+                    data: {courseCode: courseCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.js-agniveer-subjectCode').html(data.template);
+                            $(".js-agniveer-subjectCode").trigger("chosen:updated");
+                            $(".chzn-select").chosen({width: '100%'});
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    },
+                    beforeSend: function (jqXHR, settings) {
+                        $().showScreenLoader();
+                    },
+                    complete: function (jqXHR, textStatus) {
+                        $().hideScreenLoader();
+                    }
+                });
+            });
+        },
          getlabSubject: function() {
             $('.course_code').on('change', function (){
                 var elem = $(this);
@@ -2123,6 +2154,7 @@ CommonStudentController.CreateUpdate = (function ($) {
         CommonStudentController.verifyStudentFromDigiLocker();
         CommonStudentController.reRegisterActive();
         CommonStudentController.getUnMaskData();
+        CommonStudentController.getAgniveerSubject();
         
         //Filter Validation
         $.each($('.studentSummaryFilters > div').not('.action-button'), function (index, obj) {
