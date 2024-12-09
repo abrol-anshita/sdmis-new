@@ -415,7 +415,7 @@ class BlockDate extends BaseBlockDate
                     'blockCode' => $studentModel['block_code']
         ]);
         $currentDateTime = date('Y-m-d H:i:s');
-        $lastdocUploadDate = date('Y-m-d 24:00:00', strtotime($blockDateModel['last_document_upload_date'].' -1 day'));
+        $lastdocUploadDate = date('Y-m-d 24:00:00', strtotime($blockDateModel['last_document_upload_date']));
         if($currentDateTime <= $lastdocUploadDate){
             return true;
         }
