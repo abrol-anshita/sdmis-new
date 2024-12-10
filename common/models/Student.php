@@ -559,6 +559,10 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
 
+        if (isset($params['academicYearLessThan'])) {
+            $modelAQ->andWhere($tableName . '.academic_year_code < :academicYearLessThan', [':academicYearLessThan' => $params['academicYearLessThan']]);
+        }
+
         if (isset($params['joinStudyCenter'])) {
             $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = student.study_center_id');
 
@@ -940,6 +944,10 @@ class Student extends BaseStudent implements IdentityInterface
 
             if (isset($params['studentSubjectTmaRecieved']) && !empty($params['studentSubjectTmaRecieved'])) {
                 $modelAQ->andWhere('student_subject.tma_received=:studentSubjectTmaRecieved', [':studentSubjectTmaRecieved' => $params['studentSubjectTmaRecieved']]);
+            }
+
+            if (isset($params['inStudentSubjectTmaRecieved']) && !empty($params['inStudentSubjectTmaRecieved'])) {
+                $modelAQ->andWhere(['IN', 'student_subject.tma_received', $params['inStudentSubjectTmaRecieved']]);
             }
         }
         if (isset($params['joinMedium'])) {
@@ -4947,7 +4955,8 @@ class Student extends BaseStudent implements IdentityInterface
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
-            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
                            'COUNT( student_subject.subject_code )' => SORT_DESC
@@ -5008,7 +5017,8 @@ class Student extends BaseStudent implements IdentityInterface
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
-            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             
             'groupBy' => ['student.regional_code','regional.name','study_center.code', 'study_center.name'],
             'orderBy' => [
