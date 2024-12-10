@@ -293,7 +293,12 @@ class Student extends BaseStudent implements IdentityInterface
             }
            
         }
-        
+
+        // names to upper
+        $this->name = strtoupper($this->name);
+        $this->father_name = strtoupper($this->father_name);
+        $this->mother_name = strtoupper($this->mother_name);
+        $this->guardian_name = strtoupper($this->guardian_name);
 
         return parent::beforeSave($insert);
     }
