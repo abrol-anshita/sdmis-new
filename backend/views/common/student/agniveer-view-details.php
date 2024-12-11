@@ -104,19 +104,19 @@ use common\models\Student;
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Theory Marks</div>
                         <div class="field-value">
-                        <?= isset($model->theory_marks) ? $model->theory_marks : '' ?>
+                        <?= isset($modelStudentSubject->theory_marks) ? $modelStudentSubject->theory_marks : '' ?>
                         </div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Practical Marks</div>
                         <div class="field-value">
-                        <?= isset($model->practical_marks) ? $model->practical_marks : '' ?>
+                        <?= isset($modelStudentSubject->practical_marks) ? $modelStudentSubject->practical_marks : '' ?>
                         </div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">TMA Marks</div>
                         <div class="field-value">
-                        <?= isset($model->tma_marks) ? $model->tma_marks : '' ?>
+                        <?= isset($modelStudentSubject->tma_marks) ? $modelStudentSubject->tma_marks : '' ?>
                         </div>
                     </li>
                 </ul>

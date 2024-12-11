@@ -3002,8 +3002,15 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = $this->findByModel($guid);
+        $modelStudentSubject = StudentSubject::findByStudentId($model->id,[
+            'selectCols' => [
+              'student_subject.theory_marks', 'student_subject.practical_marks', 'student_subject.tma_marks'
+            ],
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
         return $this->render('agniveer-view-details', [
-                    'model' => $model
+                    'model' => $model,
+                    'modelStudentSubject' => $modelStudentSubject
         ]);
     }  
 }

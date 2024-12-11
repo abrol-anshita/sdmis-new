@@ -17,5 +17,6 @@ $this->registerJs('VerifierController.summary();');
 <?=
 $this->render('/common/student/agniveer-view-details.php', [
     'model' => $model,
+    'modelStudentSubject' => $modelStudentSubject,
 ]);
 ?>

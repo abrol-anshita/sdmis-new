@@ -12,7 +12,7 @@
     if(!empty($dataProvider)){
         $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
     }
-    
+    Yii::$app->session->set('backUrl', Url::current([], TRUE));
     
     $queryString = '';
     
