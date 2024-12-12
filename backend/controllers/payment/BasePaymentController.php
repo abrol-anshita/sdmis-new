@@ -314,6 +314,11 @@ class BasePaymentController extends \backend\controllers\HomeController
             if(!$hasStudyCenter){
                 throw new AppException("Please select study centres for ". $studentModel->name);
             }
+
+            // check last payment date
+            if(!\common\models\BlockDate::isEligibleForPayment($studentId)){
+                throw new AppException('Payment for Stream-'.$studentModel->stream_code. ', Block-'. substr($studentModel->block_code, -1) . ' and Academic Year-'. $studentModel->academic_year_code .' has been closed !!');
+            }
         }
     }
 

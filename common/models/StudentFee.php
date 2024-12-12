@@ -9,6 +9,7 @@ use common\models\Stream;
 use common\models\Student;
 use common\models\StudentSubjectRecheck;
 use common\models\ListType;
+use components\exceptions\AppException;
 use Yii;
 
 class StudentFee extends BaseStudentFee
@@ -237,6 +238,11 @@ class StudentFee extends BaseStudentFee
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
 
+        // check last payment date
+        if(!\common\models\BlockDate::isEligibleForPayment($studentId)){
+            throw new AppException('Payment for Stream-'.$studentModel->stream_code. ', Block-'. substr($studentModel->block_code, -1) . ' and Academic Year-'. $studentModel->academic_year_code .' has been closed !!');
+        }
+
         $feeParams = [
             'academicYearCode' => $studentModel->academic_year_code,
             'streamCode' => $studentModel->stream_code,
@@ -266,7 +272,7 @@ class StudentFee extends BaseStudentFee
                 'courseCode' => $studentModel->course_code,
                 'admissionType' => $studentModel->admission_type,
                 'categoryId' => $studentModel->is_special_category,
-               'blockCode' => $studentModel->block_code
+                'blockCode' => $studentModel->block_code
             ];
         }
         $fees = \common\models\Fee::findByKeys($feeParams);
@@ -2314,6 +2320,11 @@ class StudentFee extends BaseStudentFee
 
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
+        }
+
+        // check last payment date
+        if(!\common\models\BlockDate::isEligibleForPayment($studentId)){
+            throw new AppException('Payment for Stream-'.$studentModel->stream_code. ', Block-'. substr($studentModel->block_code, -1) . ' and Academic Year-'. $studentModel->academic_year_code .' has been closed !!');
         }
 
         $fees = \common\models\Fee::findByKeys([
