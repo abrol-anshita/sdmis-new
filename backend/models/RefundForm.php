@@ -63,7 +63,8 @@ class RefundForm extends Model
             $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_INITIATED;
             if ($transactionModel->save(TRUE, ['is_consumed'])) {
                 $refundParams = [
-                    'transaction_id' => $this->transaction_id,
+                    // 'transaction_id' => $this->transaction_id,
+                    'transaction_id' => $transactionModel->id,
                     'amount' => $transactionModel->amount,
                     'status' => TransactionRefund::STATUS_PENDING,
                 ];
@@ -105,7 +106,8 @@ class RefundForm extends Model
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_REFUND_INITIATED;
                 if ($transactionModel->save(TRUE, ['is_consumed'])) {
                     $refundParams = [
-                        'transaction_id' => $this->transaction_id,
+                        // 'transaction_id' => $this->transaction_id,
+                        'transaction_id' => $transactionModel->id,
                         'amount' => $transactionModel->amount,
                         'status' => TransactionRefund::STATUS_PENDING,
                     ];

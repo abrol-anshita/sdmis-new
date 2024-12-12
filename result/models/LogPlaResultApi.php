@@ -24,6 +24,10 @@ class LogPlaResultApi extends BaseLogPlaResultApi
         else {
             $modelAQ->select($tableName.'.*');
         }
+
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName.'.id =:id', [':id' => $params['id']]);
+        }
         
         if (isset($params['nicResultId'])) {
             $modelAQ->andWhere($tableName.'.nic_result_id =:nicResultId', [':nicResultId' => $params['nicResultId']]);
@@ -40,6 +44,11 @@ class LogPlaResultApi extends BaseLogPlaResultApi
         // echo $modelAQ->createCommand()->getRawSql();die;
 
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
     
     public static function findByMasterName($masterName, $params = [])

@@ -84,18 +84,9 @@ class TaxonomyController extends \api\modules\result\controllers\TaxonomyControl
     public function actionSettings()
     {
         try {
-            $settings = ResultSetting::findByTypes([
-                ResultSetting::TYPE_PUBLIC_EXAM,
-                ResultSetting::TYPE_ODE,
-                ResultSetting::TYPE_OBE,
-                ResultSetting::TYPE_PREVIOUS_EXAM_RESULT,
-                ResultSetting::TYPE_BLP,
-                ResultSetting::TYPE_ULLAS,
-                ResultSetting::TYPE_VOCATIONAL,
-                ResultSetting::TYPE_UFM
-            ], [
-                'selectCols' => ['result_setting.type', 'result_setting.search_result_heading','result_setting.result_detail_heading', 'result_setting.content'],
-                'orderBy' => 'type',
+            $settings = ResultSetting::getAllSettings([
+                'selectCols' => ['result_setting.type', 'result_setting.search_result_heading','result_setting.result_detail_heading1', 'result_setting.result_detail_heading2', 'result_setting.display_order', 'result_setting.exam_year', 'result_setting.content'],
+                'orderBy' => 'display_order',
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
             
@@ -109,6 +100,35 @@ class TaxonomyController extends \api\modules\result\controllers\TaxonomyControl
         } catch (Exception $e) {
             return $this->failedResponse('ERR002', $e->getMessage());
         }
+    }
+
+    public function actionNotifications()
+    {
+        $newsEventModels = \common\models\MstEvent::findCurrentNews(\common\models\MstEvent::RESULT_NOTIFICATION);
+
+        $newsDetails = [];
+        foreach ($newsEventModels as $nk => $newsEventModel) {
+            $newsDetails[$nk] = [
+                'guid' => $newsEventModel['guid'],
+                'name' => $newsEventModel['name'],
+                'external_link' => $newsEventModel['external_link'],
+                'cdn_path' => (!empty($newsEventModel['cdn_path'])) ? Yii::$app->amazons3->getPrivateMediaUrl($newsEventModel['cdn_path']): '',
+                'modified_on' => date('D M Y h:i:s A', $newsEventModel['modified_on'])
+            ];
+        }
+        // print_r($newsDetails);die;
+        // print_r($subjectModels);die;
+
+        if (count($newsDetails) > 0) {
+            return $this->successResponse(
+                $this->statusCode,
+                [
+                    'notifications' => $newsDetails,
+                ]
+            );
+        }
+
+        return $this->failedResponse('ERR120', 'No Notifcation found');
     }
 
 }

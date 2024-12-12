@@ -182,6 +182,8 @@ class Student extends BaseStudent implements IdentityInterface
     public $practMaxMarks;
     public $is_vocational;
     public $is_practical;
+    public $studentSubjectId;
+    public $awd_status;
     
     /**
      * @inheritdoc
@@ -291,7 +293,12 @@ class Student extends BaseStudent implements IdentityInterface
             }
            
         }
-        
+
+        // names to upper
+        $this->name = strtoupper($this->name);
+        $this->father_name = strtoupper($this->father_name);
+        $this->mother_name = strtoupper($this->mother_name);
+        $this->guardian_name = strtoupper($this->guardian_name);
 
         return parent::beforeSave($insert);
     }
@@ -557,6 +564,10 @@ class Student extends BaseStudent implements IdentityInterface
             }
         }
 
+        if (isset($params['academicYearLessThan'])) {
+            $modelAQ->andWhere($tableName . '.academic_year_code < :academicYearLessThan', [':academicYearLessThan' => $params['academicYearLessThan']]);
+        }
+
         if (isset($params['joinStudyCenter'])) {
             $modelAQ->{$params['joinStudyCenter']}('study_center', 'study_center.id = student.study_center_id');
 
@@ -663,8 +674,12 @@ class Student extends BaseStudent implements IdentityInterface
                     }
                 }
 
-                if (isset($params['studentActivityCreatedOn'])) {
-                    $modelAQ->andWhere('student_activity.created_on >= :studentActivityCreatedOn', [':studentActivityCreatedOn' => strtotime(date('Y-m-d H:i:s', strtotime($params['studentActivityCreatedOn'])))]);
+                if (isset($params['studentActivityCreatedOnFromDate'])) {
+                    $modelAQ->andWhere('student_activity.created_on >= :studentActivityCreatedOnFromDate', [':studentActivityCreatedOnFromDate' => strtotime(date('Y-m-d H:i:s', strtotime($params['studentActivityCreatedOnFromDate'])))]);
+                }
+
+                if (isset($params['studentActivityCreatedOnToDate'])) {
+                    $modelAQ->andWhere('student_activity.created_on <= :studentActivityCreatedOnToDate', [':studentActivityCreatedOnToDate' => strtotime(date('Y-m-d H:i:s', strtotime($params['studentActivityCreatedOnToDate'])))]);
                 }
 
                 if (isset($params['studentActivityDate'])) {
@@ -934,6 +949,10 @@ class Student extends BaseStudent implements IdentityInterface
 
             if (isset($params['studentSubjectTmaRecieved']) && !empty($params['studentSubjectTmaRecieved'])) {
                 $modelAQ->andWhere('student_subject.tma_received=:studentSubjectTmaRecieved', [':studentSubjectTmaRecieved' => $params['studentSubjectTmaRecieved']]);
+            }
+
+            if (isset($params['inStudentSubjectTmaRecieved']) && !empty($params['inStudentSubjectTmaRecieved'])) {
+                $modelAQ->andWhere(['IN', 'student_subject.tma_received', $params['inStudentSubjectTmaRecieved']]);
             }
         }
         if (isset($params['joinMedium'])) {
@@ -4345,8 +4364,8 @@ class Student extends BaseStudent implements IdentityInterface
         
         $blockDateModel = BlockDate::findByStreamCode($studentModel['stream_code'], [
                     // 'blockCode' => (($activeBlockCode == Block::BLOCK_2CODE) ? Block::BLOCK_1CODE : Block::BLOCK_2CODE),
-                    'blockCode' => $activeBlockCode,
-                    'academicYearCode' => $activeYearCode,
+                    'blockCode' => $studentBlockCode,
+                    'academicYearCode' => $studentYearCode,
         ]);
         
         $currentDate = date('Y-m-d');
@@ -4941,7 +4960,8 @@ class Student extends BaseStudent implements IdentityInterface
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
-            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
                            'COUNT( student_subject.subject_code )' => SORT_DESC
@@ -5002,7 +5022,8 @@ class Student extends BaseStudent implements IdentityInterface
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
-            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             
             'groupBy' => ['student.regional_code','regional.name','study_center.code', 'study_center.name'],
             'orderBy' => [
@@ -5789,11 +5810,11 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_PAID){
             // throw new \components\exceptions\AppException($msg . 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result');
-            $msg = 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result';
+            $msg = 'You were registered for Oct 2024 exam. You will be able to pay the exam fee after the declaration of the result';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_ADMISSION){
         //  throw new \components\exceptions\AppException($msg .'Current admission block 1: You are registered for next admission session');
-            $msg = 'Current admission block 1: You are registered for next admission session';
+            $msg = 'Current admission block 2: You are registered for next admission session';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RW){
         //  throw new \components\exceptions\AppException($msg .'RW: Result withheld');

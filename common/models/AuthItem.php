@@ -66,6 +66,7 @@ class AuthItem extends BaseAuthItem
     const ROLE_STUDY_CENTER_PROJECT = 'STUDY_CENTER_PROJECT';
     const ROLE_RESULT_MANAGER = 'ROLE_RESULT_MANAGER';
     const ROLE_ADMIN_VIEW = 'ADMIN_VIEW';
+    const ROLE_AGNIVEER_VERIFIER = 'ROLE_AGNIVEER_VERIFIER';
 
     const IS_SYSTEM_NO = 0;
     const IS_SYSTEM_YES = 1;
@@ -264,6 +265,10 @@ class AuthItem extends BaseAuthItem
     const UPDATE_THEORY_MARKS_AGNIVEER = 'UPDATE_THEORY_MARKS_AGNIVEER';
     const UPDATE_PRACTICAL_MARKS_AGNIVEER = 'UPDATE_PRACTICAL_MARKS_AGNIVEER';
     const MARK_AGNIVEER_ATTENDANCE = 'MARK_AGNIVEER_ATTENDANCE';
+    const BULK_VERIFY_AGNIVEER_AWARD_ENTRY = 'BULK_VERIFY_AGNIVEER_AWARD_ENTRY';
+    const BULK_REJECT_AGNIVEER_AWARD_ENTRY = 'BULK_REJECT_AGNIVEER_AWARD_ENTRY';
+    const REJECT_AGNIVEER_AWARD_ENTRY = 'REJECT_AGNIVEER_AWARD_ENTRY';
+    const AGNIVEER_VIEW_STUDENT_DETAILS = 'AGNIVEER_VIEW_STUDENT_DETAILS';
 
     const STUDENT_CONNECTION = 'STUDENT_CONNECTION';
     const STUDENT_CONNECTION_VIEW = 'STUDENT_CONNECTION_VIEW';
@@ -1401,6 +1406,10 @@ class AuthItem extends BaseAuthItem
             self::MARK_AGNIVEER_ATTENDANCE => 'Mark Agniveer Attendance',
             self::UN_MASK_DETAILS => 'Un-Mask Details',
             self::UN_MASK_DETAILS_WITHOUT_AUTHENTICATION => 'Un-Mask Details Without Authentication',
+            self::BULK_VERIFY_AGNIVEER_AWARD_ENTRY => 'Bulk Verify Agniveer Award Entry',
+            self::BULK_REJECT_AGNIVEER_AWARD_ENTRY => 'Bulk Reject Agniveer Award Entry',
+            self::REJECT_AGNIVEER_AWARD_ENTRY => 'Reject Agniveer Award Entry',
+            self::AGNIVEER_VIEW_STUDENT_DETAILS => 'Agniveer View Details',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -2057,7 +2066,8 @@ class AuthItem extends BaseAuthItem
             Role::ROLE_RCELL_STAFF => AuthItem::ROLE_RCELL_STAFF, 
             Role::ROLE_SPOT_EVALUATION_CENTRE => AuthItem::ROLE_SPOT_EVALUATION_CENTRE, 
             Role::ROLE_DEV => AuthItem::ROLE_DEV,
-            Role::ROLE_ADMIN_VIEW => AuthItem::ROLE_ADMIN_VIEW
+            Role::ROLE_ADMIN_VIEW => AuthItem::ROLE_ADMIN_VIEW,
+            Role::ROLE_AGNIVEER_VERIFIER => AuthItem::ROLE_AGNIVEER_VERIFIER,
         ];
 
         if (!empty($roleId)) {
@@ -2117,11 +2127,10 @@ class AuthItem extends BaseAuthItem
             self::ROLE_DD_EVALUATION => "DD Evaluation",
             self::ROLE_RCELL_STAFF => "RCell Staff",
             self::ROLE_SPOT_EVALUATION_CENTRE => "Spot Evaluation Centre",
-
             self::ROLE_DEV => "Dev",
-
             self::ROLE_RESULT_MANAGER => 'Result Manager',
             self::ROLE_ADMIN_VIEW => "Admin View",
+            self::ROLE_AGNIVEER_VERIFIER => "Agniveer Verifier",
 
         ];
     }

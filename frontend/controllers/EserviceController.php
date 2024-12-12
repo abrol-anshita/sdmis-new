@@ -1951,6 +1951,91 @@ class EserviceController extends AppController
         ]);
     }
     
+    public function actionRemoveSubject($guid)
+    {   
+        $mobileNo = Yii::$app->student->identity->mobile_no;
+        $email = Yii::$app->student->identity->email;
+        $streamCode = Yii::$app->student->identity->stream_code;
+        $payStatus = Yii::$app->student->identity->pay_status;
+        $isresult = Yii::$app->student->identity->is_result;
+        
+        if((Yii::$app->student->identity->is_appear == Student::IS_APPEAR_YES) || ($isresult == Student::IS_RESULT_PASS)){
+            throw new \components\exceptions\AppException('You are not allowed to apply this eservice');
+        }
+       
+        $eserviceModel = $this->_validateEservice($guid, [Eservice::REMOVE_SUBJECT]);
+        $eserviceId = $eserviceModel['id'];
+        $model = new \frontend\models\eservices\RemoveSubject;
+        $subjectParams = [
+       'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+       'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,     
+   ];
+        $studentSubjects = \common\models\StudentSubject::findByStudentId($this->studentId, $subjectParams);        
+
+        $registeredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+      
+        $eligibleSubjects = \common\models\StudentSubject::getSubjectsEligibleForRemove($this->studentId);
+        if (Yii::$app->request->isPost) {
+
+            $otpValidation = self::checkForOtpBypass();
+            if($otpValidation == true){
+                $postParams = Yii::$app->request->post();
+                $removeSubject = $postParams['remove_subject'];
+                
+                //elegibility check for exam fee paid 
+                $examSubjects = \common\models\StudentExamSubject::getStudentExamSubjects($this->studentId);
+                if (in_array($removeSubject, $examSubjects)){
+                    throw new \components\exceptions\AppException('Not Elegible to remove this subject. As you have already paid the Exam Fee for this subject');
+                }
+                
+                $eserviceId = Eservice::REMOVE_SUBJECT;
+                $noOfUnits = 1;
+                $eserviceFees = Eservice::calculateEserviceFees($eserviceId, $noOfUnits, NULL, [
+                            'studentModel' => $this->_studentModel
+                        ]);
+                
+                // Save Student Fee & Student Fee Detail
+                $feesData = array();
+                $feesData['totalFees'] = $eserviceFees['totalFees'];
+                $feesData[\common\models\FeeDetail::REMOVE_SUBJECT] = $eserviceFees['eservice_fee'];
+                // Saving in EserviceDetails in Session
+                $arr = array();
+                $arr['eservice_id'] = $eserviceId;
+                $arr['student_id'] = $this->studentId;
+                $arr['updated_details'] = $removeSubject;
+                $arr['previous_details'] = $registeredSubjects;
+                $studentEservices[] = $arr;
+                
+                $feesData['otherDetails'] = json_encode($studentEservices);
+                $feesData['eserviceId'] = $eserviceId;
+                $studentFeeId = \common\models\StudentFee::addEserviceFees($feesData);
+                $params['student_fee_id'] = $studentFeeId;
+                $params['no_of_units'] = $noOfUnits;
+                $params['payment_method'] = $postParams['paymentMethod'];
+                $params['fees'] = $eserviceFees['totalFees'];
+                if (!Yii::$app->session->getIsActive()) {
+                    Yii::$app->session->open();
+                }
+                Yii::$app->session['eserviceParams'] = $params;
+                Yii::$app->session->close();
+                if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+                    $this->redirect('/payment/icici/eservice');
+                } elseif ($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_BOI){
+                    $this->redirect('/payment/sab-paisa/eservice');
+                } else{
+                    $this->redirect('/payment/payu/eservice');
+                }
+            }
+        }
+        return $this->render('remove-subject', [
+                    'studentSubjects' => $studentSubjects,
+                    'eligibleSubjects' => $eligibleSubjects,
+                    'mobile_no' => $mobileNo,
+                    'email' => $email,
+                    'eserviceModel' => $eserviceModel,
+        ]);
+    } 
+    
     public function actionChangeSubject($guid){
         $mobileNo = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;

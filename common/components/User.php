@@ -307,6 +307,11 @@ class User extends \yii\web\User
         return $this->hasRole(AuthItem::ROLE_STUDY_CENTER_PROJECT);
     }
 
+    public function hasAgniveerVerifierRole()
+    {
+        return $this->hasRole(AuthItem::ROLE_AGNIVEER_VERIFIER);
+    }
+
     public function hasOoscManagerRole()
     {
         // $studyCenterRole = (!empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_STUDYCENTER) ? TRUE : FALSE);

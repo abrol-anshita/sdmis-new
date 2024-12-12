@@ -67,7 +67,7 @@ class ResultSetting extends BaseResultSetting
         }
 
         if (isset($params['resultDetailHeading'])) {
-            $modelAQ->andWhere(self::tableName() . '.result_detail_heading =:resultDetailHeading', [':resultDetailHeading' => $params['resultDetailHeading']]);
+            $modelAQ->andWhere(self::tableName() . '.result_detail_heading1 =:resultDetailHeading', [':resultDetailHeading' => $params['resultDetailHeading']]);
         }
 
         // echo $modelAQ->createCommand()->getRawSql(); die;
@@ -80,9 +80,9 @@ class ResultSetting extends BaseResultSetting
         return self::find()->where('id =:id', [':id' => $id])->one();
     }
 
-    public static function getAllSettings()
+    public static function getAllSettings($params = [])
     {
-        return self::findByParams();
+        return self::findByParams($params);
     }
 
     public static function findById($id, $params=[])

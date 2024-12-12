@@ -24,9 +24,13 @@ class TmaReAllocationSearch extends Student
     public $academicYearCode;
     public $blockCode;
 
-    public $rc_level = false;
+    public $rc_level;
 
     const TMA_ALLOCATION_STATUS_NO_SELECTION = 2;
+    const RC_LEVEL = 1;
+    const AI_LEVEL = 0;
+    const SUBJECT_MEDIUM_LEVEL = 2;
+    const MEDIUM_LEVEL = 3;
     
     /**
      * @inheritdoc
@@ -52,8 +56,6 @@ class TmaReAllocationSearch extends Student
        // print_r($params);
         $this->load($params);
         $selectParams = [
-            'student.regional_code', 
-            'regional.name AS RCName',
             'student_subject.subject_code',
            // 'student.study_center_id',
             'subject.name subjectName',
@@ -63,8 +65,9 @@ class TmaReAllocationSearch extends Student
             // new \yii\db\Expression('COUNT( student_subject.subject_code ) AS TotSubjects'),
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 Then student_subject.student_id End) TotAllocatedSubjects'),
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 0 Then student_subject.student_id End) TotUnAllocatedSubjects'),
-            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 1 Then student_subject.student_id End) TotEvaluatedSubjects'),
-            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 0 Then student_subject.student_id End) TotAllocated_UnEvaluatedSubjects')
+            new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 0 THEN student_subject.student_id END) TotAllocated_UnEvaluatedSubjects"),
+            new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 And student_subject.tma_evaluation_status = 1 Then student_subject.student_id End) TotEvaluatedSubjects')
+            
         ];
        $query = Student::find();
                 $query->where(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]]);
@@ -83,11 +86,18 @@ class TmaReAllocationSearch extends Student
         $query->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
         $query->innerJoin('regional', 'regional.code = student.regional_code');
         $query->innerJoin('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code and student_subject.student_id = student_subject_tma_log.student_id');
-       
-        if(!empty($this->rc_level)){
+        if(!empty($this->rc_level) && ($this->rc_level == self::SUBJECT_MEDIUM_LEVEL || $this->rc_level == self::MEDIUM_LEVEL)){
+            // subject and medium wise level
+            $query->groupBy(['student_subject.subject_code','student_subject.tma_medium_code']);
+        }else if(!empty($this->rc_level) && $this->rc_level == self::RC_LEVEL){
             // rc level 
+            $selectParams[] =  'student.regional_code';
+            $selectParams[] = 'regional.name AS RCName';
             $query->groupBy(['student.regional_code','student_subject.subject_code','student_subject.tma_medium_code']);
         } else {
+            // ai level
+            $selectParams[] =  'student.regional_code';
+            $selectParams[] = 'regional.name AS RCName';
             $selectParams[] =  'student.study_center_id';
             $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
             $query->groupBy(['student.regional_code','student.study_center_id','student_subject.subject_code','student_subject.tma_medium_code']);
@@ -109,13 +119,9 @@ class TmaReAllocationSearch extends Student
             $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $this->tma_medium_code]);
         } 
         
-        if(isset($this->tma_allocation_status) && $this->tma_allocation_status != self::TMA_ALLOCATION_STATUS_NO_SELECTION){
-            if(isset($this->tma_allocation_status) && $this->tma_allocation_status == StudentSubject::IS_TMA_ALLOCATED_YES){
-                $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => $this->tma_allocation_status]);
-            } else if (isset($this->tma_allocation_status) && $this->tma_allocation_status == StudentSubject::IS_TMA_ALLOCATED_NO) {
-                $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => StudentSubject::IS_TMA_ALLOCATED_NO]);
-            }
-        }
+        // if(isset($this->tma_allocation_status) && in_array($this->tma_allocation_status, ['0', '1']) ){
+        //     $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => $this->tma_allocation_status]);
+        // }
 
         if(isset($this->academicYearCode) && !empty($this->academicYearCode)){
             $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $this->academicYearCode]);
@@ -130,7 +136,7 @@ class TmaReAllocationSearch extends Student
             $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
             $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $blockData['blockCode']]);
         }
-        //  echo "hi";exit;
+        
         //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;
     }
@@ -141,7 +147,7 @@ class TmaReAllocationSearch extends Student
         $this->load($params);
         $selectParams = [
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 0 Then student_subject.student_id End) TotUnAllocatedSubjects'),
-           
+            new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 0 THEN student_subject.student_id END) TotAllocated_UnEvaluatedSubjects"),
         ];
        $query = Student::find();
                 $query->where('student_subject.tma_received = :isTmaReceived', [':isTmaReceived' => StudentSubject::TMA_UPLOADED_ONLINE]);
@@ -151,13 +157,22 @@ class TmaReAllocationSearch extends Student
         $query->innerJoin('student_subject', 'student_subject.student_id = student.id');
         $query->innerJoin('subject', 'subject.code = student_subject.subject_code');
         $query->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
-        $query->innerJoin('regional', 'regional.code = student.regional_code');
-       
-       
-        $selectParams[] =  'student.study_center_id';
-        $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
-        $query->groupBy(['student.regional_code','student_subject.subject_code','student_subject.tma_medium_code']);
+        $query->innerJoin('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code and student_subject.student_id = student_subject_tma_log.student_id');
         
+        // for AI level
+        if(isset($params['studyCentre']) && !empty($params['studyCentre'])){
+            $selectParams[] =  'student.study_center_id';
+            $query->innerJoin('study_center', 'student.study_center_id = study_center.id');
+        }
+        // for rc level
+        if (isset($params['regionalCenterCode']) && !empty($params['regionalCenterCode'])) {
+            $query->innerJoin('regional', 'regional.code = student.regional_code');
+            $query->groupBy(['student.regional_code','student_subject.subject_code','student_subject.tma_medium_code']);
+        }
+        // for subject and medium wise level
+        if (empty($params['regionalCenterCode'])) {
+            $query->groupBy(['student_subject.subject_code','student_subject.tma_medium_code']);
+        }
         $query->select($selectParams);
         
         if (isset($params['regionalCenterCode']) && !empty($params['regionalCenterCode'])) {
@@ -173,11 +188,13 @@ class TmaReAllocationSearch extends Student
         if(isset($params['mediumCode']) && !empty($params['mediumCode'])){
             $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $params['mediumCode']]);
         }
+        
+        $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+        $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $blockData['academicYearCode']]);
+        $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $blockData['blockCode']]);
+        
         //echo $query->createCommand()->rawSql;exit;
         return $query->asArray()->one();
-        //  echo "hi";exit;
-        
-        
     }
 
 }

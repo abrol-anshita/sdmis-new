@@ -40,7 +40,7 @@ return [
     
     'applicationEnv' => 'PROD',
 
-    'cacheBustingTimestamp' => '2024043019', 
+    'cacheBustingTimestamp' => '2024043027', 
 
     'master.password' => 'ispl@nios!@12',
     
@@ -180,7 +180,7 @@ return [
     'practical.attendance.url' => "https://examsapi.nios.ac.in/v1/student/get-attendance",
     'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password",
     'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
-    'public.exam.label' => 'Oct/Nov 2024',
+    'public.exam.label' => 'April/May 2025',
     'public.exam.hallticketlabel' => 'Oct/Nov 2024',
     'public.exam.year' => '2023',
     'public.exam.block' => '12',
@@ -239,7 +239,7 @@ return [
     'awardEntryAgniveer' => [
         'entry' => [
             'startDate' => '2024-07-25',
-            'endDate' => '2024-11-30',
+            'endDate' => '2024-12-31',
         ],
     ],
 ];

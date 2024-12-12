@@ -133,6 +133,7 @@ var TmaAllocationController = (function ($) {
                 e.preventDefault();
                 var elem = $(this);
                 var url = elem.data('url');
+                var allocationValue = $('input[name="allocation"]:checked').val();
                 if (typeof url === 'undefined' || url === "") {
                     $.fn.General_ShowErrorMessage({
                         title: 'Error',
@@ -169,13 +170,13 @@ var TmaAllocationController = (function ($) {
 //                }
 
                 var regionalCode = elem.data('regional-code');
-                if (typeof regionalCode === 'regional-code' || regionalCode === "") {
-                   $.fn.General_ShowErrorMessage({
-                        title: 'Error',
-                        message: 'Regional Centre cannot be blank.'
-                    });
-                    return;
-                }
+                // if (typeof regionalCode === 'regional-code' || regionalCode === "") {
+                //    $.fn.General_ShowErrorMessage({
+                //         title: 'Error',
+                //         message: 'Regional Centre cannot be blank.'
+                //     });
+                //     return;
+                // }
                 
                 var subjectExperts = [];
                 $.each($('.js-subjectExpert option:selected'), function (indx, obj) {
@@ -193,6 +194,7 @@ var TmaAllocationController = (function ($) {
                     studyCentre: studyCentre,
                     regionalCode: regionalCode,
                     subjectExperts: subjectExperts,
+                    allocationValue: allocationValue,
                     _csrf: yii.getCsrfToken()
                 };
 

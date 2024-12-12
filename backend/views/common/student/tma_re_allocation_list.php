@@ -4,8 +4,12 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
 use yii\widgets\Pjax;
+use common\models\search\TmaReAllocationSearch;
 
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+if(!empty($dataProvider)){
+    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+}
+
 
 $this->registerJs('TmaAllocationController.createUpdate();');
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / TMA Re-Allocated', 'url' => Url::toRoute(['student/tma-student-re-allocation-subject-list'])];
@@ -25,8 +29,9 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
             </div>
             <div class="adm-c-tableGrid__container">
                     <div class="adm-c-tableGrid__box table-responsive">
-                            <?php
-                            $gridView = GridView::begin([
+                            <?php if(!empty($dataProvider)): ?>
+                                <?php
+                                    $gridView = GridView::begin([
                                         'tableOptions' => [
                                             'class' => 'table'
                                         ],
@@ -61,7 +66,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'attribute' => 'regional_code',
                                                 'header' => 'Regional Code',
                                                 'filter' => false,
-                                                'visible' => (\Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()),
+                                                'visible' => ((\Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) && ($searchModel->rc_level != TmaReAllocationSearch::SUBJECT_MEDIUM_LEVEL && $searchModel->rc_level != TmaReAllocationSearch::MEDIUM_LEVEL)),
                                                 'value'=>function($model){
                                                     // echo "<pre>";
                                                     // print_r($model);
@@ -91,7 +96,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             [
                                                 'attribute' => 'mediumName',
                                                 'label' => 'Medium',
-                                //                'filter' => false,
+                                                //  'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
                                                 'value' => function ($model) {
@@ -101,53 +106,55 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             [
                                                 'attribute' => 'TotStudents',
                                                 'label' => 'Total Students',
-                                //                'filter' => false,
+                                                // 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'format' => 'raw',
                                                 'value' => function ($model) {
                                                     return !empty($model->TotStudents) ? $model->TotStudents : 0;
                                                 },
                                             ],
-                                            [
-                                                'attribute' => 'TotAllocatedSubjects',
-                                                'label' => 'Total Allocated Students',
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return !empty($model->TotAllocatedSubjects) ? $model->TotAllocatedSubjects : 0;
-                                                },
-                                            ],
+                                            // [
+                                            //     'attribute' => 'TotAllocatedSubjects',
+                                            //     'label' => 'Total Allocated Students',
+                                            //     'sortLinkOptions' => ['class' => 'sort'],
+                                            //     'value' => function ($model) {
+                                            //         return !empty($model->TotAllocatedSubjects) ? $model->TotAllocatedSubjects : 0;
+                                            //     },
+                                            // ],
                                             [
                                                 'attribute' => 'TotUnAllocatedSubjects',
-                                                'label' => 'Total Unallocated Students',
+                                                'label' => 'Unallocated Students',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return !empty($model->TotUnAllocatedSubjects) ? $model->TotUnAllocatedSubjects : 0;
                                                 },
                                             ],
                                             [
-                                                'attribute' => 'TotEvaluatedSubjects',
-                                                'label' => 'Total Evaluated Students',
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return !empty($model->TotEvaluatedSubjects) ? $model->TotEvaluatedSubjects :0;
-                                                },
-                                            ],
-
-                                            [
                                                 'attribute' => 'TotAllocated_UnEvaluatedSubjects',
-                                                'label' => 'Total Allocated Un-Evaluated Students',
+                                                'label' => 'Allocated But Un-Evaluated Students',
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
                                                     return !empty($model->TotAllocated_UnEvaluatedSubjects) ? $model->TotAllocated_UnEvaluatedSubjects : 0;
                                                 },
                                             ],
-
-                                            
+                                            // [
+                                            //     'attribute' => 'TotEvaluatedSubjects',
+                                            //     'label' => 'Total Evaluated Students',
+                                            //     'sortLinkOptions' => ['class' => 'sort'],
+                                            //     'value' => function ($model) {
+                                            //         return !empty($model->TotEvaluatedSubjects) ? $model->TotEvaluatedSubjects :0;
+                                            //     },
+                                            // ],                                  
                                         ],
                                     ]);
 
                                     $gridView->end();
-                                    ?>
+                                ?>
+                                <?php elseif(empty($dataProvider) && $searchModel->rc_level == TmaReAllocationSearch::MEDIUM_LEVEL): ?>
+                                    <p style = "text-align: center; padding: 14px; font-weight: 600;"> Please select Medium Code </p>
+                                <?php else: ?>
+                                    <p style = "text-align: center; padding: 14px; font-weight: 600;"> Please select Subject Code </p>
+                                <?php endif; ?>
                                 <div id="ShowModal" class="modal modal__wrapper modal__wrapper--large fade" tabindex="-1" role="dialog"  aria-labelledby="ShowModal"></div>
                         </div>
                     </div>

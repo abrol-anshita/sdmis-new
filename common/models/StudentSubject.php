@@ -77,6 +77,9 @@ class StudentSubject extends BaseStudentSubject
     const ABSENT_IN_PRACTICAL = 8;
     const ABSENT_IN_BOTH = 9;
     const REMOVE_ATTENDANCE = 0;
+
+    const AGNIVEER_AWARD_ENTRY_APPROVED = 1;
+    const AGNIVEER_AWARD_ENTRY_REJECTED = 2;
     
     public $total_students;
     public $total_teachers;
@@ -127,6 +130,10 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->select($tableName . '.*');
         }
 
+        if (isset($params['id'])) {
+            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        }
+
         if (isset($params['studentId'])) {
             $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
@@ -175,6 +182,10 @@ class StudentSubject extends BaseStudentSubject
 
             if (isset($params['academicYearCode'])) {
                 $modelAQ->andWhere('tmaUploadAcademicYear.academic_year_code =:academicYearCode', [':academicYearCode' => $params['academicYearCode']]);
+            }
+
+            if (isset($params['blockCodeTmaLog'])) {
+                $modelAQ->andWhere('tmaUploadAcademicYear.block_code =:blockCodeTmaLog', [':blockCodeTmaLog' => $params['blockCodeTmaLog']]);
             }
         }
         
@@ -322,6 +333,11 @@ class StudentSubject extends BaseStudentSubject
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
+    public static function findById($id, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
+    }
+
     public static function findByStudentId($studentId, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['studentId' => $studentId], $params));
@@ -340,6 +356,11 @@ class StudentSubject extends BaseStudentSubject
     public static function findByRegionalCode($regionalCode, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['regionalCode' => $regionalCode], $params));
+    }
+
+    public static function findBySubjectCode($subjectCode, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['subjectCode' => $subjectCode], $params));
     }
     
     public static function findByKeys($params = [])
@@ -534,6 +555,27 @@ class StudentSubject extends BaseStudentSubject
                 $list[$value['subject_code']] = $value['name'].'-'.$value['subject_code'];
             }
         }
+        return $list;
+    }
+    
+        public static function getSubjectsEligibleForRemove($studentId)
+    {
+        $studentSubject =  self::find()
+                ->select('student_subject.*, subject.name, student_id')
+                ->innerJoin('subject', 'subject.code = student_subject.subject_code')
+                ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
+                ->andWhere('student_subject.result != :result', [':result' =>  StudentSubject::IS_RESULT_PASS] )
+                ->andWhere('student_subject.is_appear=:notAppear', [':notAppear' => self::IS_APPEAR_NO] )
+                ->asArray()
+                ->all();
+        
+        $list = [];
+        if ($studentSubject !== NULL) {
+            foreach ($studentSubject as $value) {
+                $list[$value['subject_code']] = $value['name'].'-'.$value['subject_code'];
+            }
+        }
+       
         return $list;
     }
     

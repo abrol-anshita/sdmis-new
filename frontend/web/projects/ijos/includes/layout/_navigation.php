@@ -12,12 +12,12 @@
                                            <li>
                                                 <a href="about-the-journal.php">About Us</a>
                                             </li>
-                                            <li>
+                                           <!-- <li>
                                                 <a href="frequency-of-publications.php">Frequency of Publication</a>
                                             </li>
                                             <li>
                                                 <a href="format-of-publications.php">Format of Publication</a>
-                                            </li>
+                                            </li>-->
                                             <li>
                                                 <a href="policy.php">Policy</a>
                                             </li>
@@ -37,7 +37,7 @@
                                     </ul>
                                 </li>
                                 <li><a href="guidelines-authors.php">Authors’ Guidelines</a></li>
-                                <li><a href="issues.php">Issues</a></li>
+                                <li><a href="issues.php">Current/Archives</a></li>
                                 <li><a href="announcement.php">Announcement</a></li>
                                 <li><a href="contact.php">Contact</a></li>
                             </ul>

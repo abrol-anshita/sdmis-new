@@ -20,8 +20,8 @@ $this->registerJs('LogResultPlaController.updateLogResultPlaStatus();');
 
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized" >
-    <?= $this->render('/layouts/partials/flash-message.php') ?>
-</div>
+        <?= $this->render('/layouts/partials/flash-message.php') ?>
+    </div>
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head">
@@ -105,9 +105,9 @@ $this->registerJs('LogResultPlaController.updateLogResultPlaStatus();');
                                             if ($model->status == 1) {
                                                 return Html::a("<span class='badge badge-success'><span class='title'>Verfied</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Verified']);
                                             } elseif ($model->status == 2) {
-                                                return Html::a("<span class='badge badge-success'><span class='title'>Rejected</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Rejected']);
+                                                return Html::a("<span class='badge badge-danger'><span class='title'>Rejected</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Rejected']);
                                             } else {
-                                                return Html::a("<span class='badge badge-danger'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Pending']);
+                                                return Html::a("<span class='badge badge-info'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Pending']);
                                             }
                                         },
                                     ],
@@ -119,13 +119,21 @@ $this->registerJs('LogResultPlaController.updateLogResultPlaStatus();');
                                         'template' => '<div class="action-bars dropdown show"><a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a><ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">{approve}{reject}{view}</ul></div>',
                                         'buttons' => [
                                             'approve' => function ($url, $model, $key) {
-                                                return '<li><a class="dropdown-item action-bars__link updateLogResultPlaAction" href="javascript:void(0)" data-action="1" data-guid="' . $model->learner_id . '" data-newstatus="' . LogPlaResultApi::getLogResultPlaStatusTitle($model->status). '" data-statusreason="'.'"><i class="fa fa-check"></i> Approve </a></li>'; 
+                                                return '<li><a class="dropdown-item action-bars__link updateLogResultPlaAction" href="javascript:void(0)" data-action="1" data-id="' . $model->id . '" data-newstatus="' . LogPlaResultApi::getLogResultPlaStatusTitle($model->status). '" data-statusreason="'.'"><i class="fa fa-check"></i> Approve </a></li>'; 
                                             },
                                             'reject' => function ($url, $model, $key) {
-                                                return '<li><a class="dropdown-item action-bars__link updateLogResultPlaAction" href="javascript:void(0)" data-action="2" data-guid="' . $model->learner_id . '" data-newstatus="' .LogPlaResultApi::getLogResultPlaStatusTitle($model->status). '" data-statusreason="'.'"><i class="fa fa-times"></i> Reject </a></li>'; 
+                                                return '<li><a class="dropdown-item action-bars__link updateLogResultPlaAction" href="javascript:void(0)" data-action="2" data-id="' . $model->id . '" data-newstatus="' .LogPlaResultApi::getLogResultPlaStatusTitle($model->status). '" data-statusreason="'.'"><i class="fa fa-times"></i> Reject </a></li>'; 
                                             },
                                             'view' => function ($url, $model, $key) {
-                                                return '<li><a class="dropdown-item action-bars__link view" href="' . yii\helpers\Url::toRoute(['log-pla-result/view', 'guid' => $model->learner_id]) . '" target="_blank"><i class="fa fa-eye"></i> View </a></li>';
+                                                return '<li><a class="dropdown-item action-bars__link view" href="' . yii\helpers\Url::toRoute(['log-pla-result/view', 'id' => $model->id]) . '" target="_blank"><i class="fa fa-eye"></i> View </a></li>';
+                                            },
+                                        ],
+                                        'visibleButtons' => [
+                                            'approve' => function ($model) {
+                                                return ($model->status == LogPlaResultApi::STATUS_PENDING || $model->status == LogPlaResultApi::STATUS_REJECTED);
+                                            },
+                                            'reject' => function ($model) {
+                                                return ($model->status == LogPlaResultApi::STATUS_PENDING);
                                             },
                                         ],
                                         'headerOptions' => [

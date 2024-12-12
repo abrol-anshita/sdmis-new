@@ -21,7 +21,7 @@ include("includes/core/_global-header.php");
                 
                 <div class="oosctext__section">
                     
-                    <p class="text">This Journal is a biannual publication i.e in the months of July and January every year. Hence, the interested authors are requested to send their manuscript by 15th March for July edition and 15th September for January edition. However, the authors need to visit website to confirm for the theme based issues. </p>
+                    <p class="text">This Journal is a biannual publication i.e in the months of  January and July every year. Hence, the interested authors are requested to send their manuscript by 15th March for July edition and 15th September for January edition. However, the authors need to visit website to confirm for the theme based issues. </p>
 
                 </div>
             </div>

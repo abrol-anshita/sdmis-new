@@ -666,7 +666,7 @@ class HomeController extends AppController
                 }
             }
             $selectedCourseGroups = [];
-            $examSubjectGroups = StudentExamSubject::getExamSubjectGroups();
+            $examSubjectGroups = StudentExamSubject::getPublicExamSubjectGroups();
             foreach ($selectedSubjects as $selectedSubject) {
                 foreach ($examSubjectGroups as $key => $examSubjectGroup) {
                     if (in_array($selectedSubject, $examSubjectGroup)) {

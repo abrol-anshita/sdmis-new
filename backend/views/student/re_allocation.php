@@ -45,8 +45,39 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                     <div class="field-label">Un-Allocated Students</div>
                     <div class="field-value"><?=$unAllocatedStudents?> </div>
                 </li>   
+                <li class="adm-c-readOnly__screen__container__list">
+                    <div class="field-label">Allocated But Un-Evaluated</div>
+                    <div class="field-value"><?=$unAllocatedbutUnEvaluatedStudents?> </div>
+                </li>   
             </ul>
         </div> 
+        <div class="adm-c-sectionHeader design4">
+            <div class="adm-c-sectionHeader__container">
+                <div class="adm-c-sectionHeader__label">
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Select Allocation Level</div>
+            </div>
+        </div>
+    
+        <div class="adm-c-readOnly__screen__container">
+                
+            <ul class="is__review-section__list">
+                
+                <li>
+                    <span class="is__review-section__list--field "><input type="radio" name="allocation" value="unAlloc" id="unAlloc"> UnAllocated Students</span>
+                    
+                </li> 
+                            
+                <li>
+                    <span class="is__review-section__list--field "><input type="radio" name="allocation" value="AllocUnEval" id="AllocUnEval" checked = "true"> Allocated But Un-Evaluated Students</span>
+                    
+                </li>  
+                <li>
+                    <span class="is__review-section__list--field "><input type="radio" name="allocation" value="Both" id="Both" >Both</span>
+                    
+                </li>              
+            </ul>     
+        </div> 
+        <?php if (!empty($regionalCode)): ?>
         <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?> 
             <div class="adm-c-sectionHeader design4">
                 <div class="adm-c-sectionHeader__container">
@@ -58,10 +89,12 @@ $this->registerJs('TmaAllocationController.createUpdate();');
             <div class="adm-c-readOnly__screen__container">
                     
                 <ul class="is__review-section__list">
+                    
                     <li>
                         <span class="is__review-section__list--field "><input type="radio" name="radio" value="self" id="selfRC" class="js-tmaChecked" checked = "true"> Self RC</span>
                         
-                    </li>            
+                    </li> 
+                              
                     <li>
                         <span class="is__review-section__list--field "><input type="radio" name="radio" value="other" id="otherRC" class="js-tmaChecked"  data-medium-code="<?=$mediumCode?>" data-subject-code="<?=$subjectCode?>" > Other RC</span>
                         
@@ -84,7 +117,24 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 </select>
             </div>
         </div>
-     
+        <?php endif; ?>
+        <?php if (empty($regionalCode)): ?>
+        <div class="adm-c-sectionHeader design3 js-tmaListContainer "> 
+            <div class="adm-c-sectionHeader__container">
+                <div class="adm-c-sectionHeader__label">
+                    <div class="adm-c-sectionHeader__label__title fs16__medium">Select Regional Center</div>
+                </div>
+            </div>
+            <div class="adm-c-readOnly__screen__container regionalDiv">
+                <select class="chzn-select chznSearchSingle regionalCenter js-regionalCenterSelect" name="regionalCode" aria-required="true" style="display: none;">
+                    <option value="">Select Regional</option>
+                    <?php foreach ($rcList as $code => $rcName): ?>
+                        <option class="<?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : ' ' ?>" value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        </div>
+        <?php endif; ?>
         <div class="adm-c-sectionHeader design4">
             <div class="adm-c-sectionHeader__container">
                 <div class="adm-c-sectionHeader__label">
@@ -105,27 +155,33 @@ $this->registerJs('TmaAllocationController.createUpdate();');
         <div class="adm-c-sectionHeader design4 js-tmaListContainer hide">
             <div class="adm-c-sectionHeader__container">
                 <div class="adm-c-sectionHeader__label">
-                    <div class="adm-c-sectionHeader__label__title fs16__medium">Details</div>
+                    <div class="adm-c-sectionHeader__label__title fs16__medium">Select Details</div>
                 </div>
             </div>
-            <div class="adm-c-readOnly__screen__container js-allocateToAi hide">
-                <div class="sumoselectbox">
-                    <select class="sumo-select dropdownStudyCenter" multiple="multiple" name="studyCenterCode" placeholder = "Select Study Centre">
-                        <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
-                            <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
-                        <?php endforeach; ?>
-                    </select>
+            <div class="adm-c-readOnly__screen__container  has-margin-top-20 js-allocateToAi hide">
+                <div class="col-md-12 has-padding-bottom-20 ">
+                    <div class="sumoselectbox">
+                        <select class="sumo-select dropdownStudyCenter" multiple="multiple" name="studyCenterCode" placeholder = "Select Study Centre">
+                            <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
+                                <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterCode']) && $queryParams['studyCenterCode'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
                 </div>
             </div>                
         </div>
-        <div class="adm-c-readOnly__screen__container has-margin-top-20 "> 
-            <div class="col-md-12 has-padding-top-15 has-padding-bottom-20 subjectExpertBlock">
-                <div class="sumoselectbox">
-                    <div>  <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" placeholder = "Select Subject Expert">
-                
-                    </select></div>
-                </div>
-            </div>    
+        <div class="adm-c-sectionHeader design4">
+            <div class="adm-c-readOnly__screen__container has-margin-top-20 subjectExpertBlock"> 
+                <div class="col-md-12 has-padding-top-15 has-padding-bottom-20 ">
+                    <div class="sumoselectbox">
+                        <div>  
+                            <select class="js-subjectExpert sumo-select" name="subjectExpert" multiple="multiple" placeholder = "Select Subject Expert">
+                            
+                            </select>
+                        </div>
+                    </div>
+                </div>    
+            </div>
         </div>
         <div class="adm-c-readOnly__screen__container">
             <a href="" class="btn btn-dark  adm-u-pad15_22 mb-1">Cancel</a>

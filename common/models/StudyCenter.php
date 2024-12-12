@@ -996,6 +996,7 @@ class StudyCenter extends BaseStudyCenter {
 
         if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE || in_array($studentModel->disadvantage_group_id , ListType::getDisadvantageGroupForSAIED())){
             unset($params['isDisabled']);
+            $params['studyCenterType'] = self::TYPE_IS_SAIED;
         }
         
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL){
@@ -1518,6 +1519,18 @@ class StudyCenter extends BaseStudyCenter {
             }
         }
         
+    }
+
+    public static function getCentreIdFromRegionalCode($code)
+    {
+        $studyCentres = [];
+        $studyCentresData = self::findByRegionalCenterCode($code, ['selectCols' => 'id', 'resultCount' => caching\ModelCache::RETURN_ALL]);
+        if ($studyCentresData != NULL) {
+            foreach ($studyCentresData as $key => $data) {
+                $studyCentres[$key] = $data['id'];
+            }
+        }
+        return $studyCentres;
     }
     
 }

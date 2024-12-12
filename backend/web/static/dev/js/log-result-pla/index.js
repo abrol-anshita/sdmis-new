@@ -8,7 +8,7 @@ var LogResultPlaController = (function ($) {
                 e.preventDefault();
                 var elem = $(this);
                 var elem = $(this);
-                var guid = elem.data('guid');
+                var id = elem.data('id');
                 var action = elem.data('action');
                 var color = 'blue';
                 
@@ -26,7 +26,7 @@ var LogResultPlaController = (function ($) {
                 // $('#scReasonNew').html(elem.data('statusreason'));
                 // $('#scReasonNew, #scStatusNew, #modalTitleMsg').css('color', color);
                
-                if(typeof guid === "undefined" || guid === "") {
+                if(typeof id === "undefined" || id === "") {
                     return;
                 }
                 $('#statusUpdateResultPlaActionModal').modal('show');
@@ -53,7 +53,7 @@ var LogResultPlaController = (function ($) {
                         type: 'POST',
                         url: url,
                         dataType: 'json',
-                        data: {guid: guid, message : message, status: action, _csrf: yii.getCsrfToken()},
+                        data: {id: id, message : message, status: action, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
                                 if (data.success == "1") {
                                     window.location.reload();

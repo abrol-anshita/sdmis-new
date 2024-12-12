@@ -82,7 +82,7 @@ class FeeDetail extends BaseFeeDetail
     const ONDEMAND_EXAM_REVAL_FEE_PER_SUBJECT = 1200;
     
     const TMA_FEE_AMOUNT_PER_SUBJECT = 1500;
-    const ONLINE_PROCESSING_FEE = 50;
+    const ONLINE_PROCESSING_FEE = 70;
     
     const CHANGE_DETAIL_FEE_AMOUNT = 700;
     const LEVEL_A_FEE_AMOUNT = 300;
@@ -108,6 +108,7 @@ class FeeDetail extends BaseFeeDetail
     const CHANGE_PART_ADMISSION = 51;
     const RESULT_CORRECTION_FEE = 52;
     const TYPE_AGNIVEER_REGISTRATION_FEE = 53;
+    const REMOVE_SUBJECT = 54;
     //recheck : 300 : reval - 800
     
     /**
@@ -300,8 +301,8 @@ class FeeDetail extends BaseFeeDetail
             self::TOC_LATE_FEE => 'TOC Late Fee',
             self::CHANGE_SIGNATURE => 'Change Student Signature',
             self::REMOVE_TOC => 'Remove TOC',
-            self::CHANGE_COURSE => 'Change Course'
-            
+            self::CHANGE_COURSE => 'Change Course',
+            self::REMOVE_SUBJECT => 'Remove Subject'
         ];
     }
 }

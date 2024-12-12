@@ -182,7 +182,7 @@ class UserForm extends \yii\base\Model
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'regional_code' => $this->regional_code]);
             }
             
-            if (count(array_intersect($this->role_id, [AuthItem::ROLE_STUDYCENTER, AuthItem::ROLE_NODAL_CENTER])) > 0 && !empty($this->study_center_id)) {
+            if (count(array_intersect($this->role_id, [AuthItem::ROLE_STUDYCENTER, AuthItem::ROLE_NODAL_CENTER, AuthItem::ROLE_AGNIVEER_VERIFIER])) > 0 && !empty($this->study_center_id)) {
                 //Delete Attach Role Before adding new Role
                 \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'study_center_id' => $this->study_center_id]);

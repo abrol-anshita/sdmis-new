@@ -190,6 +190,19 @@ class StudentExamSubject extends BaseStudentExamSubject
             13 => [243, 249, 250],
         ];
     }
+    
+    public static function getPublicExamSubjectGroups()
+    {
+        return [
+            1  => [203,204, 205, 207, 208, 210, 228, 230, 231, 232, 233, 235, 236, 237, 238],
+          //  2  => [245, 246, 247, 248, 285],
+            3  => [303, 304, 305, 307, 310, 341, 342, 343, 344], // Group A
+            4 => [312,315,333,339], // Group C
+            5 => [313,317,335,374], // Group D
+            6 => [314,320,338,375], // Group E
+            7 => [330,331,337,373] // Group F
+        ];
+    }
 
     public static function saveData($params)
     {
@@ -303,5 +316,28 @@ class StudentExamSubject extends BaseStudentExamSubject
         return $publicRecords['exam_date'];
     }
 
+    public static function getStudentExamSubjects($studentId)
+    {
+        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        if (empty($activeExamBlock)) {
+            return false;
+        }
+        $examSubjects = self::findByParams([
+            'selectCols' => [
+                'subject_code'
+            ],
+            'studentId' => $studentId,
+            'academicYearCode' => $activeExamBlock['academicYearCode'],
+            'blockCode' => $activeExamBlock['blockCode'],
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
 
+        $subjectList = [];
+        if ($examSubjects !== NULL) {
+            foreach ($examSubjects as $subject) {
+                $subjectList[] = $subject['subject_code'];
+            }
+        }
+        return $subjectList;
+    }
 }

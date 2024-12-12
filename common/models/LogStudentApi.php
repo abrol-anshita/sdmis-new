@@ -18,6 +18,7 @@ class LogStudentApi extends BaseLogStudentApi
     const SOURCE_ITI_API = 'ITI';
 
     const TYPE_PM_VIKAS = 'PM-VIKAS';
+    const TYPE_LSC = 'LSC';
     const SOURCE_PM_VIKAS_STUDENT_API = LogStudentProfile::SOURCE_TYPE_PM_VIKAS;
     const SOURCE_LSC_STUDENT_API = LogStudentProfile::SOURCE_TYPE_LSC;
     
@@ -631,7 +632,8 @@ class LogStudentApi extends BaseLogStudentApi
     public static function sourceType()
     {
         return [
-            self::SOURCE_PM_VIKAS_STUDENT_API => self::TYPE_PM_VIKAS
+            self::SOURCE_PM_VIKAS_STUDENT_API => self::TYPE_PM_VIKAS,
+            self::SOURCE_LSC_STUDENT_API => self::TYPE_LSC
         ];
     } 
 
@@ -639,7 +641,7 @@ class LogStudentApi extends BaseLogStudentApi
     {
         return [
             \common\models\Student::SPECIAL_CATEGORY_PM_VIKAS =>  self::SOURCE_PM_VIKAS_STUDENT_API,
-            \common\models\Student::SPECIAL_CATEGORY_LSC =>  self::SOURCE_PM_VIKAS_STUDENT_API,
+            \common\models\Student::SPECIAL_CATEGORY_LSC =>  self::SOURCE_LSC_STUDENT_API,
         ];
     } 
 
