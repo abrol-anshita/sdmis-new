@@ -343,18 +343,25 @@ trait MigrateStudentTrait
 
     public function actionChangeBlock($updated_details)
     {
+        
         $studentModel = Student::findById($this->studentId, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
         $updated_details = Yii::$app->security->validateData($updated_details, Yii::$app->params['hashKey']);
+        
         if (empty($updated_details)) {
             throw new \components\exceptions\AppException('No details to be updated found');
+        }
+        $activeBlockCode = Block::getActiveBlock($studentModel->stream_code);
+        if (!empty($activeBlockCode) && $activeBlockCode != $updated_details) {
+            $updated_details = $activeBlockCode;
         }
         if ($studentModel->pay_status == Student::PAY_STATUS_UNPAID) {
             $activeAcademicYear = AcademicYear::getActiveAcademicYearCode($studentModel->stream_code);
             if (!empty($studentModel) && !empty($activeAcademicYear) && $activeAcademicYear != $studentModel->academic_year_code) {
                 $studentModel->academic_year_code = $activeAcademicYear;
             }
+
             $studentModel->block_code = $updated_details;
             $studentModel->save(true, ['block_code', 'academic_year_code']);
             $this->setSuccessMessage("Your application has been successfully moved to Stream 1 Block {$updated_details}");
