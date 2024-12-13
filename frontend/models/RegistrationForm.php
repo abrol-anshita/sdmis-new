@@ -2768,6 +2768,15 @@ class RegistrationForm extends \yii\base\Model
 
     public function UploadFiles()
     {
+        //Check for document last upload date
+        $isBeforeLastDate = \common\models\BlockDate::isBeforeLastDocumentUploadDate(
+            Yii::$app->student->identity->stream_code,
+            Yii::$app->student->identity->academic_year_code,
+            Yii::$app->student->identity->block_code
+        );
+        if(!$isBeforeLastDate){
+            throw new \components\exceptions\AppException('Document Last Uploaded date Ended !!');
+        }
         $studentId = Yii::$app->student->identity->id;
         $response = [];
         if (\Yii::$app->request->isPost) {
@@ -2941,6 +2950,16 @@ class RegistrationForm extends \yii\base\Model
 
     public function validateUploads()
     {
+        //Check for document last upload date
+        $isBeforeLastDate = \common\models\BlockDate::isBeforeLastDocumentUploadDate(
+            Yii::$app->student->identity->stream_code,
+            Yii::$app->student->identity->academic_year_code,
+            Yii::$app->student->identity->block_code
+        );
+        if(!$isBeforeLastDate){
+            throw new \components\exceptions\AppException('Document Last Uploaded date Ended !!');
+        }
+
         if (!in_array(Yii::$app->student->identity->application_status , [Student::APPLICATION_STATUS_DOC_REQUIRED, Student::APPLICATION_STATUS_PENDING])) {
             return true;
         }
