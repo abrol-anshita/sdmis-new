@@ -409,10 +409,18 @@ class BlockDate extends BaseBlockDate
     public static function isEligibleForDocumentUpload($studentId, $params = [])
     {
         $studentModel = Student::findById($studentId);
+        return self::isBeforeLastDocumentUploadDate(
+            $studentModel['stream_code'],
+            $studentModel['academic_year_code'],
+            $studentModel['block_code']
+        );
+    }
 
-        $blockDateModel = self::findByStreamCode($studentModel['stream_code'], [
-                    'academicYearCode' => $studentModel['academic_year_code'],
-                    'blockCode' => $studentModel['block_code']
+    public static function isBeforeLastDocumentUploadDate($streamCode, $academicYearCode, $blockCode)
+    {
+        $blockDateModel = self::findByStreamCode($streamCode, [
+            'academicYearCode' => $academicYearCode,
+            'blockCode' => $blockCode
         ]);
         $currentDateTime = date('Y-m-d H:i:s');
         $lastdocUploadDate = date('Y-m-d 24:00:00', strtotime($blockDateModel['last_document_upload_date']));
