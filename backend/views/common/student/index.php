@@ -77,6 +77,7 @@
         . "<option value=''>Select Action</option>"
         . "<option value='sendMessage'>Send Message</option>"
         . "<option value='sendEmail'>Send Email</option>"
+        . (!empty($showBulkExamReg) ? "<option value='bulkExamReg'>Bulk Register For Exam</option>" : "")
         . "<option value='buldIdCard'>Bulk Id-Card</option>";
         
         // && Yii::$app->user->isForeignStudyCenter() - This conditon removed on Sep 28,2022
@@ -214,7 +215,16 @@
                                 [
                                     'class' => 'yii\grid\CheckboxColumn',
                                     'name' => 'id',
-                                    'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                    // 'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                    'checkboxOptions' => function ($model, $key, $index, $column) {
+                                        return [
+                                            'class' => 'checkboxMessages',
+                                            'label' => '<span></span>', 
+                                            'labelOptions' => ['class' => 'custom-checkbox'],
+                                            'data-year-code' => $model->academic_year_code,
+                                            'data-status' => $model->application_status,
+                                        ];
+                                    },
                                     'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasNodalCenterRole() || 
                                     Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasProjectManagerJEURole() ||
                                     Yii::$app->user->hasStudyCenterRole()),
@@ -277,6 +287,21 @@
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return \components\Helper::convertNetworkTimeZone($model->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'is_exam_fee',
+                                    'label' => 'Registered For Exam',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'contentOptions' => [
+                                        'class' => 'text-center'
+                                    ],
+                                    'visible' => function($model){
+                                        return  Yii::$app->user->hasStudyCenterRole();
+                                    },
+                                    'value' => function ($model) {
+                                        return $model->stream_code == \common\models\Stream::STREAM_5CODE ? ($model->is_exam_fee == Student::EXAM_FEE_ELIGIBLE ? 'Yes' :  'No') : '';
                                     }
                                 ],
                                 [
@@ -488,12 +513,13 @@
                                         'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasStudyCenterRole()),
                                         'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
                                             'result_entry' => (Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasStudyCenterRole()) ,
+                                        'bulkExamRegSingle' => $showBulkExamReg ,
                                         //'call' =>  Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole(),
                                     ],
                                     'template' => '<div class="action-bars dropdown show">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}{re-register}{user-activity}'
+                                    . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}{re-register}{user-activity}{bulkExamRegSingle}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -543,6 +569,12 @@
                                         'processReference' => function ($url, $model, $key) {
                                             if($model->pay_status == Student::PAY_STATUS_PAID && $model->reference_no == "" && $model->application_status == Student::APPLICATION_STATUS_PENDING) {
                                                 return '<li><a  class="dropdown-item queueReference" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-exchange"></i>Generate Ref Number</a></li>';
+                                            }
+                                            return '';
+                                        },
+                                        'bulkExamRegSingle' => function ($url, $model, $key) use ($showBulkExamReg) {
+                                            if(!empty($showBulkExamReg) && $model->application_status == Student::APPLICATION_STATUS_APPROVED) {
+                                                return '<li><a  class="dropdown-item js-bulkExamRegSingle" href="javascript:;" data-id="'.$model->id.'"><i class="icon fa fa-check-square"></i>Register For Exam</a></li>';
                                             }
                                             return '';
                                         },

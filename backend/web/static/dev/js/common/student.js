@@ -1203,6 +1203,79 @@ var CommonStudentController = (function ($) {
                 }
             });
         },
+        bulkExamRegSingleAction: function (students, isSingle) {
+            $('.js-bulkExamRegSingle').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var studentId = elem.data('id');
+                if(typeof studentId === "undefined" || studentId === "") {
+                    return;
+                }
+                CommonStudentController.bulkExamReg([studentId], true);
+            });
+        },
+        bulkExamReg: function (students, isSingle) {
+            var confirmMessage = isSingle ? 'Do you really want to register this student for exam?'  
+            : 'Do you really want to register selected students for exam?';
+            bootbox.confirm({
+                title: "Confirm",
+                message: confirmMessage,
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Yes',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        var url = baseHttpPath + '/student/reg-for-exam';
+                        
+                        var errorMessages = [];
+                        var yearCode = $('.checkboxMessages[value='+students[0]+']').data('year-code');
+                        var data = {
+                            students: students,
+                            yearCode: yearCode,
+                            _csrf: yii.getCsrfToken()
+                        };
+                        $.ajax({
+                            type: 'POST',
+                            url:  url,
+                            dataType: 'json',
+                            data: data,
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    CommonStudentController.uncheckAllStudent();
+                                    $(".selectAction").val('').trigger("liszt:updated");
+
+                                    $.fn.ShowFlashMessages({
+                                        type: 'success',
+                                        message: "Student(s) Registered For Exam successfully."
+                                    });
+                                    window.location = window.location;
+                                }
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                setTimeout(function () {
+                                    $(".table__structure-scrollable .scrolling").getNiceScroll().resize().show();
+                                    $().hideScreenLoader();
+                                }, 500);
+                            }
+                        });
+                    }
+                }
+            });
+        },
         getUser: function(students, selected){
             var type = selected === "assignVerifier" ? "Verifier" : "Approver";
             var  message;
@@ -2098,6 +2171,9 @@ CommonStudentController.Listing = (function ($) {
             else if (selected === 'sendEmail') {
                 CommonStudentController.sendEmail(students);
             }
+            else if (selected === 'bulkExamReg') {
+                CommonStudentController.bulkExamReg(students);
+            }
             else if (selected === 'buldIdCard') {
                 CommonStudentController.buldIdCard(students);
             }
@@ -2120,6 +2196,7 @@ CommonStudentController.Listing = (function ($) {
         CommonStudentController.queueReference();
         CommonStudentController.changeStudyCenter();
         CommonStudentController.export();
+        CommonStudentController.bulkExamRegSingleAction();
 
         $('.js-pageSelect').on('change', function(e){
             var elem = $(this);
