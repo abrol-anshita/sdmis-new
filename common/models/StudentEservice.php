@@ -506,7 +506,8 @@ class StudentEservice extends BaseStudentEservice
                     Eservice::DOB_CHANGE,
                     Eservice::SOCIAL_CATEGORY_CHANGE,
                     Eservice::DISABILITY_CHANGE,
-                    Eservice::REMOVE_SUBJECT))) {
+                    Eservice::REMOVE_SUBJECT,
+                    Eservice::REMOVE_TOC))) {
             if (\Yii::$app->id == "app-frontend") {
                 Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
             }

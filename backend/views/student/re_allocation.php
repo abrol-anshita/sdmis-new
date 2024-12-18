@@ -109,12 +109,15 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 </div>
             </div>
             <div class="adm-c-readOnly__screen__container regionalDiv hide">
-                <select class="chzn-select chznSearchSingle regionalCenter js-regionalCenterSelect" name="regionalCode" aria-required="true" style="display: none;">
-                    <option value="">Select Regional</option>
-                    <?php foreach ($rcList as $code => $rcName): ?>
-                        <option class="<?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'js-self' : 'js-rcOthers hide' ?>" value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
-                    <?php endforeach; ?>
-                </select>
+                <div class="col-md-12 has-padding-bottom-20 ">
+                    <div class="sumoselectbox">
+                        <select class="sumo-select regionalCenter js-regionalCenterSelect" name="regionalCode" multiple="multiple" placeholder = "Select Regional">
+                            <?php foreach ($rcList as $code => $rcName): ?>
+                                <option class="<?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'js-self' : 'js-rcOthers hide' ?>" value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
             </div>
         </div>
         <?php endif; ?>
@@ -126,12 +129,15 @@ $this->registerJs('TmaAllocationController.createUpdate();');
                 </div>
             </div>
             <div class="adm-c-readOnly__screen__container regionalDiv">
-                <select class="chzn-select chznSearchSingle regionalCenter js-regionalCenterSelect" name="regionalCode" aria-required="true" style="display: none;">
-                    <option value="">Select Regional</option>
-                    <?php foreach ($rcList as $code => $rcName): ?>
-                        <option class="<?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : ' ' ?>" value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
-                    <?php endforeach; ?>
-                </select>
+                <div class="col-md-12 has-padding-bottom-20 ">
+                    <div class="sumoselectbox">
+                        <select class="sumo-select regionalCenter js-regionalCenterSelect" multiple="multiple" name="regionalCode" placeholder = "Select Regional">
+                            <?php foreach ($rcList as $code => $rcName): ?>
+                                <option class="<?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : ' ' ?>" value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
             </div>
         </div>
         <?php endif; ?>

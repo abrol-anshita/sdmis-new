@@ -189,6 +189,8 @@ class TmaReAllocationSearch extends Student
             $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $params['mediumCode']]);
         }
         
+        $query->andWhere('student.academic_year_code < :academicYearLessThan', [':academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024]);
+        
         $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
         $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $blockData['academicYearCode']]);
         $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $blockData['blockCode']]);
