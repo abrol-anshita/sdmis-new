@@ -38,11 +38,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                                 ]),
                                 [
                                     'class' => 'chzn-select',
-                                    'prompt' => 'Select Academic Year',
-                                    'value' => key(\common\models\AcademicYear::getAcademicYearDropdown([
-                                        'disallowStatus' => true,
-                                        'isAllowFilter' => 1
-                                    ])) // Set the default selected value to the first element (most recent)
+                                    'prompt' => 'Select Academic Year'                                    
                                 ]
                             )->label(FALSE);
                         ?>
