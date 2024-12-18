@@ -73,7 +73,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                            common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                            common\models\Course::getProjectCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
                         )->label(FALSE);
                         ?>
                     </div>
