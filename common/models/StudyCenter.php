@@ -238,7 +238,12 @@ class StudyCenter extends BaseStudyCenter {
         }
         
         if (isset($params['regionalCenterCode'])) {
-            $modelAQ->andWhere(self::tableName() . '.regional_center_code =:regionalCenterCode', [':regionalCenterCode' => $params['regionalCenterCode']]);
+            if (is_array($params['regionalCenterCode'])) {
+                $modelAQ->andWhere(['IN', self::tableName() . '.regional_center_code', $params['regionalCenterCode']]);
+            }
+            else {
+                $modelAQ->andWhere(self::tableName() . '.regional_center_code =:regionalCenterCode', [':regionalCenterCode' => $params['regionalCenterCode']]);
+            }
         }
            
         if (isset($params['joinWithStudyCenterSeat']) && in_array($params['joinWithStudyCenterSeat'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
