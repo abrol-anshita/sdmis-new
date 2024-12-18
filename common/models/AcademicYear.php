@@ -138,29 +138,30 @@ class AcademicYear extends BaseAcademicYear
     }
 
     public static function getAcademicYearDropdown($params = [])
-    {
-        
-        if(!isset($params['disallowStatus'])) {
-            $params['status'] = caching\ModelCache::IS_ACTIVE_YES;
-        }
-        
-        $params['forceCache'] = true;
-        $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
-                            'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-                            'resultCount' => caching\ModelCache::RETURN_ALL
-                                ], $params));
-
-        $academicYearArr = [];
-        foreach ($academicYearModel as $academicYear) {
-            $academicYearArr[$academicYear['code']] = $academicYear['name'];
-            if($academicYear['is_active'] == caching\ModelCache::IS_ACTIVE_YES){
-                break;
-            }
-        }
-      
-        return $academicYearArr;
-        
+{
+    if (!isset($params['disallowStatus'])) {
+        $params['status'] = caching\ModelCache::IS_ACTIVE_YES;
     }
+
+    $params['forceCache'] = true;
+    $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
+        'isDeleted' => caching\ModelCache::IS_DELETED_NO,
+        'resultCount' => caching\ModelCache::RETURN_ALL
+    ], $params));
+
+    $academicYearArr = [];
+    foreach ($academicYearModel as $academicYear) {
+        $academicYearArr[$academicYear['code']] = $academicYear['name'];
+        if ($academicYear['is_active'] == caching\ModelCache::IS_ACTIVE_YES) {
+            break;
+        }
+    }
+
+    // Sort the array in descending order
+    arsort($academicYearArr);
+
+    return $academicYearArr;
+}
 
     public static function getActiveAcademicYearCode($streamCode)
     {
@@ -184,7 +185,7 @@ class AcademicYear extends BaseAcademicYear
         if($currentCode){
             $params['currentCode'] = $currentCode;
         } else {
-            $params['currentCode'] = AcademicYear::getActiveAcademicYearCode($params['streamCode']);
+          //  $params['currentCode'] = AcademicYear::getActiveAcademicYearCode($params['streamCode']);
         
             if(isset($params['currentActive']) && $params['currentActive'] == true){
             $params['currentCode'] = AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE); 
@@ -194,12 +195,14 @@ class AcademicYear extends BaseAcademicYear
                             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
                             'resultCount' => caching\ModelCache::RETURN_ALL
                                 ], $params));
-
+        
         $academicYearArr = [];
         foreach ($academicYearModel as $academicYear) {
             $academicYearArr[$academicYear['code']] = $academicYear['name'];
         }
-
+        // Sort the array in descending order
+        arsort($academicYearArr);
+        
         return $academicYearArr;
     }
     
@@ -217,7 +220,9 @@ class AcademicYear extends BaseAcademicYear
         foreach ($academicYearModel as $academicYear) {
             $academicYearArr[$academicYear['code']] = $academicYear['name'];
         }
-
+        // Sort the array in descending order
+        arsort($academicYearArr);
+        
         return $academicYearArr;
     } 
     
@@ -234,6 +239,10 @@ class AcademicYear extends BaseAcademicYear
         foreach ($academicYearModel as $academicYear) {
             $academicYearArr[$academicYear['code']] = $academicYear['code'];
         }
+        
+        // Sort the array in descending order
+        arsort($academicYearArr);
+        
         return $academicYearArr;
     }   
 

@@ -17,7 +17,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown([],true);
 $subject = \common\models\Subject::getSubjectDropdown(null,['isSecSrSecOnly'=>true]);
-$academicList = ['2021' => 2021, '2022' => 2022];
+$academicList = ['2022' => 2022,'2021' => 2021];
 $blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => common\models\Stream::STREAM_1CODE]);
 
 $this->registerJs('CommonStudentController.listing();');

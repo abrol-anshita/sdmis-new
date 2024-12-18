@@ -13,7 +13,7 @@ $queryString =  substr($queryString, 0, -1);
 
 $this->title = 'District Wise Seats Allocated And Utilized Report';
 
-$academicList = ['2020'=>2020,'2021' => 2021,'2022'=>2022];
+$academicList = ['2022'=>2022,'2021' => 2021,'2020'=>2020];
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 

@@ -27,15 +27,26 @@ $form = yii\bootstrap\ActiveForm::begin([
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="chosen-container chosen-container-single">
 
-                        <?=
-                        $form->field($model, 'academic_year_code', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
-                            'disallowStatus' => true,
-                            'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
-                        )->label(FALSE);
+                        <?= 
+                            $form->field($model, 'academic_year_code', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])
+                            ->dropDownList(
+                                \common\models\AcademicYear::getAcademicYearDropdown([
+                                    'disallowStatus' => true,
+                                    'isAllowFilter' => 1
+                                ]),
+                                [
+                                    'class' => 'chzn-select',
+                                    'prompt' => 'Select Academic Year',
+                                    'value' => key(\common\models\AcademicYear::getAcademicYearDropdown([
+                                        'disallowStatus' => true,
+                                        'isAllowFilter' => 1
+                                    ])) // Set the default selected value to the first element (most recent)
+                                ]
+                            )->label(FALSE);
                         ?>
+
                     </div>
                 </div>
             </div>

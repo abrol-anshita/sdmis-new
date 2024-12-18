@@ -15,7 +15,7 @@ foreach ($queryParam as $key => $value) {
 }
 $queryString =  substr($queryString, 0, -1);
 $blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => Stream::STREAM_1CODE]);
-$academicList = ['2021' => 2021, '2022' => 2022, '2023' => 2023];
+$academicList = ['2023' => 2023, '2022' => 2022,'2021' => 2021 ];
 $this->title = "Student Wise Number of Subjects for which TMA is uploaded";
 
 $this->registerJs("$(document).ready(function () {
