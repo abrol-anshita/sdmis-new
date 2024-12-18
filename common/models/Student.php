@@ -454,12 +454,17 @@ class Student extends BaseStudent implements IdentityInterface
         return FALSE;
     }
 
-    public static function getAdmissionType()
+    public static function getAdmissionType($type = null)
     {
-        return [
+        $types = [
             Student::ADMISSION_TYPE_DOMESTIC => 'Domestic',
             Student::ADMISSION_TYPE_FOREIGN => 'Foriegn',
         ];
+
+        if($type !== null){
+            return isset($types[ $type ]) ? $types[ $type ] : '-';
+        }
+        return $types;
     }
     private static function findByParams($params = [])
     {

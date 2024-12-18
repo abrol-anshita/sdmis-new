@@ -83,6 +83,10 @@ class StudentSearch extends \common\models\Student
     public $vos_pay_status = FALSE;
     public $agniveer = FALSE;
 
+    public $registered_for_exam = 0; // filter - show all
+    const IS_REGISTERED_FOR_EXAM_YES = 1; // filter - show Yes
+    const IS_REGISTERED_FOR_EXAM_NO = 2; // filter - show No
+
     public $page_size;
     
     const SHORT_FEE_PAID = 1;
@@ -117,6 +121,7 @@ class StudentSearch extends \common\models\Student
             [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date', 'master_name','tmaMarksAwarded','theoryMarksAwarded','practicalMarksAwarded',], 'string'],
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'is_deleted', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
+                'registered_for_exam',
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
                 'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category','page_size','trade_id','subject_code','is_appear'], 'integer']
         ];
@@ -404,6 +409,13 @@ class StudentSearch extends \common\models\Student
                 $query->andWhere('student.parent_child_id IS NOT NULL');
             }
             
+        }
+
+        if (Yii::$app->user->can(\common\models\AuthItem::STUDY_CENTER_APPROVED)) {
+            if($this->registered_for_exam == 1 || $this->registered_for_exam == 2){
+                $isRegistered = $this->registered_for_exam == self::IS_REGISTERED_FOR_EXAM_YES ? Student::EXAM_FEE_ELIGIBLE : Student::EXAM_FEE_NOT_ELIGIBLE;
+                $query->andWhere('student.is_exam_fee =:isRegisteredForExam', [':isRegisteredForExam' => $isRegistered]);
+            }
         }
 
         if (Yii::$app->user->hasProjectManagerRole()) {

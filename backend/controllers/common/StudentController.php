@@ -195,7 +195,7 @@ class StudentController extends \backend\controllers\AdminController
             
             $requestParams = \Yii::$app->request->queryParams;
             $requestParams['selectCols'] = array('student.id','student.pay_status','student.guid','student.name','student.father_name','student.reference_no','enrollment_no',
-                                                'student.email','student.mobile_no','student.block_code','student.course_code','student.is_books_sent','student.created_on','student.is_special_category','student.academic_year_code','student.is_exam_fee',
+                                                'student.email','student.mobile_no','student.block_code','student.course_code','student.is_books_sent','student.created_on','student.is_special_category','student.academic_year_code','student.is_exam_fee','student.admission_type',
                                                 'student.stream_code','student.application_status','student.religion_id','student.medium_code','student.is_books_received','student.books_received_response_date','student.tracking_no','student.trade_id','student.identity_no','student.identity_type', 'student.trade_id');
             
             if (empty($requestParams['StudentSearch'])) {
@@ -2158,6 +2158,21 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        $this->registerOrDeRegisterStudentsForExam();
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    public function actionDeRegForExam()
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $this->registerOrDeRegisterStudentsForExam(true);
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    private function registerOrDeRegisterStudentsForExam($deRegister = false)
+    {
         $postParams = Yii::$app->request->post();
         
         if(empty($postParams['students'])){
@@ -2185,7 +2200,7 @@ class StudentController extends \backend\controllers\AdminController
 
         $failed = [];
         try {
-            $students = $postParams['students'];
+            $students = $deRegister ? [$postParams['students'][0]] : $postParams['students']; // deRegister is only for single student 
             if (is_array($students) && count($students) > 0) {
                 $studentModels = Student::findByKeys([
                     'inIds' => $students, 
@@ -2195,10 +2210,12 @@ class StudentController extends \backend\controllers\AdminController
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
                 ]);
+                $total = count($studentModels);
+                $examRegisterationFlagValue = $deRegister ?  Student::EXAM_FEE_NOT_ELIGIBLE : Student::EXAM_FEE_ELIGIBLE ;
                 foreach($studentModels as $studentModel) {
                     try {
-                        if($studentModel->is_exam_fee == Student::EXAM_FEE_ELIGIBLE) continue; // skip if alredy set
-                        $studentModel->is_exam_fee = Student::EXAM_FEE_ELIGIBLE; // set for exam
+                        if($studentModel->is_exam_fee == $examRegisterationFlagValue) continue; // skip if alredy set
+                        $studentModel->is_exam_fee = $examRegisterationFlagValue; // set for exam
                         if(!$studentModel->save()){ throw new \components\exceptions\AppException($studentModel->getErrors());}
                     } catch (\Exception $ex) {
                         $failed[$studentModel->id] = "Id " . $studentModel->id .": " . $ex->getMessage();
@@ -2212,10 +2229,12 @@ class StudentController extends \backend\controllers\AdminController
         if(!empty($failed)){
             $message = implode(',<br>',$failed);
             Yii::$app->session->setFlash('failed', $message);
+            return 2;
         } else {
-            Yii::$app->session->setFlash('success', "Student(s) Registered For Exam successfully.");
+            Yii::$app->session->setFlash('success', "Student(s) ". ($deRegister ? "De-Registered From" : "Registered For")."  Exam Successfully.");
+            return 1;
         }
-        return \components\Helper::outputJsonResponse(['success' => 1]);
+        return 0;
     }
 
     public function actionBulkPaymentSelectStudentSubjects()

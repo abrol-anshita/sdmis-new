@@ -55,7 +55,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                                 'showBlock' => TRUE,
                                 'forceCache' => TRUE,
                                 'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
-                            ]),  ['class' => 'chzn-select', 'prompt' => 'Select stream']
+                            ]),  ['class' => 'chzn-select steam_code', 'prompt' => 'Select stream']
                         )->label(FALSE);
                         ?>
                     </div>
@@ -771,6 +771,25 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
+        <?php if(Yii::$app->user->can(\common\models\AuthItem::STUDY_CENTER_APPROVED)):?>
+            <div class="form-grider design1" data-index='46'>
+                <div class="cop-form--container">
+                    <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                        <?=
+                            $form->field($model, 'registered_for_exam', [
+                                'template' => "{label}\n{input}\n{hint}\n{error}",
+                            ])->dropDownList([
+                                StudentSearch::IS_REGISTERED_FOR_EXAM_YES => 'Is Registered For Exam - Yes',
+                                StudentSearch::IS_REGISTERED_FOR_EXAM_NO => 'Is Registered For Exam - No',
+                            ], [
+                                'class' => 'chzn-select  registered_for_exam' . ( $model->is_exam_fee == \common\models\Stream::STREAM_5CODE ? '' : ' d-none '), 'prompt' => 'Is Registered For Exam', 
+                                ]
+                            )->label(FALSE);
+                        ?>
+                    </div>
+                </div>
+            </div>
+        <?php endif; ?>
 
         <div class="action-button">
             <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn btn-primary adm-u-pad10_30 theme-button ml-3 mb-3 studentSearchBtn', 'type' => 'submit']) ?>

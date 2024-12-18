@@ -1204,6 +1204,9 @@ var CommonStudentController = (function ($) {
             });
         },
         bulkExamRegSingleAction: function (students, isSingle) {
+            if(typeof $('.steam_code').val() != 5) {
+                $('#studentsearch_registered_for_exam_chosen').addClass('d-none');
+            }
             $('.js-bulkExamRegSingle').on('click', function (e) {
                 e.preventDefault();
                 var elem = $(this);
@@ -1211,12 +1214,24 @@ var CommonStudentController = (function ($) {
                 if(typeof studentId === "undefined" || studentId === "") {
                     return;
                 }
-                CommonStudentController.bulkExamReg([studentId], true);
+                var deRegister = elem.hasClass('deRegister') ? true : false;
+                CommonStudentController.bulkExamReg([studentId], true, deRegister);
+            });
+            $('.steam_code').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var val = elem.val();
+                if(typeof val != "undefined" && val == 5) {
+                    $('#studentsearch_registered_for_exam_chosen').removeClass('d-none');
+                } else {
+                    $('#studentsearch_registered_for_exam_chosen').addClass('d-none');
+                }
             });
         },
-        bulkExamReg: function (students, isSingle) {
-            var confirmMessage = isSingle ? 'Do you really want to register this student for exam?'  
-            : 'Do you really want to register selected students for exam?';
+        bulkExamReg: function (students, isSingle, deRegister) {
+            var action = deRegister ? 'de-register' : 'register';
+            var confirmMessage = isSingle ? 'Do you really want to ' + action + ' this student for exam?'  
+            : 'Do you really want to ' + action + ' selected students for exam?';
             bootbox.confirm({
                 title: "Confirm",
                 message: confirmMessage,
@@ -1233,7 +1248,7 @@ var CommonStudentController = (function ($) {
                 },
                 callback: function (result) {
                     if (result == true) {
-                        var url = baseHttpPath + '/student/reg-for-exam';
+                        var url = baseHttpPath + '/student/' + ( deRegister ? 'de-reg-for-exam' : 'reg-for-exam' );
                         
                         var errorMessages = [];
                         var yearCode = $('.checkboxMessages[value='+students[0]+']').data('year-code');
@@ -1251,11 +1266,6 @@ var CommonStudentController = (function ($) {
                                 if (data.success == "1") {
                                     CommonStudentController.uncheckAllStudent();
                                     $(".selectAction").val('').trigger("liszt:updated");
-
-                                    $.fn.ShowFlashMessages({
-                                        type: 'success',
-                                        message: "Student(s) Registered For Exam successfully."
-                                    });
                                     window.location = window.location;
                                 }
                             },
