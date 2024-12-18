@@ -2229,12 +2229,9 @@ class StudentController extends \backend\controllers\AdminController
         if(!empty($failed)){
             $message = implode(',<br>',$failed);
             Yii::$app->session->setFlash('failed', $message);
-            return 2;
         } else {
             Yii::$app->session->setFlash('success', "Student(s) ". ($deRegister ? "De-Registered From" : "Registered For")."  Exam Successfully.");
-            return 1;
         }
-        return 0;
     }
 
     public function actionBulkPaymentSelectStudentSubjects()
