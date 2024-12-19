@@ -40,7 +40,7 @@ $showSearchCls = (isset($searchParams['OndemandSearch']) && array_filter($search
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
                     ->dropDownList(
-                        common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]), ['class' => 'chzn-select academic-year' , 'prompt' => 'Select Academic Year']
+                        common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' =>true,'isAllowFilter' => 1]), ['class' => 'chzn-select academic-year' , 'prompt' => 'Select Academic Year']
                     )->label(FALSE);
                 ?>
                 </div>

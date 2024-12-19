@@ -26,7 +26,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                         'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
                         'errorOptions' => ['class' => ' cop-form--help-block'],
                         'template' => "<div class='head-wrapper'><div class='head-wrapper__title '>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-                    ])->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' => true]),['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    ])->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' =>true,'isAllowFilter' => 1]),['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                     )->label('Academic Year');
                 ?>
                 <?=
