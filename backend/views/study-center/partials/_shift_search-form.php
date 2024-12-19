@@ -37,6 +37,7 @@ $showSearchCls = (isset($searchParams['StudyCenterSearch']) && array_filter($sea
                             'template' => "{input}",
                         ])
                         ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown([
+                            'disallowStatus' =>true,'isAllowFilter' => 1,
                             'forceCache' => TRUE,
                             'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
                         ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']

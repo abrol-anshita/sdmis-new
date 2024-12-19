@@ -120,7 +120,7 @@ if(!empty($model->tma_media_id)){
                     
                       
                       <?php 
-                        $academicYearCode =  common\models\AcademicYear::getAcademicYearDropdown();
+                        $academicYearCode =  common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' =>true,'isAllowFilter' => 1]);
                         $academicYearCode = array_keys($academicYearCode)[0];
                       ?>
                         <input name="academicYearCode" type="hidden" value="<?= $academicYearCode; ?>" />

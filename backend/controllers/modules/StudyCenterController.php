@@ -417,7 +417,7 @@ class StudyCenterController extends StudentController
             
             //lists
             $courses = \common\models\Course::getCourseDropdown();
-            $years = \common\models\AcademicYear::getAcademicYearDropdown();
+            $years = \common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' =>true,'isAllowFilter' => 1]);
             $blocks = \common\models\Stream::getStreamDropdown([
                         'showBlock' => TRUE,
                         'forceCache' => TRUE,

@@ -49,7 +49,7 @@ if(!empty($maximumTimestamp)) {
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?=
-                    yii\bootstrap\Html::dropDownList('academic_year_code', NULL, \common\models\AcademicYear::getAcademicYearDropdown(), [
+                    yii\bootstrap\Html::dropDownList('academic_year_code', NULL, \common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' =>true,'isAllowFilter' => 1]), [
                         'prompt' => 'Select Academic Year',
                         'class' => 'chzn-select',
                     ]);

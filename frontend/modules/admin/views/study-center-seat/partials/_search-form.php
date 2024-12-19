@@ -41,7 +41,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                     $form->field($model, 'academic_year_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select state', 'prompt' => 'Select Academic Year']
+                    ->dropDownList(AcademicYear::getAcademicYearDropdown(['disallowStatus' =>true,'isAllowFilter' => 1]), ['class' => 'chzn-select state', 'prompt' => 'Select Academic Year']
                     )->label(false)
             ?>
 

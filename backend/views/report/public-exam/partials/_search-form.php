@@ -38,7 +38,7 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                         $form->field($model, 'academic_year_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                        ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown(['disallowStatus' =>true,'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                         )->label(FALSE);
                     ?>
                 </div>
@@ -71,7 +71,7 @@ $showSearchCls = (isset($searchParams['AccountSearchForm']) && array_filter($sea
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(common\models\AcademicYear::getAcademicYearDropdown([
-                            'disallowStatus' => true
+                            'disallowStatus' =>true,'isAllowFilter' => 1
                         ]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                         )->label(FALSE);
                     ?>
