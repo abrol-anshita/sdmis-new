@@ -85,7 +85,7 @@ $showSearchCls = (isset($searchParams['SummativeAssessmentSearch']) && array_fil
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                                \common\models\AcademicYear::getAcademicYearDropdown(['code' => $activeBlockDate['academic_year_code'], 'disallowStatus' =>true]), ['class' => 'chzn-select']
+                                \common\models\AcademicYear::getAcademicYearDropdown(['code' => $activeBlockDate['academic_year_code'], 'disallowStatus' =>true,'isAllowFilter' => 1]), ['class' => 'chzn-select']
                         )->label(FALSE);
                     ?>
                 </div>
