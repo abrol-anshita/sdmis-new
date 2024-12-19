@@ -195,7 +195,7 @@ class StudentController extends \backend\controllers\AdminController
             
             $requestParams = \Yii::$app->request->queryParams;
             $requestParams['selectCols'] = array('student.id','student.pay_status','student.guid','student.name','student.father_name','student.reference_no','enrollment_no',
-                                                'student.email','student.mobile_no','student.block_code','student.course_code','student.is_books_sent','student.created_on','student.is_special_category',
+                                                'student.email','student.mobile_no','student.block_code','student.course_code','student.is_books_sent','student.created_on','student.is_special_category','student.academic_year_code','student.is_exam_fee','student.admission_type',
                                                 'student.stream_code','student.application_status','student.religion_id','student.medium_code','student.is_books_received','student.books_received_response_date','student.tracking_no','student.trade_id','student.identity_no','student.identity_type', 'student.trade_id');
             
             if (empty($requestParams['StudentSearch'])) {
@@ -2151,6 +2151,87 @@ class StudentController extends \backend\controllers\AdminController
             }
         }
         return $this->render('bulk-payment', ['students' => $students]);
+    }
+
+    public function actionRegForExam()
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $this->registerOrDeRegisterStudentsForExam();
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    public function actionDeRegForExam()
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $this->registerOrDeRegisterStudentsForExam(true);
+        return \components\Helper::outputJsonResponse(['success' => 1]);
+    }
+
+    private function registerOrDeRegisterStudentsForExam($deRegister = false)
+    {
+        $postParams = Yii::$app->request->post();
+        
+        if(empty($postParams['students'])){
+            throw new \components\exceptions\AppException('You have not selected any students for bulk exam registration');
+        }
+
+        if(empty($postParams['yearCode'])){
+            throw new \components\exceptions\AppException('Invalid request');
+        }
+
+        $yearCode = $postParams['yearCode'];
+        // check block date exam_valid_upto
+        $blockDate = \common\models\BlockDate::findByStreamCode(\common\models\Stream::STREAM_5CODE,[
+            'selectCols' => ['exam_valid_upto'],
+            'academicYearCode' => $yearCode,
+        ]);
+
+        if(empty($blockDate['exam_valid_upto'])){
+            throw new \components\exceptions\AppException('Could not register for now. Please contact support.');
+        }
+
+        if(strtotime('now') > strtotime($blockDate['exam_valid_upto'])){
+            throw new \components\exceptions\AppException('Students of academic year '.$yearCode.' are not eligible for exam registration.');
+        }
+
+        $failed = [];
+        try {
+            $students = $deRegister ? [$postParams['students'][0]] : $postParams['students']; // deRegister is only for single student 
+            if (is_array($students) && count($students) > 0) {
+                $studentModels = Student::findByKeys([
+                    'inIds' => $students, 
+                    'academicYearCode' => $yearCode,
+                    'streamCode' => \common\models\Stream::STREAM_5CODE,
+                    'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
+                    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                $total = count($studentModels);
+                $examRegisterationFlagValue = $deRegister ?  Student::EXAM_FEE_NOT_ELIGIBLE : Student::EXAM_FEE_ELIGIBLE ;
+                foreach($studentModels as $studentModel) {
+                    try {
+                        if($studentModel->is_exam_fee == $examRegisterationFlagValue) continue; // skip if alredy set
+                        $studentModel->is_exam_fee = $examRegisterationFlagValue; // set for exam
+                        if(!$studentModel->save()){ throw new \components\exceptions\AppException($studentModel->getErrors());}
+                    } catch (\Exception $ex) {
+                        $failed[$studentModel->id] = "Id " . $studentModel->id .": " . $ex->getMessage();
+                    }
+                }
+            }
+        }
+        catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+        if(!empty($failed)){
+            $message = implode(',<br>',$failed);
+            Yii::$app->session->setFlash('failed', $message);
+        } else {
+            Yii::$app->session->setFlash('success',($deRegister ? "Student De-Registered From" : "Student(s) Registered For")."  Exam Successfully.");
+        }
     }
 
     public function actionBulkPaymentSelectStudentSubjects()
