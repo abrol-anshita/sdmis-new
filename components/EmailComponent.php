@@ -366,11 +366,15 @@ class EmailComponent extends \yii\base\Component
         }
 
         $templateParams = [
+            'name' => $studentModel->name,
             'referenceNo' => $studentModel->reference_no,
             'stream' => \common\models\Stream::getStreamName($studentModel->stream_code),
+            'block' => \common\models\Block::getNameByCode($studentModel->block_code),
+            'course' => \common\models\Course::getNameByCode($studentModel->course_code),           
             'transactionId' => $transactionModel['transaction_id'],
             'amount' => $transactionModel['amount'],
             'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
+            'ipAddress' => $studentModel->ip_address,
             'staticPath' => $this->staticPath,
             'content' => $templateModel['template'],
         ];
