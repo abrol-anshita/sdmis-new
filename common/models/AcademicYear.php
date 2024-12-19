@@ -146,20 +146,17 @@ class AcademicYear extends BaseAcademicYear
     $params['forceCache'] = true;
     $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
         'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-        'resultCount' => caching\ModelCache::RETURN_ALL
+        'resultCount' => caching\ModelCache::RETURN_ALL,
+        'orderBy' => ['academic_year.code' => SORT_DESC]
     ], $params));
-
+    
     $academicYearArr = [];
     foreach ($academicYearModel as $academicYear) {
         $academicYearArr[$academicYear['code']] = $academicYear['name'];
-        if ($academicYear['is_active'] == caching\ModelCache::IS_ACTIVE_YES) {
+        if ($academicYear['is_allow_filter'] == 0) {
             break;
         }
     }
-
-    // Sort the array in descending order
-    arsort($academicYearArr);
-
     return $academicYearArr;
 }
 
@@ -193,15 +190,15 @@ class AcademicYear extends BaseAcademicYear
         }
         $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
                             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-                            'resultCount' => caching\ModelCache::RETURN_ALL
+                            'resultCount' => caching\ModelCache::RETURN_ALL,
+                            'orderBy' => ['academic_year.code' => SORT_DESC]
                                 ], $params));
         
         $academicYearArr = [];
         foreach ($academicYearModel as $academicYear) {
             $academicYearArr[$academicYear['code']] = $academicYear['name'];
         }
-        // Sort the array in descending order
-        arsort($academicYearArr);
+        
         
         return $academicYearArr;
     }
@@ -220,9 +217,7 @@ class AcademicYear extends BaseAcademicYear
         foreach ($academicYearModel as $academicYear) {
             $academicYearArr[$academicYear['code']] = $academicYear['name'];
         }
-        // Sort the array in descending order
-        arsort($academicYearArr);
-        
+                
         return $academicYearArr;
     } 
     
@@ -233,6 +228,7 @@ class AcademicYear extends BaseAcademicYear
         $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
                             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
                             'resultCount' => caching\ModelCache::RETURN_ALL,
+                            'orderBy' => ['name' => SORT_DESC]
                         ], $params));
 
         $academicYearArr = [];
@@ -240,8 +236,6 @@ class AcademicYear extends BaseAcademicYear
             $academicYearArr[$academicYear['code']] = $academicYear['code'];
         }
         
-        // Sort the array in descending order
-        arsort($academicYearArr);
         
         return $academicYearArr;
     }   
