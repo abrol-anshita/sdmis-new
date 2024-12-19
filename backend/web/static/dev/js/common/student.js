@@ -1204,7 +1204,7 @@ var CommonStudentController = (function ($) {
             });
         },
         bulkExamRegSingleAction: function (students, isSingle) {
-            if(typeof $('.steam_code').val() != 5) {
+            if($('.steam_code').val() != 5) {
                 $('#studentsearch_registered_for_exam_chosen').addClass('d-none');
             }
             $('.js-bulkExamRegSingle').on('click', function (e) {

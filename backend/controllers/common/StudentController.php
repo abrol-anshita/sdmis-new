@@ -2230,7 +2230,7 @@ class StudentController extends \backend\controllers\AdminController
             $message = implode(',<br>',$failed);
             Yii::$app->session->setFlash('failed', $message);
         } else {
-            Yii::$app->session->setFlash('success', "Student(s) ". ($deRegister ? "De-Registered From" : "Registered For")."  Exam Successfully.");
+            Yii::$app->session->setFlash('success',($deRegister ? "Student De-Registered From" : "Student(s) Registered For")."  Exam Successfully.");
         }
     }
 

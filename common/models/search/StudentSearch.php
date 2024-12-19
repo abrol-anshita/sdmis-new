@@ -413,8 +413,11 @@ class StudentSearch extends \common\models\Student
 
         if (Yii::$app->user->can(\common\models\AuthItem::STUDY_CENTER_APPROVED)) {
             if($this->registered_for_exam == 1 || $this->registered_for_exam == 2){
-                $isRegistered = $this->registered_for_exam == self::IS_REGISTERED_FOR_EXAM_YES ? Student::EXAM_FEE_ELIGIBLE : Student::EXAM_FEE_NOT_ELIGIBLE;
-                $query->andWhere('student.is_exam_fee =:isRegisteredForExam', [':isRegisteredForExam' => $isRegistered]);
+                if($this->registered_for_exam == self::IS_REGISTERED_FOR_EXAM_YES){
+                    $query->andWhere('student.is_exam_fee =:isRegisteredForExam', [':isRegisteredForExam' => Student::EXAM_FEE_ELIGIBLE]);
+                } else {
+                    $query->andWhere('student.is_exam_fee IS NULL OR student.is_exam_fee=:isRegisteredForExam', [':isRegisteredForExam' => Student::EXAM_FEE_NOT_ELIGIBLE]);
+                }
             }
         }
 
