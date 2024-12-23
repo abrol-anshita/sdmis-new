@@ -411,7 +411,8 @@ class StudentSearch extends \common\models\Student
             
         }
 
-        if (Yii::$app->user->can(\common\models\AuthItem::STUDY_CENTER_APPROVED)) {
+        // registered_for_exam - only for OBE STREAM CODE 5 
+        if (Yii::$app->user->can(\common\models\AuthItem::STUDY_CENTER_APPROVED) && $this->stream_code == \common\models\Stream::STREAM_5CODE) {
             if($this->registered_for_exam == 1 || $this->registered_for_exam == 2){
                 if($this->registered_for_exam == self::IS_REGISTERED_FOR_EXAM_YES){
                     $query->andWhere('student.is_exam_fee =:isRegisteredForExam', [':isRegisteredForExam' => Student::EXAM_FEE_ELIGIBLE]);
