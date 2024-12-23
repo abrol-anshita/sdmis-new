@@ -157,6 +157,9 @@ class Student extends BaseStudent implements IdentityInterface
     const EXAM_FEE_RW = 5;
 
     const NOT_SAME_AS_PERMANENT_ADDRESS = 0;
+
+    const X_PASSING_MONTH_APRIL = 4;
+    const X_PASSING_MONTH_OCTOBER = 10;
     
     public $jobError;
     public $data = '';
