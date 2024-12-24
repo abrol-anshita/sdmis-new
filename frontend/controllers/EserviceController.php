@@ -2003,7 +2003,7 @@ class EserviceController extends AppController
                 $arr['eservice_id'] = $eserviceId;
                 $arr['student_id'] = $this->studentId;
                 $arr['updated_details'] = $removeSubject;
-                $arr['previous_details'] = $registeredSubjects;
+                $arr['previous_details'] = json_encode($registeredSubjects);
                 $studentEservices[] = $arr;
                 
                 $feesData['otherDetails'] = json_encode($studentEservices);
