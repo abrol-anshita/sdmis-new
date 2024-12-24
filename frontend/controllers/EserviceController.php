@@ -1917,7 +1917,7 @@ class EserviceController extends AppController
             $temp = array();
             $temp['eservice_id'] = $eserviceId;
             $temp['student_id'] = Yii::$app->student->identity->id;
-            $temp['previous_details'] = $previous_subject;
+            $temp['previous_details'] = json_encode($previous_subject);
             $temp['updated_details'] = $subject_code;   
             $studentEservices[] = $temp;
             $feesData['otherDetails'] = json_encode($studentEservices);
