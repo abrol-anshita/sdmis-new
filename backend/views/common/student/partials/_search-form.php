@@ -782,7 +782,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                                 StudentSearch::IS_REGISTERED_FOR_EXAM_NO => 'Is Registered For Exam - No',
                                 StudentSearch::IS_REGISTERED_FOR_EXAM_YES => 'Is Registered For Exam - Yes',
                             ], [
-                                'class' => 'chzn-select  registered_for_exam' . ( $model->is_exam_fee == \common\models\Stream::STREAM_5CODE ? '' : ' d-none ')
+                                'class' => 'chzn-select  registered_for_exam' . ( $model->is_exam_fee == \common\models\Stream::STREAM_5CODE ? '' : ' d-none '), 'prompt' => 'Select Is Registered For Exam', 
                                 ]
                             )->label(FALSE);
                         ?>
