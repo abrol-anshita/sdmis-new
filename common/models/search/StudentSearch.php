@@ -459,9 +459,9 @@ class StudentSearch extends \common\models\Student
             if ($this->approved) {
                 $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
-            else {
-                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
-            }
+            // else {
+            //     $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            // }
           
         }
         
@@ -479,9 +479,9 @@ class StudentSearch extends \common\models\Student
             if ($this->approved) {
                 $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
-            else {
-                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
-            }  
+            // else {
+            //     $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            // }  
         }
         
         if (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
@@ -496,9 +496,9 @@ class StudentSearch extends \common\models\Student
             if ($this->approved) {
                 $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
-            else {
-                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
-            }  
+            // else {
+            //     $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            // }  
         }
     
         if (Yii::$app->user->hasTocManagerRole() && !empty($this->regional_code)) {
@@ -696,7 +696,7 @@ class StudentSearch extends \common\models\Student
             }
         }
 
-        // echo $query->createCommand()->getRawSql();die;
+        echo $query->createCommand()->getRawSql();die;
 
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
