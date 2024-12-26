@@ -696,7 +696,7 @@ class StudentSearch extends \common\models\Student
             }
         }
 
-        echo $query->createCommand()->getRawSql();die;
+        // echo $query->createCommand()->getRawSql();die;
 
         if(isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
