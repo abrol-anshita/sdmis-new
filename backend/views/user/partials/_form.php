@@ -147,8 +147,7 @@ $form = ActiveForm::begin([
         )->label('Role');
     ?>
  <div class=" capacity <?=
-            (!empty($model->role_id) && (in_array(
-                AuthItem::ROLE_ADMISSION_VERIFIER, $model->role_id) || in_array(AuthItem::ROLE_ADMISSION_APPROVER, $model->role_id))) ? '' : 'hide'
+            (!empty($model->role_id) && (in_array($model->role_id,[AuthItem::ROLE_ADMISSION_VERIFIER, AuthItem::ROLE_ADMISSION_APPROVER]))) ? '' : 'hide'
             ?>">
 
                 <?=
@@ -169,8 +168,7 @@ $form = ActiveForm::begin([
 
 
             <div class="stream <?=
-            (!empty($model->role_id) && (in_array(
-                AuthItem::ROLE_ADMISSION_VERIFIER, $model->role_id) || in_array(AuthItem::ROLE_ADMISSION_APPROVER, $model->role_id))) ? '' : 'hide'
+            (!empty($model->role_id) && (in_array($model->role_id,[AuthItem::ROLE_ADMISSION_VERIFIER, AuthItem::ROLE_ADMISSION_APPROVER]))) ? '' : 'hide'
             ?>">
                 <div>
                     <?=
@@ -186,8 +184,7 @@ $form = ActiveForm::begin([
                 </div>
             </div>
             <div class="col-md-6 col-sm-6 col-xs-12 stream <?=
-            (!empty($model->role_id) && (in_array(
-                AuthItem::ROLE_ADMISSION_VERIFIER, $model->role_id) || in_array(AuthItem::ROLE_ADMISSION_APPROVER, $model->role_id))) ? '' : 'hide'
+            (!empty($model->role_id) && (in_array($model->role_id,[AuthItem::ROLE_ADMISSION_VERIFIER, AuthItem::ROLE_ADMISSION_APPROVER]))) ? '' : 'hide'
             ?>">
                 <div>
                     <?=
