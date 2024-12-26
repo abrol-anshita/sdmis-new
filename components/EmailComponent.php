@@ -339,8 +339,13 @@ class EmailComponent extends \yii\base\Component
 
     public function sendPaymentSuccessEmail($studentId)
     {
-        $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === false) {
+        
+      $studentModel =  $this->findStudentModel($studentId);
+      $studentSubject = \common\models\StudentSubject::getStudentSubject($studentId);
+      $values = array_values($studentSubject);
+      $subjects = implode(', ', $values);
+        
+      if ($studentModel === false) {
             return false;
         }
 
@@ -370,7 +375,8 @@ class EmailComponent extends \yii\base\Component
             'referenceNo' => $studentModel->reference_no,
             'stream' => \common\models\Stream::getStreamName($studentModel->stream_code),
             'block' => \common\models\Block::getNameByCode($studentModel->block_code),
-            'course' => \common\models\Course::getNameByCode($studentModel->course_code),           
+            'course' => \common\models\Course::getNameByCode($studentModel->course_code),
+            'subjects' => $subjects,
             'transactionId' => $transactionModel['transaction_id'],
             'amount' => $transactionModel['amount'],
             'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
