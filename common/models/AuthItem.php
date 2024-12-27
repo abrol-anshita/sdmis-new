@@ -268,6 +268,7 @@ class AuthItem extends BaseAuthItem
     const BULK_VERIFY_AGNIVEER_AWARD_ENTRY = 'BULK_VERIFY_AGNIVEER_AWARD_ENTRY';
     const BULK_REJECT_AGNIVEER_AWARD_ENTRY = 'BULK_REJECT_AGNIVEER_AWARD_ENTRY';
     const REJECT_AGNIVEER_AWARD_ENTRY = 'REJECT_AGNIVEER_AWARD_ENTRY';
+    const AGNIVEER_VIEW_STUDENT_DETAILS = 'AGNIVEER_VIEW_STUDENT_DETAILS';
 
     const STUDENT_CONNECTION = 'STUDENT_CONNECTION';
     const STUDENT_CONNECTION_VIEW = 'STUDENT_CONNECTION_VIEW';
@@ -325,6 +326,7 @@ class AuthItem extends BaseAuthItem
     const MODULE_STUDY_CENTER = 'MODULE_STUDY_CENTER';
     const IMPORT_STUDY_CENTER = 'IMPORT_STUDY_CENTER';
     const STUDY_CENTER_APPROVED = 'STUDY_CENTER_APPROVED';
+    const STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM = 'STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM'; // permission for study center to bulk/single register student for exam 
     const STUDY_MATERIAL_DISPATCH = 'STUDY_MATERIAL_DISPATCH';
     const STUDY_CENTER_LIST = 'STUDY_CENTER_LIST';
     const STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT = 'STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT';
@@ -1408,6 +1410,7 @@ class AuthItem extends BaseAuthItem
             self::BULK_VERIFY_AGNIVEER_AWARD_ENTRY => 'Bulk Verify Agniveer Award Entry',
             self::BULK_REJECT_AGNIVEER_AWARD_ENTRY => 'Bulk Reject Agniveer Award Entry',
             self::REJECT_AGNIVEER_AWARD_ENTRY => 'Reject Agniveer Award Entry',
+            self::AGNIVEER_VIEW_STUDENT_DETAILS => 'Agniveer View Details',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1973,6 +1976,7 @@ class AuthItem extends BaseAuthItem
             self::MODULE_STUDY_CENTER => [
                 self::MODULE_STUDY_CENTER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_STUDY_CENTER))),
                 self::STUDY_CENTER_APPROVED => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_APPROVED))),
+                self::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM))),
                 self::STUDY_MATERIAL_DISPATCH => ucwords(strtolower(str_replace('_', ' ', self::STUDY_MATERIAL_DISPATCH))),
                 self::STUDY_CENTER_LIST => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_LIST))),
                 self::STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT))),
@@ -2125,11 +2129,10 @@ class AuthItem extends BaseAuthItem
             self::ROLE_DD_EVALUATION => "DD Evaluation",
             self::ROLE_RCELL_STAFF => "RCell Staff",
             self::ROLE_SPOT_EVALUATION_CENTRE => "Spot Evaluation Centre",
-
             self::ROLE_DEV => "Dev",
-
             self::ROLE_RESULT_MANAGER => 'Result Manager',
             self::ROLE_ADMIN_VIEW => "Admin View",
+            self::ROLE_AGNIVEER_VERIFIER => "Agniveer Verifier",
 
         ];
     }

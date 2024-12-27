@@ -31,6 +31,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
                 'url' => 'agniveer',
+                'actionUrl' => 'student/agniveer-view-details',
             ]);
             ?>
         </div>

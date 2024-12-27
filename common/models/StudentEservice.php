@@ -499,13 +499,15 @@ class StudentEservice extends BaseStudentEservice
                     Eservice::RELIGION_CHANGE,
                     Eservice::PREV_QUALIFICATION_CHANGE,
                     Eservice::GUARDIAN_NAME_CHANGE,
-                    Eservice::GUARDIAN_NAME_CORRECTION .
+                    Eservice::GUARDIAN_NAME_CORRECTION,
                     Eservice::STUDY_MEDIUM_CHANGE,
                     Eservice::PHOTOGRAPH_CHANGE,
                     Eservice::DOB_CORRECTION,
                     Eservice::DOB_CHANGE,
                     Eservice::SOCIAL_CATEGORY_CHANGE,
-                    Eservice::DISABILITY_CHANGE))) {
+                    Eservice::DISABILITY_CHANGE,
+                    Eservice::REMOVE_SUBJECT,
+                    Eservice::REMOVE_TOC))) {
             if (\Yii::$app->id == "app-frontend") {
                 Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
             }

@@ -157,6 +157,9 @@ class Student extends BaseStudent implements IdentityInterface
     const EXAM_FEE_RW = 5;
 
     const NOT_SAME_AS_PERMANENT_ADDRESS = 0;
+
+    const X_PASSING_MONTH_APRIL = 4;
+    const X_PASSING_MONTH_OCTOBER = 10;
     
     public $jobError;
     public $data = '';
@@ -293,7 +296,12 @@ class Student extends BaseStudent implements IdentityInterface
             }
            
         }
-        
+
+        // names to upper
+        $this->name = strtoupper($this->name);
+        $this->father_name = strtoupper($this->father_name);
+        $this->mother_name = strtoupper($this->mother_name);
+        $this->guardian_name = strtoupper($this->guardian_name);
 
         return parent::beforeSave($insert);
     }
@@ -449,12 +457,17 @@ class Student extends BaseStudent implements IdentityInterface
         return FALSE;
     }
 
-    public static function getAdmissionType()
+    public static function getAdmissionType($type = null)
     {
-        return [
+        $types = [
             Student::ADMISSION_TYPE_DOMESTIC => 'Domestic',
             Student::ADMISSION_TYPE_FOREIGN => 'Foriegn',
         ];
+
+        if($type !== null){
+            return isset($types[ $type ]) ? $types[ $type ] : '-';
+        }
+        return $types;
     }
     private static function findByParams($params = [])
     {
@@ -557,6 +570,10 @@ class Student extends BaseStudent implements IdentityInterface
             if (isset($params['studentStudyCenterPerference'])) {
                 $modelAQ->andWhere("IFNULL(`student`.`study_center_id`, CASE WHEN student_study_center.perference = {$params['studentStudyCenterPerference']} THEN student_study_center.`study_center_id` END)");
             }
+        }
+
+        if (isset($params['academicYearLessThan'])) {
+            $modelAQ->andWhere($tableName . '.academic_year_code < :academicYearLessThan', [':academicYearLessThan' => $params['academicYearLessThan']]);
         }
 
         if (isset($params['joinStudyCenter'])) {
@@ -940,6 +957,10 @@ class Student extends BaseStudent implements IdentityInterface
 
             if (isset($params['studentSubjectTmaRecieved']) && !empty($params['studentSubjectTmaRecieved'])) {
                 $modelAQ->andWhere('student_subject.tma_received=:studentSubjectTmaRecieved', [':studentSubjectTmaRecieved' => $params['studentSubjectTmaRecieved']]);
+            }
+
+            if (isset($params['inStudentSubjectTmaRecieved']) && !empty($params['inStudentSubjectTmaRecieved'])) {
+                $modelAQ->andWhere(['IN', 'student_subject.tma_received', $params['inStudentSubjectTmaRecieved']]);
             }
         }
         if (isset($params['joinMedium'])) {
@@ -4947,7 +4968,8 @@ class Student extends BaseStudent implements IdentityInterface
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
-            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
                            'COUNT( student_subject.subject_code )' => SORT_DESC
@@ -5008,7 +5030,8 @@ class Student extends BaseStudent implements IdentityInterface
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
-            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             
             'groupBy' => ['student.regional_code','regional.name','study_center.code', 'study_center.name'],
             'orderBy' => [

@@ -274,7 +274,7 @@ $form = ActiveForm::begin([
                                 <?php if(!empty($studentModel->x_passing_month)): ?>
                                     <li>
                                         <span class="is__review-section__list--field">Month of Passing</span>
-                                        <span class="is__review-section__list--detail"><?= $studentModel->x_passing_month == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></span>
+                                        <span class="is__review-section__list--detail"><?= $studentModel->x_passing_month == \common\models\Student::X_PASSING_MONTH_APRIL ? 'April' : 'October'; ?></span>
                                     </li>
                                 <?php endif;?>
                                 <li>
