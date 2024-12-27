@@ -70,7 +70,7 @@ $form = ActiveForm::begin([
                                                     <?php if(!empty($studentModel->x_passing_month)): ?>
                                                         <tr>
                                                             <td><strong>Xth Passing Month</strong></td>  
-                                                            <td><?= $studentModel->x_passing_month == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></td>  
+                                                            <td><?= $studentModel->x_passing_month == \common\models\Student::X_PASSING_MONTH_APRIL ? 'April' : 'October'; ?></td>  
                                                         </tr>
                                                     <?php endif;?>
                                                     <?php if(!empty($paidSubjects)): ?>

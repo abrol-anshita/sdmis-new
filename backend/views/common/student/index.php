@@ -4,6 +4,7 @@
    use \yii\helpers\Url;
    use common\models\Student;
    use yii\bootstrap\ActiveForm;
+   use common\models\search\StudentSearch;
    
    $studyCenterIsNodal = (isset($isNodal)) ? true : false;
    Yii::$app->session->set('backUrl', Url::current([], TRUE));
@@ -14,6 +15,7 @@
     if(!empty(\Yii::$app->request->queryParams)) {
        $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
     }
+    $showBulkExamReg = isset($showBulkExamReg) ? $showBulkExamReg : false;
    
     $actionDropdown = '';
     if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
@@ -77,6 +79,7 @@
         . "<option value=''>Select Action</option>"
         . "<option value='sendMessage'>Send Message</option>"
         . "<option value='sendEmail'>Send Email</option>"
+        . ((!empty($showBulkExamReg)  && $searchModel->registered_for_exam == StudentSearch::IS_REGISTERED_FOR_EXAM_NO ) ? "<option value='bulkExamReg'>Bulk Register For Exam</option>" : "")
         . "<option value='buldIdCard'>Bulk Id-Card</option>";
         
         // && Yii::$app->user->isForeignStudyCenter() - This conditon removed on Sep 28,2022
@@ -214,7 +217,16 @@
                                 [
                                     'class' => 'yii\grid\CheckboxColumn',
                                     'name' => 'id',
-                                    'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                    // 'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                    'checkboxOptions' => function ($model, $key, $index, $column) {
+                                        return [
+                                            'class' => 'checkboxMessages',
+                                            'label' => '<span></span>', 
+                                            'labelOptions' => ['class' => 'custom-checkbox'],
+                                            'data-year-code' => $model->academic_year_code,
+                                            'data-status' => $model->application_status,
+                                        ];
+                                    },
                                     'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasNodalCenterRole() || 
                                     Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasProjectManagerJEURole() ||
                                     Yii::$app->user->hasStudyCenterRole()),
@@ -280,14 +292,38 @@
                                     }
                                 ],
                                 [
-                                    'attribute' => 'is_special_category',
+                                    'attribute' => 'is_exam_fee',
+                                    'label' => 'Registered For Exam',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'contentOptions' => [
+                                        'class' => 'text-center'
+                                    ],
+                                    'visible' => function($model) use ($showBulkExamReg){
+                                        return $showBulkExamReg ? true : false;
+                                    },
+                                    'value' => function ($model) {
+                                        return $model->stream_code == \common\models\Stream::STREAM_5CODE ? ($model->is_exam_fee == Student::EXAM_FEE_ELIGIBLE ? 'Yes' :  'No') : '';
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'admission_type',
                                     'label' => 'Admission Type',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return Student::getSpecialCategory($model);
+                                        return Student::getAdmissionType($model->admission_type);
                                     }
                                 ],
+                                // [
+                                //     'attribute' => 'is_special_category',
+                                //     'label' => 'Special Category',
+                                //     'filter' => false,
+                                //     'sortLinkOptions' => ['class' => 'sort'],
+                                //     'value' => function ($model) {
+                                //         return Student::getSpecialCategory($model);
+                                //     }
+                                // ],
                                 
                                 [
                                     'attribute' => 'reference_no',
@@ -488,12 +524,13 @@
                                         'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasStudyCenterRole()),
                                         'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
                                             'result_entry' => (Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasStudyCenterRole()) ,
+                                        'bulkExamRegSingle' => $showBulkExamReg
                                         //'call' =>  Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole(),
                                     ],
                                     'template' => '<div class="action-bars dropdown show">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}{re-register}{user-activity}'
+                                    . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}{re-register}{user-activity}{bulkExamRegSingle}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -543,6 +580,18 @@
                                         'processReference' => function ($url, $model, $key) {
                                             if($model->pay_status == Student::PAY_STATUS_PAID && $model->reference_no == "" && $model->application_status == Student::APPLICATION_STATUS_PENDING) {
                                                 return '<li><a  class="dropdown-item queueReference" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-exchange"></i>Generate Ref Number</a></li>';
+                                            }
+                                            return '';
+                                        },
+                                        'bulkExamRegSingle' => function ($url, $model, $key) use ($showBulkExamReg) {
+                                            if(!empty($showBulkExamReg) && $model->application_status == Student::APPLICATION_STATUS_APPROVED) {
+                                                $class = ''; 
+                                                $text = 'Register For Exam';
+                                                if($model->is_exam_fee == Student::EXAM_FEE_ELIGIBLE){
+                                                    $class = 'deRegister';
+                                                    $text = 'De-Register From Exam';
+                                                }
+                                                return '<li><a  class="dropdown-item js-bulkExamRegSingle '.$class.'" href="javascript:;" data-id="'.$model->id.'"><i class="icon fa fa-check-square"></i>'.$text.'</a></li>';
                                             }
                                             return '';
                                         },

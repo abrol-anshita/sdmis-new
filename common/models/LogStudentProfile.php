@@ -778,19 +778,25 @@ class LogStudentProfile extends BaseLogStudentProfile
         }
     }
 
-    public static function syncStudentApiData($sourceType, $addedStatus = [])
+    public static function syncStudentApiData($sourceType, $options = [])
     {
         try {
+            $skipException = false; 
+            if(!empty($options['skipException'])){
+                $skipException = true; // using it to continue processing other source ids on a cron job 
+            }
+
             $sourceId = self::sourceTypeIds($sourceType, false);
-            if(empty($sourceId)){
+            if(empty($sourceId) && !$skipException){
+                if($skipException) return [];
                 throw new Exception('Source Type Missing or Invalid');
             }
 
             $entityStatus = [
                 self::STATUS_PENDING,
             ];
-            if(!empty($addedStatus)){
-                $entityStatus = array_merge($entityStatus,$addedStatus);
+            if(!empty($options['addedStatus'])){
+                $entityStatus = array_merge($entityStatus,$options['addedStatus']);
             }
             $logStudentProfileModels = self::findByParams([
                 'statusVal' => $entityStatus,
@@ -798,7 +804,8 @@ class LogStudentProfile extends BaseLogStudentProfile
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'resultCount' => ModelCache::RETURN_ALL
             ]);
-            if(empty($logStudentProfileModels)){
+            if(empty($logStudentProfileModels) && !$skipException){
+                if($skipException) return [];
                 throw new Exception('No Pending Data Found.');
             }
             $responseData = $studyCentersCodeIds = [];
@@ -925,6 +932,21 @@ class LogStudentProfile extends BaseLogStudentProfile
             return $responseData;
         } catch (\Exception $e) {
             throw new \Exception($e->getMessage());
+        }
+    }
+
+    /**
+     * Processes all saved pending student api data by source id
+     */
+    public static function processStudentApiData()
+    {
+        $sourceIds = !empty(Yii::$app->params['studentDataApiCronProcessSourceIds']) ? Yii::$app->params['studentDataApiCronProcessSourceIds'] : [];
+        $sourceTypes = array_flip(LogStudentProfile::sourceTypeIds());
+        foreach($sourceIds as $sourceId){
+            if(!empty($sourceTypes[ $sourceId ])){
+                $sourceType = $sourceTypes[ $sourceId ];
+                LogStudentProfile::syncStudentApiData($sourceType,['skipException' => true]);
+            }
         }
     }
 

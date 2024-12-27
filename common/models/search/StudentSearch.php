@@ -83,6 +83,10 @@ class StudentSearch extends \common\models\Student
     public $vos_pay_status = FALSE;
     public $agniveer = FALSE;
 
+    public $registered_for_exam = 0; // filter - show all
+    const IS_REGISTERED_FOR_EXAM_YES = 1; // filter - show Yes
+    const IS_REGISTERED_FOR_EXAM_NO = 2; // filter - show No
+
     public $page_size;
     
     const SHORT_FEE_PAID = 1;
@@ -117,6 +121,7 @@ class StudentSearch extends \common\models\Student
             [['name', 'father_name', 'mother_name', 'email', 'reference_no', 'enrollment_no', 'mobile_no', 'from_date', 'to_date', 'publisher_download_date', 'exam_from_date', 'exam_to_date', 'aadhaar_number', 'transaction_id', 'transaction_date', 'master_name','tmaMarksAwarded','theoryMarksAwarded','practicalMarksAwarded',], 'string'],
             [['course_code', 'stream_code', 'state_code', 'medium_code', 'is_existing_learner', 'is_toc', 'is_deleted', 'status', 
                 'regional_code', 'study_center_id', 'is_books_sent', 'application_status', 'pay_status', 
+                'registered_for_exam',
                 'previous_board', 'short_fee','part_admission', 'doc_status', 'admission_type', 'academic_year_code', 
                 'verified_by', 'approved_by', 'applied_eservice', 'result_status', 'e_service_id', 'marksheet_received', 'form_step', 'admission_category', 'vos_pay_status','religion_id','is_special_category','page_size','trade_id','subject_code','is_appear'], 'integer']
         ];
@@ -406,6 +411,17 @@ class StudentSearch extends \common\models\Student
             
         }
 
+        // registered_for_exam - only for OBE STREAM CODE 5 
+        if (Yii::$app->user->can(\common\models\AuthItem::STUDY_CENTER_APPROVED) && $this->stream_code == \common\models\Stream::STREAM_5CODE) {
+            if($this->registered_for_exam == 1 || $this->registered_for_exam == 2){
+                if($this->registered_for_exam == self::IS_REGISTERED_FOR_EXAM_YES){
+                    $query->andWhere('student.is_exam_fee =:isRegisteredForExam', [':isRegisteredForExam' => Student::EXAM_FEE_ELIGIBLE]);
+                } else {
+                    $query->andWhere('student.is_exam_fee IS NULL OR student.is_exam_fee=:isRegisteredForExam', [':isRegisteredForExam' => Student::EXAM_FEE_NOT_ELIGIBLE]);
+                }
+            }
+        }
+
         if (Yii::$app->user->hasProjectManagerRole()) {
             $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SSSLSG]);
             // $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_UNPAID]);
@@ -443,9 +459,9 @@ class StudentSearch extends \common\models\Student
             if ($this->approved) {
                 $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
-            else {
-                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
-            }
+            // else {
+            //     $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            // }
           
         }
         
@@ -463,9 +479,9 @@ class StudentSearch extends \common\models\Student
             if ($this->approved) {
                 $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
-            else {
-                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
-            }  
+            // else {
+            //     $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            // }  
         }
         
         if (Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasNepiaCheckerRole()) {
@@ -480,9 +496,9 @@ class StudentSearch extends \common\models\Student
             if ($this->approved) {
                 $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             }
-            else {
-                $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
-            }  
+            // else {
+            //     $query->andWhere('student.application_status != :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
+            // }  
         }
     
         if (Yii::$app->user->hasTocManagerRole() && !empty($this->regional_code)) {
