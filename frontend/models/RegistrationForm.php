@@ -920,6 +920,10 @@ class RegistrationForm extends \yii\base\Model
         if (isset($list['is_api'])) {
             $this->is_api = $list['is_api'];
         }
+        if (isset($list['study_center_id'])) {
+            $this->study_center_id = $list['study_center_id'];
+        }
+
         $this->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode($this->stream_code);
 
         $stateModel = State::findByCode($list['state_code']);
