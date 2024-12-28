@@ -94,9 +94,15 @@ class CCAvenue extends \yii\base\Component
     // $encResponse = $response["encResp"];
     public function processEncResponse($encResponse)
     {
+        $responseArray = [];
         $rcvdString = $this->decrypt($encResponse);
         $decryptValues = explode('&', $rcvdString);
-        return $decryptValues;
+        $dataSize = sizeof($decryptValues);
+        for($i = 0; $i < $dataSize; $i++){
+            list($key,$value) = explode('=',$decryptValues[$i]);
+            $responseArray[$key] = $value;
+        }
+        return $responseArray;
     }
 
     public function encrypt($plainText)

@@ -92,7 +92,7 @@ class CcavenueController extends BasePaymentController
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }
 
-        $decryptedResponse = $this->obj->processEncResponse($postParams['encResp']);
+        $decryptedResponse = $this->processCCAvenueEncResponse($postParams['encResp']);
         $orderStatus = $decryptedResponse['order_status'];
         if ($orderStatus == self::CCAVENUE_SUCCESS) {
             $decryptedResponse['status'] = \common\models\Transaction::PAYMENT_SUCCESS;
