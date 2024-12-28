@@ -164,7 +164,7 @@ class BasePaymentController extends \frontend\controllers\AppController
         } elseif ($this->integration === self::GATEWAY_SABPAISA) {
             $responseTransactionId = isset($postParams["clientTxnId"]) ? $postParams["clientTxnId"] : null;
         } elseif ($this->integration === self::GATEWAY_CCAVENUE) {
-            $responseTransactionId = isset($postParams["tracking_id"]) ? $postParams["tracking_id"] : null;
+            $responseTransactionId = isset($postParams["order_id"]) ? $postParams["order_id"] : null;
         }
         return $responseTransactionId;
     }
@@ -818,7 +818,7 @@ class BasePaymentController extends \frontend\controllers\AppController
                 }
             }
             if ($this->integration == self::GATEWAY_CCAVENUE) {
-                $transactionModel->response_amount = !empty($responseParams['Amount']) ? $responseParams['Amount'] : NULL;
+                $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
                 $transactionModel->gateway_id = !empty($responseParams['tracking_id']) ? $responseParams['tracking_id'] : NULL;
                 if($responseParams['order_status'] == self::CCAVENUE_SUCCESS){
                     $transactionModel->failed_msg = !empty($responseParams['status_message'])  ? $responseParams['status_message'] : $responseParams['order_status'];
@@ -1321,5 +1321,13 @@ class BasePaymentController extends \frontend\controllers\AppController
         }
 
         return self::actionSuccess($params);
+    }
+
+    public function processCCAvenueEncResponse($encResp)
+    {
+        $this->obj = new \components\CCAvenue([
+            'paymentMethod' => StudentFee::PAYMENT_MODE_CCAVENUE
+        ]);
+        return $this->obj->processEncResponse($encResp);
     }
 }
