@@ -173,9 +173,12 @@ class RegistrationController extends AppController
 
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if (Yii::$app->request->isPost) {
+           
             
             $model->load(Yii::$app->request->post());
-         
+            if($blockCode != $model->block_code){
+                throw new \components\exceptions\AppException('Registration for Stream ' . Yii::$app->request->get('stream_code') . ' Block ' . substr(Yii::$app->request->get('block_code'), -1) . ' is closed now!!');
+            }
             if ($model->validate()) {
                 $stateModel = State::findByCode($model->state_code);
                 if(!empty($token) && $stateModel['country_code'] != $countryCode){
