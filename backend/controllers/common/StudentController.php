@@ -46,6 +46,7 @@ class StudentController extends \backend\controllers\AdminController
     protected $isSpecialCategory = '';
     protected $agniveer = FALSE;
 
+    protected $isObeStudyCentre = FALSE;
 
     use \backend\controllers\traits\StudentTrait;
     use \backend\controllers\traits\StudentPhotoTrait;
@@ -231,7 +232,8 @@ class StudentController extends \backend\controllers\AdminController
                 $dataProvider = $model->search($requestParams); 
                 return $this->render((!$this->approved ? 'index' : 'approved'), [
                             'searchModel' => $model,
-                            'dataProvider' => $dataProvider
+                            'dataProvider' => $dataProvider,
+                            'isObeStudyCentre' => $this->isObeStudyCentre
                 ]);
             }
         }
@@ -2198,6 +2200,11 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('Students of academic year '.$yearCode.' are not eligible for exam registration.');
         }
 
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+        if(empty($userConnectionModel['study_center_id'])){
+            throw new \components\exceptions\AppException('User is not a Study Center');
+        }
+
         $failed = [];
         try {
             $students = $deRegister ? [$postParams['students'][0]] : $postParams['students']; // deRegister is only for single student 
@@ -2205,12 +2212,13 @@ class StudentController extends \backend\controllers\AdminController
                 $studentModels = Student::findByKeys([
                     'inIds' => $students, 
                     'academicYearCode' => $yearCode,
+                    'studyCenterId' => $userConnectionModel['study_center_id'],
                     'streamCode' => \common\models\Stream::STREAM_5CODE,
                     'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
                     'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
                 ]);
-                $total = count($studentModels);
+                // $total = count($studentModels);
                 $examRegisterationFlagValue = $deRegister ?  Student::EXAM_FEE_NOT_ELIGIBLE : Student::EXAM_FEE_ELIGIBLE ;
                 foreach($studentModels as $studentModel) {
                     try {
