@@ -1988,6 +1988,7 @@ class AuthItem extends BaseAuthItem
                 self::STUDY_CENTER_PAYMENT_HISTORY => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PAYMENT_HISTORY))),
                 self::STUDY_CENTER_PAYMENT_RECEIPT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PAYMENT_RECEIPT))),
                 self::STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS))),
+                self::STUDY_CENTER_PCP_BATCH_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_BATCH_DELETE))),
                 self::STUDY_CENTER_PCP_CALENDAR_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_CALENDAR_DELETE))),
                 self::STUDY_CENTER_ADD_PCP_CALANDER => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ADD_PCP_CALANDER))),
                 self::STUDY_CENTER_ADD_PCP_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ADD_PCP_STUDENT))),
