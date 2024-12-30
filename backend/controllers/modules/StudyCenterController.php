@@ -762,7 +762,7 @@ class StudyCenterController extends StudentController
             'regionalCode' => $studyCenterModel['regional_center_code'],
             'blockCode' => $pcpBatchModel->block_code,
             'courseCode' => $pcpBatchModel->course_code,
-            'mediumCode' => $pcpBatchModel->medium_code,
+            //'mediumCode' => $pcpBatchModel->medium_code,
             'subjectCode' => $pcpBatchModel->subject_code,
             'academicYearCode' => $pcpBatchModel->academic_year_code
         ];

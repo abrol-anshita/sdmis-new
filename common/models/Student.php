@@ -3488,7 +3488,7 @@ class Student extends BaseStudent implements IdentityInterface
             //'academicYearCode' => AcademicYear::ACADEMIC_YEAR_2018,
             //'streamCode' => Stream::STREAM_1CODE,
             //'inBlockCode' => [Block::BLOCK_1CODE, Block::BLOCK_2CODE],
-            'joinMedium' => 'innerJoin',
+            //'joinMedium' => 'innerJoin',
             'joinStudyCenter' => 'innerJoin',
             'joinStudentSubject' => 'innerJoin',
             'joinSubject' => 'innerJoin',

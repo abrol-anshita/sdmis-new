@@ -1996,6 +1996,7 @@ class AuthItem extends BaseAuthItem
                 self::STUDY_CENTER_SHORT_FEE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_SHORT_FEE))),
                 self::STUDY_CENTER_ACCREDITATION_SAVE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ACCREDITATION_SAVE))),
                 self::RESET_STUDY_CENTER_PASSWORD => ucwords(strtolower(str_replace('_', ' ', self::RESET_STUDY_CENTER_PASSWORD))),
+                self::STUDY_CENTER_PCP_BATCH_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_BATCH_DELETE))),
                 
             ],
             self::MODULE_SUBJECT_EXPERT => [
