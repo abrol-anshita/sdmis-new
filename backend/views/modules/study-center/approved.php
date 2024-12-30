@@ -22,7 +22,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
                 'url' => 'modules/study-center',
-                'showBulkExamReg' => ( Yii::$app->user->can(\common\models\AuthItem::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM) && !empty($searchModel->academic_year_code) && $searchModel->stream_code == \common\models\Stream::STREAM_5CODE),
+                'isObeStudyCentre' => isset($isObeStudyCentre) ? $isObeStudyCentre : false,
                 'actionUrl' => 'modules/study-center/view-details',
                 'searchUrl' => 'modules/study-center/approved',
             ]);

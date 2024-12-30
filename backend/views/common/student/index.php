@@ -15,7 +15,8 @@
     if(!empty(\Yii::$app->request->queryParams)) {
        $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
     }
-    $showBulkExamReg = isset($showBulkExamReg) ? $showBulkExamReg : false;
+    $isObeStudyCentre = isset($isObeStudyCentre) ? $isObeStudyCentre : false;
+    $showBulkExamReg = ( $searchModel->stream_code == \common\models\Stream::STREAM_5CODE) ? true : false;
    
     $actionDropdown = '';
     if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
@@ -79,7 +80,7 @@
         . "<option value=''>Select Action</option>"
         . "<option value='sendMessage'>Send Message</option>"
         . "<option value='sendEmail'>Send Email</option>"
-        . ((!empty($showBulkExamReg)  && $searchModel->registered_for_exam == StudentSearch::IS_REGISTERED_FOR_EXAM_NO ) ? "<option value='bulkExamReg'>Bulk Register For Exam</option>" : "")
+        . ( ( $isObeStudyCentre && Yii::$app->user->can(\common\models\AuthItem::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM) ) ? "<option value='bulkExamReg'>Bulk Register For Exam</option>" : "")
         . "<option value='buldIdCard'>Bulk Id-Card</option>";
         
         // && Yii::$app->user->isForeignStudyCenter() - This conditon removed on Sep 28,2022
@@ -299,9 +300,7 @@
                                     'contentOptions' => [
                                         'class' => 'text-center'
                                     ],
-                                    'visible' => function($model) use ($showBulkExamReg){
-                                        return $showBulkExamReg ? true : false;
-                                    },
+                                    'visible' => ( $isObeStudyCentre ? true : false ),
                                     'value' => function ($model) {
                                         return $model->stream_code == \common\models\Stream::STREAM_5CODE ? ($model->is_exam_fee == Student::EXAM_FEE_ELIGIBLE ? 'Yes' :  'No') : '';
                                     }
@@ -524,7 +523,7 @@
                                         'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasStudyCenterRole()),
                                         'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
                                             'result_entry' => (Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasStudyCenterRole()) ,
-                                        'bulkExamRegSingle' => $showBulkExamReg
+                                        'bulkExamRegSingle' => (Yii::$app->user->can(\common\models\AuthItem::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM) && $isObeStudyCentre)
                                         //'call' =>  Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole(),
                                     ],
                                     'template' => '<div class="action-bars dropdown show">'

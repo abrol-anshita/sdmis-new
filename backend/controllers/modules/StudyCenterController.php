@@ -53,6 +53,7 @@ class StudyCenterController extends StudentController
         }
         
         $this->approved = TRUE;
+        $this->isObeStudyCentre = $studyCenterModel['category'] == StudyCenter::CATEGORY_OBE ? TRUE : FALSE;
         return parent::actionIndex();
     }
     
