@@ -13,7 +13,7 @@ $queryString =  substr($queryString, 0, -1);
 
 $this->title = 'TMA Allocation and Evaluation Status';
 
-$academicList = ['2023'=>2023,'2022' => 2022,'2021' => 2021];
+$academicList = ['2024'=>2024,'2023'=>2023,'2022' => 2022,'2021' => 2021];
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 
