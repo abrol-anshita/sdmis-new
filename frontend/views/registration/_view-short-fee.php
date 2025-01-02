@@ -69,8 +69,7 @@ $form = ActiveForm::begin([
                                     
                                 <?php else: ?>
                                     <?php 
-                                        $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_IDBI];
-                                        shuffle($shuffledPGArr);
+                                        $shuffledPGArr = \common\models\StudentFee::shortFeePaymentMethods();
                                     ?>
                                 <?php foreach($shuffledPGArr as $sk=>$shuffledPG): ?>  
                                     <li class="is__form is__form__check-inc">

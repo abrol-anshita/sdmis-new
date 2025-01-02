@@ -2544,4 +2544,27 @@ class StudentFee extends BaseStudentFee
         shuffle($paymentOptions);
         return $paymentOptions;
     }
+
+    public static function rebookPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function shortFeePaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
 }
