@@ -463,20 +463,24 @@ var RegistrationController = (function ($) {
                 $('.js-exam-center-instructions').trigger('click');
             }
         },
-        shortFeePaymentUrl: function() {
+        paymentMethodSelectionUrlUpdate: function() {
             $(".js-paymentModeSelection input[name='paymentMethod']").click(function(){
                 if($('input:radio[name=paymentMethod]:checked').val() == "CCAVENUE"){
                     $('#ShortFeeFOrm').attr('action', '/payment/ccavenue/short-fee');
+                    $('#PayTmakFeeForm').attr('action', '/payment/ccavenue/tma');
                 } else {
                     $('#ShortFeeFOrm').attr('action', '/payment/payu/short-fee');
+                    $('#PayTmakFeeForm').attr('action', '/payment/payu/tma');
                 }
             });
             $(".js-paymentModeSelection input[name='paymentMethod']").ready(function(){
 
                 if($('input:radio[name=paymentMethod]:checked').val() == "CCAVENUE"){
                     $('#ShortFeeFOrm').attr('action', '/payment/ccavenue/short-fee');
+                    $('#PayTmakFeeForm').attr('action', '/payment/ccavenue/tma');
                 } else {
                     $('#ShortFeeFOrm').attr('action', '/payment/payu/short-fee');
+                    $('#PayTmakFeeForm').attr('action', '/payment/payu/tma');
                 }
             });
         }

@@ -6,7 +6,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
-$this->registerJs("RegistrationController.shortFeePaymentUrl();");
+$this->registerJs("RegistrationController.paymentMethodSelectionUrlUpdate();");
 ?>
 <?php
 $form = ActiveForm::begin([
