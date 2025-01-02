@@ -45,7 +45,7 @@ $inrFee = !empty($studentFees['totalFees']) && $currencyRate ? $currencyRate * $
                             ?>
                         <ul class="is__review-section__payment-mode">
                             <?php 
-                                $shuffledPGArr = \common\models\Student::registrationInrPaymentMethods();
+                                $shuffledPGArr = \common\models\StudentFee::registrationInrPaymentMethods();
                             ?>
                             <?php foreach($shuffledPGArr as $sk=>$shuffledPG): ?> 
                             <li class="is__form is__form__check-inc">
