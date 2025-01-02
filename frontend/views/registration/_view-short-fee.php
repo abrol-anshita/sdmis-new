@@ -6,6 +6,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Student;
 
 $this->title = 'Online Admission-NIOS';
+$this->registerJs("RegistrationController.shortFeePaymentUrl();");
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -48,7 +49,7 @@ $form = ActiveForm::begin([
                     <?php if ($shortFee['status'] != 1) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Payment Gateways</span></div> 
-                            <ul class="is__review-section__payment-mode">
+                            <ul class="is__review-section__payment-mode js-paymentModeSelection">
                                 <?php if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN): ?>
                                     <li class="is__form is__form__check-inc">
                                         <div class="radio pull-left">

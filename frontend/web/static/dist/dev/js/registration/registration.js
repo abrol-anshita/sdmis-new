@@ -462,6 +462,23 @@ var RegistrationController = (function ($) {
             if($('#instruction-pop').length){
                 $('.js-exam-center-instructions').trigger('click');
             }
+        },
+        shortFeePaymentUrl: function() {
+            $(".js-paymentModeSelection input[name='paymentMethod']").click(function(){
+                if($('input:radio[name=paymentMethod]:checked').val() == "CCAVENUE"){
+                    $('#ShortFeeFOrm').attr('action', '/payment/ccavenue/short-fee');
+                } else {
+                    $('#ShortFeeFOrm').attr('action', '/payment/payu/short-fee');
+                }
+            });
+            $(".js-paymentModeSelection input[name='paymentMethod']").ready(function(){
+
+                if($('input:radio[name=paymentMethod]:checked').val() == "CCAVENUE"){
+                    $('#ShortFeeFOrm').attr('action', '/payment/ccavenue/short-fee');
+                } else {
+                    $('#ShortFeeFOrm').attr('action', '/payment/payu/short-fee');
+                }
+            });
         }
     };
 }(jQuery));
