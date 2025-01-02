@@ -6007,5 +6007,32 @@ class Student extends BaseStudent implements IdentityInterface
         return $list;
     }
 
+    public static function registrationReviewPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_BOI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_ICICI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function registrationInrPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            // \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
 }
 

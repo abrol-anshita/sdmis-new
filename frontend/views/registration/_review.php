@@ -577,8 +577,7 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                             <?php 
-                                $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_BOI,\common\models\StudentFee::PAYMENT_MODE_HDFC,\common\models\StudentFee::PAYMENT_MODE_ICICI,\common\models\StudentFee::PAYMENT_MODE_IDBI,   \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET];
-                                shuffle($shuffledPGArr);
+                                $shuffledPGArr = \common\models\Student::registrationReviewPaymentMethods();
                             ?>
                             <p id="paymentMethodError" class="help-block help-block-error" style="color:red"></p>
                             <ul class="is__review-section__payment-mode">
