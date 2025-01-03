@@ -2471,7 +2471,7 @@ class StudentFee extends BaseStudentFee
             \common\models\StudentFee::PAYMENT_MODE_UBI,
             \common\models\StudentFee::PAYMENT_MODE_BOI,
             \common\models\StudentFee::PAYMENT_MODE_HDFC,
-            \common\models\StudentFee::PAYMENT_MODE_ICICI,
+            // \common\models\StudentFee::PAYMENT_MODE_ICICI, // icici is not to be used ( eazypay classic removal )
             \common\models\StudentFee::PAYMENT_MODE_IDBI,
             \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
             \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
@@ -2525,7 +2525,7 @@ class StudentFee extends BaseStudentFee
             \common\models\StudentFee::PAYMENT_MODE_UBI,
             \common\models\StudentFee::PAYMENT_MODE_HDFC,
             \common\models\StudentFee::PAYMENT_MODE_IDBI,
-            \common\models\StudentFee::PAYMENT_MODE_ICICI,
+            // \common\models\StudentFee::PAYMENT_MODE_ICICI, // icici is not to be used ( eazypay classic removal )
             \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
         ];
         shuffle($paymentOptions);
@@ -2538,7 +2538,7 @@ class StudentFee extends BaseStudentFee
             \common\models\StudentFee::PAYMENT_MODE_UBI,
             \common\models\StudentFee::PAYMENT_MODE_IDBI,
             \common\models\StudentFee::PAYMENT_MODE_HDFC,
-            \common\models\StudentFee::PAYMENT_MODE_ICICI,
+            // \common\models\StudentFee::PAYMENT_MODE_ICICI, // icici is not to be used ( eazypay classic removal )
             \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
         ];
         shuffle($paymentOptions);
