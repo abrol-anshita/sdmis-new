@@ -15,7 +15,7 @@ $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute([
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
-$academicList = ['2023'=>2023,'2022' => 2022,'2021' => 2021];
+$academicList = ['2024'=>2024,'2023'=>2023,'2022' => 2022,'2021' => 2021];
 // $academicList = common\models\AcademicYear::getAcademicYearsForFilter();
 $blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => common\models\Stream::STREAM_1CODE]);
 
