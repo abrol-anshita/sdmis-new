@@ -560,6 +560,10 @@ class Student extends BaseStudent implements IdentityInterface
 
         }
 
+        if (isset($params['isExamFee'])) {
+            $modelAQ->andWhere($tableName . '.is_exam_fee = :isExamFee', [':isExamFee' => $params['isExamFee']]);
+        }
+
         if (!empty($params['parentChildId'])) {
             $modelAQ->andWhere($tableName . '.parent_child_id =:parentChildId', [':parentChildId' => $params['parentChildId']]);
         }
@@ -5549,7 +5553,7 @@ class Student extends BaseStudent implements IdentityInterface
         return $query->all();
     }
     
-    public static function getAllStudentChildData($model = [])
+    public static function getAllStudentChildData($model)
     {
         if (empty($model)) {
             return;
@@ -6005,6 +6009,41 @@ class Student extends BaseStudent implements IdentityInterface
             return array_key_exists($search, $list) ? $list[$search] : '';
         }
         return $list;
+    }
+
+    public static function getResultReportData($params = [])
+    {
+        //print_r($params);die;
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT student.enrollment_no as enrollNo'),
+                'student.academic_year_code',
+                'student.stream_code',
+                'student.block_code',
+                'block.name blockName',
+                'student.course_code',
+                'student.regional_code rcCode',
+                'study_center.code as aiCode',
+                'study_center.name as aiName',
+                'regional.name as regionalName',
+                'course.name as courseName',
+            ],
+            
+            'joinBlock' => 'innerJoin',
+            'joinCourse' => 'innerJoin',
+            'joinRegional' => 'innerJoin',
+            'joinStudyCenter' => 'innerJoin',
+            'payStatus' => self::PAY_STATUS_PAID,
+            'streamCode' => Stream::STREAM_5CODE,
+            'applicationStatus' => self::APPLICATION_STATUS_APPROVED,
+            'isExamFee' => self::EXAM_FEE_ELIGIBLE,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            //'printQ' => 1,
+        ];
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
     }
 
 }

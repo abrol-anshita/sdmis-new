@@ -3059,4 +3059,160 @@ class AuthController extends AdminController
        } 
         return $binString; 
     }
+
+    public function actionLearnersReportForObeExam()
+    {
+
+        if(!Yii::$app->user->can(AuthItem::LEARNER_REPORT_FOR_OBE_EXAM)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $params = [];
+        $queryParams = Yii::$app->request->queryParams;
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $params['regionalCode'] = $userConnectionModel['regional_code'];
+        }
+
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+
+            $params['studyCenterId'] = $userConnectionModel['study_center_id'];
+            $studyCenterModel = \common\models\StudyCenter::findById($params['studyCenterId']);
+            $params['regionalCode'] = $studyCenterModel['regional_center_code'];
+        }
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['courseCode']) && !empty($queryParams['courseCode'])) {
+            $params['courseCode'] = $queryParams['courseCode'];
+        }
+
+        if (isset($queryParams['enrolmentNo']) && !empty($queryParams['enrolmentNo'])) {
+            $params['enrolmentNo'] = $queryParams['enrolmentNo'];
+        }
+
+        if (isset($queryParams['studyCenterId']) && !empty($queryParams['studyCenterId'])) {
+            $params['studyCenterId'] = $queryParams['studyCenterId'];
+        }
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $pages = null;
+        
+        $recordCountAll = \common\models\Student::getResultReportData($recordCountParams);
+        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+        $params['offset'] = $pages->offset; 
+        $params['limit'] = $pages->limit;
+
+        $records = \common\models\Student::getResultReportData($params);
+        
+        return $this->render('result-report-stream5.php', [
+            'records' =>  $records,
+            'pages' =>  $pages,
+            'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
+            'params' => $params
+        ]);
+    }
+
+    public function actionExportLearnersReportForObeExam()
+    {
+        if(!Yii::$app->user->can(AuthItem::EXPORT_LEARNER_REPORT_FOR_OBE_EXAM)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
+        try {
+            $queryParams = Yii::$app->request->queryParams;
+            $params = [];
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+            if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+                if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+                $params['regionalCode'] = $userConnectionModel['regional_code'];
+            }
+
+            if (Yii::$app->user->hasStudyCenterRole()) {
+                if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+
+                $params['studyCenterId'] = $userConnectionModel['study_center_id'];
+                $studyCenterModel = \common\models\StudyCenter::findById($params['studyCenterId']);
+                $params['regionalCode'] = $studyCenterModel['regional_center_code'];
+            }
+
+            if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+                $params['regionalCode'] = $queryParams['regionalCode'];
+            }
+    
+            if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+                $params['academicYearCode'] = $queryParams['academicYearCode'];
+            }
+    
+            if (isset($queryParams['courseCode']) && !empty($queryParams['courseCode'])) {
+                $params['courseCode'] = $queryParams['courseCode'];
+            }
+    
+            if (isset($queryParams['enrolmentNo']) && !empty($queryParams['enrolmentNo'])) {
+                $params['enrolmentNo'] = $queryParams['enrolmentNo'];
+            }
+    
+            if (isset($queryParams['studyCenterId']) && !empty($queryParams['studyCenterId'])) {
+                $params['studyCenterId'] = $queryParams['studyCenterId'];
+            }
+            
+            $dataReport = \common\models\Student::getResultReportData($params);
+            $filename = "List_For_Learners_Report_For_Obe_Exam_" . time() . ".csv";
+            $headerFields = [
+                0 => 'SR NO.',
+                1 => 'REGIONAL CENTRE',
+                2 => 'AI CODE-NAME',
+                3 => 'ACADEMIC YEAR',
+                4 => 'COURSE',
+                5 => 'ENROLLMENT NO',
+            ];
+           
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+
+            $output .= "\r\n";
+            if (!empty($dataReport)) {
+                $count = 1;
+                foreach ($dataReport as $data) {
+                    $output .= '"' . $count++ . '",';
+                    $output .= '"' . $data['rcCode'] .'-'.$data['regionalName']. '",';
+                    $output .= '"' . $data['aiCode'] .'-'.$data['aiName']. '",';
+                    $output .= '"' . $data['academic_year_code'] . '",';
+                    $output .= '"' . $data['courseName'] . '",';
+                    $output .= '"' . $data['enrollNo'] . '",';
+                    $output .= "\r\n";
+                }
+            }
+
+            $output .= "\r\n";
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
 }
