@@ -1060,7 +1060,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Wise Number Of Students Report',
                         'target' => '_blank',
                     ],
-
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/learners-report-for-obe-exam']),
+                        'name' => 'OBE Exam Registration List',
+                        'target' => '_blank',
+                    ],
                 ],
             ];
         }
@@ -2436,6 +2441,12 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Subject Wise Number Of Students Report',
                         'target' => '_blank',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/learners-report-for-obe-exam']),
+                        'name' => 'OBE Exam Registration List',
+                        'target' => '_blank',
+                    ],
                 ],
             ];
         }
@@ -2652,6 +2663,12 @@ class AdminSidebarWidget extends Widget
                         'icon' => 'fa fa-angle-double-right',
                         'url' => Url::toRoute(['/auth/subject-wise-number-of-students-report']),
                         'name' => 'Subject Wise Number Of Students Report',
+                        'target' => '_blank',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/learners-report-for-obe-exam']),
+                        'name' => 'OBE Exam Registration List',
                         'target' => '_blank',
                     ],
                 ],
@@ -3076,6 +3093,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'Vocational Subjects',
                     ],
                 ],
+            ];
+            $this->menu['obe_exam_registration'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/auth/learners-report-for-obe-exam']),
+                'name' => 'OBE Exam Registration List',
             ];
         }
     }
