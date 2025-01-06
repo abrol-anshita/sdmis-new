@@ -34,6 +34,7 @@ class StudyCenter extends BaseStudyCenter {
     const SCENARIO_LOCATE_AI = 'locate-ai';
     const SCENARIO_ACCREDITATION = 'accreditation';
     
+    const TYPE_IS_NORMAL = 0;
     const TYPE_IS_JAIL = 1;
     const TYPE_IS_ARMY = 2;
     const TYPE_IS_SPQEM = 3;
@@ -49,6 +50,8 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_AGNIVEER_AIRFORCE = 13;
     const TYPE_AGNIVEER_NAVY = 14;
     const TYPE_JAIN_SHWETABER = 18;
+    const TYPE_LSC = 23;
+    const TYPE_PM_VIKAS = 24;
 
     
     const IS_DISABLED_YES = 1;
@@ -999,9 +1002,13 @@ class StudyCenter extends BaseStudyCenter {
             'orderBy' => ['study_center.name' => SORT_ASC],
         ];
 
-        if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE || in_array($studentModel->disadvantage_group_id , ListType::getDisadvantageGroupForSAIED())){
+        if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE){
             unset($params['isDisabled']);
-            $params['studyCenterType'] = self::TYPE_IS_SAIED;
+            $params['studyCenterType'] = [self::TYPE_IS_SAIED, 0];
+        }
+
+        if(in_array($studentModel->disadvantage_group_id , ListType::getDisadvantageGroupForSAIED())){
+            $params['studyCenterType'] = self::TYPE_IS_NORMAL;
         }
         
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL){
@@ -1050,6 +1057,14 @@ class StudyCenter extends BaseStudyCenter {
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIN_SHWETAMBER){
             $params['studyCenterType'] = self::TYPE_JAIN_SHWETABER;
             unset($params['districtCode']);
+        }
+
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_LSC){
+            $params['studyCenterType'] = self::TYPE_LSC;
+        }
+
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_PM_VIKAS){
+            $params['studyCenterType'] = self::TYPE_PM_VIKAS;
         }
         
         if($studentModel->stream_code == Stream::STREAM_5CODE){
