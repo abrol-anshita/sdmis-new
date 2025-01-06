@@ -202,6 +202,8 @@ class AuthItem extends BaseAuthItem
     const SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT = 'SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT';
     const TMA_STATUS_REPORT = 'TMA_STATUS_REPORT';
     const USER_ACTIVITY_REPORT = 'USER_ACTIVITY_REPORT';
+    const LEARNER_REPORT_FOR_OBE_EXAM = 'LEARNER_REPORT_FOR_OBE_EXAM';
+    const EXPORT_LEARNER_REPORT_FOR_OBE_EXAM = 'EXPORT_LEARNER_REPORT_FOR_OBE_EXAM';
         
     const FEES = 'FEES';
     const FEES_VIEW = 'FEES_VIEW';
@@ -1131,7 +1133,9 @@ class AuthItem extends BaseAuthItem
                 self::STUDENT_TMA_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TMA_SUBJECT_WISE))),
                 self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))),
                 self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),  
-                self::USER_ACTIVITY_REPORT => ucwords(strtolower(str_replace('_', ' ', self::USER_ACTIVITY_REPORT))),             
+                self::USER_ACTIVITY_REPORT => ucwords(strtolower(str_replace('_', ' ', self::USER_ACTIVITY_REPORT))),  
+                self::LEARNER_REPORT_FOR_OBE_EXAM => ucwords(strtolower(str_replace('_', ' ', self::LEARNER_REPORT_FOR_OBE_EXAM))),
+                self::EXPORT_LEARNER_REPORT_FOR_OBE_EXAM => ucwords(strtolower(str_replace('_', ' ', self::EXPORT_LEARNER_REPORT_FOR_OBE_EXAM))),            
                 ],
             self::ROLE => [
                 self::ROLE => ucwords(strtolower(str_replace('_', ' ', self::ROLE))),
