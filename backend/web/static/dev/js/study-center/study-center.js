@@ -86,18 +86,18 @@ var StudyCenterController = (function ($) {
                 }
                
                 $('#statusModal').modal('show');
-                $('.notyMessage').html('Do you really want to change Status?');
-                $('.notyReason').html('Select Reason to Change?');
+                //$('.notyMessage').html('Do you really want to change Status?');
+                // $('.notyReason').html('Select Reason to Change?');
                 $(".chzn-select").chosen({width: '100%'});
 
                 var init = 0;
                // $('.comments').val('Student E-Service approved');
-                $('.confirmMessage').off().on('click', function () {
+                $('.js-confirmMessage').off().on('click', function () {
                     var message = $('.comments').val();
-                    var sc_status = $('.sc-status').val();
-                    var sc_reason = $('.sc-reason').val();
-                    
-                    if (sc_status === "") {
+                    var sc_status = $('.js_aiStatus').val();
+                    var sc_reason = $('.js_aiReason').val();
+                    alert(sc_reason);
+                    if (sc_status === "" || sc_status === 'undefined') {
                         $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
                                 '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
                                 '<p>Oops! Please choose status.</p>' +
@@ -113,13 +113,13 @@ var StudyCenterController = (function ($) {
                         return;
                     }
                     
-                    if (message === "undefined" || message === "") {
-                        $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
-                                '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
-                                '<p>Oops! Comments can not be empty.</p>' +
-                                '</div>');
-                        return;
-                    }
+                    // if (message === "undefined" || message === "") {
+                    //     $('.modal-body').append('<div class="alert alert-danger alert-dismissible fade in" role="alert">' +
+                    //             '<button class="close" aria-label="Close" data-dismiss="alert" type="button"><span aria-hidden="true">×</span></button>' +
+                    //             '<p>Oops! Comments can not be empty.</p>' +
+                    //             '</div>');
+                    //     return;
+                    // }
                     
                       var url = baseHttpPath + '/study-center/status';
                         $.ajax({

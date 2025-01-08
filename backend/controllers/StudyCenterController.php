@@ -343,9 +343,9 @@ class StudyCenterController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         $comments = Yii::$app->request->post('message');
-        if (empty($comments)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (empty($comments)) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
         
         $status = Yii::$app->request->post('sc_status');
         $reason = Yii::$app->request->post('sc_reason');
