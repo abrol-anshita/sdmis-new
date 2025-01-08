@@ -3091,6 +3091,18 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ];
+            $this->menu['study_center_datesheet'] = [
+                'icon' => 'fa fa-graduation-cap',
+                'url' => 'javascript:void()',
+                'name' => 'Study Center Datesheet',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/study-center-datesheet/index']),
+                        'name' => 'Summary',
+                    ],
+                ],
+            ];
             $this->menu['obe_exam_registration'] = [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/auth/learners-report-for-obe-exam']),
