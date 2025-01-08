@@ -2884,49 +2884,51 @@ class AdminSidebarWidget extends Widget
             'name' => 'Payment History',
         ];
     }
-    if (Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE)) {
-        $this->menu['studymaterial'] = [
-            'icon' => 'fas fa-tv',
-            'url' => Url::toRoute(['/modules/study-center/study-material-dispatch']),
-            'name' => 'Study Material Dispatch',
-        ];
+    if (!Yii::$app->user->isObeStudyCenter()) {
+        if (Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE)) {
+            $this->menu['studymaterial'] = [
+                'icon' => 'fas fa-tv',
+                'url' => Url::toRoute(['/modules/study-center/study-material-dispatch']),
+                'name' => 'Study Material Dispatch',
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::AGNIVEER_STUDENT)) {
+            $this->menu['award-entry-agniveer'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/student/agniveer-students']),
+                    'name' => 'Award Entry Agniveer',
+            ];
+        }
+        if (Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE)) {
+            $this->menu['pcp'] = [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/modules/study-center/study-center-list']),
+                'name' => 'PCP',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/pcp-schedule-student-count']),
+                        'name' => 'Batch Creation',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/batch']),
+                        'name' => 'Batch',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/modules/study-center/calendar']),
+                        'name' => 'Calendar',
+                    ],
+                ],
+            ];
+        }
     }
     if (Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE)) {
         $this->menu['study-center'] = [
             'icon' => 'fa fa-list',
             'url' => Url::toRoute(['/modules/study-center/study-center-list']),
             'name' => 'Study Center List',
-        ];
-    }
-    if (Yii::$app->user->hasModulePermission(AuthItem::AGNIVEER_STUDENT)) {
-        $this->menu['award-entry-agniveer'] = [
-            'icon' => 'fa fa-list',
-            'url' => Url::toRoute(['/student/agniveer-students']),
-                'name' => 'Award Entry Agniveer',
-        ];
-    }
-    if (Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE)) {
-        $this->menu['pcp'] = [
-            'icon' => 'fa fa-list',
-            'url' => Url::toRoute(['/modules/study-center/study-center-list']),
-            'name' => 'PCP',
-            'children' => [
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/modules/study-center/pcp-schedule-student-count']),
-                    'name' => 'Batch Creation',
-                ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/modules/study-center/batch']),
-                    'name' => 'Batch',
-                ],
-                [
-                    'icon' => 'fa fa-angle-double-right',
-                    'url' => Url::toRoute(['/modules/study-center/calendar']),
-                    'name' => 'Calendar',
-                ],
-            ],
         ];
     }
     if (Yii::$app->user->hasModulePermission(AuthItem::STUDY_CENTRE)) {
