@@ -2,6 +2,7 @@
 use yii\helpers\Html;
 use yii\widgets\LinkPager;
 use yii\helpers\Url;
+use \common\models\StudyCenter;
 
 $queryParams = Yii::$app->request->queryParams;
 $queryString = "";
@@ -16,14 +17,15 @@ $this->title = 'List Of Learners Registered for OBE Exam';
 $studyCenterDropdownParams = [];
 if(!empty($params['regionalCode'])){
     $studyCenterDropdownParams = [
-        'regionalCenterCode' => $params['regionalCode']
+        'regionalCenterCode' => $params['regionalCode'],
+        'studyCenterCategory' => StudyCenter::CATEGORY_OBE
     ];
 }
 
 $academicList = ['2024'=>2024,'2023'=>2023];
 $rcList = \common\models\Regional::getRegionalCenterDropdown();
 $courseCodeList = \common\models\Course::getObeCourseDropdown();
-$studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
+$studyCenterList = StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
@@ -48,7 +50,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         <div class="form-grider design1">
                                             <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
                                                 <div class="form-group">
-                                                    <select name="regionalCode" class="chzn-select regionalCenter">
+                                                    <select name="regionalCode" class="chzn-select js-regionalCenter">
                                                         <option value="" >Select Regional Centre</option>
                                                         <?php foreach ($rcList as $code => $rcName): ?>
                                                             <option value="<?= $code ?>" <?= (isset($queryParams['regionalCode']) && $queryParams['regionalCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
@@ -62,7 +64,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     <div class="form-grider design1">
                                         <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">            
                                             <div class="form-group">
-                                                <select name="studyCenterId" class="form-control chzn-select dropdownStudyCenter">
+                                                <select name="studyCenterId" class="form-control chzn-select js-dropdownStudyCenterObe">
                                                     <option value="">Study Centre</option>
                                                     <?php foreach ($studyCenterList as $code => $studyCenterName): ?>
                                                         <option value="<?= $code ?>" <?= (isset($queryParams['studyCenterId']) && $queryParams['studyCenterId'] == $code) ? 'selected' : '' ?>><?= $studyCenterName ?></option>
@@ -149,18 +151,20 @@ $this->registerJs('CommonStudentController.listing();');
                                     
                                     <?php endforeach; else: ?>
                                         <tr>
-                                            <td colspan="10" align="center" class="total-highlight"><strong>No Record Found!</strong></td>
+                                            <td colspan="10" align="center" class="total-highlight"><strong>No Record Found! / Please Select Academic Year</strong></td>
                                         </tr>
                                     <?php endif; ?>
                                 </tbody>
                             </table>
                             
                         </div>
-                        <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
-                            <div class="summary-actions">
-                                <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
-                            </div>
-                        </div> 
+                        <?php if(!empty($records)): ?>
+                            <div class="summary adm-u-flexed adm-u-align-center adm-u-justify-btw cmb-15 cmt-15">
+                                <div class="summary-actions">
+                                    <?= LinkPager::widget(['pagination' => $pages, 'linkContainerOptions' => ['class' => 'page-item'], 'linkOptions' => ['class' => 'page-link'], 'prevPageLabel' => 'Previous', 'nextPageLabel' => 'Next']) ?>
+                                </div>
+                            </div> 
+                        <?php endif; ?>
                     </div>
             </div>
         </div> 

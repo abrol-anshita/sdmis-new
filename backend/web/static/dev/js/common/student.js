@@ -2143,7 +2143,29 @@ var CommonStudentController = (function ($) {
                     CommonStudentController.unMaskDataCallback(this,e);
                 } 
             });
-        }
+        },
+        changeStudyCenterObe: function () {
+            $('.js-regionalCenter').on('change', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var regionalCenterCode = elem.val();
+                $.ajax({
+                    type: 'POST',
+                    url: baseHttpPath + '/api/get-obe-study-center',
+                    dataType: 'json',
+                    data: {regionalCenterCode: regionalCenterCode, _csrf: yii.getCsrfToken()},
+                    success: function (data, textStatus, jqXHR) {
+                        if (data.success == "1") {
+                            $('.js-dropdownStudyCenterObe').html(data.template);
+                            $('.chzn-select').trigger("chosen:updated");
+                        }
+                    },
+                    error: function (jqXHR, textStatus, errorThrown) {
+                        $().General_ShowErrorMessage({message: jqXHR.responseText});
+                    }
+                });
+            });
+        },
         
     };
 }(jQuery));
@@ -2205,6 +2227,7 @@ CommonStudentController.Listing = (function ($) {
         CommonStudentController.queueTransaction();
         CommonStudentController.queueReference();
         CommonStudentController.changeStudyCenter();
+        CommonStudentController.changeStudyCenterObe();
         CommonStudentController.export();
         CommonStudentController.bulkExamRegSingleAction();
 

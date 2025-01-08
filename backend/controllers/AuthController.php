@@ -3113,14 +3113,15 @@ class AuthController extends AdminController
         $recordCountParams = $params;
         $recordCountParams['countOnly'] = true;
         $pages = null;
-        
-        $recordCountAll = \common\models\Student::getResultReportData($recordCountParams);
-        $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $recordCountAll = \common\models\Student::getResultReportData($recordCountParams);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
 
-        $params['offset'] = $pages->offset; 
-        $params['limit'] = $pages->limit;
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
 
-        $records = \common\models\Student::getResultReportData($params);
+            $records = \common\models\Student::getResultReportData($params);
+        }
         
         return $this->render('result-report-stream5.php', [
             'records' =>  $records,
