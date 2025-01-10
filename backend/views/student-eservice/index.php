@@ -235,7 +235,12 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            return \components\Helper::convertNetworkTimeZone($model->modified_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
+                                            // Check if status is Pending
+                                        if ($model->status == "Pending") {
+                                            return '-'; //blank for Pending status
+                                        }else{
+                                            return \components\Helper::convertNetworkTimeZone($model->modified_on, 'd-m-Y', Yii::$app->timeZone, 'UTC'); 
+                                        }
                                         }
                                     ],    
                                     
