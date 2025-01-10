@@ -19,7 +19,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">                
                     <select class="chzn-select" name="repcat" >
-                        <option> Select Report Category</option>
+                        <option value=""> Select Report Category</option>
                     <?php 
                     $category = \common\models\DynamicReports::getCategoryDropdown();
                     foreach( $category as $id => $repcat):
@@ -34,7 +34,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">                
                     <select class="chzn-select" name="repsubcat" >
-                        <option> Select Report Sub-Category</option>
+                        <option value=""> Select Report Sub-Category</option>
                     <?php 
                     $subCat = \common\models\DynamicReports::getSubCategoryDropdown();
                     foreach( $subCat as $id => $name):
@@ -49,7 +49,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">                
                     <select class="chzn-select" name="repid" >
-                        <option> Select Report Id</option>
+                        <option value=""> Select Report Id</option>
                     <?php 
                     $reportId = \common\models\DynamicReports::getReportIdDropdown();
                     foreach( $reportId as $id => $name):
@@ -63,7 +63,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             <div class="filters-wrapper__action">
                 <div class="adm-c-button cml-10">
                     <?= \yii\helpers\Html::submitButton('Submit', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
-                    
+                    <a href="<?= yii\helpers\Url::toRoute(['/auth/dynamic-report']) ?>" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
                 </div>
             </div>
     </div>        
