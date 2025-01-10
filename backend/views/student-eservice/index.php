@@ -213,11 +213,11 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             elseif ($model->status === common\models\StudentEService::STATUS_FORWARD_TO_COMPUTER_UNIT) {
                                                 return '<div class="check-status red__color">Forwarded To Computer Unit</div>';
                                             }
-                                            else {
-                                                return '<div class="check-status red__color">Pending</div>';
-                                            }
+                                            elseif ($model->status === common\models\StudentEservice::IS_NOT_PROCESS) {
+                                                 return '<div class="check-status red__color">Pending</div>';
+                                             }
 
-                                            return '-';
+                                             return '-';
                                         },
                                     ],
                                     [
@@ -236,7 +236,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
                                             // Check if status is Pending
-                                        if ($model->status == "Pending") {
+                                        if ($model->status === common\models\StudentEservice::IS_NOT_PROCESS) {
                                             return '-'; //blank for Pending status
                                         }else{
                                             return \components\Helper::convertNetworkTimeZone($model->modified_on, 'd-m-Y', Yii::$app->timeZone, 'UTC'); 
