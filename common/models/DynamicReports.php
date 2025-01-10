@@ -86,5 +86,53 @@ class DynamicReports extends BaseDynamicReports
         return $generatedData;
         
     }
+
+    public static function getCategoryDropdown($params = [])
+    {
+        
+        $data = self::findByParams([
+            'selectCols' => [new \yii\db\Expression('DISTINCT repcat')],
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ]);
+        
+        $category = [];
+        foreach($data as $list) {
+            $category[$list['repcat']] = $list['repcat'];
+        }
+        
+        return $category;
+    }
+
+    public static function getSubCategoryDropdown($params = [])
+    {
+        
+        $data = self::findByParams([
+            'selectCols' => [new \yii\db\Expression('DISTINCT repsubcat')],
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ]);
+        
+        $subCategory = [];
+        foreach($data as $list) {
+            $subCategory[$list['repsubcat']] = $list['repsubcat'];
+        }
+        
+        return $subCategory;
+    }
+
+    public static function getReportIdDropdown($params = [])
+    {
+        
+        $data = self::findByParams([
+            'selectCols' => [new \yii\db\Expression('DISTINCT repid')],
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ]);
+        
+        $id = [];
+        foreach($data as $list) {
+            $id[$list['repid']] = $list['repid'];
+        }
+        
+        return $id;
+    }
     
 }
