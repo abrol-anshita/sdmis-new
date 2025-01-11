@@ -213,11 +213,11 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                             elseif ($model->status === common\models\StudentEService::STATUS_FORWARD_TO_COMPUTER_UNIT) {
                                                 return '<div class="check-status red__color">Forwarded To Computer Unit</div>';
                                             }
-                                            elseif ($model->status === common\models\StudentEservice::IS_NOT_PROCESS) {
-                                                 return '<div class="check-status red__color">Pending</div>';
-                                             }
+                                            else {
+                                                return '<div class="check-status red__color">Pending</div>';
+                                            }
 
-                                             return '-';
+                                            return '-';
                                         },
                                     ],
                                     [
@@ -235,13 +235,15 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
-                                            // Check if status is Pending
-                                        if ($model->status === common\models\StudentEservice::IS_NOT_PROCESS) {
-                                            return '-'; //blank for Pending status
-                                        }else{
-                                            return \components\Helper::convertNetworkTimeZone($model->modified_on, 'd-m-Y', Yii::$app->timeZone, 'UTC'); 
+                                             $latestActivity = $model->getStudentActivities()
+                                                ->orderBy(['created_on' => SORT_DESC]) // Sort by created_on in descending order
+                                                ->one(); // Get the first result, which is the latest activity
+                                             // If a valid activity is found and the status is 'APPROVED'
+                                        if ($latestActivity && $latestActivity->application_status === common\models\StudentEservice::STATUS_APPROVED) {
+                                            return \components\Helper::convertNetworkTimeZone($latestActivity->created_on, 'd-m-Y', Yii::$app->timeZone, 'UTC');
                                         }
-                                        }
+                                        return '-'; // Return '-' if no approved status or no activity    
+                                            }
                                     ],    
                                     
                                     
