@@ -2522,7 +2522,10 @@ class AuthController extends AdminController
         $params = [];
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['academicYearCode'] = $queryParams['academicYearCode'];
+            $params['SCDAcademicYear'] = $queryParams['academicYearCode'];
+            
+        } else {
+            $params['SCDAcademicYear'] = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         }
 
         if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
