@@ -2532,8 +2532,8 @@ class AuthController extends AdminController
             $regionalCenterCode = $queryParams['regionalCenterCode'];
         }
 
-        if (isset($queryParams['code']) && !empty($queryParams['code'])) {
-            $params['code'] = $queryParams['code'];
+        if (isset($queryParams['id']) && !empty($queryParams['id'])) {
+            $params['id'] = $queryParams['id'];
         }
 
         $records = [];
