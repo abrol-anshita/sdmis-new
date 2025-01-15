@@ -1488,7 +1488,7 @@ class StudyCenter extends BaseStudyCenter {
             'joinWithStudyCentreState' => 'innerJoin',
             'joinWithStudyCentreDateSheet' => 'innerJoin',
             'joinWithMedia' => 'innerJoin',
-            'SCDAcademicYear' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+            // 'SCDAcademicYear' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
             'SCDStreamCode' => '5',
             'SCDBlockCode' => '51',
             'regionalCenterCode' => $regionalCenterCode,
