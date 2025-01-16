@@ -15,29 +15,29 @@ class AdminController extends \yii\web\Controller
     /**
      * @inheritdoc
      */
-    public function behaviors()
-    {
-        return [
-            'access' => [
-                'class' => \yii\filters\AccessControl::className(),
-                'user' => 'user',
-                'rules' => [
-                    [
-                        'allow' => true,
-                        'roles' => ['@'],
-                        'matchCallback' => function($rule, $action) {
-                            // check session hijacking prevention
-                            if (!\common\models\User::checkSessionHijackingPreventions(User::BACKEND_LOGIN_KEY, User::BACKEND_FIXATION_COOKIE, User::BACKEND_SESSION_VALUE)) {
-                                Yii::$app->user->logout();
-                                return false;
-                            }
-                            return true;
-                        }
-                    ],
-                ],
-            ],
-        ];
-    }
+    // public function behaviors()
+    // {
+    //     return [
+    //         'access' => [
+    //             'class' => \yii\filters\AccessControl::className(),
+    //             'user' => 'user',
+    //             'rules' => [
+    //                 [
+    //                     'allow' => true,
+    //                     'roles' => ['@'],
+    //                     'matchCallback' => function($rule, $action) {
+    //                         // check session hijacking prevention
+    //                         if (!\common\models\User::checkSessionHijackingPreventions(User::BACKEND_LOGIN_KEY, User::BACKEND_FIXATION_COOKIE, User::BACKEND_SESSION_VALUE)) {
+    //                             Yii::$app->user->logout();
+    //                             return false;
+    //                         }
+    //                         return true;
+    //                     }
+    //                 ],
+    //             ],
+    //         ],
+    //     ];
+    // }
     
     public function beforeAction($action)
     {

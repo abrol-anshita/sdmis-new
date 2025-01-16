@@ -34,6 +34,14 @@ class AuthController extends AdminController
                         'actions' => ['logout','test-info'],
                         'allow' => true,
                         'roles' => ['@'],
+                        'matchCallback' => function($rule, $action) {
+                            // check session hijacking prevention
+                            if (!\common\models\User::checkSessionHijackingPreventions(User::BACKEND_LOGIN_KEY, User::BACKEND_FIXATION_COOKIE, User::BACKEND_SESSION_VALUE)) {
+                                Yii::$app->user->logout();
+                                return false;
+                            }
+                            return true;
+                        }
                     ],
                 ],
             ],
