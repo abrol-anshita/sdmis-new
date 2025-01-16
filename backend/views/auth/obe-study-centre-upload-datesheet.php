@@ -3,6 +3,7 @@ use yii\helpers\Html;
 use yii\widgets\LinkPager;
 use yii\helpers\Url;
 use common\models\Course;
+use common\models\StudyCenter;
 
 $queryParams = Yii::$app->request->queryParams;
 $queryString = "";
@@ -21,7 +22,10 @@ if(!empty($regionalCenterCode)){
         'regionalCenterCode' => $regionalCenterCode
     ];
 }
-$scList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
+$studyCenterDropdownParams = [
+    'studyCenterCategory' => StudyCenter::CATEGORY_OBE
+];
+$scList = StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
 $this->registerJs('CommonStudentController.listing();');
 
 ?>
@@ -51,7 +55,7 @@ $this->registerJs('CommonStudentController.listing();');
                                                 <select name="id" class="chzn-select js-dropdownStudyCenterObe">
                                                     <option value="" >Select Study Centre</option>
                                                     <?php foreach ($scList as $code => $scName): ?>
-                                                        <option value="<?= $code ?>" <?= (isset($queryParams['code']) && $queryParams['code'] == $code) ? 'selected' : '' ?>><?= $scName ?></option>
+                                                        <option value="<?= $code ?>" <?= (isset($queryParams['id']) && $queryParams['id'] == $code) ? 'selected' : '' ?>><?= $scName ?></option>
                                                     <?php endforeach; ?>
                                                 </select>                
                                             </div>
