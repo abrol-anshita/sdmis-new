@@ -932,6 +932,9 @@ class StudentEservice extends BaseStudentEservice
         else {
             $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($studentModel->course_code);
         }
+        if(!$courseMaxSubjects){
+            throw new \components\exceptions\AppException("The Candidate is not eligible !!", 403);
+        }
         $tocSubjectsCount = count($tocSubjects);
         $existingSubjectsCount = count($alreadyRegisteredSubjects);
         $totalSubjects = $existingSubjectsCount;

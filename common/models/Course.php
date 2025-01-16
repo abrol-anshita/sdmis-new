@@ -209,7 +209,7 @@ class Course extends BaseCourse
         if(!empty($data)){
             return $data['maximum_subjects'];
         }
-        return '';
+        return false;
     }
     
     public static function getCoursePartAdmissionMaxSubjects($courseCode)
@@ -219,7 +219,7 @@ class Course extends BaseCourse
         if(!empty($data)){
             return $data['part_admission_maximum_subjects'];
         }
-        return '';
+        return false;
     }
     
     public static function getObeChangeCourse()
