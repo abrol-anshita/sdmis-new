@@ -12,6 +12,7 @@ if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCe
     $scParams['regionalCenterCode'] = $queryParams['regionalCenterCode'];
     $scParams['joinWithPcpBatch'] = 'innerJoin';
     $scParams['pcpBlockCode'] = $queryParams['blockCode'];
+    $scParams['pcpAcademicYearCode'] = $queryParams['academicYearCode'];
     $scList = common\models\StudyCenter::getStudyCenterDropdown($scParams);
 }
 
