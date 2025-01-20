@@ -71,10 +71,10 @@ class Medium extends BaseMedium
         if (isset($params['guid'])) {
             $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
-
-        //        if (isset($params['courseCode'])) {
-        //            $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
-        //        }
+        
+        // if (isset($params['courseCode'])) {
+        //     $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+        // }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
