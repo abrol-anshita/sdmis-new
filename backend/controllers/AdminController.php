@@ -21,6 +21,7 @@ class AdminController extends \yii\web\Controller
             'access' => [
                 'class' => \yii\filters\AccessControl::className(),
                 'user' => 'user',
+                'except' => ['get-obe-study-center'],
                 'rules' => [
                     [
                         'allow' => true,
