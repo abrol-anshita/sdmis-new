@@ -150,6 +150,17 @@ class Block extends BaseBlock
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['name' => $name], $params));
     }
+
+    /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
+    }
     
     public static function getBlockDropdown()
     {

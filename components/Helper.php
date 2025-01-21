@@ -609,4 +609,14 @@ class Helper
         $ipaddress = implode(',', $ipaddress);
         return $ipaddress;
     }
+
+    public static function buildModelData($modelData, $groupByColumn)
+    {
+        $returnData = [];
+        foreach ($modelData as $data) {
+            if(empty($data[$groupByColumn])) continue;
+            $returnData[$groupByColumn] = $data;
+        }
+        return $returnData;
+    }
 }

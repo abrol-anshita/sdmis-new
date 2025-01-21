@@ -12,6 +12,14 @@
    $identityTypes = \frontend\models\RegistrationForm::getIdentityType();
    $queryString = '';
    $role = '';
+
+   $coursesData = components\Helper::buildModelData(\common\models\Course::getAll(['selectCols' => ['code','name']]),'code');
+   $streamData = components\Helper::buildModelData(\common\models\Stream::getAll(['selectCols' => ['code','name']]),'code');
+   $blockData = components\Helper::buildModelData(\common\models\Block::getAll(['selectCols' => ['code','name']]),'code');
+   $stateData = components\Helper::buildModelData(\common\models\location\State::getAll(['selectCols' => ['code','name']]),'code');
+   $religionData = components\Helper::buildModelData(\common\models\ListType::getAll(['selectCols' => ['id','name'],'type' => \common\models\ListType::RELIGION]),'id');
+   $mediumData = components\Helper::buildModelData(\common\models\Medium::getAll(['selectCols' => ['code','name']]),'code');
+
     if(!empty(\Yii::$app->request->queryParams)) {
        $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
     }
@@ -353,8 +361,8 @@
                                     'label' => 'Stream',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return (isset($model->streamCode->name)) ? $model->streamCode->name. ' ' . $model->blockCode->name : '';
+                                    'value' => function ($model) use($streamData, $blockData) {
+                                        return isset( $streamData[$model->stream_code]['name'] ) ? ( $streamData[$model->stream_code]['name'] . ( isset($blockData[ $model->block_code ]['name']) ? ' ' . $blockData[ $model->block_code ]['name']  : '' ) ) : '';
                                     }
                                 ],
                                 [
@@ -362,8 +370,8 @@
                                     'label' => 'Course',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->courseCode->name) ? $model->courseCode->name : '';
+                                    'value' => function ($model) use($coursesData) {
+                                        return isset( $coursesData[$model->course_code]['name'] ) ? $coursesData[$model->course_code]['name'] : '';
                                     }
                                 ],
                                 
@@ -372,28 +380,27 @@
                                     'label' => 'State',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return  isset($model->stateCode->name) ? $model->stateCode->name : '';
+                                    'value' => function ($model) use($stateData) {
+                                        return isset( $stateData[$model->state_code]['name'] ) ? $stateData[$model->state_code]['name'] : '';
                                     }
                                 ],
-
                                 [
                                     'attribute' => 'religion_id',
                                     'label' => 'Religion',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->religion->name) ? $model->religion->name: '';
+                                    'value' => function ($model) use ($religionData) {
+                                        return isset( $religionData[$model->religion_id]['name'] ) ? $religionData[$model->religion_id]['name'] : '';
                                     }
                                 ],
-
+                                
                                 [
                                     'attribute' => 'medium_code',
                                     'label' => 'Medium',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->mediumCode->name) ? $model->mediumCode->name: '';
+                                    'value' => function ($model) use($mediumData) {
+                                        return isset( $mediumData[$model->medium_code]['name'] ) ? $mediumData[$model->medium_code]['name'] : '';
                                     }
                                 ],
                                 [
