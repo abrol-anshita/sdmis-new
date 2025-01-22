@@ -112,6 +112,8 @@ class StudentSearch extends \common\models\Student
     const IS_SSSLSG = 12;
     const IS_TEJASWINI = 13;
 
+    public $studentDocumentStatus;
+
     /**
      * @inheritdoc
      */
@@ -188,6 +190,10 @@ class StudentSearch extends \common\models\Student
             ]
         ]);
 
+        if(!empty($params['joinStudentDocument']) && in_array($params['joinStudentDocument'],['leftJoin','innerJoin','rightJoin'])) {
+            $query->{$params['joinStudentDocument']}('student_document', 'student_document.student_id = student.id');
+            $query->groupBy('student.id');
+        }
 
         $query->andFilterWhere([
             'student.academic_year_code' => $this->academic_year_code,

@@ -192,6 +192,7 @@ class Student extends BaseStudent implements IdentityInterface
 
     // for student search model
     public $state_code;
+    public $studentDocumentStatus;
     
     /**
      * @inheritdoc

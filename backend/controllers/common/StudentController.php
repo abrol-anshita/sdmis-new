@@ -223,8 +223,13 @@ class StudentController extends \backend\controllers\AdminController
                 'student.trade_id',
                 'student.identity_no',
                 'student.identity_type',
-                'student.trade_id'
+                'student.trade_id',
+                new \yii\db\Expression("
+                  GROUP_CONCAT(student_document.is_approved) AS studentDocumentStatus
+                ")
             );
+
+            $requestParams['joinStudentDocument'] = 'leftJoin';
 
             if (empty($requestParams['StudentSearch'])) {
                 $academicYearModel = \common\models\AcademicYear::findOngoingAcademicYear();

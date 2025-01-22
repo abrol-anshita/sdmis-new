@@ -5,7 +5,8 @@
    use common\models\Student;
    use yii\bootstrap\ActiveForm;
    use common\models\search\StudentSearch;
-   
+   use common\models\StudentDocument;
+
    $studyCenterIsNodal = (isset($isNodal)) ? true : false;
    Yii::$app->session->set('backUrl', Url::current([], TRUE));
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
@@ -201,19 +202,22 @@
                                 elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
                                     return ['class' => 'bg__red'];
                                 }
-                                elseif ($model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
+                                elseif ( $model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
                                     return ['class' => 'bg__red'];
                                 }
                                 elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
-                                    if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
+                                    if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_RE_UPLOADED,explode(',', $model->studentDocumentStatus))) {
+                                        // previously => if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
                                         return ['class' => 'bg__orange'];
                                     }
                                     return ['class' => 'bg__yellow'];
                                 }
-                                else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
+                                else if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_REJECTED_YES,explode(',', $model->studentDocumentStatus))) {
+                                    // previously => else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
                                     return ['class' => 'bg__yellow'];
                                 }
-                                else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
+                                else if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_RE_UPLOADED,explode(',', $model->studentDocumentStatus))) {
+                                    // previously => else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
                                     return ['class' => 'bg__orange'];
                                 }  
                             },
