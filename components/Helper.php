@@ -619,4 +619,14 @@ class Helper
         }
         return $returnData;
     }
+
+    /**
+     * Debug print backtrace and die.
+     * NOTE: for testing purpose only
+     */
+    public static function track()
+    {
+        echo "<pre>";
+        debug_print_backtrace(); die;
+    }
 }

@@ -21,7 +21,7 @@
    $mediumData = components\Helper::buildModelData(\common\models\Medium::getAll(['selectCols' => ['code','name']]),'code');
    $tradeData = components\Helper::buildModelData(\common\models\Trade::getAll(['selectCols' => ['id','name']]),'id');
 
-   $activeAcademicYearByStreamCode = $activeBlockByStreamCode = [];
+   $activeBlockDataByStreamCode = [];
 
     if(!empty(\Yii::$app->request->queryParams)) {
        $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
@@ -618,18 +618,16 @@
                                         'user-activity' => function ($url, $model, $key) {
                                             return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> User Activity</a></li>';
                                         },
-                                        're-register' => function ($url, $model, $key) use(&$activeAcademicYearByStreamCode, &$activeBlockByStreamCode) {
-                                            if(!isset($activeAcademicYearByStreamCode[ $model->stream_code ])){
-                                                $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode($model->stream_code);
-                                                $activeAcademicYearByStreamCode[ $model->stream_code ] = $activeAcademicYear;
-                                                if(!isset($activeBlockByStreamCode[ $model->stream_code ])){
-                                                    $activeBlock = \common\models\Block::getActiveBlock($model->stream_code);
-                                                    $activeBlockByStreamCode[ $model->stream_code ] = $activeBlock;
-                                                }
+                                        're-register' => function ($url, $model, $key) use(&$activeBlockDataByStreamCode) {
+                                            $activeAcademicYear = $activeBlockCode = null; 
+                                            if(!isset($activeBlockDataByStreamCode[ $model->stream_code ])){
+                                                $activeBlockDataByStreamCode[ $model->stream_code ] = \common\models\Block::getActiveBlockDate($model->stream_code);
                                             }
-                                            if(!empty($activeAcademicYearByStreamCode[ $model->stream_code ]) && !empty($activeBlockByStreamCode[ $model->stream_code ])){
-                                                $yearDiff = $activeAcademicYearByStreamCode[ $model->stream_code ] - $model->academic_year_code;
-                                                if ($yearDiff >= Student::STUDENT_RE_REGISTER_YEARS_DIFF && $activeBlockByStreamCode[ $model->stream_code ] == $model->block_code) {
+                                            if(!empty($activeBlockDataByStreamCode[ $model->stream_code ]['academic_year_code']) && !empty($activeBlockDataByStreamCode[ $model->stream_code ]['block_code'])){
+                                                $activeAcademicYear = $activeBlockDataByStreamCode[ $model->stream_code ]['academic_year_code'];
+                                                $activeBlockCode = $activeBlockDataByStreamCode[ $model->stream_code ]['block_code'];
+                                                $yearDiff = $activeAcademicYear - $model->academic_year_code;
+                                                if ($yearDiff >= Student::STUDENT_RE_REGISTER_YEARS_DIFF && $activeBlockCode == $model->block_code) {
                                                     return '<li class="red"><a  class="dropdown-item js-re-register" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-registered"></i> Re-Register Student</a></li>';
                                                 }
                                             }

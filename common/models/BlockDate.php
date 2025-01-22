@@ -219,6 +219,15 @@ class BlockDate extends BaseBlockDate
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName . '.academic_year_code =:academic_year_code', [':academic_year_code' => $params['academicYearCode']]);
         }
+
+        if(!empty($params['currentlyActiveOnly'])){
+            $currentDateTime = strtotime('now');
+            $modelAQ->andWhere([
+                'AND',
+                ['>', $currentDateTime, new \yii\db\Expression("UNIX_TIMESTAMP($tableName.`start_date`)") ],
+                ['<=', $currentDateTime, new \yii\db\Expression("UNIX_TIMESTAMP(CONCAT($tableName.`extension_date`, ' 23:59:59' ))") ],
+            ]);
+        }
         // echo $modelAQ->createCommand()->getRawSql();;die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
