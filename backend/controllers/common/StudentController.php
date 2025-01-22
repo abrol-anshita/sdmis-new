@@ -242,32 +242,38 @@ class StudentController extends \backend\controllers\AdminController
             }
             //print_r($requestParams);die;
 
-
-            if ($this->agniveer) {
-
-                $dataProvider = [];
-                if (
-                    !empty($requestParams['StudentSearch']['academic_year_code']) && !empty($requestParams['StudentSearch']['stream_code'])
-                    && !empty($requestParams['StudentSearch']['course_code'])
-                ) {
-                    $dataProvider = $model->search($requestParams);
-                }
-                return $this->render('agniveer', [
-                    'searchModel' => $model,
-                    'dataProvider' => $dataProvider
-                ]);
-            } else {
+            $dataProvider = [];
+            $renderView = !$this->approved ? 'index' : 'approved' ;
+            if ( (!$this->agniveer) ||  ($this->agniveer && $this->showAgniveerData($requestParams))) {
                 $dataProvider = $model->search($requestParams);
-                return $this->render((!$this->approved ? 'index' : 'approved'), [
-                    'searchModel' => $model,
-                    'dataProvider' => $dataProvider,
-                    'isObeStudyCentre' => $this->isObeStudyCentre
-                ]);
             }
+
+            $renderViewData = [
+                'searchModel' => $model,
+                'dataProvider' => $dataProvider,
+                'isObeStudyCentre' => $this->isObeStudyCentre
+            ];
+
+            if($this->agniveer){
+                $renderView = 'agniveer';
+            }
+            
+            return $this->render($renderView , $renderViewData);
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
+
+    /**
+     * return true if required filters selected for agniveer data to show
+     * @return boolean 
+     */
+    private function showAgniveerData($requestParams){
+        return !empty($requestParams['StudentSearch']['academic_year_code']) && 
+        !empty($requestParams['StudentSearch']['stream_code']) && 
+        !empty($requestParams['StudentSearch']['course_code']);
+    }
+
     public function actionPaid()
     {
         if (!Yii::$app->user->can(AuthItem::PAID_STUDENT)) {
