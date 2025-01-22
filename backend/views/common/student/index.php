@@ -621,7 +621,9 @@
                                         're-register' => function ($url, $model, $key) use(&$activeBlockDataByStreamCode) {
                                             $activeAcademicYear = $activeBlockCode = null; 
                                             if(!isset($activeBlockDataByStreamCode[ $model->stream_code ])){
-                                                $activeBlockDataByStreamCode[ $model->stream_code ] = \common\models\Block::getActiveBlockDate($model->stream_code);
+                                                $data = \common\models\Block::getActiveBlockDate($model->stream_code);
+                                                $data['academic_year_code'] = !empty($data['academic_year_code']) ? $data['academic_year_code'] : date('Y');
+                                                $activeBlockDataByStreamCode[ $model->stream_code ] = $data;
                                             }
                                             if(!empty($activeBlockDataByStreamCode[ $model->stream_code ]['academic_year_code']) && !empty($activeBlockDataByStreamCode[ $model->stream_code ]['block_code'])){
                                                 $activeAcademicYear = $activeBlockDataByStreamCode[ $model->stream_code ]['academic_year_code'];

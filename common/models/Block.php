@@ -214,8 +214,7 @@ class Block extends BaseBlock
     public static function getActiveBlockDate($streamCode)
     {
         $blockData = BlockDate::findByStreamCode($streamCode, [
-            'currentlyActiveOnly' => true,
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            'currentlyActiveOnly' => true
         ]);
         if(empty($blockData)){
             return false;
