@@ -22,6 +22,7 @@ use common\models\StudyCenter;
 use common\models\LogUnmask;
 use common\models\User;
 use common\models\LogAwdStudentSubject;
+use common\models\StudentDocument;
 
 /**
  * Description of StudentController
@@ -1046,20 +1047,37 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         $messages = [];
-        foreach ($postParams['students'] as $studentId) {
+        $studentsData = Student::findById($postParams['students'], [
+            'selectCols' => [
+                'student.*',
+                new \yii\db\Expression("
+                    GROUP_CONCAT(student_document.is_approved) AS studentDocumentStatus
+                ")
+            ],
+            'joinStudyDocument' => 'leftJoin',
+            'groupBy' => [
+                'student.id'
+            ],
+            'resultCount' => ModelCache::RETURN_ALL, 
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
 
-            $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-            if ($studentModel == NULL) {
-                $messages[] = "Student ID -$studentId doesn't exist.";
-                continue;
-            }
+        // getting list of found ids to compare 
+        $foundIds = \yii\helpers\ArrayHelper::getColumn( \yii\helpers\ArrayHelper::toArray($studentsData),'id',false);
 
+        // comparing found ids with sent ids to get ids not found
+        $nonExistingIds = array_diff($postParams['students'], $foundIds);
+        foreach ($nonExistingIds as $studentId) {
+            $messages[] = "Student ID -$studentId doesn't exist.";
+        }
+
+        foreach ($studentsData as $studentModel) {
             if (Yii::$app->user->hasOnDemandMakerRole() && \yii\helpers\ArrayHelper::isIn($studentModel->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE])) {
                 $messages[] = "Student :- $studentModel->name can not generate enrollment number due to invalid access.";
                 continue;
             }
 
-            if (\common\models\StudentDocument::isRejectedDocument($studentModel->id)) {
+            if (!empty($studentModel->studentDocumentStatus) && in_array(StudentDocument::IS_REJECTED_YES, explode(',', $studentModel->studentDocumentStatus))) {
                 $messages[] = "Student :- $studentModel->name cannot assign enrollment due to rejected documents.";
                 continue;
             }

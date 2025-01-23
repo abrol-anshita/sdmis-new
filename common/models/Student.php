@@ -487,8 +487,12 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        if (!empty($params['id'])) {
+            if(is_array($params['id'])){
+                $modelAQ->andWhere(['IN', $tableName . '.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            }
         }
 
         if (isset($params['guid'])) {
