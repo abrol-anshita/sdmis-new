@@ -1955,6 +1955,7 @@ class StudentController extends \backend\controllers\AdminController
         return \components\Helper::outputJsonResponse(['success' => 0, 'message' => 'Something went wrong while changing the block  code']);
     }
 
+    // NOTE :: OPTIMIZATION IN PROGRESS
     public function actionBulkIdCard()
     {
         if (!Yii::$app->user->can(AuthItem::BULK_ID_CARD)) {
@@ -1973,18 +1974,23 @@ class StudentController extends \backend\controllers\AdminController
         // }
         $students = explode(',', $postParams['students']);
 
-        $messages = $records = [];
+        $studentsData = Student::findById($students, [
+            'resultCount' => ModelCache::RETURN_ALL, 
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        $foundIds = \yii\helpers\ArrayHelper::getColumn( \yii\helpers\ArrayHelper::toArray($studentsData),'id',false);
+        $nonExistingIds = array_diff($postParams['students'], $foundIds);
+        foreach ($nonExistingIds as $studentId) {
+            $messages[] = "Student ID -$studentId doesn't exist.";
+            continue;
+        }
+
         $i = 0;
-        foreach ($students as $key => $studentId) {
-
-            $model = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-            if ($model == NULL) {
-                $messages[] = "Student ID -$studentId doesn't exist.";
-                continue;
-            }
-
+        $messages = $records = [];
+        foreach ($studentsData as $model) {
             if (!\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-                $messages[] = "Student ID -$studentId admission not comfirmed yet.";
+                $messages[] = "Student ID -$studentId admission not confirmed yet.";
                 continue;
             }
 
@@ -2000,7 +2006,7 @@ class StudentController extends \backend\controllers\AdminController
                     'eserviceId' => \common\models\Eservice::IDENTITY_CARD
                 ]);
 
-                if (empty($studentEserviceModel) || ($document['photo'] == \Yii::$app->params['student.default.photo'])) {
+                if (empty($studentEserviceModel) || ($records[$i]['photo'] == \Yii::$app->params['student.default.photo'])) {
                     $messages[] = "Student ID -$studentId is existing learner.";
                     continue;
                 }
