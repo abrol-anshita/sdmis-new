@@ -9,6 +9,10 @@ $studentDocuments = \common\models\StudentDocument::findByStudentId($model->id, 
 $isVerifier = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole()|| Yii::$app->user->hasNepiaCheckerRole();
 $isMaker = Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole()|| Yii::$app->user->hasOnDemandMakerRole()|| Yii::$app->user->hasNepiaMakerRole();
 
+
+$coursesData = components\Helper::buildModelData(\common\models\Course::getAll(['selectCols' => ['code','name']]),'code');
+$streamData = components\Helper::buildModelData(\common\models\Stream::getAll(['selectCols' => ['code','name']]),'code');
+
 $url = '';
 if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
     $url = 'student';
@@ -125,11 +129,11 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Course</span>
-                    <span class="is__review-section__list--detail"><?= $model->courseCode->name ?></span>
+                    <span class="is__review-section__list--detail"><?= isset( $coursesData[$model->course_code]['name'] ) ? $coursesData[$model->course_code]['name'] : '';?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Stream</span>
-                    <span class="is__review-section__list--detail"><?= $model->streamCode->name ?></span>
+                    <span class="is__review-section__list--detail"><?= isset( $streamData[$model->stream_code]['name'] ) ? $streamData[$model->stream_code]['name'] : '' ?></span>
                 </li>
                 <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
                     <li>
