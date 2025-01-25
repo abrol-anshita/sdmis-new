@@ -22,6 +22,10 @@ class EmailComponent extends \yii\base\Component
     const EMAIL_SENDGRID_API = 'sendGrid';
     const EMAIL_AWS_SES_API = 'awsSes';
 
+    private $_studentModel;
+    private $_templateModel;
+    private $_messageLogModel;
+
     public function sendWelcomeStudentEmail($studentId, $password)
     {
         $studentModel = $this->findStudentModel($studentId);
@@ -805,22 +809,37 @@ class EmailComponent extends \yii\base\Component
 
     public function sendStudentEmail($studentId, $messageLogId)
     {
-        $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === false) {
-            return false;
+        if(!empty($this->_studentModel) && $this->_studentModel->id == $studentId){
+            $studentModel = $this->_studentModel;
+        } else {
+            $studentModel = $this->findStudentModel($studentId);
+            if ($studentModel === false) {
+                return false;
+            }
+            $this->_studentModel = $studentModel;
         }
 
-        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-            'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE,
-        ]);
+        if(!empty($this->_templateModel) && $this->_templateModel['service'] == MessageTemplate::SERVICE_GENERAL_TEMPLATE && $this->_templateModel['type'] == MessageTemplate::TEMPLATE_EMAIL ){
+            $templateModel = $this->_templateModel;
+        } else {
+            $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE,
+            ]);
 
-        if (empty($templateModel)) {
-            return false;
+            if (empty($templateModel)) {
+                return false;
+            }
+            $this->_templateModel = $templateModel;
         }
 
-        $messageLogModel = \common\models\MessageLog::findById($messageLogId);
-        if (empty($messageLogModel)) {
-            return false;
+        if(!empty($this->_messageLogModel) && $this->_messageLogModel['id'] == $messageLogId ){
+            $messageLogModel = $this->_messageLogModel;
+        } else {
+            $messageLogModel = \common\models\MessageLog::findById($messageLogId);
+            if (empty($messageLogModel)) {
+                return false;
+            }
+            $this->_messageLogModel = $messageLogModel;
         }
 
         $templateParams = [
@@ -839,6 +858,16 @@ class EmailComponent extends \yii\base\Component
         ];
 
         return $this->__sendEmail($emailParams);
+    }
+
+    public function setStudentModel($studentModel)
+    {
+        $this->_studentModel = $studentModel;
+    }
+
+    public function setMessageLogModel($messageLogModel)
+    {
+        $this->_messageLogModel = $messageLogModel;
     }
 
     private function initConfig()

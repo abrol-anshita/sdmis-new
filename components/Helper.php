@@ -624,9 +624,12 @@ class Helper
      * Debug print backtrace and die.
      * NOTE: for testing purpose only
      */
-    public static function track()
+    public static function track($exit = true)
     {
         echo "<pre>";
-        debug_print_backtrace(); die;
+        debug_print_backtrace();
+        if($exit){
+            die;
+        } 
     }
 }
