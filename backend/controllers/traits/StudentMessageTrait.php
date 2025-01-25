@@ -5,6 +5,7 @@ namespace backend\controllers\traits;
 use common\models\MessageTemplate;
 use Yii;
 use common\models\AuthItem;
+
 /**
  * Description of StudentMessageTrait
  *
@@ -22,7 +23,7 @@ trait StudentMessageTrait
         if (empty($postParams['students']) || empty($postParams['message'])) {
             throw new \components\exceptions\AppException("Sorry student(s) or message can not be empty.");
         }
-        
+
         //Logging message on database
         $messageId = (new \common\models\MessageLog)->saveMessage([
             'type' => \common\models\MessageLog::TYPE_MESSAGE,
@@ -46,7 +47,7 @@ trait StudentMessageTrait
         }
 
         $messageTemplate = MessageTemplate::findByType(MessageTemplate::TEMPLATE_SMS, ['service' => MessageTemplate::STUDENT_SUMMARY_BULK]);
-        if($messageTemplate == NULL) {
+        if ($messageTemplate == NULL) {
             throw new \components\exceptions\AppException("Sorry Message template not found.");
         }
 
@@ -56,9 +57,8 @@ trait StudentMessageTrait
         $message = str_replace('{{var}}', $postParams['message'], $template);
 
         try {
-            \Yii::$app->sms->sendMessage($mobiles, $templateId ,['message' => $message]);
-        }
-        catch (\Exception $ex) {
+            \Yii::$app->sms->sendMessage($mobiles, $templateId, ['message' => $message]);
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());
         }
 
@@ -70,7 +70,7 @@ trait StudentMessageTrait
         if (!Yii::$app->user->can(AuthItem::STUDENT_SEND_EMAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         $postParams = Yii::$app->request->post();
         if (empty($postParams['students'])) {
             throw new \components\exceptions\AppException("Sorry student(s) can not be empty.");
@@ -104,12 +104,10 @@ trait StudentMessageTrait
                 //Send Email To Students
                 Yii::$app->email->sendStudentEmail($studentId, $messageId);
             }
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());
         }
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-
 }
