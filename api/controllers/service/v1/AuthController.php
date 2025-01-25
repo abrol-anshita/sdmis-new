@@ -12,40 +12,41 @@ use common\models\caching\ModelCache;
 class AuthController extends \api\controllers\service\base\BaseApiController
 {
     protected $authentication = FALSE;
+    protected $encryption = TRUE;
 
     public function actionIndex()
     {
         $postParams = Yii::$app->request->post();
         if (empty($postParams['token'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid Qr code token.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Invalid Qr code token.']);
         }
 
         if (empty($postParams['imei'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid IMEI Number.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Invalid IMEI Number.']);
         }
 
         if (empty($postParams['examCenterCode'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid Exam Center Code.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Invalid Exam Center Code.']);
         }
 
         if (empty($postParams['firstname'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Firstname can not be empty.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Firstname can not be empty.']);
         }
         
         if (empty($postParams['email'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Email Id can not be empty.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Email Id can not be empty.']);
         }
 
         try {
 
             $userModel = \common\models\User::findIdentityByAccessToken($postParams['token']);
             if (empty($userModel)) {
-                return $this->outputResponse($this->badRequest, ['message' => 'Sorry, You have provided invalid token.']);
+                return $this->failedResponse($this->badRequest, ['message' => 'Sorry, You have provided invalid token.']);
             }
 
             $userConnectionModel = \common\models\UserConnection::findByUserId($userModel['id']);
             if (empty($userConnectionModel) || empty($userConnectionModel['public_exam_center_code'])) {
-                return $this->outputResponse($this->badRequest, ['message' => 'Sorry, You are provided invalid exam center.']);
+                return $this->failedResponse($this->badRequest, ['message' => 'Sorry, You are provided invalid exam center.']);
             }
 
             if ($userConnectionModel['public_exam_center_code'] !== $postParams['examCenterCode']) {
@@ -76,7 +77,7 @@ class AuthController extends \api\controllers\service\base\BaseApiController
                 $model->isNewRecord = TRUE;
             }
             $PublicExamCenterFacultyModel = $model->saveData($dataParams);
-            return $this->outputResponse($this->statusCode, [], [
+            return $this->successResponse($this->statusCode, [], [
                         'token' => $PublicExamCenterFacultyModel->auth_token,
                         'login_time' => $PublicExamCenterFacultyModel->login_time,
                         'expiration_time' => $PublicExamCenterFacultyModel->auth_token_expiry_at,
@@ -84,7 +85,7 @@ class AuthController extends \api\controllers\service\base\BaseApiController
             
         }
         catch (\Exception $ex) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Internal Server Error.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Internal Server Error.']);
         }
     }
     
@@ -93,7 +94,7 @@ class AuthController extends \api\controllers\service\base\BaseApiController
         $postParams = Yii::$app->request->post();
         
         if (empty($postParams['token'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid Qr code token.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Invalid Qr code token.']);
         }
 
 //        if (empty($postParams['imei'])) {
@@ -101,34 +102,34 @@ class AuthController extends \api\controllers\service\base\BaseApiController
 //        }
 
         if (empty($postParams['examCenterCode'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid Exam Center Code.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Invalid Exam Center Code.']);
         }
 
         if (empty($postParams['firstname'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Firstname can not be empty.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Firstname can not be empty.']);
         }
         
         if (empty($postParams['email'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Email Id can not be empty.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Email Id can not be empty.']);
         }
 
         try {
 
             $userModel = \common\models\User::findIdentityByAccessToken($postParams['token']);
             if (empty($userModel)) {
-                return $this->outputResponse($this->badRequest, ['message' => 'Sorry, You have provided invalid token.']);
+                return $this->failedResponse($this->badRequest, ['message' => 'Sorry, You have provided invalid token.']);
             }
 
             $userConnectionModel = \common\models\UserConnection::findByUserId($userModel['id']);
             if (empty($userConnectionModel) || empty($userConnectionModel['exam_center_code'])) {
-                return $this->outputResponse($this->badRequest, ['message' => 'Sorry, You are provided invalid exam center.']);
+                return $this->failedResponse($this->badRequest, ['message' => 'Sorry, You are provided invalid exam center.']);
             }
 
             if ($userConnectionModel['exam_center_code'] !== $postParams['examCenterCode']) {
                 // Check Exam Center Code Belong to sub exam center
                 $examCenterModel = \common\models\ExamCenter::findByCode($postParams['examCenterCode']);
                 if (empty($examCenterModel)) {
-                    return $this->outputResponse($this->badRequest,['message' => 'Invalid Exam center Details.']);
+                    return $this->failedResponse($this->badRequest,['message' => 'Invalid Exam center Details.']);
                 }
             }
             
@@ -153,14 +154,14 @@ class AuthController extends \api\controllers\service\base\BaseApiController
                 $model->isNewRecord = TRUE;
             }
             $PublicExamCenterFacultyModel = $model->saveData($dataParams);
-            return $this->outputResponse($this->statusCode, [], [
+            return $this->successResponse($this->statusCode, [], [
                         'token' => $PublicExamCenterFacultyModel->auth_token,
                         'login_time' => $PublicExamCenterFacultyModel->login_time,
                         'expiration_time' => $PublicExamCenterFacultyModel->auth_token_expiry_at,
             ]);
         }
         catch (\Exception $ex) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Internal Server Error.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Internal Server Error.']);
         }
         
     }
