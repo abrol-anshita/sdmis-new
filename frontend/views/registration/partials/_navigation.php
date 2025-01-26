@@ -503,7 +503,8 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                                                         </li> -->
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
-                                                    <a href="javascript:;" class="js-exam-fee"> 
+<!--                                                    <a href="javascript:;" class="js-exam-fee"> -->
+                                                         <a href="/registration/exam" class="js-exam-fee1"> 
                                                         Pay Exam Fee - <?= \Yii::$app->params['public.exam.label'] ?> 
 <!--                                                         Pay Exam Fee - Oct/Nov 2023 (RL Cases)-->
                                                     </a>
