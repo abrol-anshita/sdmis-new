@@ -16,12 +16,12 @@ if (!empty($studentAddress)) {
     }
 
     $stateData = !empty($stateParams) ? \common\models\location\State::getAll($stateParams) : $stateParams;
-    $stateNames = \yii\helpers\ArrayHelper::map($stateData,'state_code','name');
+    $stateNames = \yii\helpers\ArrayHelper::map($stateData, 'state_code', 'name');
     if (!empty($studentAddress['permanentAddress']['state_code'])) {
-        $permanentStateName = !empty($stateNames[$studentAddress['permanentAddress']['state_code']]) ? $stateNames[$studentAddress['permanentAddress']['state_code']] : $permanentStateName ;
+        $permanentStateName = !empty($stateNames[$studentAddress['permanentAddress']['state_code']]) ? $stateNames[$studentAddress['permanentAddress']['state_code']] : $permanentStateName;
     }
     if (!empty($studentAddress['correspondenceAddress']['state_code'])) {
-        $correspondenceStateName = !empty($stateNames[$studentAddress['correspondenceAddress']['state_code']]) ? $stateNames[$studentAddress['correspondenceAddress']['state_code']] : $correspondenceStateName ;
+        $correspondenceStateName = !empty($stateNames[$studentAddress['correspondenceAddress']['state_code']]) ? $stateNames[$studentAddress['correspondenceAddress']['state_code']] : $correspondenceStateName;
     }
 
     // for district 
@@ -33,12 +33,12 @@ if (!empty($studentAddress)) {
     }
 
     $districtData = !empty($stateParams) ? \common\models\location\District::getAll($districtParams) : $districtData;
-    $districtNames = \yii\helpers\ArrayHelper::map($districtData,'state_code','name');
+    $districtNames = \yii\helpers\ArrayHelper::map($districtData, 'state_code', 'name');
     if (!empty($studentAddress['permanentAddress']['district_code'])) {
-        $permanentDistrictName = !empty($districtNames[$studentAddress['permanentAddress']['district_code']]) ? $districtNames[$studentAddress['permanentAddress']['district_code']] : $permanentDistrictName ;
+        $permanentDistrictName = !empty($districtNames[$studentAddress['permanentAddress']['district_code']]) ? $districtNames[$studentAddress['permanentAddress']['district_code']] : $permanentDistrictName;
     }
     if (!empty($studentAddress['correspondenceAddress']['district_code'])) {
-        $correspondenceDistrictName = !empty($districtNames[$studentAddress['correspondenceAddress']['district_code']]) ? $stateNames[$studentAddress['correspondenceAddress']['district_code']] : $correspondenceDistrictName ;
+        $correspondenceDistrictName = !empty($districtNames[$studentAddress['correspondenceAddress']['district_code']]) ? $stateNames[$studentAddress['correspondenceAddress']['district_code']] : $correspondenceDistrictName;
     }
 }
 
