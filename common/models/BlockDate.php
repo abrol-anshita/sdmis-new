@@ -252,7 +252,7 @@ class BlockDate extends BaseBlockDate
         return self::findByParams($params);
     }
 
-    public static function checkConfirmDate($params = [])
+    public static function checkConfirmDate($params = [], $blockDateModel = null)
     {
         if (empty($params)) {
             return false;
@@ -260,10 +260,12 @@ class BlockDate extends BaseBlockDate
         if (empty($params['streamCode']) || empty($params['blockCode'])) {
             return false;
         }
-        $blockDateModel = self::findByStreamCode($params['streamCode'], [
-                    'blockCode' => $params['blockCode'],
-                    'academicYearCode' => $params['academicYearCode'],
-        ]);
+        if($blockDateModel == null){
+            $blockDateModel = self::findByStreamCode($params['streamCode'], [
+                        'blockCode' => $params['blockCode'],
+                        'academicYearCode' => $params['academicYearCode'],
+            ]);
+        }
 
         if (empty($blockDateModel) || empty($blockDateModel['last_confirm_date'])) {
             return false;
@@ -278,7 +280,7 @@ class BlockDate extends BaseBlockDate
         return true;
     }
     
-    public static function checkVerificationDate($params = [])
+    public static function checkVerificationDate($params = [], $blockDateModel = null)
     {
         if (empty($params)) {
             return false;
@@ -286,10 +288,12 @@ class BlockDate extends BaseBlockDate
         if (empty($params['streamCode']) || empty($params['blockCode'])) {
             return false;
         }
-        $blockDateModel = self::findByStreamCode($params['streamCode'], [
-                    'blockCode' => $params['blockCode'],
-                    'academicYearCode' => $params['academicYearCode'],
-        ]);
+        if($blockDateModel == null){
+            $blockDateModel = self::findByStreamCode($params['streamCode'], [
+                        'blockCode' => $params['blockCode'],
+                        'academicYearCode' => $params['academicYearCode'],
+            ]);
+        }
 
         if (empty($blockDateModel) || empty($blockDateModel['last_verification_date'])) {
             return false;

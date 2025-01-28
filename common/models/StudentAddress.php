@@ -77,8 +77,12 @@ class StudentAddress extends BaseStudentAddress
             $modelAQ->andWhere($tableName.'.student_id =:studentId', [':studentId' => $params['studentId']]);
         }
         
-        if (isset($params['addressType'])) {
-            $modelAQ->andWhere($tableName.'.address_type =:addressType', [':addressType' => $params['addressType']]);
+        if (!empty($params['addressType'])) {
+            if(is_array($params['addressType'])){
+                $modelAQ->andWhere(['IN',$tableName.'.address_type', $params['addressType']]);
+            } else {
+                $modelAQ->andWhere($tableName.'.address_type =:addressType', [':addressType' => $params['addressType']]);
+            }
         }
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
@@ -101,24 +105,36 @@ class StudentAddress extends BaseStudentAddress
         if(empty($studentModel)){
             return $list;
         }
-        
-        $permanentAddress = self::findByStudentId($studentId, [
+
+        $params = [
             'addressType' => self::TYPE_PERMANENT
-        ]);
-        
-        if(!empty($permanentAddress)){
-            $list['permanentAddress'] = [
-                'house_number' => $permanentAddress['house_number'],
-                'street' => $permanentAddress['street'],
-                'village' => $permanentAddress['village'],
-                'district_code' => $permanentAddress['district_code'],
-                'state_code' => $permanentAddress['state_code'],
-                'pincode' => $permanentAddress['pincode'],
-                'std_code' => $permanentAddress['std_code'],
-                'telephone' => $permanentAddress['telephone'],
+        ];
+        $hasCorrespondence = false;
+        if(empty($studentModel['same_as_permanent_address'])){
+            $hasCorrespondence = true;
+            $params['addressType'] = [
+                self::TYPE_CORRESPONDENCE,
+                self::TYPE_PERMANENT
             ];
-            if($studentModel['same_as_permanent_address']){
-                $list['correspondenceAddress'] = [
+            $params['resultCount'] = ModelCache::RETURN_ALL;
+        }
+        
+        $addressData = self::findByStudentId($studentId, $params);
+        if(!empty($addressData)){
+            $permanentAddress = $correspondenceAddress = null; 
+            if($hasCorrespondence){
+                foreach($addressData as $data){
+                    if($data['address_type'] == self::TYPE_PERMANENT ){
+                        $permanentAddress = $data;
+                    } elseif ($data['address_type'] == self::TYPE_CORRESPONDENCE ){
+                        $correspondenceAddress = $data;
+                    }
+                }
+            } else {
+                $permanentAddress = $addressData;
+            }
+            if(!empty($permanentAddress)){
+                $list['permanentAddress'] = [
                     'house_number' => $permanentAddress['house_number'],
                     'street' => $permanentAddress['street'],
                     'village' => $permanentAddress['village'],
@@ -128,24 +144,34 @@ class StudentAddress extends BaseStudentAddress
                     'std_code' => $permanentAddress['std_code'],
                     'telephone' => $permanentAddress['telephone'],
                 ];
-            }else{
-                $correspondenceAddress = self::findByStudentId($studentId, [
-                    'addressType' => self::TYPE_CORRESPONDENCE
-                ]);
-                if(!empty($correspondenceAddress)){
-                $list['correspondenceAddress'] = [
-                    'house_number' => $correspondenceAddress['house_number'],
-                    'street' => $correspondenceAddress['street'],
-                    'village' => $correspondenceAddress['village'],
-                    'district_code' => $correspondenceAddress['district_code'],
-                    'state_code' => $correspondenceAddress['state_code'],
-                    'pincode' => $correspondenceAddress['pincode'],
-                    'std_code' => $correspondenceAddress['std_code'],
-                    'telephone' => $correspondenceAddress['telephone'],
-                ];
+                if(!empty($studentModel['same_as_permanent_address'])){
+                    $list['correspondenceAddress'] = [
+                        'house_number' => $permanentAddress['house_number'],
+                        'street' => $permanentAddress['street'],
+                        'village' => $permanentAddress['village'],
+                        'district_code' => $permanentAddress['district_code'],
+                        'state_code' => $permanentAddress['state_code'],
+                        'pincode' => $permanentAddress['pincode'],
+                        'std_code' => $permanentAddress['std_code'],
+                        'telephone' => $permanentAddress['telephone'],
+                    ];
+                } else {
+                    if(!empty($correspondenceAddress)){
+                        $list['correspondenceAddress'] = [
+                            'house_number' => $correspondenceAddress['house_number'],
+                            'street' => $correspondenceAddress['street'],
+                            'village' => $correspondenceAddress['village'],
+                            'district_code' => $correspondenceAddress['district_code'],
+                            'state_code' => $correspondenceAddress['state_code'],
+                            'pincode' => $correspondenceAddress['pincode'],
+                            'std_code' => $correspondenceAddress['std_code'],
+                            'telephone' => $correspondenceAddress['telephone'],
+                        ];
+                    }
                 }
             }
         }
+        
         return $list;
     }
     

@@ -249,8 +249,8 @@ class StudentController extends \backend\controllers\AdminController
             //print_r($requestParams);die;
 
             $dataProvider = [];
-            $renderView = !$this->approved ? 'index' : 'approved' ;
-            if ( (!$this->agniveer) ||  ($this->agniveer && $this->showAgniveerData($requestParams))) {
+            $renderView = !$this->approved ? 'index' : 'approved';
+            if ((!$this->agniveer) ||  ($this->agniveer && $this->showAgniveerData($requestParams))) {
                 $dataProvider = $model->search($requestParams);
             }
 
@@ -260,11 +260,11 @@ class StudentController extends \backend\controllers\AdminController
                 'isObeStudyCentre' => $this->isObeStudyCentre
             ];
 
-            if($this->agniveer){
+            if ($this->agniveer) {
                 $renderView = 'agniveer';
             }
-            
-            return $this->render($renderView , $renderViewData);
+
+            return $this->render($renderView, $renderViewData);
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
@@ -274,10 +274,11 @@ class StudentController extends \backend\controllers\AdminController
      * return true if required filters selected for agniveer data to show
      * @return boolean 
      */
-    private function showAgniveerData($requestParams){
-        return !empty($requestParams['StudentSearch']['academic_year_code']) && 
-        !empty($requestParams['StudentSearch']['stream_code']) && 
-        !empty($requestParams['StudentSearch']['course_code']);
+    private function showAgniveerData($requestParams)
+    {
+        return !empty($requestParams['StudentSearch']['academic_year_code']) &&
+            !empty($requestParams['StudentSearch']['stream_code']) &&
+            !empty($requestParams['StudentSearch']['course_code']);
     }
 
     public function actionPaid()
@@ -882,9 +883,15 @@ class StudentController extends \backend\controllers\AdminController
 
         try {
 
-            if ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
-                Student::rejectAdmission($model->id);
-            } else if ($model->application_status !== Student::APPLICATION_STATUS_APPROVED || $model->application_status !== Student::APPLICATION_STATUS_PROVISIONAL_APPROVED) {
+            if (
+                $model->application_status == Student::APPLICATION_STATUS_APPROVED
+                || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+            ){
+                Student::rejectAdmission($model->id, $model);
+            } elseif (
+                $model->application_status !== Student::APPLICATION_STATUS_APPROVED
+                || $model->application_status !== Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+            ){
                 $model->application_status = Student::APPLICATION_PERMANENTLY_REJECTED;
                 $model->save(TRUE, ['application_status']);
             }
@@ -1058,12 +1065,12 @@ class StudentController extends \backend\controllers\AdminController
             'groupBy' => [
                 'student.id'
             ],
-            'resultCount' => ModelCache::RETURN_ALL, 
+            'resultCount' => ModelCache::RETURN_ALL,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         // getting list of found ids to compare 
-        $foundIds = \yii\helpers\ArrayHelper::getColumn( \yii\helpers\ArrayHelper::toArray($studentsData),'id',false);
+        $foundIds = \yii\helpers\ArrayHelper::getColumn(\yii\helpers\ArrayHelper::toArray($studentsData), 'id', false);
 
         // comparing found ids with sent ids to get ids not found
         $nonExistingIds = array_diff($postParams['students'], $foundIds);
@@ -1166,17 +1173,39 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException('Oops! Student admission has been already rejected.');
         }
 
+        $blockDateModel = null;
+        if (
+            Yii::$app->user->hasVerifierRole()
+            || Yii::$app->user->hasAdmissionVerifierRole()
+            || Yii::$app->user->hasOnDemandCheckerRole()
+            || Yii::$app->user->hasNepiaCheckerRole()
+            || Yii::$app->user->hasStudyCenterProjectRole()
+            || Yii::$app->user->hasMakerRole()
+            || Yii::$app->user->hasAdmissionApproverRole()
+            || Yii::$app->user->hasOnDemandMakerRole()
+            || Yii::$app->user->hasSubAdminRole()
+            || Yii::$app->user->hasAdminRole()
+            || Yii::$app->user->hasNepiaMakerRole()
+        ) {
+            $blockDateModel = \common\models\BlockDate::findByStreamCode($model->stream_code, [
+                'blockCode' => $model->block_code,
+                'academicYearCode' => $model->academic_year_code
+            ]);
+        }
+
         $applicationStatus = '';
-        if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasNepiaCheckerRole() || Yii::$app->user->hasStudyCenterProjectRole()) {
+        if (
+            Yii::$app->user->hasVerifierRole()
+            || Yii::$app->user->hasAdmissionVerifierRole()
+            || Yii::$app->user->hasOnDemandCheckerRole()
+            || Yii::$app->user->hasNepiaCheckerRole()
+            || Yii::$app->user->hasStudyCenterProjectRole()
+        ) {
             if ($model->application_status == \common\models\Student::APPLICATION_STATUS_VERIFIED) {
                 throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
 
-            $checkVerificationDate = \common\models\BlockDate::checkVerificationDate([
-                'streamCode' => $model->stream_code,
-                'blockCode' => $model->block_code,
-                'academicYearCode' => $model->academic_year_code
-            ]);
+            $checkVerificationDate = \common\models\BlockDate::checkVerificationDate([], $blockDateModel);
 
             if (!$checkVerificationDate) {
                 throw new \components\exceptions\AppException('Student verification is now closed  for stream-' . $model->stream_code . ' Block-' . substr($model->block_code, -1) . ' and Academic Year-' . $model->academic_year_code);
@@ -1194,11 +1223,7 @@ class StudentController extends \backend\controllers\AdminController
             || Yii::$app->user->hasNepiaMakerRole()
         ) {
 
-            $checkConfirmDate = \common\models\BlockDate::checkConfirmDate([
-                'streamCode' => $model->stream_code,
-                'blockCode' => $model->block_code,
-                'academicYearCode' => $model->academic_year_code
-            ]);
+            $checkConfirmDate = \common\models\BlockDate::checkConfirmDate([], $blockDateModel);
 
             if (!$checkConfirmDate) {
                 throw new \components\exceptions\AppException('Student approval is now closed  for stream-' . $model->stream_code . ' Block-' . substr($model->block_code, -1) . ' and Academic Year-' . $model->academic_year_code);
@@ -1379,7 +1404,7 @@ class StudentController extends \backend\controllers\AdminController
         return \components\Helper::outputJsonResponse($responseArr);
     }
 
-    public function findByModel($guid)
+    public function findByModel($guid, $params = [])
     {
         $stdParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
@@ -1409,6 +1434,7 @@ class StudentController extends \backend\controllers\AdminController
             ];
         }
 
+        $stdParams = \yii\helpers\ArrayHelper::merge($stdParams, $params);
         $model = \common\models\Student::findByGuid($guid, $stdParams);
         if ($model === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -1450,6 +1476,9 @@ class StudentController extends \backend\controllers\AdminController
         ]);
     }
 
+    /**
+     *  NOTE: Add any new student column in __validateAccessSelectCols before using it in __validateAccess
+     */
     private function __validateAccess($model)
     {
         if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()) {
@@ -1471,7 +1500,9 @@ class StudentController extends \backend\controllers\AdminController
             }
         } elseif (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()) {
             //Validation against regional verifier and maker
-            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id, [
+                'selectCols' => ['stream']
+            ]);
             if (empty($userConnectionModel) || empty($userConnectionModel['stream'])) {
                 throw new \components\exceptions\AppException('No streams are assigned to you. Please contact the administrator');
             }
@@ -1489,7 +1520,9 @@ class StudentController extends \backend\controllers\AdminController
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         } elseif (Yii::$app->user->hasStudyCenterRole()) {
-            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id, [
+                'selectCols' => ['study_center_id']
+            ]);
             if (empty($userConnectionModel) || empty($userConnectionModel['study_center_id'])) {
                 throw new \components\exceptions\AppException('No study center are assigned to you. Please contact the administrator');
             }
@@ -1534,7 +1567,13 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::PRINT_FORM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $model = $this->findByModel($guid);
+        $modelParams = [
+            'selectCols' => $this->modelSelectCols([
+                'id',
+                'application_status'
+            ])
+        ];
+        $model = $this->findByModel($guid,$modelParams);
         $this->__validateAccess($model);
 
         $subjects = \common\models\StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
@@ -1652,7 +1691,13 @@ class StudentController extends \backend\controllers\AdminController
         //    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
         // }
 
-        $model = $this->findByModel($postParams['studentGuid']);
+        $modelParams = [
+            'selectCols' => $this->modelSelectCols([
+                'id',
+                'application_status'
+            ])
+        ];
+        $model = $this->findByModel($postParams['studentGuid'], $modelParams);
         $this->__validateAccess($model);
 
         $updateAttr = [];
@@ -1975,11 +2020,11 @@ class StudentController extends \backend\controllers\AdminController
         $students = explode(',', $postParams['students']);
 
         $studentsData = Student::findById($students, [
-            'resultCount' => ModelCache::RETURN_ALL, 
+            'resultCount' => ModelCache::RETURN_ALL,
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
-        $foundIds = \yii\helpers\ArrayHelper::getColumn( \yii\helpers\ArrayHelper::toArray($studentsData),'id',false);
+        $foundIds = \yii\helpers\ArrayHelper::getColumn(\yii\helpers\ArrayHelper::toArray($studentsData), 'id', false);
         $nonExistingIds = array_diff($postParams['students'], $foundIds);
         foreach ($nonExistingIds as $studentId) {
             $messages[] = "Student ID -$studentId doesn't exist.";
@@ -3151,5 +3196,28 @@ class StudentController extends \backend\controllers\AdminController
             'model' => $model,
             'modelStudentSubject' => $modelStudentSubject
         ]);
+    }
+
+    // student select cols for __validateAccess function
+    private function __validateAccessSelectCols($selectCols = []){
+        $validateAccessSelectCols = [
+            'id',
+            'is_nepia',
+            'pay_status',
+            'regional_code',
+            'stream_code',
+            'study_center_id'
+        ];
+
+        return \yii\helpers\ArrayHelper::merge($validateAccessSelectCols, $selectCols);
+
+    }
+
+    private function modelSelectCols($selectCols = [])
+    {
+        $modelDefault = ['id'];
+        $modelselectCols = \yii\helpers\ArrayHelper::merge($modelDefault, $this->__validateAccessSelectCols());
+        $modelselectCols = \yii\helpers\ArrayHelper::merge($modelselectCols, $selectCols);
+        return $modelselectCols;
     }
 }

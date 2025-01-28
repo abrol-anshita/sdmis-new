@@ -3242,24 +3242,36 @@ class Student extends BaseStudent implements IdentityInterface
         return $StudentPaidFees;
     }
 
-    public static function rejectAdmission($studentId)
+    public static function rejectAdmission($studentId, $studentModel = null)
     {
-        $model = self::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if(!empty($studentModel) && $studentModel->id == $studentId){
+            $model = $studentModel;
+        } else {
+            $model = self::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        }
         $studyCenterId = $model->study_center_id;
 
         try {
 
             $model->enrollment_no = NULL;
             $model->application_status = Student::APPLICATION_PERMANENTLY_REJECTED;
-            if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE && $model->stream_code !== Stream::STREAM_5CODE) {
+            if (
+                $model->stream_code !== Stream::STREAM_1CODE 
+                && $model->stream_code !== Stream::STREAM_2CODE 
+                && $model->stream_code !== Stream::STREAM_5CODE
+            ) {
                 $model->study_center_id = NULL;
             }
+
             if ($model->save(TRUE, ['enrollment_no', 'application_status', ['study_center_id']])) {
 
-                if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE && $model->stream_code !== Stream::STREAM_5CODE) {
+                if (
+                    $model->stream_code !== Stream::STREAM_1CODE 
+                    && $model->stream_code !== Stream::STREAM_2CODE 
+                    && $model->stream_code !== Stream::STREAM_5CODE
+                ) {
                     self::rejectOnDemandAdmission($model->id);
-                }
-                else {
+                } else {
 
                     $updateAttr['seats_consumed'] = new \yii\db\Expression('seats_consumed-1');
                     $studentStudyCenter = StudentStudyCenter::findByStudentId($model->id, ['studyCenterId' => $studyCenterId]);
