@@ -2465,4 +2465,118 @@ class StudentFee extends BaseStudentFee
         return self::addFees($list, $studentModel);
     }
 
+    public static function registrationReviewPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_BOI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            // \common\models\StudentFee::PAYMENT_MODE_ICICI, // icici is not to be used ( eazypay classic removal )
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function registrationInrPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            // \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function registrationReviewOBEPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function publicExamFeePaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_BOI,
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function recheckFeePaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            // \common\models\StudentFee::PAYMENT_MODE_ICICI, // icici is not to be used ( eazypay classic removal )
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function resultCorrectionFeesPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            // \common\models\StudentFee::PAYMENT_MODE_ICICI, // icici is not to be used ( eazypay classic removal )
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function rebookPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function shortFeePaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function tmaFeePaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
 }
