@@ -886,12 +886,12 @@ class StudentController extends \backend\controllers\AdminController
             if (
                 $model->application_status == Student::APPLICATION_STATUS_APPROVED
                 || $model->application_status == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
-            ){
+            ) {
                 Student::rejectAdmission($model->id, $model);
             } elseif (
                 $model->application_status !== Student::APPLICATION_STATUS_APPROVED
                 || $model->application_status !== Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
-            ){
+            ) {
                 $model->application_status = Student::APPLICATION_PERMANENTLY_REJECTED;
                 $model->save(TRUE, ['application_status']);
             }
@@ -1573,7 +1573,7 @@ class StudentController extends \backend\controllers\AdminController
                 'application_status'
             ])
         ];
-        $model = $this->findByModel($guid,$modelParams);
+        $model = $this->findByModel($guid, $modelParams);
         $this->__validateAccess($model);
 
         $subjects = \common\models\StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
@@ -3199,7 +3199,8 @@ class StudentController extends \backend\controllers\AdminController
     }
 
     // student select cols for __validateAccess function
-    private function __validateAccessSelectCols($selectCols = []){
+    private function __validateAccessSelectCols($selectCols = [])
+    {
         $validateAccessSelectCols = [
             'id',
             'is_nepia',
@@ -3210,7 +3211,6 @@ class StudentController extends \backend\controllers\AdminController
         ];
 
         return \yii\helpers\ArrayHelper::merge($validateAccessSelectCols, $selectCols);
-
     }
 
     private function modelSelectCols($selectCols = [])

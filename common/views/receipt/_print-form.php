@@ -3,6 +3,46 @@ $skipRoleCheck = $skipRoleCheck ?? false;
 
 $courseName = \common\models\Course::getNameByCode($student->course_code);
 
+$permanentStateName = $correspondenceStateName = '';
+$permanentDistrictName = $correspondenceDistrictName = '';
+if (!empty($studentAddress)) {
+    $stateParams =  $districtParams = [];
+    // for state 
+    if (!empty($studentAddress['permanentAddress']['state_code'])) {
+        $stateParams['code'][] = $studentAddress['permanentAddress']['state_code'];
+    }
+    if (!empty($studentAddress['correspondenceAddress']['state_code']) && $studentAddress['permanentAddress']['state_code'] != $studentAddress['correspondenceAddress']['state_code']) {
+        $stateParams['code'][] = $studentAddress['correspondenceAddress']['state_code'];
+    }
+
+    $stateData = !empty($stateParams) ? \common\models\location\State::getAll($stateParams) : $stateParams;
+    $stateNames = \yii\helpers\ArrayHelper::map($stateData,'state_code','name');
+    if (!empty($studentAddress['permanentAddress']['state_code'])) {
+        $permanentStateName = !empty($stateNames[$studentAddress['permanentAddress']['state_code']]) ? $stateNames[$studentAddress['permanentAddress']['state_code']] : $permanentStateName ;
+    }
+    if (!empty($studentAddress['correspondenceAddress']['state_code'])) {
+        $correspondenceStateName = !empty($stateNames[$studentAddress['correspondenceAddress']['state_code']]) ? $stateNames[$studentAddress['correspondenceAddress']['state_code']] : $correspondenceStateName ;
+    }
+
+    // for district 
+    if (!empty($studentAddress['permanentAddress']['district_code'])) {
+        $districtParams['code'][] = $studentAddress['permanentAddress']['district_code'];
+    }
+    if (!empty($studentAddress['correspondenceAddress']['district_code'])) {
+        $districtParams['code'][] = $studentAddress['correspondenceAddress']['district_code'];
+    }
+
+    $districtData = !empty($stateParams) ? \common\models\location\District::getAll($districtParams) : $districtData;
+    $districtNames = \yii\helpers\ArrayHelper::map($districtData,'state_code','name');
+    if (!empty($studentAddress['permanentAddress']['district_code'])) {
+        $permanentDistrictName = !empty($districtNames[$studentAddress['permanentAddress']['district_code']]) ? $districtNames[$studentAddress['permanentAddress']['district_code']] : $permanentDistrictName ;
+    }
+    if (!empty($studentAddress['correspondenceAddress']['district_code'])) {
+        $correspondenceDistrictName = !empty($districtNames[$studentAddress['correspondenceAddress']['district_code']]) ? $stateNames[$studentAddress['correspondenceAddress']['district_code']] : $correspondenceDistrictName ;
+    }
+}
+
+
 ?>
 <!doctype html>
 
@@ -190,10 +230,10 @@ $courseName = \common\models\Course::getNameByCode($student->course_code);
                                                                     <td><strong>Street / Village</strong> <span>: <?= $studentAddress['permanentAddress']['street']; ?>, <?= $studentAddress['permanentAddress']['village']; ?> </span></td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($studentAddress['permanentAddress']['state_code']); ?></span></td>
+                                                                    <td><strong>State/UT</strong> <span>: <?= $permanentStateName; ?></span></td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($studentAddress['permanentAddress']['district_code']); ?> </span></td>
+                                                                    <td><strong>District</strong> <span>: <?= $permanentDistrictName; ?> </span></td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td><strong>Pin Code</strong> <span>: <?= $studentAddress['permanentAddress']['pincode']; ?></span></td>
@@ -215,10 +255,10 @@ $courseName = \common\models\Course::getNameByCode($student->course_code);
                                                                     <td><strong>Street / Village</strong> <span>: <?= $studentAddress['correspondenceAddress']['street']; ?>, <?= $studentAddress['correspondenceAddress']['village']; ?> </span></td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td><strong>State/UT</strong> <span>: <?= \common\models\location\State::getName($studentAddress['correspondenceAddress']['state_code']); ?></span></td>
+                                                                    <td><strong>State/UT</strong> <span>: <?= $correspondenceStateName; ?></span></td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td><strong>District</strong> <span>: <?= \common\models\location\District::getName($studentAddress['correspondenceAddress']['district_code']); ?> </span></td>
+                                                                    <td><strong>District</strong> <span>: <?= $correspondenceDistrictName; ?> </span></td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td><strong>Pin Code</strong> <span>: <?= $studentAddress['correspondenceAddress']['pincode']; ?></span></td>
