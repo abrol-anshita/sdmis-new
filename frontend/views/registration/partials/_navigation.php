@@ -137,7 +137,7 @@ $this->registerJs('RegistrationController.createUpdate();');
     <?php $odeblockCode = Block::getActiveBlock(Stream::STREAM_3CODE); ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>"> 
-                                                        July 2024 to Sep 2024
+                                                        Feb 2025 to March 2025
                                                     </a>
                                                 </li> 
                                                 <li>
