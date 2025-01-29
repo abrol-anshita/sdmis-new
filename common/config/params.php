@@ -237,7 +237,8 @@ return [
         ]
     ],
     "ccavenue" => [
-        'url' => 'https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction',        
+        'url' => 'https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction',
+        'apiDetailsUrl' => 'https://apitest.ccavenue.com/apis/servlet/DoWebTrans',
         'merchantId' => 3941811,
         'workingKey' => '1D4EBFC380B43F5362580CA5D51E03A2',
         'accessCode' => 'AVIJ31LK95AW64JIWA'
