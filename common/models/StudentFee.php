@@ -1738,8 +1738,8 @@ class StudentFee extends BaseStudentFee
         }
         if (!empty($total_fee)) {
             $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit'] = 1;
-            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'] = 50;
-            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['total_unit_fee'] = 50;
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'] = 70;
+            $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['total_unit_fee'] = 70;
             $total_fee += $studentFeeDetail[FeeDetail::APPLICATION_FORM_FEE]['unit_fee'];
         }
         $accountHead = (int) substr($params['accountSubHead'], 0, 2);
