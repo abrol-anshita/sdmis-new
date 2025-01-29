@@ -1021,86 +1021,6 @@ class Transaction extends BaseTransaction
         return true;
     }
 
-    // public function processCCavenueScheduler___($transactionIds)
-    // {
-    //     $transactionModel = Transaction::findByParams([
-    //         'selectCols' => [
-    //             'transaction.id', 'transaction.transaction_id',
-    //         ],
-    //         'id' => $transactionIds,
-    //         'resultCount' => caching\ModelCache::RETURN_ALL,
-    //     ]);
-
-    //     if ($transactionModel == null || empty($transactionModel)) {
-    //         throw new \components\exceptions\AppException('Sorry, Transaction Model cannot be null');
-    //     }
-
-    //     $obj = new \components\CCAvenue(['paymentMethod' => StudentFee::PAYMENT_MODE_CCAVENUE]);
-    //     $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
-        
-    //     foreach ($pendingTransactionIds as $pendingTxid) {
-    //         $responseData = $obj->checkStatus($pendingTxid);
-    //         // empty ccavenue response
-    //         if (empty($responseData)) {
-    //             Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED,'failed_msg' => 'No Response Captured from ccavenue'], 'id =:id', [':id' => $transactionIds]);
-    //             continue;
-    //         }
-    
-    //         if($responseData['success'] == 0){
-    //             Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED,'failed_msg' => $responseData['error_message']], 'id =:id', [':id' => $transactionIds]);
-    //             continue;
-    //         }
-    
-    //         $response = $responseData['response']; // set ccavenue response data 
-    
-    //         $txnId = $response['order_no'];
-    //         if (isset($response['order_status']) && $response['order_status'] == self::CCAVENUE_SUCCESS) {
-    
-    //             $transaction = Transaction::findOne(['transaction_id' => $txnId]);
-    //             if (!empty($transaction)) {
-    //                 $transaction->gateway_id = $response['reference_no'];
-    //                 $transaction->response_amount =  $response['order_amt'];
-    //                 $transaction->status = self::TYPE_STATUS_PAID;
-    //                 $transaction->response = \yii\helpers\Json::encode($response);
-    //                 $transaction->is_processed = self::IS_PROCESSED;
-    //                 $transaction->is_consumed = self::IS_CONSUMED_YES;
-    //                 $transaction->save();
-                    
-    //                 try {
-    //                     if (!empty($transaction-> student_id)) {
-    //                         self::processAfterTransaction($transaction->student_id, $transaction->id);
-    //                     } elseif (!empty($transaction->other_fee_id)) {
-    //                         self::processAfterBulkTransaction($transaction->other_fee_id, $transaction->id);
-    //                     }
-                        
-    //                 } catch (\Exception $ex) {
-    //                     \Yii::error('SQS Transaction Error - ' . $transaction->id . ':' . $ex->getMessage());
-    //                     $this->updateFailedTransaction($transaction->id, $ex->getMessage());
-    //                 }
-    //             }
-    //         } else {
-    //             $transaction = Transaction::findOne(['transaction_id' => $txnId]);
-    //             $transaction->gateway_id = !empty($response['reference_no']) ? $response['reference_no'] : (
-    //                 empty($transaction->gateway_id) ? null : $transaction->gateway_id
-    //             );
-    //             $transaction->response = \yii\helpers\Json::encode($response);
-    //             $transaction->status =   $response['order_status'] == 'pending' ?  self::TYPE_STATUS_PENDING : self::TYPE_STATUS_FAILED;
-    //             // NOTE(from api doc) : Merchants will initially receive a response indicating the order status as "pending." The order status will be communicated through dynamic event notifications. 
-    //             // But it doesn't show 'pending' as order_status enum, if it uses pending it will be updated otherwise failed
-    //             $transaction['response_amount'] =  $response['order_amt'];
-    //             $transaction->is_processed = self::IS_PROCESSED;
-    //             if(!$transaction->save()){
-    //                 \Yii::error('Transaction Error - ' . json_encode($transaction->errors));
-    //                 throw new \components\exceptions\AppException('Transaction could not be updated');
-    //                 // print_r($transaction->errors);exit;
-    //             }
-    //         }
-    //     }
-
-    //     return true;
-    // }
-
-
     /**
      * Payment Verification by ICICI
      *
@@ -1477,8 +1397,6 @@ class Transaction extends BaseTransaction
     public function updateFailedTransaction($id, $message = null)
     {
         $model = Transaction::findById($id);
-        print_r($model);
-        exit;
         $updateAttr = [
             'is_processed' => self::IS_PROCESSED,
             'failed_msg' => $message,
@@ -1488,8 +1406,6 @@ class Transaction extends BaseTransaction
         if ($model['status'] == self::TYPE_STATUS_PAID) {
             $updateAttr['is_processed'] = self::IS_PROCESSED_RECHECK;
         }
-        print_r($updateAttr);
-        exit;
         Transaction::updateAll($updateAttr, 'id=:id', [':id' => $id]);
     }
 
