@@ -34,14 +34,14 @@ class AuthController extends AdminController
                         'actions' => ['logout','test-info'],
                         'allow' => true,
                         'roles' => ['@'],
-                        'matchCallback' => function($rule, $action) {
+                        /*'matchCallback' => function($rule, $action) {
                             // check session hijacking prevention
                             if (!\common\models\User::checkSessionHijackingPreventions(User::BACKEND_LOGIN_KEY, User::BACKEND_FIXATION_COOKIE, User::BACKEND_SESSION_VALUE)) {
                                 Yii::$app->user->logout();
                                 return false;
                             }
                             return true;
-                        }
+                        }*/
                     ],
                 ],
             ],
@@ -3226,5 +3226,19 @@ class AuthController extends AdminController
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
+    }
+
+    public function actionDynamicReport()
+    {
+        $queryParams = Yii::$app->request->queryParams;
+        if (isset($queryParams) && !empty($queryParams['repcat']) && !empty($queryParams['repsubcat']) && !empty($queryParams['repid'])) {
+            $records = \common\models\DynamicReports::getDynamicReportData($queryParams['repcat'], $queryParams['repsubcat'], $queryParams['repid']);
+
+            return $this->render('dynamic-report.php', [
+                'records' =>  $records,
+            ]);
+        }
+            
+        return $this->render('enter-details-for-report.php');
     }
 }

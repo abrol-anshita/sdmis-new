@@ -12,7 +12,8 @@ if ($type == Student::EXAM_REGISRTATION) {
         $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
     }
     $title = Yii::$app->params['public.exam.label'];
-  //$this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee Registration for {$title}  Examination ";
+   // print_r($title);exit;
+  $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee Registration for {$title}  Examination ";
    // $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee Oct/Nov 2023 (RL Cases)";
 }
 
@@ -124,7 +125,7 @@ $form = ActiveForm::begin([
                                                 </div> 
                                             </div> -->
                                             <div class="data--table">
-                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/instructions_english_instruct.jpeg" class="img-fluid">
+<!--                                            <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/instructions_english_instruct.jpeg" class="img-fluid">-->
                                                
 <!--                                                <table class="table table-bordered table-responsive"> 
                                                     <tbody>  
