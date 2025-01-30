@@ -215,7 +215,7 @@ class RegistrationController extends AppController
         $token = null;
         $aiUserInfo = $this->_validateAiRegistration();
         $model->is_ai_register = Student::IS_AI_REGISTER_NO;
-        $model->is_special_category = $indexList['is_special_category'];
+        $model->is_special_category = $indexList['is_special_category'] ?? '';
         if (!empty($aiUserInfo)) {
             $token = $aiUserInfo['token'];
             $model->is_ai_register = Student::IS_AI_REGISTER_YES;
