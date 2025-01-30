@@ -21,7 +21,7 @@
         "yiisoft/yii2-swiftmailer": "*",
         "yiisoft/yii2-redis": "*",
         "sendgrid/sendgrid": "*",
-        "aws/aws-sdk-php": "^3.337",
+        "aws/aws-sdk-php": "^3.337.3",
         "spipu/html2pdf": "*",
         "2amigos/qrcode-library": "~1.1",
         "ezze/yii2-mobile-detect": "^0.1.0",
