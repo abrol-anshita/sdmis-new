@@ -144,3 +144,6 @@ if [ ! -f $MIGRATION_LOCK_FILE ]; then
 fi
 
 echo "END: DB migration"
+
+# php.ini for 8.2 
+cp -f $CONF_DIR/php/php-8.2.ini /etc/php.ini
