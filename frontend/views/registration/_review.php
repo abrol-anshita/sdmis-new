@@ -344,7 +344,7 @@ $form = ActiveForm::begin([
                         </ul>    
                     </div>
                     <?php endif; ?>
-                    <?php if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY):?>
+                    <?php if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && is_object($studentProfile)):?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Other Information</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
