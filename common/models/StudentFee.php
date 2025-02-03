@@ -1952,7 +1952,7 @@ class StudentFee extends BaseStudentFee
         }
         $list['examFees'] = $total;
         $list['id'] = $data['id'];
-        $list['account_sub_head'] = $data['acccount_sub_head'];
+        $list['account_sub_head'] = $data['account_sub_head'];
         return $list;
     }
 
