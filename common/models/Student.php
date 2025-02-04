@@ -5959,7 +5959,7 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 
-    public static function getUserActivityDataOfStudent($params = [], $dateofActivity, $userName, $applicationType)
+    public static function getUserActivityDataOfStudent($params = [], $dateofActivity = null, $userName = null, $applicationType = null)
     {
         $queryParams = [
             'selectCols' => [

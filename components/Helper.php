@@ -431,7 +431,7 @@ class Helper
         return $string;
     }
 
-    public static function range($start = 0, $end, $leadingWithZero = 0)
+    public static function range($start = 0, $end = 0, $leadingWithZero = 0)
     {
         $temp = [];
         $range = range($start, $end);

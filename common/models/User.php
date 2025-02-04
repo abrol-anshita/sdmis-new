@@ -926,7 +926,7 @@ class User extends BaseUser implements IdentityInterface
         }
     }
 
-    public static function getRoleUsers($params = [], $model)
+    public static function getRoleUsers($params = [], $model = null)
     {
         $query = User::find()
         ->innerJoin("auth_assignment", 'auth_assignment.user_id = user.id')
