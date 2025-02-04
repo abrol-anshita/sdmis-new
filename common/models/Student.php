@@ -4972,7 +4972,7 @@ class Student extends BaseStudent implements IdentityInterface
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
-            'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            //'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
             'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
