@@ -693,6 +693,8 @@ $form = ActiveForm::begin([
                                                 <th>Status</th>
                                                 <th>Transaction Date</th>
                                                 <th>Transaction Updated Date</th>
+                                                <th>Is Chargeback</th>
+                                                <th>Chargeback Remark</th
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -709,6 +711,8 @@ $form = ActiveForm::begin([
                                                        <?php //!empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?>
                                                         <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
                                                         <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+                                                        <td><?= $value['is_chargeback']; ?></td>
+                                                        <td><?= $value['chargeback_remark']; ?></td>
                                                     </tr>
                                                 
                                             <?php endforeach; ?>

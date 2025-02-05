@@ -158,7 +158,7 @@ class Student extends BaseStudent implements IdentityInterface
 
     const NOT_SAME_AS_PERMANENT_ADDRESS = 0;
 
-    const X_PASSING_MONTH_APRIL = 4;
+    const X_PASSING_MONTH_APRIL = 11;
     const X_PASSING_MONTH_OCTOBER = 10;
     
     public $jobError;
@@ -5959,7 +5959,7 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 
-    public static function getUserActivityDataOfStudent($params = [], $dateofActivity, $userName, $applicationType)
+    public static function getUserActivityDataOfStudent($params = [], $dateofActivity =null, $userName =null, $applicationType = null)
     {
         $queryParams = [
             'selectCols' => [
