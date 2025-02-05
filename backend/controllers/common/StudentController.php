@@ -2024,11 +2024,23 @@ class StudentController extends \backend\controllers\AdminController
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
-        $foundIds = \yii\helpers\ArrayHelper::getColumn(\yii\helpers\ArrayHelper::toArray($studentsData), 'id', false);
+        $foundIds = \yii\helpers\ArrayHelper::getColumn(\yii\helpers\ArrayHelper::toArray($studentsData), 'id', false); 
+        $courseCodes = array_unique(
+            \yii\helpers\ArrayHelper::getColumn(\yii\helpers\ArrayHelper::toArray($studentsData), 'course_code', false)
+        );
         $nonExistingIds = array_diff($students, $foundIds);
         foreach ($nonExistingIds as $studentId) {
             $messages[] = "Student ID -$studentId doesn't exist.";
             continue;
+        }
+
+        $coursesData = [];
+        if(!empty($studentData))
+        {
+            $coursesData = \common\models\Course::getAll([
+                'selectCols' => ['code','name'],
+                'code' => $courseCodes
+            ]);
         }
 
         $i = 0;
@@ -2064,8 +2076,8 @@ class StudentController extends \backend\controllers\AdminController
             if (!empty($model->reference_no)) {
                 $params['RollNo'] = $model->reference_no;
             }
-            if (!empty($model->course_code)) {
-                $params['Course'] = \common\models\Course::getNameByCode($model->course_code);
+            if (!empty($model->course_code) && !empty($coursesData[ $model->course_code ])) {
+                $params['Course'] = $coursesData[ $model->course_code ];
             }
             if (!empty($model->name)) {
                 $params['Name'] = $model->name;
@@ -2086,6 +2098,7 @@ class StudentController extends \backend\controllers\AdminController
             $records[$i]['qrParams'] = $params;
             $records[$i]['address'] = $studentAddress;
             $records[$i]['detail'] = $model->attributes;
+            $records[$i]['detail']['courseName'] = !empty($coursesData[ $model->course_code ]) ? $coursesData[ $model->course_code ] : '';
             $records[$i]['studyCenter'] = !empty($model->study_center_id) ? $model->studyCenter->code . ', ' .
                 $model->studyCenter->name . ', ' .
                 $model->studyCenter->address1 . ' ' .
