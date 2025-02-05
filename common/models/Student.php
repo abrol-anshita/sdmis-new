@@ -160,7 +160,7 @@ class Student extends BaseStudent implements IdentityInterface
 
     const X_PASSING_MONTH_APRIL = 4;
     const X_PASSING_MONTH_OCTOBER = 10;
-    
+    const X_PASSING_SESSION_APRIL = 11;
     public $jobError;
     public $data = '';
 
