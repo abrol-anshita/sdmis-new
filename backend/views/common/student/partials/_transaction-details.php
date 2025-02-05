@@ -64,7 +64,7 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id,[
                                                 'class' => 'update',
                                             ]) : '';
                                     ?></td>                     
-            <td><?= $value['is_chargeback']; ?></td>
+            <td><?= ($value['is_chargeback'] == 1)?'Yes':'No'; ?></td>
             <td><?= $value['chargeback_remark']; ?></td>
           </tr>
           <?php endforeach; ?>
