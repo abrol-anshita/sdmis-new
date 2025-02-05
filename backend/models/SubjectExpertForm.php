@@ -85,8 +85,8 @@ class SubjectExpertForm extends Model
             [['mobile'], 'match', 'pattern' => '/[6789][0-9]{9}/'],
             // [['aadhaar_no'], 'match', 'pattern' => '/^[2-9]\d{11}$/'],
             [['guid'], 'string', 'max' => 40],
-            [['id', 'profile_media_id', 'aadhaar_media_id', 'gender', 'experience_year', 'status', 'pincode', 'country_code', 'district_code', 'state_code', 'document_media_id', 'form_step', 'application_status', 'same_as_permanent', 'level'], 'integer'],
-            [['name', 'designation', 'date_of_birth', 'address1', 'address2', 'address3', 'retirement_date', 'aadhaar_no', 'cores_address1', 'cores_address2', 'cores_address3', 'cores_country_code', 'cores_state_code', 'cores_district_code', 'cores_pincode'], 'string'],
+            [['id', 'profile_media_id', 'aadhaar_media_id', 'gender', 'experience_year', 'status', 'pincode', 'country_code', 'district_code', 'state_code','cores_country_code', 'cores_state_code', 'cores_district_code', 'document_media_id', 'form_step', 'application_status', 'same_as_permanent', 'level'], 'integer'],
+            [['name', 'designation', 'date_of_birth', 'address1', 'address2', 'address3', 'retirement_date', 'aadhaar_no', 'cores_address1', 'cores_address2', 'cores_address3', 'cores_pincode'], 'string'],
             [['email'], 'email'],
             [['mobile'], 'string', 'max' => 10],
             [['subjects'], 'safe'],
@@ -527,7 +527,8 @@ class SubjectExpertForm extends Model
         if (empty($addressData)) {
             return false;
         }
-
+      //  echo "<pre>";
+      //  print_r($addressData);exit;
         foreach ($addressData as $address) {
             if ($address['address_type'] == SubjectExpertAddress::ADDRESS_TYPE_PERMANENT) {
                 $this->address1 = $address['address1'];
