@@ -159,7 +159,7 @@ class Student extends BaseStudent implements IdentityInterface
     const NOT_SAME_AS_PERMANENT_ADDRESS = 0;
 
     const X_PASSING_MONTH_APRIL = 11;
-    const X_PASSING_MONTH_OCTOBER = 10;
+    const X_PASSING_MONTH_OCTOBER = 12;
     
     public $jobError;
     public $data = '';
