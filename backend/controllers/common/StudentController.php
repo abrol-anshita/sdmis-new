@@ -2025,7 +2025,7 @@ class StudentController extends \backend\controllers\AdminController
         ]);
 
         $foundIds = \yii\helpers\ArrayHelper::getColumn(\yii\helpers\ArrayHelper::toArray($studentsData), 'id', false);
-        $nonExistingIds = array_diff($postParams['students'], $foundIds);
+        $nonExistingIds = array_diff($students, $foundIds);
         foreach ($nonExistingIds as $studentId) {
             $messages[] = "Student ID -$studentId doesn't exist.";
             continue;
