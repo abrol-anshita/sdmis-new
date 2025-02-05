@@ -145,7 +145,7 @@ class PayuMoney extends \yii\base\Component
         $url = $this->verifyPaymentUrl;
 
         $resp = $this->apiRequest($url, $postQueryString, 'Verify Payment');
-        LogTransaction::savePgResponse(null, null, $transactionId, $this->response);
+        LogTransaction::savePgResponse(null, null, $transactionDetails, $this->response);
         return $resp;
     }
 
