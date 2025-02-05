@@ -716,7 +716,7 @@ trait StudentTmaTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-         try {
+        try {
             $model = new \common\models\search\TmaAllocationSearch;
             $model->regional_code = $this->regionalCode;
             $model->study_center_id = $this->studyCenterId;
@@ -872,6 +872,7 @@ trait StudentTmaTrait
             $studentSubjects = $this->_getTmaUploaded($params);
             $studentsCount = count($studentSubjects);
             $n = 0;
+            $allocate = [];
             while($n < $studentsCount){
                 foreach($subjectExperts as $se){
                     $allocate[$n]['student_id'] = $studentSubjects[$n]['student_id'];
