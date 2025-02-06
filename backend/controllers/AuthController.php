@@ -1012,15 +1012,16 @@ class AuthController extends AdminController
             ->where(['pay_status' => 1, 'existing_learner' => 0])
             ->andWhere('reference_no IS NULL')
             ->andWhere('regional_code is NOT NULL')
+                ->andWhere(['is_special_category' => 15])
             ->andWhere(['academic_year_code' => 2024])
            // ->andWhere(['id' => 4461001])
               //  ->limit(50)
             //                        ->andWhere('regional_code = 105')
             //                ->andWhere(['>', 'id', 436482])
             //                ->orderBy(['stream_code' => SORT_ASC])
-            ->asArray()->all();
-               var_dump($students->createCommand()->getRawSql());die;
-               // var_dump(count($students));die;
+           ->asArray()->all();
+              // var_dump($students->createCommand()->getRawSql());die;
+               //var_dump(count($students));die;
         foreach ($students as $value) {
             Student::generateReferenceNumberCopy($value['id']);
         }

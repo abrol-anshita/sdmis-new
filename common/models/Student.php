@@ -2237,6 +2237,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function generateReferenceNumberCopy($studentId)
     {
         $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        //print_r($studentModel);exit;
         if ($studentModel == NULL) {
             return FALSE;
         }
@@ -2314,9 +2315,13 @@ class Student extends BaseStudent implements IdentityInterface
                 $number = sprintf("%05s", $number);
                 $newReferenceNo = "$buildStr$number";
             }
-            $studentModel->reference_no = $newReferenceNo;
-            $studentModel->save(true, ['reference_no']);
-            echo $newReferenceNo."<br>";
+               $studentModel->reference_no = $newReferenceNo;
+           if(!$studentModel->save(true, ['reference_no'])){
+               print_r($studentModel->errors);exit;
+           }else{
+               echo $newReferenceNo."<br>";
+           }
+            
 //            $transaction->commit();
         }
         catch (\Exception $ex) {
