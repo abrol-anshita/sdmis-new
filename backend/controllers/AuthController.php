@@ -3232,8 +3232,8 @@ class AuthController extends AdminController
     public function actionDynamicReport()
     {
         $queryParams = Yii::$app->request->queryParams;
-        if (isset($queryParams) && !empty($queryParams['repcat']) && !empty($queryParams['repsubcat']) && !empty($queryParams['repid'])) {
-            $records = \common\models\DynamicReports::getDynamicReportData($queryParams['repcat'], $queryParams['repsubcat'], $queryParams['repid']);
+        if (isset($queryParams) && !empty($queryParams['repTitle'])) {
+            $records = \common\models\DynamicReports::getDynamicReportData($queryParams['repTitle']);
 
             return $this->render('dynamic-report.php', [
                 'records' =>  $records,
