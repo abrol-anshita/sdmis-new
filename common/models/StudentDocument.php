@@ -45,7 +45,11 @@ class StudentDocument extends BaseStudentDocument
         }
         
         if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            if(is_array($params['id'])){
+                $modelAQ->andWhere(['IN', $tableName . '.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            }
         }
 
         if (isset($params['studentId'])) {
@@ -276,22 +280,34 @@ class StudentDocument extends BaseStudentDocument
         return $data;
     }
 
+    /**
+     * @param int|array $studentId 
+     */
     public static function getStudentPhotoForAttendance($studentId = NULL, $options = [], $getDefaultPhoto = true)
     {
+        // NOTE: In progress
+        $isMulti = false;
         $data = [];
-        if(empty($studentId)){
+        $params = [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ONE,
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ];
+        if(is_array($studentId)){
+            $params['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
+            $isMulti = true;
+        }
+
+        if(!$isMulti && empty($studentId)){
            return \Yii::$app->params['student.default.photo'];
         }
         
-        $params['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
-        $params['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $studentModel = Student::findById($studentId, $params);
 
         $options['resultCount'] = \common\models\caching\ModelCache::RETURN_ONE;
         $options['resultFormat'] = \common\models\caching\ModelCache::RETURN_TYPE_OBJECT;
         $studentDocumentModel = self::findByStudentId($studentId, $options);
         
-        if(!empty($studentDocumentModel)){
+        if(!$isMulti && !empty($studentDocumentModel)){
             return !empty($options['returnPrivateUrl']) ? $studentDocumentModel->media->cdn_path : Yii::$app->amazons3->getPrivateMediaUrl($studentDocumentModel->media->cdn_path);
         }
         
