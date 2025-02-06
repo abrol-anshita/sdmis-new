@@ -132,10 +132,10 @@ class CCAvenue extends \yii\base\Component
             "version" => "1.2"
         ];
 
-        // $postQueryString = http_build_query($postParams);
+        $postQueryString = http_build_query($postParams);
         
         $this->apiDetailsResponse = null;
-        $this->apiRequest($this->apiDetailsUrl, $postParams, 'Check Status');
+        $this->apiRequest($this->apiDetailsUrl, $postQueryString, 'Check Status');
         if($testing){
             return $this->apiDetailsResponse;
         }
