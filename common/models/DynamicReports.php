@@ -41,6 +41,10 @@ class DynamicReports extends BaseDynamicReports
             $modelAQ->andWhere($tableName.'.repid =:reportId', [':reportId' => $params['reportId']]);
         }
 
+        if (isset($params['reportTitle'])) {
+            $modelAQ->andWhere($tableName.'.title =:reportTitle', [':reportTitle' => $params['reportTitle']]);
+        }
+
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
     
@@ -54,8 +58,13 @@ class DynamicReports extends BaseDynamicReports
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['reportId' => $reportId], $params));
     }
 
+    public static function findByReportTitle($reportTitle, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['reportTitle' => $reportTitle], $params));
+    }
 
-    public static function getDynamicReportData($reportCat, $reportSubCat, $reportId)
+
+    public static function getDynamicReportData($reportTitle)
     {
 
         $cols = [
@@ -70,14 +79,17 @@ class DynamicReports extends BaseDynamicReports
         ];
         $query = (new \yii\db\Query())->select($cols)->from('dynamic_reports');
         
-        if (!empty($reportCat)) {
-            $query->andWhere('dynamic_reports.repcat =:reportCat', [':reportCat' => $reportCat]);
-        }
-        if (!empty($reportSubCat)) {
-            $query->andWhere('dynamic_reports.repsubcat =:reportSubCat', [':reportSubCat' => $reportSubCat]);
-        }
-        if (!empty($reportId)) {
-            $query->andWhere('dynamic_reports.repid =:reportId', [':reportId' => $reportId]);
+        // if (!empty($reportCat)) {
+        //     $query->andWhere('dynamic_reports.repcat =:reportCat', [':reportCat' => $reportCat]);
+        // }
+        // if (!empty($reportSubCat)) {
+        //     $query->andWhere('dynamic_reports.repsubcat =:reportSubCat', [':reportSubCat' => $reportSubCat]);
+        // }
+        // if (!empty($reportId)) {
+        //     $query->andWhere('dynamic_reports.repid =:reportId', [':reportId' => $reportId]);
+        // }
+        if (!empty($reportTitle)) {
+            $query->andWhere('dynamic_reports.title =:reportTitle', [':reportTitle' => $reportTitle]);
         }
         $data = $query->one();
         if(!empty($data['generatedQuery'])){
@@ -133,6 +145,22 @@ class DynamicReports extends BaseDynamicReports
         }
         
         return $id;
+    }
+
+    public static function getReportTitleDropdown($params = [])
+    {
+        
+        $data = self::findByParams([
+            'selectCols' => [new \yii\db\Expression('DISTINCT title')],
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ]);
+        
+        $repTitle = [];
+        foreach($data as $list) {
+            $repTitle[$list['title']] = $list['title'];
+        }
+        
+        return $repTitle;
     }
     
 }

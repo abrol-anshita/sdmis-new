@@ -10,6 +10,7 @@ use Yii;
  * @property int $repcat
  * @property int $repsubcat
  * @property int $repid
+ * @property string|null $title
  * @property string|null $selectclause
  * @property string|null $fromclause
  * @property string|null $whereclause
@@ -36,6 +37,7 @@ class DynamicReports extends \yii\db\ActiveRecord
             [['repcat', 'repsubcat', 'repid'], 'required'],
             [['repcat', 'repsubcat', 'repid'], 'integer'],
             [['selectclause', 'fromclause', 'whereclause', 'groupclause', 'havingclause', 'orderclause'], 'string'],
+            [['title'], 'string', 'max' => 500],
             [['repcat', 'repsubcat', 'repid'], 'unique', 'targetAttribute' => ['repcat', 'repsubcat', 'repid']],
         ];
     }
@@ -49,6 +51,7 @@ class DynamicReports extends \yii\db\ActiveRecord
             'repcat' => 'Repcat',
             'repsubcat' => 'Repsubcat',
             'repid' => 'Repid',
+            'title' => 'Title',
             'selectclause' => 'Selectclause',
             'fromclause' => 'Fromclause',
             'whereclause' => 'Whereclause',
