@@ -2065,7 +2065,7 @@ class EserviceController extends AppController
                 $arr['student_id'] = $this->studentId;
                 $arr['updated_details'] = $newSubjectCode;
                 $arr['previous_details'] = $previousSubjectCode;
-                $arr['comments'] = $previousSubject['result'];
+                $arr['delivery_mode'] = $previousSubject['result'];
 
                 // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
                 // to sent the converted payment amount in INR

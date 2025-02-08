@@ -462,6 +462,27 @@ var RegistrationController = (function ($) {
             if($('#instruction-pop').length){
                 $('.js-exam-center-instructions').trigger('click');
             }
+        },
+        paymentMethodSelectionUrlUpdate: function() {
+            $(".js-paymentModeSelection input[name='paymentMethod']").click(function(){
+                if($('input:radio[name=paymentMethod]:checked').val() == "CCAVENUE"){
+                    $('#ShortFeeFOrm').attr('action', '/payment/ccavenue/short-fee');
+                    $('#PayTmakFeeForm').attr('action', '/payment/ccavenue/tma');
+                } else {
+                    $('#ShortFeeFOrm').attr('action', '/payment/payu/short-fee');
+                    $('#PayTmakFeeForm').attr('action', '/payment/payu/tma');
+                }
+            });
+            $(".js-paymentModeSelection input[name='paymentMethod']").ready(function(){
+
+                if($('input:radio[name=paymentMethod]:checked').val() == "CCAVENUE"){
+                    $('#ShortFeeFOrm').attr('action', '/payment/ccavenue/short-fee');
+                    $('#PayTmakFeeForm').attr('action', '/payment/ccavenue/tma');
+                } else {
+                    $('#ShortFeeFOrm').attr('action', '/payment/payu/short-fee');
+                    $('#PayTmakFeeForm').attr('action', '/payment/payu/tma');
+                }
+            });
         }
     };
 }(jQuery));
@@ -2713,6 +2734,14 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#PayExamFeeForm').attr('action', '/payment/sab-paisa/public-exam');
                 
                 $('.info-csc-wallet').addClass('hide');
+            }else if($('input:radio[name=paymentMethod]:checked').val() == "CCAVENUE"){
+                $('#ReviewDetailForm').attr('action', '/payment/ccavenue/registration');
+                
+                $('#PayRecheckFeeForm').attr('action', '/payment/ccavenue/recheck');
+                
+                $('#PayExamFeeForm').attr('action', '/payment/ccavenue/public-exam');
+                
+                $('.info-csc-wallet').addClass('hide');
             }
             else {
                 $('#ReviewDetailForm').attr('action', '/payment/payu/registration');
@@ -2747,6 +2776,14 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#PayRecheckFeeForm').attr('action', '/payment/sab-paisa/recheck');
                 
                 $('#PayExamFeeForm').attr('action', '/payment/sab-paisa/public-exam');
+                
+                $('.info-csc-wallet').addClass('hide');
+            }else if($('input:radio[name=paymentMethod]:checked').val() == "CCAVENUE"){
+                $('#ReviewDetailForm').attr('action', '/payment/ccavenue/registration');
+                
+                $('#PayRecheckFeeForm').attr('action', '/payment/ccavenue/recheck');
+                
+                $('#PayExamFeeForm').attr('action', '/payment/ccavenue/public-exam');
                 
                 $('.info-csc-wallet').addClass('hide');
             }

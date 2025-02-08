@@ -56,7 +56,7 @@ class TmaAllocationSearch extends \common\models\StudentSubject
           $selectParams =[      
                 
                   'student_subject.subject_code','study_center.name as ai_name','study_center.id as ai_id','regional.code as rc_code', 'student_subject.tma_medium_code', 't.totTeachers AS total_teachers,'
-                       .new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '0', 1, 0)) AS unallocated_students"),
+                       .new \yii\db\Expression("(SUM(IF(student_subject.tma_allocation_status = '0', 1, 0)) + SUM(IF(student_subject.tma_allocation_status = NULL, 1, 0))) AS unallocated_students"),
                         new \yii\db\Expression("SUM(if(student_subject.tma_allocation_status = '1', 1, 0)) AS allocated_students"),
                         new \yii\db\Expression("COUNT(student_subject.student_id) AS total_students")
                         

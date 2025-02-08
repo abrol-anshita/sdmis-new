@@ -486,9 +486,9 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                     <?php if(!empty($studentTransaction)): ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Transaction Details</span></div>
-                            <div class="table__structure">
-                                <div class="table-responsive">
-                                    <table class="table">
+                           
+                            <div class="table-responsive-sm table-scroll">          
+                            <table class="table table-bordered">
                                         <thead>
                                             <tr>
                                                 <th>#</th>
@@ -501,6 +501,9 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                 <th>Status</th>
                                                 <th>Consumed</th>
                                                 <th>Transaction Date</th>
+                                                <th>Is Chargeback</th>
+                                                <th>Chargeback Remark</th>
+                                                
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -516,11 +519,13 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                     <td><?= $value['status'] ?></td>
                                                     <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
                                                     <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+                                                    <td><?= ($value['is_chargeback'] == 1)? 'Yes':'No' ; ?></td>
+                                                    <td><?= $value['chargeback_remark']; ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>
                                     </table>
-                                </div>
+                                
                             </div>   
                         </div>
                     <?php endif; ?>

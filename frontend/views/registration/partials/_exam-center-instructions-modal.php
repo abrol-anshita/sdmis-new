@@ -6,8 +6,8 @@ use yii\helpers\Url;
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-body">
-                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/exam-center-instructions.jpg" target="_blank">
-                    <img class="imagepreview" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/exam-center-instructions.jpg" title="" style="display: block; max-width: 100%; max-height: 100%">
+                <a href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/exam-center-instructions-2025.jpeg" target="_blank">
+                    <img class="imagepreview" src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/exam-center-instructions-2025.jpeg" title="" style="display: block; max-width: 100%; max-height: 100%">
                 </a>
             </div>
             <div class="modal-footer center">

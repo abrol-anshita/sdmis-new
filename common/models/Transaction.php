@@ -438,6 +438,7 @@ class Transaction extends BaseTransaction
             \common\models\StudentFee::PAYMENT_MODE_IHDFC => 'INT. HDFC',
             \common\models\StudentFee::PAYMENT_MODE_ICICI => 'ICICI',
             \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET => 'CSC WALLET',
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE => 'CCAVENUE',
         ];
     }
 

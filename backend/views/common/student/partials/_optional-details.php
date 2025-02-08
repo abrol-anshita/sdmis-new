@@ -120,7 +120,7 @@ if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
             <?= !empty($model->previous_qualification_status) ? 'Passed' : 'Failed/Compartment' ?>
           </div>
         </li>
-        <?php if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY):?>
+        <?php if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && is_object($studentProfile)):?>
         <li class="adm-c-readOnly__screen__container__list">
           <div class="field-label">Batch Number</div>
           <div class="field-value">

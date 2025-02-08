@@ -288,6 +288,10 @@ class StudyCenter extends BaseStudyCenter {
             if (isset($params['pcpBlockCode'])) {
                 $modelAQ->andWhere('pcp_batch' . '.block_code =:pcpBlockCode', [':pcpBlockCode' => $params['pcpBlockCode']]);
             }
+
+            if (isset($params['pcpAcademicYearCode'])) {
+                $modelAQ->andWhere('pcp_batch' . '.academic_year_code =:pcpAcademicYearCode', [':pcpAcademicYearCode' => $params['pcpAcademicYearCode']]);
+            }
         }
         
         if (isset($params['joinWithSubjectExpert']) && in_array($params['joinWithSubjectExpert'], ['innerJoin', 'leftJoin', 'rightJoin'])) {

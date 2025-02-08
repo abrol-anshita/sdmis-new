@@ -67,7 +67,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'format' => 'raw',
                                                 'value'=>function($model){
                                                      
-                                                    if($model->total_teachers > 0 && $model->unallocated_students > 0){
+                                                    if($model->total_teachers > 0 && $model->unallocated_students >= 0){
                                                         $mapped = 0;
                                                        if (Yii::$app->controller->action->id == 'tma-mapped-student-subject-list') {
                                                             $mapped = 1;

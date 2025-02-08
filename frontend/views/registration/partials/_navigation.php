@@ -137,7 +137,7 @@ $this->registerJs('RegistrationController.createUpdate();');
     <?php $odeblockCode = Block::getActiveBlock(Stream::STREAM_3CODE); ?>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['registration/index', 'stream_code' => Stream::STREAM_3CODE, 'block_code' => $odeblockCode]) ?>"> 
-                                                        July 2024 to Sep 2024
+                                                        Feb 2025 to March 2025
                                                     </a>
                                                 </li> 
                                                 <li>
@@ -503,7 +503,8 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                                                         </li> -->
                                             <?php if (Yii::$app->student->isGuest): ?>
                                                 <li class="">
-                                                    <a href="javascript:;" class="js-exam-fee"> 
+<!--                                                    <a href="javascript:;" class="js-exam-fee"> -->
+                                                         <a href="/registration/exam" class="js-exam-fee1"> 
                                                         Pay Exam Fee - <?= \Yii::$app->params['public.exam.label'] ?> 
 <!--                                                         Pay Exam Fee - Oct/Nov 2023 (RL Cases)-->
                                                     </a>

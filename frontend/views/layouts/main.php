@@ -37,7 +37,8 @@ use yii\helpers\Html;
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/css/vendors.css" />
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/css/default.css" media="screen" />
             <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/plugins/cropper/dist/cropper.css" media="screen" />
-        <?php endif;?>
+            <link type="text/css" rel="stylesheet" href="<?= Yii::$app->params['staticHttpPath'] ?>/dist/css/new-table.css" media="screen" />
+            <?php endif;?>
         <script type="application/ld+json">
         {
           "@context" : "http://schema.org",

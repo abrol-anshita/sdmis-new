@@ -46,7 +46,10 @@ class ExamCenterController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $currentMonth = date('m-Y');
+        //Added temporarily
+        $currentMonth = '02-2025';
         $nextMonth = date('m-Y', strtotime('+1 month', time()));
+      // echo $nextMonth;exit;
         if (Yii::$app->request->isAjax) {
             $postDate = Yii::$app->request->post('date');
             $action = Yii::$app->request->post('action');

@@ -344,7 +344,7 @@ $form = ActiveForm::begin([
                         </ul>    
                     </div>
                     <?php endif; ?>
-                    <?php if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY):?>
+                    <?php if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && is_object($studentProfile)):?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Other Information</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
@@ -577,8 +577,7 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                             <?php 
-                                $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_BOI,\common\models\StudentFee::PAYMENT_MODE_HDFC,\common\models\StudentFee::PAYMENT_MODE_ICICI,\common\models\StudentFee::PAYMENT_MODE_IDBI,   \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET];
-                                shuffle($shuffledPGArr);
+                                $shuffledPGArr = \common\models\StudentFee::registrationReviewPaymentMethods();
                             ?>
                             <p id="paymentMethodError" class="help-block help-block-error" style="color:red"></p>
                             <ul class="is__review-section__payment-mode">
@@ -694,6 +693,8 @@ $form = ActiveForm::begin([
                                                 <th>Status</th>
                                                 <th>Transaction Date</th>
                                                 <th>Transaction Updated Date</th>
+                                                <th>Is Chargeback</th>
+                                                <th>Chargeback Remark</th
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -710,6 +711,8 @@ $form = ActiveForm::begin([
                                                        <?php //!empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?>
                                                         <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
                                                         <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+                                                        <td><?= $value['is_chargeback']; ?></td>
+                                                        <td><?= $value['chargeback_remark']; ?></td>
                                                     </tr>
                                                 
                                             <?php endforeach; ?>
