@@ -124,8 +124,25 @@ var SubjectExpertController = (function ($) {
 }(jQuery));
 
 SubjectExpertController.CreateUpdate = (function ($) {
+    function dateEmploy(){
+        var today = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate());
+        $(".to__date_employ").datepicker({
+            format: 'dd-mm-yyyy',
+            endDate: today
+        });
+        $(".from__date_employ").datepicker({
+            format: 'dd-mm-yyyy',
+            endDate: today
+        }).on('changeDate', function (selected) {
+            var startDate = new Date(selected.date.valueOf());
+            $('.to__date_employ').datepicker('setStartDate', startDate);
+        }).on('clearDate', function (selected) {
+            $('.to__date_employ').datepicker('setStartDate', null);
+        });
+    }
     var attachEvents = function () {
         getSendOtp();
+        dateEmploy();
         $('#subjectexpertform-aadhaar_no').on('blur', function(){
             var uid = $(this).val();
             if(!uid){
@@ -145,6 +162,14 @@ SubjectExpertController.CreateUpdate = (function ($) {
         $(".from__date").datepicker({
             format: 'dd-mm-yyyy',
             autoclose: true
+        });
+
+        
+        var endDate = new Date(new Date().setFullYear(new Date().getFullYear() - 20));
+        $(".dob_date").datepicker({
+            format: 'dd-mm-yyyy',
+            autoclose: true,
+            endDate: endDate
         });
 
         $(".to__date").datepicker({
@@ -180,11 +205,13 @@ SubjectExpertController.CreateUpdate = (function ($) {
             }
 
             $.ajax({type: 'post',
-                url: baseHttpPath + '/api/get-state',
-                data: {country: countrycode, _csrf: yii.getCsrfToken()},
+                url: baseHttpPath + '/common/location/get-state',
+                data: {countrycode: countrycode, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
-                        $('.state').html(data);
+                    if (data.success == "1") {
+                        $('.state').html(data.template);
                         $(".state").trigger("chosen:updated");
+                    }
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     $().ShowFlashMessages({type: 'error', message: jqXHR.responseText});
@@ -305,11 +332,13 @@ SubjectExpertController.CreateUpdate = (function ($) {
             }
 
             $.ajax({type: 'post',
-                url: baseHttpPath + '/api/get-district',
-                data: {state: statecode, _csrf: yii.getCsrfToken()},
+                url: baseHttpPath + '/common/location/get-district',
+                data: {statecode: statecode, _csrf: yii.getCsrfToken()},
                 success: function (data, textStatus, jqXHR) {
-                        $(".district").html(data);
+                    if (data.success == "1") {
+                        $(".district").html(data.template);
                         $(".district").trigger("chosen:updated");
+                    }
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     $.fn.ShowFlashMessages({type: 'error', message: jqXHR.responseText});
@@ -479,13 +508,8 @@ SubjectExpertController.CreateUpdate = (function ($) {
             $("#rowEmp" + newFormNo).find("#designation-input").attr("name", "SubjectExpertForm[employments]["+ newFormNo  +"][designation]");
             $("#rowEmp" + newFormNo).find("#start_date-input").attr("name", "SubjectExpertForm[employments]["+ newFormNo  +"][start_date]");
             $("#rowEmp" + newFormNo).find("#end_date-input").attr("name", "SubjectExpertForm[employments]["+ newFormNo  +"][end_date]");
-            $(".from__date").datetimepicker({
-                format: 'dd-mm-yyyy',
-            });
-    
-            $(".to__date").datetimepicker({
-                format: 'dd-mm-yyyy',
-            });
+            
+            dateEmploy();
             
             return;
         });        

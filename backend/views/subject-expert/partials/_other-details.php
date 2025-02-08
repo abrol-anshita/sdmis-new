@@ -36,6 +36,12 @@ $disbled = !empty($model->guid) ? true : false;
 $subjectDropdown = Subject::getSubjectExpertDropdown();
 $mediumDropdown = Medium::getStudyMediumDropdown();
 
+$this->title = 'Other Details';
+$url =  Url::toRoute(['/subject-expert/other-details']);
+
+
+$this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
+
 $form = ActiveForm::begin([
             'id' => 'userForm',
             'action' => Url::toRoute(['subject-expert/other-details', 'guid' => $model->guid]),
@@ -51,7 +57,7 @@ $form = ActiveForm::begin([
     <div class="adm-c-sectionHeader design4">
         <div class="adm-c-sectionHeader__container">
             <div class="adm-c-sectionHeader__label">
-                <div class="adm-c-sectionHeader__label__title fs16__medium">Subject Details</div>
+                <div class="adm-c-sectionHeader__label__title fs16__medium">Other Details</div>
             </div>
         </div>
     </div>
@@ -392,7 +398,7 @@ $form = ActiveForm::begin([
                         'errorOptions' => ['class' => ' cop-form--help-block'],
                         'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
                     ])->textInput([
-                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date_employ',
                         'placeholder' =>'Start Date',
                         'maxlength' => true,
                         'id' => 'start_date-input'
@@ -405,7 +411,7 @@ $form = ActiveForm::begin([
                         'errorOptions' => ['class' => ' cop-form--help-block'],
                         'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
                     ])->textInput([
-                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date',
+                        'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 to__date_employ',
                         'placeholder' =>'End Date',
                         'maxlength' => true,
                         'id' => 'end_date-input'

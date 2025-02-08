@@ -98,10 +98,11 @@ $form = ActiveForm::begin([
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
         ])->textInput([
             'autofocus' => true,
-            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date ',
+            'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 dob_date ',
             'autocomplete' => 'off',
             'maxlength' => true, 
-            'placeholder' => 'dd-mm-yyyy'
+            'placeholder' => 'dd-mm-yyyy',
+            //'data-initial' => date('d-m-Y', strtotime($initialDate))
         ])->label('Date of Birth');
     ?>
       <?=
@@ -259,7 +260,7 @@ $form = ActiveForm::begin([
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
         ])  ->dropDownList(\common\models\location\Country::getCountryDropdown([
             'isPermanent' => 1
-        ]), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Country'])
+        ]), ['class' => 'chzn-select chznSearchSingle country', 'prompt' => 'Select Country'])
         ->label('<span class="is__form__label--title">Country</span>');
     ?>
       <?=
@@ -268,7 +269,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])  ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select State'])
+        ])  ->dropDownList([], ['class' => 'chzn-select chznSearchSingle state', 'prompt' => 'Select State'])
         ->label('<span class="is__form__label--title">State/UT</span>');
     ?>
      <?=
@@ -277,7 +278,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])   ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select District'])
+        ])   ->dropDownList([], ['class' => 'chzn-select chznSearchSingle district', 'prompt' => 'Select District'])
         ->label('<span class="is__form__label--title">District</span>');
     ?>
  <?=
@@ -362,7 +363,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])    ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select Country'])
+        ])    ->dropDownList(\common\models\location\Country::getCountryDropdown(), ['class' => 'chzn-select chznSearchSingle country', 'prompt' => 'Select Country'])
         ->label('<span class="is__form__label--title">Country</span>');
     ?>
        <?=
@@ -371,7 +372,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])    ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select State/UT'])
+        ])    ->dropDownList(\common\models\location\State::getStateDropdown(), ['class' => 'chzn-select chznSearchSingle state', 'prompt' => 'Select State/UT'])
         ->label('<span class="is__form__label--title">State/UT</span>');
     ?>
       <?=
@@ -380,7 +381,7 @@ $form = ActiveForm::begin([
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
-        ])  ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-select chznSearchSingle', 'prompt' => 'Select District'])
+        ])  ->dropDownList(\common\models\location\District::getDistrictDropdown(), ['class' => 'chzn-select chznSearchSingle district', 'prompt' => 'Select District'])
         ->label('<span class="is__form__label--title">District</span>');
     ?>
     
