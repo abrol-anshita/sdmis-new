@@ -2035,12 +2035,38 @@ class StudentController extends \backend\controllers\AdminController
         }
 
         $coursesData = [];
-        if(!empty($studentData))
+        if(!empty($studentsData))
         {
             $coursesData = \common\models\Course::getAll([
                 'selectCols' => ['code','name'],
                 'code' => $courseCodes
             ]);
+        }
+
+
+        $option['type'] = [
+            \common\models\StudentDocument::SIGNATURE,
+            \common\models\StudentDocument::PHOTO
+        ];
+        $studentPhotos = \common\models\StudentDocument::getStudentsPhotosForAttendance($foundIds, $option);
+
+        foreach ($studentsData as $model) {
+            if (!\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
+                $messages[] = "Student ID -$studentId admission not confirmed yet.";
+                continue;
+            }
+
+            if (!empty($model->existing_learner)) {
+                $studentEserviceModel = \common\models\StudentEservice::findByStudentId($model->id, [
+                    'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
+                    'eserviceId' => \common\models\Eservice::IDENTITY_CARD
+                ]);
+
+                if (empty($studentEserviceModel) || ($records[$i]['photo'] == \Yii::$app->params['student.default.photo'])) {
+                    $messages[] = "Student ID -$studentId is existing learner.";
+                    continue;
+                }
+            }
         }
 
         $i = 0;
@@ -2050,12 +2076,6 @@ class StudentController extends \backend\controllers\AdminController
                 $messages[] = "Student ID -$studentId admission not confirmed yet.";
                 continue;
             }
-
-            $option['type'] = \common\models\StudentDocument::PHOTO;
-            $records[$i]['photo'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
-
-            $option['type'] = \common\models\StudentDocument::SIGNATURE;
-            $records[$i]['signature'] = \common\models\StudentDocument::getStudentPhotoForAttendance($model->id, $option);
 
             if (!empty($model->existing_learner)) {
                 $studentEserviceModel = \common\models\StudentEservice::findByStudentId($model->id, [
