@@ -84,7 +84,11 @@ class StudentEservice extends BaseStudentEservice
         }
 
         if (isset($params['studentId'])) {
-            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+            if(is_array($params['studentId'])){
+                $modelAQ->andWhere(['IN', $tableName . '.student_id', $params['studentId']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.student_id=:studentId', [':studentId' => $params['studentId']]);
+            }
         }
 
         if (isset($params['eserviceId'])) {

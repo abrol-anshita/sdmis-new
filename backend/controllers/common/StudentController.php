@@ -2034,13 +2034,37 @@ class StudentController extends \backend\controllers\AdminController
             continue;
         }
 
-        $coursesData = [];
+        $coursesData = $existingLearners = [];
         if(!empty($studentsData))
         {
             $coursesData = \common\models\Course::getAll([
                 'selectCols' => ['code','name'],
                 'code' => $courseCodes
             ]);
+
+            $existingLearners = \yii\helpers\ArrayHelper::map($studentsData, 'id', 'existing_learner');
+            $existingLearners = !empty($existingLearners) ? array_filter($existingLearners) : [];
+            $existingLearnersIds = !empty($existingLearners) ? array_keys($existingLearners) : [];
+
+            $studentEserviceModels = [];
+            if (!empty($existingLearnersIds)) {
+                $studentEserviceModels = \common\models\StudentEservice::findByStudentId($existingLearnersIds, [
+                    'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
+                    'eserviceId' => \common\models\Eservice::IDENTITY_CARD
+                ]);
+                // $studentEserviceModels = \yii\helpers\ArrayHelper::map($student, 'id', 'existing_learner');
+            }
+            // if (!empty($model->existing_learner)) {
+            //     $studentEserviceModel = \common\models\StudentEservice::findByStudentId($model->id, [
+            //         'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
+            //         'eserviceId' => \common\models\Eservice::IDENTITY_CARD
+            //     ]);
+
+            //     if (empty($studentEserviceModel) || (!empty($studentPhotos[$model->id][StudentDocument::PHOTO]) && $studentPhotos[$model->id][StudentDocument::PHOTO] == \Yii::$app->params['student.default.photo'])) {
+            //         $messages[] = "Student ID -$studentId is existing learner.";
+            //         continue;
+            //     }
+            // }
         }
 
 
@@ -2048,26 +2072,8 @@ class StudentController extends \backend\controllers\AdminController
             \common\models\StudentDocument::SIGNATURE,
             \common\models\StudentDocument::PHOTO
         ];
-        $studentPhotos = \common\models\StudentDocument::getStudentsPhotosForAttendance($foundIds, $option);
-
-        foreach ($studentsData as $model) {
-            if (!\yii\helpers\ArrayHelper::isIn($model->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED])) {
-                $messages[] = "Student ID -$studentId admission not confirmed yet.";
-                continue;
-            }
-
-            if (!empty($model->existing_learner)) {
-                $studentEserviceModel = \common\models\StudentEservice::findByStudentId($model->id, [
-                    'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
-                    'eserviceId' => \common\models\Eservice::IDENTITY_CARD
-                ]);
-
-                if (empty($studentEserviceModel) || ($records[$i]['photo'] == \Yii::$app->params['student.default.photo'])) {
-                    $messages[] = "Student ID -$studentId is existing learner.";
-                    continue;
-                }
-            }
-        }
+        $studentPhotos = \common\models\StudentDocument::getStudentsPhotosForAttendance($studentsData, $option);
+        
 
         $i = 0;
         $messages = $records = [];
@@ -2077,13 +2083,13 @@ class StudentController extends \backend\controllers\AdminController
                 continue;
             }
 
-            if (!empty($model->existing_learner)) {
+            if (!empty($existingLearners[ $model->id ])) {
                 $studentEserviceModel = \common\models\StudentEservice::findByStudentId($model->id, [
                     'requestStatus' => \common\models\StudentEservice::STATUS_APPROVED,
                     'eserviceId' => \common\models\Eservice::IDENTITY_CARD
                 ]);
 
-                if (empty($studentEserviceModel) || ($records[$i]['photo'] == \Yii::$app->params['student.default.photo'])) {
+                if (empty($studentEserviceModel) || (!empty($studentPhotos[$model->id][StudentDocument::PHOTO]) && $studentPhotos[$model->id][StudentDocument::PHOTO] == \Yii::$app->params['student.default.photo'])) {
                     $messages[] = "Student ID -$studentId is existing learner.";
                     continue;
                 }
