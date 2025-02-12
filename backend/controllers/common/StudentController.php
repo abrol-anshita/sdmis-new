@@ -339,6 +339,11 @@ class StudentController extends \backend\controllers\AdminController
             $searchParams = \Yii::$app->request->queryParams;
             $studentData = $model->search($searchParams, TRUE);
 
+            $mappingFields = [
+                'reference_no' => 'REFERENCE',
+                'name' => 'NAME',
+            ];
+
             $filename = "student_" . time() . '.csv';
             if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole()) {
                 $mappingFields = [
@@ -390,7 +395,7 @@ class StudentController extends \backend\controllers\AdminController
 
             $output = "";
             $filename = "student_" . time() . '.csv';
-            if ($this->role == \common\models\Role::ROLE_MPDD) {
+            if (YII::$app->user->hasMPDDRole()) {
                 $headerFields = ['REGION', 'ENROL', 'ENROL_N', 'NAME', 'FNAME', 'MNAME', 'GNAME', 'ADD1', 'ADD2', 'ADD3', 'STATE', 'DISTT', 'PIN', 'COURSE', 'MEDIUM', 'AINO1', 'RC_CODE', 'Subject1', 'Subject2', 'Subject3', 'Subject4', 'Subject5', 'AddSubject1', 'AddSubject2', 'DownDate'];
 
                 for ($f = 0; $f < count($headerFields); $f++):
@@ -398,20 +403,44 @@ class StudentController extends \backend\controllers\AdminController
                 endfor;
                 $output .= "\r\n";
 
+                $stateData = \components\Helper::buildModelData(\common\models\location\State::getAll(['selectCols' => ['code','name']]),'code');
+                $districtData = \components\Helper::buildModelData(\common\models\location\District::getAll(['selectCols' => ['code','name']]),'code');
+                $coursesData = \components\Helper::buildModelData(\common\models\Course::getAll(['selectCols' => ['code','name']]),'code');
+                
+                // echo "<pre>";
+                // print_r($records);
+                // // print_r($subjects);
+                // die;
+                
                 $i = 1;
                 $ids = '';
+                $studentIds = \yii\helpers\ArrayHelper::getColumn($records,'id',false);
+                $subjects = \common\models\StudentSubject::getStudentSubject($studentIds);
+                $studentStudyCenterIds = \yii\helpers\ArrayHelper::getColumn($records,'study_center_id',false);
+                // echo "<pre>";
+                $studentStudyCenterIds = array_unique($studentStudyCenterIds);
+                
+                $studyCenters = \common\models\StudyCenter::getAll(['selectCols' => ['id','code'],'id' => $studentStudyCenterIds]);
+                // echo '------------------------------------------';
+                // print_r($studyCenters);
+                $studyCenters = \components\Helper::buildModelData($studyCenters,'id');
+               
+                // echo "<pre>";
+                // print_r($studyCenters);
+                // // print_r($subjects);
+                // die;
                 foreach ($records as $data) {
 
-                    $subjects = \common\models\StudentSubject::getStudentSubject($data->id);
+                    // $subjects = \common\models\StudentSubject::getStudentSubject($data->id);
                     $studyCenter = (isset($data->studyCenter->code)) ? $data->studyCenter->code : '';
 
                     if (empty($data->publisher_download_date)) {
                         $ids .=  "'" . $data->id . "', ";
                     }
 
-                    $state = (empty($data->state_code)) ? '' : $data->stateCode->name;
-                    $district = (empty($data->district_code)) ? '' : $data->districtCode->name;
-                    $course = (empty($data->course_code)) ? "" : $data->courseCode->name;
+                    $state = !empty( $stateData[$data->state_code] ) ? $stateData[$data->state_code] : '' ;
+                    $district = !empty( $coursesData[$data->district_code] ) ? $coursesData[$data->district_code] : '' ;
+                    $course = !empty( $districtData[$data->course_code] ) ? $districtData[$data->course_code] : '' ;
 
                     $output .= '"' . $data->regional_code . '",';
                     $output .= '"' . $data->reference_no . '",';
@@ -431,9 +460,11 @@ class StudentController extends \backend\controllers\AdminController
                     $output .= '"' . $studyCenter . '",';
                     $output .= '"' . $data->regional_code . '",';
 
-                    foreach ($subjects as $key => $subject) {
-                        $output .= '"' . $subject . '",';
-                    }
+                    // foreach ($subjects as $key => $subject) {
+                    //     $output .= '"' . $subject . '",';
+                    // }
+
+                    $output .= ( '",' . implode(',"', $subjects) . '",' );
 
                     for ($i = count($subjects); $i < 7; $i++) {
                         $output .= '"",';

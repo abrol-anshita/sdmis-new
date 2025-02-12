@@ -370,11 +370,18 @@ class StudentSubject extends BaseStudentSubject
     
     public static function getStudentSubject($studentId, $params = [])
     {
+        $isMultipleStudents = is_array($studentId) ? true : false;
         $query =  self::find()
                 ->select('student_subject.*, subject.name')
                 ->leftJoin('subject', 'subject.code = student_subject.subject_code')
-                ->where('student_subject.student_id=:studentId', [':studentId' => $studentId])
                 ->orderBy(['subject.name' => SORT_ASC]);
+        
+        if($isMultipleStudents) {
+            $query->where(['IN','student_subject.student_id', $studentId]);
+        } else {
+            $query->where('student_subject.student_id=:studentId', [':studentId' => $studentId]);
+        }
+        
         if(!empty($params) && !empty($params['onDemand'])){
             $query->andWhere('subject.on_demand=:onDemand', [':onDemand' => $params['onDemand']]);
         }        
@@ -412,7 +419,11 @@ class StudentSubject extends BaseStudentSubject
         $list = [];
         if ($studentSubject !== NULL) {
             foreach ($studentSubject as $value) {
-                $list[$value['subject_code']] = $value['name'].'-'.$value['subject_code'];
+                if($isMultipleStudents){
+                    $list[$value['student_id']][$value['subject_code']] = $value['name'].'-'.$value['subject_code'];
+                }else{
+                    $list[$value['subject_code']] = $value['name'].'-'.$value['subject_code'];
+                }
             }
         }
        

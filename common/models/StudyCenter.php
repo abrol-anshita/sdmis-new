@@ -229,7 +229,11 @@ class StudyCenter extends BaseStudyCenter {
         }
 
         if (isset($params['id'])) {
-            $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
+            if (is_array($params['id'])) {
+                $modelAQ->andWhere(['IN', self::tableName() . '.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
+            }
         }
         
         if (isset($params['code'])) {
@@ -507,6 +511,17 @@ class StudyCenter extends BaseStudyCenter {
         $modelAQ->andWhere(self::tableName() . '.is_deleted =:isDeleted', [':isDeleted' => ModelCache::IS_DELETED_NO]);
       //var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
     }
 
     public static function findById($id, $params = []) {
