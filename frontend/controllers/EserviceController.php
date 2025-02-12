@@ -69,6 +69,12 @@ class EserviceController extends AppController
         $email = Yii::$app->student->identity->email;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_SUBJECT]);
 
+        //check for part admission applied or not
+        $pendingRequestCheck = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::CHANGE_PART_ADMISSION);
+        if($pendingRequestCheck > 0){
+            throw new \components\exceptions\AppException('Not Eligible.. As your part admission eservice not approved yet');
+        }
+        
         $model = new \common\models\Eservice;
 
         $subjectParams = [
@@ -1428,6 +1434,12 @@ class EserviceController extends AppController
         //  Change Part Admission not allowed in 10th if already 12th Passed
         if ($part_admission == \common\models\Student::IS_PART_ADMISSION_YES && $previous_qual_status_pass == \common\models\Student::PREVIOS_QUAL_STATUS_PASS && $previous_qualification_id >= \common\models\ListType::PREV_QUAL_XII && $current_course == \common\models\Course::SENIOR_SECONDARY) {
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
+        }
+
+        //check for add subject applied or not
+        $pendingRequestCheck = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_SUBJECT);
+        if($pendingRequestCheck > 0){
+            throw new \components\exceptions\AppException('Not Eligible.. As your add subject eservice not approved yet');
         }
 
         $id = Yii::$app->student->identity->id;

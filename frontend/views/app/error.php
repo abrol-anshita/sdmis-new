@@ -77,6 +77,10 @@
 
     $this->title = $name;
     $payTmaLateFee = false;
+    $exceptionHeadTitle = '';
+    if(Yii::$app->session->hasFlash('exceptionHeadingTitle')){
+        $exceptionHeadTitle = Yii::$app->session->getFlash('exceptionHeadingTitle');
+    }
 
     ?>
 
@@ -84,7 +88,12 @@
     <div class="c-errorpagewrap">
         <div  class="error-img"><img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/icons/error-img3.png" class="u-error-oops"/></div>
         <div class="error-contnent-secion">
-            <h2 class="headtext"> <?= nl2br(Html::encode($message)) ?></h2>
+            <?php if (!empty($exceptionHeadTitle)):?>
+                <h2 class="headtext"><strong><?= nl2br(Html::encode($exceptionHeadTitle)) ?></strong></h2>
+                <h3 class="text-danger" style="font-size: 20px;font-weight: 700;text-transform: uppercase;text-align: center;margin-bottom: 12px;"> <?= nl2br(Html::encode($message)) ?></h2>
+            <?php else:?>
+                <h2 class="headtext"> <?= nl2br(Html::encode($message)) ?></h2>
+            <?php endif;?>
             <div class="buttonsection"><a href="<?= \Yii::$app->request->referrer ?>" class="link green">Go TO Home</a></div>
             <?php if (Yii::$app->session->hasFlash('showPayButton')){ $payTmaLateFee = true; }?>
             <?php if ($payTmaLateFee): ?>
