@@ -55,7 +55,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($model) {
-                                    return (isset($model->academicYearCode->name)) ? $model->academicYearCode->name : '';
+                                    return (isset($model->academicYearName)) ? $model->academicYearName : '';
                                 }
                             ],
                             [
@@ -64,7 +64,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($model) {
-                                    return isset($model->subjectCode->name) ? $model->subjectCode->code . '-' . $model->subjectCode->name : '';
+                                    return isset($model->subjectCodeAndName) ? $model->subjectCodeAndName : '';
                                 }
                             ],
                             [
@@ -73,7 +73,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($model) {
-                                    return isset($model->mediumCode->name) ? $model->mediumCode->name : '';
+                                    return isset($model->mediumCodeAndName) ? $model->mediumCodeAndName : '';
                                 }
                             ],
                             [
@@ -92,8 +92,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($model) {
-                                    if ($model->media_id && !empty($model->media)) {
-                                        return Html::a("<span class='fa fa-file-pdf-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path) . '#toolbar=0', ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
+                                    if ($model->media_id && !empty($model->mediaCdnPath)) {
+                                        return Html::a("<span class='fa fa-file-pdf-o'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->mediaCdnPath) . '#toolbar=0', ['class' => 'media', 'title' => $model->mediaFilename, 'data-fancybox' => '']);
                                     }
                                     return "-";
                                 },
@@ -104,7 +104,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($model) {
-                                    return isset($model->media->filename) ? $model->media->filename : '';
+                                    return isset($model->mediaFilename) ? $model->mediaFilename : '';
                                 }
 
                             ],

@@ -53,10 +53,21 @@ class TmaSearch extends Tma
     public function search($params)
     {
 
+        $selectCols = [
+            'tma.*',
+            'academic_year.name as academicYearName',
+            new \yii\db\Expression("CONCAT(subject.code,'-', subject.name)as subjectCodeAndName"),
+            new \yii\db\Expression("CONCAT(medium.code,'-', medium.name)as mediumCodeAndName"),
+            new \yii\db\Expression("CONCAT(medium.code,'-', medium.name)as mediumCodeAndName"),
+            'media.filename as mediaFilename',
+            'media.cdn_path as mediaCdnPath',
+        ];
         $query = Tma::find()
+            ->select($selectCols)
             ->leftJoin('subject', 'subject.code = tma.subject_code')
             ->leftJoin('academic_year', 'academic_year.code = tma.academic_year_code')
-            ->leftJoin('medium', 'medium.code = tma.medium_code');
+            ->leftJoin('medium', 'medium.code = tma.medium_code')
+            ->leftJoin('media', 'media.id = tma.media_id');
 
         $this->load($params);
 
