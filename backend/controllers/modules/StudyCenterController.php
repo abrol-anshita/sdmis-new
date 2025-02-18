@@ -35,6 +35,7 @@ class StudyCenterController extends StudentController
         }
 
         $this->studyCenterId = $userConnectionModel['study_center_id'];
+        $this->regionalCode = $userConnectionModel['regional_code'];
         
     
         return parent::beforeAction($action);
