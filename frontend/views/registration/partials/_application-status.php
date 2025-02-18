@@ -19,8 +19,8 @@ $examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
     'resultCount' => ModelCache::RETURN_ALL,
     'joinWithSubject' => 'innerJoin',
     'orderBy' => ['subject.code' => SORT_ASC],
-    'academicYearCode' => $activeExamBlock['academicYearCode'],
-    'blockCode' => $activeExamBlock['blockCode']
+    'academicYearCode' => !empty($activeExamBlock['academicYearCode'])? $activeExamBlock['academicYearCode']:'',
+    'blockCode' => !empty($activeExamBlock['blockCode'])?$activeExamBlock['blockCode']:'',
 ]);
 
 $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId($studentModel['id'], [
