@@ -14,14 +14,16 @@ $this->title = 'Admission Status';
 $eserviceList = \common\models\Eservice::getList();
 $studentExamFee = StudentFee::getStudentExamFee($studentModel['id']);
 $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-$examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
-    'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
-    'resultCount' => ModelCache::RETURN_ALL,
-    'joinWithSubject' => 'innerJoin',
-    'orderBy' => ['subject.code' => SORT_ASC],
-    'academicYearCode' => $activeExamBlock['academicYearCode'],
-    'blockCode' => $activeExamBlock['blockCode']
-]);
+if(isset($activeExamBlock) && !empty($activeExamBlock)){
+    $examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
+        'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
+        'resultCount' => ModelCache::RETURN_ALL,
+        'joinWithSubject' => 'innerJoin',
+        'orderBy' => ['subject.code' => SORT_ASC],
+        'academicYearCode' => $activeExamBlock['academicYearCode'],
+        'blockCode' => $activeExamBlock['blockCode']
+    ]);
+}
 
 $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId($studentModel['id'], [
     'selectCols' => ['student_exam_subject_archieve.*', 'subject.name as subjectName'],
@@ -431,6 +433,7 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                             </div>   
                         </div>
                     <?php } ?>
+                    
                     <?php if (!empty($examSubjects)) { ?>    
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Public Exam Subjects</span></div>
