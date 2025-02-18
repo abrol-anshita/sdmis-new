@@ -37,7 +37,7 @@ class TmaSearch extends Tma
         $myRules = [
             [['search'], 'string'],
             [['pagesize'], 'safe'],
-            [['subject_code','medium_code','academic_year_code','is_verified','course_code','is_active'], 'integer']
+            [['subject_code', 'medium_code', 'academic_year_code', 'is_verified', 'course_code', 'is_active'], 'integer']
         ];
 
         return $myRules;
@@ -52,14 +52,14 @@ class TmaSearch extends Tma
      */
     public function search($params)
     {
-       
+
         $query = Tma::find()
-                ->leftJoin('subject', 'subject.code = tma.subject_code')
-                ->leftJoin('academic_year', 'academic_year.code = tma.academic_year_code')
-                ->leftJoin('medium', 'medium.code = tma.medium_code');
+            ->leftJoin('subject', 'subject.code = tma.subject_code')
+            ->leftJoin('academic_year', 'academic_year.code = tma.academic_year_code')
+            ->leftJoin('medium', 'medium.code = tma.medium_code');
 
         $this->load($params);
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -67,7 +67,7 @@ class TmaSearch extends Tma
             ],
         ]);
 
-  
+
         $query->andFilterWhere([
             'tma.is_deleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'tma.medium_code' => $this->medium_code,
@@ -84,13 +84,13 @@ class TmaSearch extends Tma
 
     public function searchCourse($params)
     {
-       
+
         $query = Tma::find()
-                ->leftJoin('subject', 'subject.code = tma.subject_code')
-                ->leftJoin('course', 'course.code = subject.course_code');
+            ->leftJoin('subject', 'subject.code = tma.subject_code')
+            ->leftJoin('course', 'course.code = subject.course_code');
 
         $this->load($params);
-        
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -98,14 +98,13 @@ class TmaSearch extends Tma
             ],
         ]);
 
-  
+
         $query->andFilterWhere([
-            
+
             'subject.course_code' => $this->course_code,
         ]);
-        
+
 
         return $dataProvider;
     }
-
 }
