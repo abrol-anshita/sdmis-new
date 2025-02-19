@@ -505,6 +505,7 @@ class BlockDate extends BaseBlockDate
             'blockCode' => $activeBlock['block_code'],
             'tmaStartDate' => $activeBlock['tma_receiving_start_date'],
             'tmaEndDate' => $activeBlock['tma_end_date_rc'],
+            'tmaWithLateFeeEndDate' => $activeBlock['tma_end_date_rc'],
             'examYear' => $activeBlock['exam_year']
         ];
     }
