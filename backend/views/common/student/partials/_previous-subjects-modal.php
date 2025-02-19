@@ -55,7 +55,17 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                                     'id' =>  $subject->subject_code 
                                             ]); ?> </td>
                                         <td><?= isset($subject->subjectCode->name) ? $subject->subjectCode->name : $subject->subject_name ?>-<?= $subject->subject_code ?></td>
-                                        <td><?= $subject->is_transfer_of_credit ? $tocStatusList[$subject->transfer_of_credit_status] : '-'; ?></td>
+                                        <td>
+                                        <?php
+                                            if(isset($subject->is_transfer_of_credit) && !empty($subject->is_transfer_of_credit)){
+                                                if(isset($tocStatusList[$subject->transfer_of_credit_status])){
+                                                    echo $tocStatusList[$subject->transfer_of_credit_status];
+                                                }else{
+                                                    echo '-';
+                                                }
+                                            }
+                                                    ?>  
+                                            <?php //$subject->is_transfer_of_credit ? $tocStatusList[$subject->transfer_of_credit_status] : '-'; ?></td>
                                         <td> <?=
                                                 $form->field($model, 'guid', [
                                                     'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -125,7 +135,17 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                     ?>
                                     <tr>
                                         <td><?= isset($subject->subjectCode->name) ? $subject->subjectCode->name : $subject->subject_name ?>-<?= $subject->subject_code ?></td>
-                                        <td><?= $subject->is_transfer_of_credit ? $tocStatusList[$subject->transfer_of_credit_status] : '-'; ?></td>
+                                        <td>
+                                        <?php
+                                            if(isset($subject->is_transfer_of_credit) && !empty($subject->is_transfer_of_credit)){
+                                                if(isset($tocStatusList[$subject->transfer_of_credit_status])){
+                                                    echo $tocStatusList[$subject->transfer_of_credit_status];
+                                                }else{
+                                                    echo '-';
+                                                }
+                                            }
+                                                    ?>      
+                                        <?php // $subject->is_transfer_of_credit ? $tocStatusList[$subject->transfer_of_credit_status] : '-'; ?></td>
                                     </tr>
                                     <?php
                                     $i++;

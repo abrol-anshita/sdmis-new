@@ -49,7 +49,18 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                                             <option value="0" <?= $subject->is_transfer_of_credit ? '' : 'selected' ?>>No</option>
                                                         </select>
                                                     </td>
-                                                    <td><?= $subject->is_transfer_of_credit ? $tocStatusList[$subject->transfer_of_credit_status] : '-'; ?></td>
+                                                    <td>
+                                                    <?php
+                                                        if(isset($subject->is_transfer_of_credit) && !empty($subject->is_transfer_of_credit)){
+                                                            if(isset($tocStatusList[$subject->transfer_of_credit_status])){
+                                                                echo $tocStatusList[$subject->transfer_of_credit_status];
+                                                            }else{
+                                                                echo '-';
+                                                            }
+                                                        }
+                                                    ?>    
+                                                    <?php //$subject->is_transfer_of_credit ? $tocStatusList[$subject->transfer_of_credit_status] : '-'; ?></td>
+                                                    
                                                     <td class="text-right"><?= $subject->transfer_of_credit_thory_mark ?></td>
                                                     <td class="text-right"><?= $subject->transfer_of_credit_practical_mark ?></td>
                                                     <td class="text-right"><?= $subject->transfer_of_credit_practical_mark +  $subject->transfer_of_credit_thory_mark?></td>
