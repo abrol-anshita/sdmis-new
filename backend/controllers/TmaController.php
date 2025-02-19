@@ -160,13 +160,22 @@ class TmaController extends AdminController
             'resultCount' => 'all',  
         ];
         $courseModel = \common\models\CourseMedium::findByCourseCode($course, $params);
+        $mediumCodes = !empty($courseModel) ? \yii\helpers\ArrayHelper::getColumn($courseModel,'medium_code',false) : [];
+
         // echo '<pre>';print_r([$course]);die;
+
+        $mediums = \common\models\Medium::findByCode(array_unique($mediumCodes),[
+            'selectCols' => [
+                'code',
+                'name'
+            ]
+        ]);
+        $mediums = !empty($mediums) ? \yii\helpers\ArrayHelper::map($mediums, 'code','name') : [];
         
-         foreach($courseModel as $key => $var){
-             $name = \common\models\Medium::getName($var['medium_code']);
-             $mediumList[$var['medium_code']] = $name;
-         }
-         return $mediumList;
+        foreach($courseModel as $key => $var){
+            $mediumList[$var['medium_code']] = ( !empty($mediums[ $var['medium_code'] ]) ? $mediums[ $var['medium_code'] ] : '');
+        }
+        return $mediumList;
     }
 
 }
