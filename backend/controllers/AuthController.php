@@ -649,6 +649,7 @@ class AuthController extends AdminController
      */
     public function actionPcpBatch()
     {
+        ini_set('memory_limit', '-1');
         //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = 'public-report';
 
