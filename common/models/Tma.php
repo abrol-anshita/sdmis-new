@@ -22,7 +22,12 @@ class Tma extends BaseTma
     const IS_ACTIVE_NO = 0;
     
 
-    
+    // for tma search
+    public $academicYearName;
+    public $subjectCodeAndName;
+    public $mediumCodeAndName;
+    public $mediaFilename;
+    public $mediaCdnPath;
     
     public function behaviors()
     {
