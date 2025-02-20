@@ -854,7 +854,9 @@ class StudyCenter extends BaseStudyCenter {
     {
         $queryParams = [
             'selectCols' => [
-                'study_center.id', 'study_center.name', 'study_center.code'
+                new \yii\db\Expression("DISTINCT study_center.id "),
+                'study_center.name', 
+                'study_center.code'
             ],
             'orderBy' => [
                 'study_center.code' => SORT_ASC
