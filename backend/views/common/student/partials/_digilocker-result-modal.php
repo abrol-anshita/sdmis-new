@@ -35,7 +35,7 @@ $studentDocuments = StudentDocument::findByStudentId($model->id, $docParams);
             </div>
             <div class="adm-c-readOnly__screen__container">
               <ul class="adm-c-readOnly__screen__container__grid col2">
-              <?php if(isset($data['IssuedTo']['Person']['Photo']) && !empty($data['IssuedTo']['Person']['Photo'])): ?>
+              <?php if(isset($data['IssuedTo']['Person']['Photo']) && is_string($data['IssuedTo']['Person']['Photo'])): ?>
               <li class="adm-c-readOnly__screen__container__list">
                   <!-- <div class="field-label">Board</div> -->
                   <div class="field-value">

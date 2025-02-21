@@ -7,7 +7,7 @@ $docParams = [
   'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
 ];
 $studentDocuments = StudentDocument::findByStudentId($model->id, $docParams);
-// print_r($data);
+// print_r($data);die;
 ?>
 <style>
 #data-comparison-table td, #data-comparison-table th {
@@ -41,7 +41,7 @@ $studentDocuments = StudentDocument::findByStudentId($model->id, $docParams);
                 <?php endforeach; ?>
               </td>
               <td style="text-align: center;">
-                <?php if(isset($data['IssuedTo']['Person']['Photo']) && !empty($data['IssuedTo']['Person']['Photo'])): ?>
+                <?php if(isset($data['IssuedTo']['Person']['Photo']) && is_string($data['IssuedTo']['Person']['Photo'])): ?>
                 <img width="225px" src="data:image/gif;base64,<?=($data['IssuedTo']['Person']['Photo'])?>" width="250px">
                 <?php endif;?>
               </td>
