@@ -129,6 +129,29 @@ class TransactionController extends AdminController
                 $transaction->rollBack();
                 throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
             }
+        } elseif($gatewayResponse['status'] == Transaction::PAYMENT_FAILURE) {
+            $transactionModel = Transaction::findByTransactionId($gatewayResponse['txnid'], [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if (empty($transactionModel)) {
+                throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+            }
+
+            $transStatus = Transaction::TYPE_STATUS_FAILED;
+
+            $transactionModel->status = $transStatus;
+            $transactionModel->response_amount = !empty($gatewayResponse['amount']) ? $gatewayResponse['amount'] : NULL;
+            $transactionModel->gateway_id = !empty($gatewayResponse['mihpayid']) ? $gatewayResponse['mihpayid'] : NULL;
+            $transactionModel->failed_msg = !empty($gatewayResponse['error_Message']) ? $gatewayResponse['error_Message'] : NULL;
+            
+            $responseData = \yii\helpers\Json::encode($gatewayResponse);
+            if (empty($responseData)) {
+                $responseData = serialize($gatewayResponse);
+            }
+            $transactionModel->responseData = $responseData;
+            $transactionModel->response = $responseData;
+            $transactionModel->save();
         }
     }
     
@@ -170,6 +193,29 @@ class TransactionController extends AdminController
                 $transaction->rollBack();
                 throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
             }
+        } elseif($gatewayResponse['status'] == Transaction::PAYMENT_FAILURE) {
+            $transactionModel = Transaction::findByTransactionId($gatewayResponse['txnid'], [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if (empty($transactionModel)) {
+                throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+            }
+
+            $transStatus = Transaction::TYPE_STATUS_FAILED;
+
+            $transactionModel->status = $transStatus;
+            $transactionModel->response_amount = !empty($gatewayResponse['amount']) ? $gatewayResponse['amount'] : NULL;
+            $transactionModel->gateway_id = !empty($gatewayResponse['mihpayid']) ? $gatewayResponse['mihpayid'] : NULL;
+            $transactionModel->failed_msg = !empty($gatewayResponse['error_Message']) ? $gatewayResponse['error_Message'] : NULL;
+            
+            $responseData = \yii\helpers\Json::encode($gatewayResponse);
+            if (empty($responseData)) {
+                $responseData = serialize($gatewayResponse);
+            }
+            $transactionModel->responseData = $responseData;
+            $transactionModel->response = $responseData;
+            $transactionModel->save();
         }
     }
 
@@ -211,6 +257,32 @@ class TransactionController extends AdminController
                 $transaction->rollBack();
                 throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
             }
+        } elseif(isset($gatewayResponse['clientTxnId']) && !empty($gatewayResponse['clientTxnId'])) {
+            $transactionModel = Transaction::findByTransactionId($gatewayResponse['clientTxnId'], [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            
+            if (empty($transactionModel)) {
+                throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
+            }
+
+            $transactionModel->response_amount = !empty($gatewayResponse['amount']) ? $gatewayResponse['amount'] : NULL;
+            $transactionModel->gateway_id = !empty($gatewayResponse['sabpaisaTxnId']) ? $gatewayResponse['sabpaisaTxnId'] : NULL;
+            $transactionModel->failed_msg = !empty($gatewayResponse['status']) ? $gatewayResponse['status'] : NULL;
+            if (isset($gatewayResponse['statusCode']) && isset($gatewayResponse['status']) && in_array($gatewayResponse['statusCode'], [Transaction::BOI_STATUS_FAILED_CODE, Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($gatewayResponse['status'], [Transaction::BOI_STATUS_FAILED, Transaction::BOI_STATUS_SUCCESS])) {
+                $this->appModule = $gatewayResponse['udf6'] ?? StudentFee::MODULE_REGISTRATION;
+                $this->paymentMethod = $gatewayResponse['udf7'] ?? StudentFee::PAYMENT_MODE_BOI;
+            }
+            if ($gatewayResponse['status'] == Transaction::BOI_STATUS_CHALLAN_GENERATED || $gatewayResponse['status'] == Transaction::BOI_STATUS_CHALLAN_INITIATED) {
+                $transStatus = Transaction::TYPE_STATUS_PENDING;
+            }
+            $responseData = \yii\helpers\Json::encode($gatewayResponse);
+            if (empty($responseData)) {
+                $responseData = serialize($gatewayResponse);
+            }
+            $transactionModel->responseData = $responseData;
+            $transactionModel->response = $responseData;
+            $transactionModel->save();
         }
     }
 
