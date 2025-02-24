@@ -509,8 +509,8 @@ class TocManagerController extends AdminController
                 $regionalCode = (int) $this->regionalCode;
             }
             
-            $fromDate = !empty($postParams['from_date'])? "'".\components\Helper::convertNetworkTimeZone(strtotime($postParams['from_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC') ."'" : "NULL";
-            $toDate = !empty($postParams['to_date'])? "'". \components\Helper::convertNetworkTimeZone(strtotime($postParams['to_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC')."'" : "NULL";
+            $fromDate = !empty($postParams['from_date'])? \components\Helper::convertNetworkTimeZone(strtotime($postParams['from_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC') : "NULL";
+            $toDate = !empty($postParams['to_date'])?  \components\Helper::convertNetworkTimeZone(strtotime($postParams['to_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC') : "NULL";
 
             $fromDateConfirm = !empty($postParams['from_date'])? \components\Helper::convertNetworkTimeZone(strtotime($postParams['from_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC') : "NULL";
             $toDateConfirm = !empty($postParams['to_date'])? \components\Helper::convertNetworkTimeZone(strtotime($postParams['to_date']), 'Y-m-d', Yii::$app->timeZone, 'UTC') : "NULL";
