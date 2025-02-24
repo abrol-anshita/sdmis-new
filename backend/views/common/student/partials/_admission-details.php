@@ -28,7 +28,24 @@ $blockDate = common\models\BlockDate::findByAcademicYearCode($model->academic_ye
               <ul class="adm-c-readOnly__screen__container__grid col2">
                 <li class="adm-c-readOnly__screen__container__list">
                   <div class="field-label">Last Registration Date</div>
-                  <div class="field-value"><?= !empty($blockDate['extension_date']) ? date('d-m-Y', strtotime($blockDate['extension_date'])) : date('d-m-Y', strtotime($blockDate['end_date']));  ?></div>
+                  <div class="field-value">
+                      <?php
+                      if(isset($blockDate['extension_date']) && !empty($blockDate['extension_date'])){
+                        $extension_date = date('d-m-Y', strtotime($blockDate['extension_date']));
+                        $end_date = date('d-m-Y', strtotime($blockDate['end_date']));
+                        if(isset($extension_date)){
+                          echo $extension_date;
+                        }else if(isset($end_date)){
+                          echo $end_date;
+                        }
+                        else{
+                          echo '';
+                        }
+
+                      }
+                      ?>
+                    <?php 
+                  //!empty($blockDate['extension_date']) ? date('d-m-Y', strtotime($blockDate['extension_date'])) : date('d-m-Y', strtotime($blockDate['end_date']));  ?></div>
                 </li>
                 <li class="adm-c-readOnly__screen__container__list">
                   <div class="field-label">Last Payment Date</div>
