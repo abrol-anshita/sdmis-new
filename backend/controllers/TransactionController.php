@@ -13,6 +13,7 @@ use common\models\Transaction;
 use common\models\StudentFee;
 use components\exceptions\AppException;
 use common\models\AuthItem;
+use Exception;
 
 /**
  * Description of TransactionController
@@ -32,53 +33,65 @@ class TransactionController extends AdminController
 
     public function actionIndex()
     {
-        if (!Yii::$app->user->can(AuthItem::TRANSACTION_VIEW)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
-        $response = [];
-        $method = NULL;
-        if (Yii::$app->request->isPost) {
-            $txnId = Yii::$app->request->post('txnid');
-            $method = Yii::$app->request->post('method');
-            $transactionModel = Transaction::findByTransactionId($txnId);
-            if (empty($txnId) || empty($method)) {
-                $this->setErrorMessage('Transaction Id or payment method cannot be empty.');
-                return $this->redirect(\yii\helpers\Url::toRoute(['transaction/index']));
+        try {
+            if (!Yii::$app->user->can(AuthItem::TRANSACTION_VIEW)) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
-            if($method == \common\models\Transaction::PAYMENT_TYPE_ICICI){
-                $icici = new \components\Icici(['paymentMethod' => $method]);
-                $response = $icici->retrieveTransactionDetail($txnId);
-                $this->updateIciciTransaction($response);
-            } elseif($method == \common\models\Transaction::PAYMENT_TYPE_BOI) {
-                $sabPaisaObj = new \components\SabPaisa(['paymentMethod' => $method]);
-
-                // $response = $sabPaisaObj->refundPayment('009590711220464028',$txnId,'1.00'); die;
-                // $response = $sabPaisaObj->verifyPayment($txnId); 
-                // $response = $sabPaisaObj->acknowledgePayment($txnId);                // die;
-
-                $response = $sabPaisaObj->retrieveTransactionDetail($txnId);
-                if (is_array($response) && isset($response['statusCode']) && isset($response['status']) && in_array($response['statusCode'], [Transaction::BOI_STATUS_FAILED_CODE, Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($response['status'], [Transaction::BOI_STATUS_FAILED, Transaction::BOI_STATUS_SUCCESS])) {
-                    $sabPaisaObj->acknowledgePayment($txnId);
+            $response = [];
+            $method = NULL;
+            if (Yii::$app->request->isPost) {
+                $txnId = Yii::$app->request->post('txnid');
+                $method = Yii::$app->request->post('method');
+                $transactionModel = Transaction::findByTransactionId($txnId);
+                if (empty($txnId) || empty($method)) {
+                    $this->setErrorMessage('Transaction Id or payment method cannot be empty.');
+                    return $this->redirect(\yii\helpers\Url::toRoute(['transaction/index']));
                 }
-                // print_r($response);die;
-                $this->updateBoiTransaction($response);
-            } else{
-                $payu = new \components\PayuMoney(['paymentMethod' => $method]);
-                $payu->verifyPayment($txnId);
-                $response = $payu->response;
-                if(!empty($response) && in_array($method, [StudentFee::PAYMENT_MODE_UBI, StudentFee::PAYMENT_MODE_IDBI, StudentFee::PAYMENT_MODE_HDFC])){
-                    $responseData = $response['transaction_details'][$txnId];
-                    $this->updateTransaction($responseData);
+                if($method == \common\models\Transaction::PAYMENT_TYPE_ICICI){
+                    $icici = new \components\Icici(['paymentMethod' => $method]);
+                    $response = $icici->retrieveTransactionDetail($txnId);
+                    if (!$response) {
+                        $this->setErrorMessage('Invalid response from payment gateway');
+                        return $this->redirect(\yii\helpers\Url::toRoute(['transaction/index']));
+                    }
+                    $this->updateIciciTransaction($response);
+                } elseif($method == \common\models\Transaction::PAYMENT_TYPE_BOI) {
+                    $sabPaisaObj = new \components\SabPaisa(['paymentMethod' => $method]);
+    
+                    // $response = $sabPaisaObj->refundPayment('009590711220464028',$txnId,'1.00'); die;
+                    // $response = $sabPaisaObj->verifyPayment($txnId); 
+                    // $response = $sabPaisaObj->acknowledgePayment($txnId);                // die;
+    
+                    $response = $sabPaisaObj->retrieveTransactionDetail($txnId);
+                    
+                    if (is_array($response) && isset($response['statusCode']) && isset($response['status']) && in_array($response['statusCode'], [Transaction::BOI_STATUS_FAILED_CODE, Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($response['status'], [Transaction::BOI_STATUS_FAILED, Transaction::BOI_STATUS_SUCCESS])) {
+                        $sabPaisaObj->acknowledgePayment($txnId);
+                    } else {
+                        $this->setErrorMessage('Invalid response from payment gateway');
+                        return $this->redirect(\yii\helpers\Url::toRoute(['transaction/index']));
+                    }
+                    // print_r($response);die;
+                    $this->updateBoiTransaction($response);
+                } else{
+                    $payu = new \components\PayuMoney(['paymentMethod' => $method]);
+                    $payu->verifyPayment($txnId);
+                    $response = $payu->response;
+                    if(!empty($response) && in_array($method, [StudentFee::PAYMENT_MODE_UBI, StudentFee::PAYMENT_MODE_IDBI, StudentFee::PAYMENT_MODE_HDFC])){
+                        $responseData = $response['transaction_details'][$txnId];
+                        $this->updateTransaction($responseData);
+                    }
                 }
+                
             }
             
+            return $this->render('index', [
+                        'transaction' => $response,
+                        'method' => $method,
+                        'admission_type'=> !empty($transactionModel['admission_type']) ? $transactionModel['admission_type'] : \common\models\Student::ADMISSION_TYPE_DOMESTIC
+            ]);    
+        } catch (Exception $e) {
+            throw new \components\exceptions\AppException($e->getMessage());
         }
-        
-        return $this->render('index', [
-                    'transaction' => $response,
-                    'method' => $method,
-                    'admission_type'=> !empty($transactionModel['admission_type']) ? $transactionModel['admission_type'] : \common\models\Student::ADMISSION_TYPE_DOMESTIC
-        ]);
     }
     
     private function updateTransaction($gatewayResponse)
