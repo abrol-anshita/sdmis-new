@@ -611,7 +611,6 @@ class Transaction extends BaseTransaction
             ];
 
             $transactionModel = self::findByParams($params);
-            
             if ($transactionModel == null) {
                 return false;
             }

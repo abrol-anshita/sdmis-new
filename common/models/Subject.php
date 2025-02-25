@@ -28,6 +28,7 @@ class Subject extends BaseSubject
     const ITI_TOC_LIMIT = 4;
     const IS_ITI_TOC = 1;
     const IS_AGNIVEER_SUBJECT = 1;
+    const IS_AGNIVEER_SUBJECT_NO = 0;
 
     const SUBJECT_INDIAN_SIGN_LANGUAGE = 230;
     const SUBJECT_FABRICATION_MODULING_AND_WELDING = 900;
