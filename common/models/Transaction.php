@@ -902,16 +902,25 @@ class Transaction extends BaseTransaction
         $obj = new \components\CCAvenue(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
 
+        // NOTE: $pendingTxid => transaction_id ( alphanumeric generated id )
         foreach ($pendingTransactionIds as $pendingTxid) {
             $responseData = $obj->checkStatus($pendingTxid);
             // if empty ccavenue response
-            if (empty($response)) {
-                Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED,'failed_msg' => 'No Response Captured from ccavenue'], 'id =:id', [':id' => $transactionIds]);
+            if (empty($responseData)) {
+                Transaction::updateAll([
+                    'is_processed' => self::IS_PROCESSED_FAILED,
+                    'failed_msg' => 'No Response Captured from ccavenue'
+                ],
+                'transaction_id =:transactionId', [':transactionId' => $pendingTxid]);
                 continue;
             }
          
             if($responseData['success'] == 0){
-                Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED,'failed_msg' => $responseData['error_message']], 'id =:id', [':id' => $transactionIds]);
+                Transaction::updateAll([
+                    'is_processed' => self::IS_PROCESSED_FAILED,
+                    'failed_msg' => $responseData['error_message']
+                ],
+                'transaction_id =:transactionId', [':transactionId' => $pendingTxid]);
                 continue;
             }
 
