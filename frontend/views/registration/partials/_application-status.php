@@ -14,14 +14,16 @@ $this->title = 'Admission Status';
 $eserviceList = \common\models\Eservice::getList();
 $studentExamFee = StudentFee::getStudentExamFee($studentModel['id']);
 $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-$examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
-    'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
-    'resultCount' => ModelCache::RETURN_ALL,
-    'joinWithSubject' => 'innerJoin',
-    'orderBy' => ['subject.code' => SORT_ASC],
-    'academicYearCode' => $activeExamBlock['academicYearCode'],
-    'blockCode' => $activeExamBlock['blockCode']
-]);
+if(isset($activeExamBlock) && !empty($activeExamBlock)){
+    $examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
+        'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
+        'resultCount' => ModelCache::RETURN_ALL,
+        'joinWithSubject' => 'innerJoin',
+        'orderBy' => ['subject.code' => SORT_ASC],
+        'academicYearCode' => $activeExamBlock['academicYearCode'],
+        'blockCode' => $activeExamBlock['blockCode']
+    ]);
+}
 
 $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId($studentModel['id'], [
     'selectCols' => ['student_exam_subject_archieve.*', 'subject.name as subjectName'],
@@ -431,6 +433,7 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                             </div>   
                         </div>
                     <?php } ?>
+                    
                     <?php if (!empty($examSubjects)) { ?>    
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Public Exam Subjects</span></div>
@@ -486,9 +489,9 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                     <?php if(!empty($studentTransaction)): ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Transaction Details</span></div>
-                            <div class="table__structure">
-                                <div class="table-responsive">
-                                    <table class="table">
+                           
+                            <div class="table-responsive-sm table-scroll">          
+                            <table class="table table-bordered">
                                         <thead>
                                             <tr>
                                                 <th>#</th>
@@ -501,6 +504,9 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                 <th>Status</th>
                                                 <th>Consumed</th>
                                                 <th>Transaction Date</th>
+                                                <th>Is Chargeback</th>
+                                                <th>Chargeback Remark</th>
+                                                
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -516,11 +522,13 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                     <td><?= $value['status'] ?></td>
                                                     <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
                                                     <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+                                                    <td><?= ($value['is_chargeback'] == 1)? 'Yes':'No' ; ?></td>
+                                                    <td><?= $value['chargeback_remark']; ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>
                                     </table>
-                                </div>
+                                
                             </div>   
                         </div>
                     <?php endif; ?>

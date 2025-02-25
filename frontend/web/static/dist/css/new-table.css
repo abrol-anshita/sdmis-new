@@ -1,0 +1,11 @@
+
+.table-scroll {
+	position:relative;
+	max-width:1068px;
+	width:100%;
+	overflow:auto;
+	border:1px solid #000;
+}
+.table-scroll tr th, .table-scroll td {
+    padding:8px;
+}

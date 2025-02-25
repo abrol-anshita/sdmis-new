@@ -69,6 +69,12 @@ class EserviceController extends AppController
         $email = Yii::$app->student->identity->email;
         $eserviceModel = $this->_validateEservice($guid, [Eservice::ADD_SUBJECT]);
 
+        //check for part admission applied or not
+        $pendingRequestCheck = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::CHANGE_PART_ADMISSION);
+        if($pendingRequestCheck > 0){
+            throw new \components\exceptions\AppException('Not Eligible.. As your part admission eservice not approved yet');
+        }
+        
         $model = new \common\models\Eservice;
 
         $subjectParams = [
@@ -1430,6 +1436,12 @@ class EserviceController extends AppController
             throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         }
 
+        //check for add subject applied or not
+        $pendingRequestCheck = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_SUBJECT);
+        if($pendingRequestCheck > 0){
+            throw new \components\exceptions\AppException('Not Eligible.. As your add subject eservice not approved yet');
+        }
+
         $id = Yii::$app->student->identity->id;
         $mobile_no = Yii::$app->student->identity->mobile_no;
         $email = Yii::$app->student->identity->email;
@@ -2065,7 +2077,7 @@ class EserviceController extends AppController
                 $arr['student_id'] = $this->studentId;
                 $arr['updated_details'] = $newSubjectCode;
                 $arr['previous_details'] = $previousSubjectCode;
-                $arr['comments'] = $previousSubject['result'];
+                $arr['delivery_mode'] = $previousSubject['result'];
 
                 // if foreign student and paying with INR, setting 'inr' flag in session for basePayment Eservice payment initTransaction
                 // to sent the converted payment amount in INR

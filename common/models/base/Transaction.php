@@ -34,7 +34,9 @@ use Yii;
  * @property string|null $previous_transaction_id
  * @property int|null $previous_student_id
  * @property int|null $is_scheduled
- *
+ * @property string|null $chargeback_remark
+ * @property int|null $is_chargeback
+ * 
  * @property BeanstalkJob $beanstalkJob
  * @property LogTransaction $logTransaction
  * @property StudentFee $student
@@ -58,8 +60,8 @@ class Transaction extends \yii\db\ActiveRecord
     {
         return [
             [['transaction_id', 'student_id', 'student_fees_id', 'type'], 'required'],
-            [['admission_type', 'student_id', 'student_fees_id', 'is_consumed', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on', 'previous_student_id', 'is_scheduled'], 'integer'],
-            [['type', 'response', 'requested_data', 'failed_msg'], 'string'],
+            [['admission_type', 'student_id', 'student_fees_id', 'is_consumed', 'is_processed', 'beanstalk_job_id', 'created_on', 'modified_on', 'previous_student_id', 'is_scheduled','is_chargeback'], 'integer'],
+            [['type', 'response', 'requested_data', 'failed_msg','chargeback_remark'], 'string'],
             [['amount', 'response_amount', 'currency_rate', 'inr_amount'], 'number'],
             [['refund_date'], 'safe'],
             [['gateway_id', 'transaction_id', 'previous_transaction_id'], 'string', 'max' => 100],
@@ -105,6 +107,8 @@ class Transaction extends \yii\db\ActiveRecord
             'previous_transaction_id' => 'Previous Transaction ID',
             'previous_student_id' => 'Previous Student ID',
             'is_scheduled' => 'Is Scheduled',
+            'is_chargeback' => 'Is Chargeback',
+            'chargeback_remark' => 'Chargeback Remark'
         ];
     }
 

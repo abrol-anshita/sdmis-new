@@ -92,14 +92,15 @@ class TmaDetail extends BaseTmaDetail
 
     public static function getQuestionsMarks($subjectCode)
     {
-        $activeTmaBlock = \common\models\BlockDate::getActiveTmaBlock();
-
-        $tmaDetailModel = TmaDetail::findBySubjectCode($subjectCode, [
-            'statusColumn' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
-            'academicYearCode' => $activeTmaBlock['academicYearCode'],
-            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
-        ]);
-
+        $activeTmaBlock = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+        if(isset($activeTmaBlock) && !empty($activeTmaBlock)){
+            $tmaDetailModel = TmaDetail::findBySubjectCode($subjectCode, [
+                'statusColumn' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+                'academicYearCode' => $activeTmaBlock['academicYearCode'],
+                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+            ]);
+        }
+        
         $returnData = [];
         if(!empty($tmaDetailModel)){
            $returnData = \yii\helpers\ArrayHelper::map($tmaDetailModel,'question_no', 'max_marks');

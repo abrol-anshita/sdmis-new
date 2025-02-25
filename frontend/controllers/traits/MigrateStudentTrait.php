@@ -603,10 +603,20 @@ trait MigrateStudentTrait
                     'courseCode' => $this->_studentModel->course_code
                 ]);
                 $this->_copyOtherDetails($studentModel, $this->_studentModel);
+
+                //Check for master name already exist or not
+                $masterNameCheck = Student::findByMasterName($studentModel->master_name);
+                if(!empty($masterNameCheck) && count($masterNameCheck) > 0){
+                    
+                    $exception = 'Student Name:-'.$studentModel->name. "\n Father Name:-".$studentModel->father_name. "\n Mother Name:- ".$studentModel->mother_name . "\n Academic Year:-".$studentModel->academic_year_code. "\n Course:-". Course::getNameByCode($studentModel->course_code). "\n Stream:-".$studentModel->stream_code. " \n Block:-". Block::getNameByCode($studentModel->block_code). "\n Referance Number:-".$this->_studentModel->reference_no. "\n Enrollment No:-".$this->_studentModel->enrollment_no. "\n Application Status:-".$studentModel->application_status ;
+                    throw new \components\exceptions\AppException("".$exception ,0,0,null,false,"Warning: Duplicate Master Name Exist \n Details: \n");
+                }
                 if (!$studentModel->validate()) {
+                    
                     throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentModel->getErrors()));
                     $transaction->rollBack();
                 }
+                
                 $studentModel->save();
                 $this->_copyAddressDetails($studentModel->id);
                 $this->_copyDocument($studentModel->id);

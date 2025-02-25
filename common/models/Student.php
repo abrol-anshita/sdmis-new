@@ -158,8 +158,8 @@ class Student extends BaseStudent implements IdentityInterface
 
     const NOT_SAME_AS_PERMANENT_ADDRESS = 0;
 
-    const X_PASSING_MONTH_APRIL = 4;
-    const X_PASSING_MONTH_OCTOBER = 10;
+    const X_PASSING_MONTH_APRIL = 11;
+    const X_PASSING_MONTH_OCTOBER = 12;
     
     public $jobError;
     public $data = '';
@@ -2237,6 +2237,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function generateReferenceNumberCopy($studentId)
     {
         $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        //print_r($studentModel);exit;
         if ($studentModel == NULL) {
             return FALSE;
         }
@@ -2314,9 +2315,13 @@ class Student extends BaseStudent implements IdentityInterface
                 $number = sprintf("%05s", $number);
                 $newReferenceNo = "$buildStr$number";
             }
-            $studentModel->reference_no = $newReferenceNo;
-            $studentModel->save(true, ['reference_no']);
-            echo $newReferenceNo."<br>";
+               $studentModel->reference_no = $newReferenceNo;
+           if(!$studentModel->save(true, ['reference_no'])){
+               print_r($studentModel->errors);exit;
+           }else{
+               echo $newReferenceNo."<br>";
+           }
+            
 //            $transaction->commit();
         }
         catch (\Exception $ex) {
@@ -4972,7 +4977,7 @@ class Student extends BaseStudent implements IdentityInterface
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
-            'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            //'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
             'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
@@ -5959,7 +5964,7 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 
-    public static function getUserActivityDataOfStudent($params = [], $dateofActivity, $userName, $applicationType)
+    public static function getUserActivityDataOfStudent($params = [], $dateofActivity =null, $userName =null, $applicationType = null)
     {
         $queryParams = [
             'selectCols' => [

@@ -442,7 +442,7 @@ class BlockDate extends BaseBlockDate
         $activeBlock = [];
         foreach ($blockData as $key => $value) {
             $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['tma_receiving_start_date']));
-            $endDateTime = date('Y-m-d 23:59:59', strtotime($value['tma_end_date_rc']));
+            $endDateTime = date('Y-m-d 23:59:59', strtotime($value['tma_receiving_end_date']));
             if($currentDateTime >= $startDateTime && $currentDateTime < $endDateTime){
                 $activeBlock = $value;
                 break;
@@ -504,7 +504,8 @@ class BlockDate extends BaseBlockDate
             'academicYearCode' => $activeBlock['academic_year_code'],
             'blockCode' => $activeBlock['block_code'],
             'tmaStartDate' => $activeBlock['tma_receiving_start_date'],
-            'tmaEndDate' => $activeBlock['tma_end_date_rc'],
+            'tmaEndDate' => $activeBlock['tma_receiving_end_date'],
+            'tmaWithLateFeeEndDate' => $activeBlock['tma_end_date_rc'],
             'examYear' => $activeBlock['exam_year']
         ];
     }

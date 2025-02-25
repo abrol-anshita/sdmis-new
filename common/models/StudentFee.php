@@ -284,10 +284,11 @@ class StudentFee extends BaseStudentFee
 
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
             'resultCount' => 'all',
-             'joinFee' => true
+             'joinFee' => true,
+             'orderBy' =>'id'
         ]);
 
-        //echo '<pre>'; print_r($feeDetail);die;
+       // echo '<pre>'; print_r($feeDetail);die;
 
         if (empty($feeDetail)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
@@ -590,7 +591,6 @@ class StudentFee extends BaseStudentFee
                         }
                     }
                 }
-
                 $list['totalFees'] = $totalFees;
                 return self::addFees($list, $studentModel);
             }
@@ -659,6 +659,7 @@ class StudentFee extends BaseStudentFee
                 }
             }
             $list['totalFees'] = $totalFees;
+            
             return self::addFees($list, $studentModel);
         }
     }
@@ -1951,7 +1952,7 @@ class StudentFee extends BaseStudentFee
         }
         $list['examFees'] = $total;
         $list['id'] = $data['id'];
-        $list['account_sub_head'] = $data['acccount_sub_head'];
+        $list['account_sub_head'] = $data['account_sub_head'];
         return $list;
     }
 

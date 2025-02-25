@@ -579,9 +579,13 @@ class HomeController extends AppController
 
         if ($isFaExam) {
             $examSubjectParams['isFa'] = 1;
+        }else{
+            $examSubjectParams['isFa'] = 0;
         }
 
+      //  print_r($examSubjectParams);exit;
         $examSubjects = StudentExamSubject::findByStudentId($studentId, $examSubjectParams);
+       // print_r($examSubjects);exit;
         $existingLearnerSubjects = [];
         if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $existingLearnerSubjects = ExistingStudent::getValidSubjects($studentModel->enrollment_no);
@@ -594,7 +598,9 @@ class HomeController extends AppController
             $studentSubjectParams['isPractical'] = 1;
             $studentSubjectParams['notVocational'] = true;
         }
+     //   print_r($studentSubjectParams);exit;
         $studentSubjects = StudentSubject::getStudentSubject($studentId, $studentSubjectParams);
+       // print_r($studentSubjects);exit;
         $alreadyPassed = [];
         $studentSubjectsResult = StudentSubject::getSubjectResult($studentId, [
             'notResultBlocked' => true,
@@ -606,7 +612,7 @@ class HomeController extends AppController
         if(!empty($studentSubjectsResult)){
              $alreadyPassed = array_keys($studentSubjectsResult);
         }
-      
+       //print_r($alreadyPassed);exit;
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
             'studentId' => $studentId,
@@ -700,6 +706,8 @@ class HomeController extends AppController
 
             return $this->redirect(['view-exam-fee', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey']), 'isFaExam' => $isFaExam]);
         }
+       // print_r($studentSubjects);
+        //print_r($studentSubjectsResult);exit;
         return $this->render('partials/exam/_exam_fee_form', [
             'model' => $model,
             'examSubjects' => $examSubjects,
@@ -896,6 +904,7 @@ class HomeController extends AppController
         }
 
         $accountSubHead = $result['data']['account_sub_head'];
+        //print_r($accountSubHead);exit;
         $isAccountHeadExist = \common\models\AccountHead::findByCode($accountSubHead, [
             'existOnly' => true,
         ]);

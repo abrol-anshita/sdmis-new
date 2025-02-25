@@ -619,6 +619,9 @@ trait StudentTmaTrait
         $studentId = $studentModel->id;
 
         $model = $this->findByStudentSubjectModel($studentId, $subjectCode);
+        if(empty($model)){
+            throw new \components\exceptions\AppException("Oops! Student TMA Doesn'\t exist.");
+        }
         $mediaId = $model->tma_media_id;
         if(empty($mediaId)){
             throw new \components\exceptions\AppException("Oops! Tma Not Uploaded By Student.");
@@ -626,12 +629,11 @@ trait StudentTmaTrait
 
         if (Yii::$app->user->hasSubjectExpertRole()) {
             $subjectExpertModel = \common\models\SubjectExpert::findByUserId(Yii::$app->user->id);
-            $subjectExpertId = $subjectExpertModel['id'];
-
-            if(empty($subjectExpertId)){
+            
+            if(empty($subjectExpertModel)){
                 throw new \components\exceptions\AppException("Oops! Subject Expert doesn'\t exist.");
             }
-
+            $subjectExpertId = $subjectExpertModel['id'];
             if ($subjectExpertId != $model->subject_expert_id) {
                 throw new \components\exceptions\AppException("Oops! You are not assigned this Subject.");
             }
@@ -639,8 +641,11 @@ trait StudentTmaTrait
             $this->__validateAccess($studentModel);
         }
         $result = \common\models\Tma::getTmaMarks($subjectCode);
-        $tmaMaxMarks = $result['tmaMaxMarks'];
-        
+        if(!empty($result)){
+            $tmaMaxMarks = $result['tmaMaxMarks'];
+        }
+      
+        //print_r($tmaMaxMarks);exit;
         if (Yii::$app->request->isPost) {
             $postData = Yii::$app->request->post();
             $model->created_by = Yii::$app->user->id;
@@ -716,7 +721,7 @@ trait StudentTmaTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-         try {
+        try {
             $model = new \common\models\search\TmaAllocationSearch;
             $model->regional_code = $this->regionalCode;
             $model->study_center_id = $this->studyCenterId;
@@ -872,6 +877,7 @@ trait StudentTmaTrait
             $studentSubjects = $this->_getTmaUploaded($params);
             $studentsCount = count($studentSubjects);
             $n = 0;
+            $allocate = [];
             while($n < $studentsCount){
                 foreach($subjectExperts as $se){
                     $allocate[$n]['student_id'] = $studentSubjects[$n]['student_id'];

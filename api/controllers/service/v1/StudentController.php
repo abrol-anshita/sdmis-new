@@ -25,12 +25,12 @@ class StudentController extends \api\controllers\service\base\BaseApiController
 
         $postParams = Yii::$app->request->post('Student');
         if (empty($postParams)) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid student attendance data.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Invalid student attendance data.']);
         }
 
         $model = new StudentExamAttendanceForm;
         if ($model->save($postParams, true)) {
-            return $this->outputResponse($this->statusCode, $model->errors, [
+            return $this->successResponse($this->statusCode, $model->errors, [
                         'message' => 'Student attendance synced successfully.'
             ]);
         }
@@ -44,17 +44,17 @@ class StudentController extends \api\controllers\service\base\BaseApiController
     {
         $postParams = Yii::$app->request->post('Student');
         if (empty($postParams) || empty($postParams['enrollmentNo']) || empty($postParams['type'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid enrollment number.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Invalid enrollment number.']);
         }
         
         $model = new HallTicketForm;
         $model->type = $postParams['type'];
         $model->roll_number = $postParams['enrollmentNo'];
         if ($model->search()) {
-            return $this->outputResponse($this->statusCode, $model->errors, $model->data);
+            return $this->successResponse($this->statusCode, $model->errors, $model->data);
         }
 
-        return $this->outputResponse($this->internalServerError, !empty($model->errors) ? $model->errors : [
+        return $this->failedResponse($this->internalServerError, !empty($model->errors) ? $model->errors : [
                     'message' => 'Sorry, Invalid enrollment number or type'
         ]);
     }
@@ -64,23 +64,23 @@ class StudentController extends \api\controllers\service\base\BaseApiController
         $publicExamFormat = Yii::$app->params['public.exam'];
         $networkCurrentTime = \components\Helper::convertNetworkTimeZone(time(), 'H:i', Yii::$app->timeZone, 'UTC');
         if (($networkCurrentTime < $publicExamFormat['startTime']['24Format']) || $networkCurrentTime > $publicExamFormat['endTime']['24Format']  ) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Sorry, Currently we are not allow to sync student(s) attendance. Panel allow to sync attendance between ' . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format']]);
+            return $this->failedResponse($this->badRequest, ['message' => 'Sorry, Currently we are not allow to sync student(s) attendance. Panel allow to sync attendance between ' . $publicExamFormat['startTime']['12Format'] . " - " . $publicExamFormat['endTime']['12Format']]);
         }
 
         $postParams = Yii::$app->request->post('Student');
         
         if (empty($postParams)) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid student attendance data.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Invalid student attendance data.']);
         }
 
         $model = new StudentExamAttendanceForm;
         if ($model->saveOndemand($postParams, true)) {
-            return $this->outputResponse($this->statusCode, $model->errors, [
+            return $this->successResponse($this->statusCode, $model->errors, [
                         'message' => 'Student attendance synced successfully.'
             ]);
         }
 
-        return $this->outputResponse($this->internalServerError, !empty($model->errors) ? $model->errors : [
+        return $this->failedResponse($this->internalServerError, !empty($model->errors) ? $model->errors : [
                     'message' => 'Sorry, attendance  can not be updated please try again.'
         ]);
     }
@@ -89,16 +89,16 @@ class StudentController extends \api\controllers\service\base\BaseApiController
     {
         $postParams = Yii::$app->request->post('Student');
         if (empty($postParams) || empty($postParams['enrollmentNo'])) {
-            return $this->outputResponse($this->badRequest, ['message' => 'Invalid enrollment number.']);
+            return $this->failedResponse($this->badRequest, ['message' => 'Invalid enrollment number.']);
         }
         
         $model = new HallTicketForm;
         $model->roll_number = $postParams['enrollmentNo'];
         if ($model->searchOndemand()) {
-            return $this->outputResponse($this->statusCode, $model->errors, $model->data);
+            return $this->successResponse($this->statusCode, $model->errors, $model->data);
         }
 
-        return $this->outputResponse($this->internalServerError, !empty($model->errors) ? $model->errors : [
+        return $this->failedResponse($this->internalServerError, !empty($model->errors) ? $model->errors : [
                     'message' => 'Sorry, Invalid enrollment number or type'
         ]);
     }

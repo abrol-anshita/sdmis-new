@@ -116,7 +116,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'label' => 'Role',
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function($model){
-                                    return !empty($model->userBy) ? $model->userBy->role->name : ''; 
+                                    return (!empty($model->userBy) && !empty($model->userBy->role) && !empty($model->userBy->role->name)) ? $model->userBy->role->name : ''; 
                                 }
                             ],
                             [
