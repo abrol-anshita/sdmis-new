@@ -23,6 +23,7 @@ class PaymentController extends \api\controllers\cron\CronController
         (new Transaction)->createSchedulerJob(Transaction::PAYMENT_TYPE_ICICI);
         (new Transaction)->createSchedulerJob(Transaction::PAYMENT_TYPE_CSC);
         (new Transaction)->createSchedulerJob(Transaction::PAYMENT_TYPE_BOI);
+        (new Transaction)->createSchedulerJob(Transaction::PAYMENT_TYPE_CCAVENUE);
         
         (new BulkTransaction)->createSchedulerJob(StudentFee::PAYMENT_MODE_UBI);
         (new BulkTransaction)->createSchedulerJob(StudentFee::PAYMENT_MODE_IDBI);
@@ -37,6 +38,7 @@ class PaymentController extends \api\controllers\cron\CronController
         (new Transaction)->createFailedSchedulerJob(Transaction::PAYMENT_TYPE_ICICI);
         (new Transaction)->createFailedSchedulerJob(Transaction::PAYMENT_TYPE_CSC);
         (new Transaction)->createFailedSchedulerJob(Transaction::PAYMENT_TYPE_BOI);
+        (new Transaction)->createFailedSchedulerJob(Transaction::PAYMENT_TYPE_CCAVENUE);
         
         (new BulkTransaction)->createFailedSchedulerJob(StudentFee::PAYMENT_MODE_UBI);
         (new BulkTransaction)->createFailedSchedulerJob(StudentFee::PAYMENT_MODE_IDBI);
