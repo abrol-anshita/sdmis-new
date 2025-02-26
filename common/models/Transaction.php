@@ -917,6 +917,7 @@ class Transaction extends BaseTransaction
          
             if($responseData['success'] == 0){
                 Transaction::updateAll([
+                    'status' => self::TYPE_STATUS_FAILED,
                     'is_processed' => self::IS_PROCESSED_FAILED,
                     'failed_msg' => $responseData['error_message']
                 ],
