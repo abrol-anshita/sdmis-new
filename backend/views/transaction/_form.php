@@ -34,7 +34,9 @@ $form = \yii\bootstrap\ActiveForm::begin([
                         \common\models\Transaction::PAYMENT_TYPE_HDFC => 'HDFC',
                         \common\models\Transaction::PAYMENT_TYPE_IHDFC => 'IHDFC',
                        \common\models\Transaction::PAYMENT_TYPE_ICICI => 'ICICI',
-                            \common\models\Transaction::PAYMENT_TYPE_BOI => 'BOI',
+                       \common\models\Transaction::PAYMENT_TYPE_BOI => 'BOI',
+                       \common\models\Transaction::PAYMENT_MODE_SYNDICATE => 'SYNDICATE', 
+                    //    \common\models\Transaction::PAYMENT_TYPE_CCAVENUE => 'CCAVENUE',
                         ], [
                         'class' => 'chzn-select', 'prompt' => 'Select Gateway'
                     ]);
