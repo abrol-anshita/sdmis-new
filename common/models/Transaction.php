@@ -175,7 +175,11 @@ class Transaction extends BaseTransaction
         }
 
         if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            if (is_array($params['id'])) {
+                $modelAQ->andWhere(['IN', $tableName . '.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            }
         }
 
         if (isset($params['guid'])) {
@@ -601,7 +605,7 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_E_SERVICES,
                     StudentFee::MODULE_RESULT_CORRECTION
                 ],
-            //    'limit' => self::LIMIT,
+               'limit' => self::LIMIT,
                 'orderBy' => [
                     'id' => SORT_DESC,
                 ],
@@ -611,6 +615,7 @@ class Transaction extends BaseTransaction
             ];
 
             $transactionModel = self::findByParams($params);
+            // echo '<pre>'; print_r($transactionModel);die;
             if ($transactionModel == null) {
                 return false;
             }
@@ -620,9 +625,10 @@ class Transaction extends BaseTransaction
                 Transaction::updateAll([
                     'is_processed' => self::IS_READY_TO_PROCESS,
                     'beanstalk_job_id' => $beanstalkJobId,
-                ], 'id=:id', [':id' => $transaction['id']]);
+                ], ['id' => $transaction['id']]);
             }
         } catch (\Exception $ex) {
+            echo $ex->getMessage();
             \Yii::error('Transaction Scheduler Job Error - ' . $ex->getMessage());
         }
         return true;
@@ -674,7 +680,7 @@ class Transaction extends BaseTransaction
                 Transaction::updateAll([
                     'is_processed' => self::IS_READY_TO_PROCESS,
                     'beanstalk_job_id' => $beanstalkJobId,
-                ], 'id=:id', [':id' => $transaction['id']]);
+                ], ['id' => $transaction['id']]);
             }
         } catch (\Exception $ex) {
             \Yii::error('Transaction Scheduler Job Error - ' . $ex->getMessage());
@@ -779,7 +785,7 @@ class Transaction extends BaseTransaction
                 Transaction::updateAll([
                     'is_processed' => self::IS_READY_TO_PROCESS,
                     'beanstalk_job_id' => $beanstalkJobId,
-                ], 'id=:id', [':id' => $transaction['id']]);
+                ], ['id' => $transaction['id']]);
             }
         } catch (\Exception $ex) {
             \Yii::error('Failed Transaction Scheduler Job Error - ' . $ex->getMessage());
@@ -860,7 +866,7 @@ class Transaction extends BaseTransaction
         } catch (\Exception $ex) {
             $this->schedulerJobError = 'Transaction Error - ' . $ex->getMessage();
             // Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
-            Transaction::updateAll(['failed_msg' => $ex->getMessage(),'status' => self::TYPE_STATUS_FAILED,'is_processed' => self::IS_PROCESSED], 'id=:id', [':id' => $transactionIds]);
+            Transaction::updateAll(['failed_msg' => $ex->getMessage(),'status' => self::TYPE_STATUS_FAILED,'is_processed' => self::IS_PROCESSED], ['id' => $transactionIds]);
             return false;
         }
 
@@ -897,7 +903,7 @@ class Transaction extends BaseTransaction
         
         // empty payu response
         if (empty($payuObj->response)) {
-            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $transactionIds]);
+            Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], ['id' => $transactionIds]);
             // Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
             throw new \components\exceptions\AppException('No Response Captured from payu');
         }
@@ -968,7 +974,7 @@ class Transaction extends BaseTransaction
                 $response = $Obj->retrieveTransactionDetail($pendingTransactionId);
                 // empty ICICI response
                 if (empty($response)) {
-                    Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED, 'status' => self::TYPE_STATUS_FAILED], 'id =:id', [':id' => $transactionIds]);
+                    Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED, 'status' => self::TYPE_STATUS_FAILED], ['id' => $transactionIds]);
                     continue;
                 }
                 $model = Transaction::findByParams(['transactionId' => $response['pgreferenceno']]);
@@ -1061,7 +1067,7 @@ class Transaction extends BaseTransaction
 
             // empty CSC response
             if (empty($response)) {
-                Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id =:id', [':id' => $transactionIds]);
+                Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], ['id' => $transactionIds]);
                 continue;
             }
             $model = Transaction::findByParams(['transactionId' => $response['merchant_txn']]);
@@ -1168,7 +1174,7 @@ class Transaction extends BaseTransaction
             $response = $Obj->retrieveTransactionDetail($pendingTransactionId);
             // empty BOI response
             if (empty($response) || !isset($response['clientTxnId']) || empty($response['clientTxnId'])) {
-                Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED, 'status' => self::TYPE_STATUS_FAILED], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
+                Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED, 'status' => self::TYPE_STATUS_FAILED], ['transaction_id' => $pendingTransactionId]);
                 continue;
             }
             if (isset($response['statusCode']) && isset($response['status']) && in_array($response['statusCode'], [self::BOI_STATUS_FAILED_CODE, self::BOI_STATUS_SUCCESS_CODE]) && in_array($response['status'], [self::BOI_STATUS_FAILED, self::BOI_STATUS_SUCCESS])) {
@@ -1305,7 +1311,7 @@ class Transaction extends BaseTransaction
 
     public function updateProcessedTransaction($id, $status, $message = null)
     {
-        Transaction::updateAll(['status' => $status, 'is_processed' => self::IS_PROCESSED, 'failed_msg' => $message], 'id=:id', [':id' => $id]);
+        Transaction::updateAll(['status' => $status, 'is_processed' => self::IS_PROCESSED, 'failed_msg' => $message], ['id' => $id]);
     }
 
     public function updateFailedTransaction($id, $message = null)
@@ -1322,7 +1328,7 @@ class Transaction extends BaseTransaction
             $updateAttr['is_processed'] = self::IS_PROCESSED_RECHECK;
         }
         // print_r($updateAttr);exit;
-        Transaction::updateAll($updateAttr, 'id=:id', [':id' => $id]);
+        Transaction::updateAll($updateAttr, ['id' => $id]);
     }
 
     public static function updateStudentFee($studentId, $studentFeeId, $transactionId)
@@ -1365,7 +1371,7 @@ class Transaction extends BaseTransaction
 
             $transactionModel = Transaction::findByStudentId($studentId, $transParams);
             if ($transactionModel == null) {
-                Transaction::updateAll(['is_consumed' => self::IS_CONSUMED_YES, 'status' => self::TYPE_STATUS_FAILED], 'id=:id', [':id' => $transactionId]);
+                Transaction::updateAll(['is_consumed' => self::IS_CONSUMED_YES, 'status' => self::TYPE_STATUS_FAILED], ['id' => $transactionId]);
             }
         } elseif ($studentFeeModel->module == StudentFee::MODULE_SHORT_FEE
             || $studentFeeModel->module == StudentFee::MODULE_EXAM_FEE
