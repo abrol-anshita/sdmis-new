@@ -630,10 +630,17 @@ class Transaction extends BaseTransaction
             foreach ($transactionModel as $transaction) {
 
                 $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
-                Transaction::updateAll([
-                    'is_processed' => self::IS_READY_TO_PROCESS,
-                    'beanstalk_job_id' => $beanstalkJobId,
-                ], ['id' => $transaction['id']]);
+                try {
+                    $dbTransaction = \Yii::$app->db->beginTransaction();
+                    Transaction::updateAll([
+                        'is_processed' => self::IS_READY_TO_PROCESS,
+                        'beanstalk_job_id' => $beanstalkJobId,
+                    ], ['id' => $transaction['id']]);
+                    $dbTransaction->commit();
+                } catch (\Exception $ex) {
+                    $dbTransaction->rollBack();
+                    throw new \components\exceptions\AppException($ex->getMessage());
+                }
             }
         } catch (\Exception $ex) {
             echo $ex->getMessage();
