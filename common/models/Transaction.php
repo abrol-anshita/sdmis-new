@@ -85,7 +85,7 @@ class Transaction extends BaseTransaction
     const CURRENCY_INR = 'INR';
     const CURRENCY_USD = 'USD';
 
-    const LIMIT = 200;
+    const LIMIT = 50;
 
     const PORTAL_SDMIS = 'sdmis';
 
