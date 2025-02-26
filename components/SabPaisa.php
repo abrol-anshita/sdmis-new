@@ -377,19 +377,19 @@ class SabPaisa extends \yii\base\Component
         } catch (\GuzzleHttp\Exception\ClientException $e) {
            // echo "hh";exit;
            LogTransaction::savePgResponse(null, null, $txnid, "Client Error: " . $e->getMessage());
-           Transaction::updateAll(['is_processed' => \common\models\Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]);
+           Transaction::updateAll(['is_processed' => \common\models\Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage(), 'status' => \common\models\Transaction::BOI_STATUS_FAILED],['transaction_id' => $txnid]);
             // echo "Client Error: " . $e->getMessage();
         } catch (\GuzzleHttp\Exception\ServerException $e) {
             LogTransaction::savePgResponse(null, null, $txnid, "Server Error: " . $e->getMessage());
-            Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]);
+            Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage(), 'status' => \common\models\Transaction::BOI_STATUS_FAILED], ['transaction_id' => $txnid]);
             // echo "Server Error: " . $e->getMessage();
         } catch (\GuzzleHttp\Exception\BadResponseException $e) {
             LogTransaction::savePgResponse(null, null, $txnid, "Bad Response: " . $e->getMessage());
-            Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]);
+            Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage(), 'status' => \common\models\Transaction::BOI_STATUS_FAILED], ['transaction_id' => $txnid]);
             // echo "Bad Response: " . $e->getMessage();
         } catch (Exception $e) {
             LogTransaction::savePgResponse(null, null, $txnid, "Exception: " . $e->getMessage());
-            Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage()], 'transaction_id =:transactionId', [':transactionId' => $txnid]); //echo "jj";exit;
+            Transaction::updateAll(['is_processed' => Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage(), 'status' => \common\models\Transaction::BOI_STATUS_FAILED], ['transaction_id' => $txnid]); //echo "jj";exit;
             // echo "Exeption" . $e->getMessage();
         }
     }
