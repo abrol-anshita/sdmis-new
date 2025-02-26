@@ -3,6 +3,7 @@
 namespace backend\controllers;
 
 use Yii;
+use \common\models\Transaction;
 
 /**
  * Description of StudentController
@@ -15,5 +16,49 @@ class StudentController extends common\StudentController
         $digiLockerObj = \components\DigiLocker::getInstance();
         $digiLockerObj->init();
         $digiLockerObj->getDigiLockerDocument();
+    }
+
+    public function actionTest(){
+
+        // $tid  = 11054417;
+        // $tid  = 11258950; // paid 
+
+        $records = Yii::$app->db->createCommand("
+        SELECT transaction.id
+        FROM student 
+        JOIN student_fee ON student.id = student_fee.`student_id`
+        JOIN `transaction` ON student_fee.id = student_fees_id
+        WHERE module = 'EXAM_FEE' 
+        AND DATE(FROM_UNIXTIME(transaction.`created_on`)) >= '2024-11-10' AND transaction.`status`= 'CREATED'
+        AND TYPE = 'CCAVENUE'
+        ")->queryAll();
+
+        if(empty($records)){
+            die('No Records');
+        }
+        
+        $records = \yii\helpers\ArrayHelper::getColumn($records,'id',false);
+        echo "<pre>";
+        print_r($records);
+        echo "<br>";
+        
+        $transactionModel = new \common\models\Transaction;
+        $successFull = $failed = [];
+        foreach($records as $transactionId){
+            try {
+                $transactionModel->processCCavenueScheduler($transactionId, \common\models\StudentFee::PAYMENT_MODE_CCAVENUE);
+                $successFull[] = $transactionId;
+            } catch (\Exception $ex) {
+                $failed[$transactionId]= $ex->getMessage();
+            }
+        }
+
+        echo "Successful";
+        echo "<br>";
+        print_r($successFull);
+        echo "<br>";
+        echo "Failed";
+        echo "<br>";
+        print_r($failed);
     }
 }

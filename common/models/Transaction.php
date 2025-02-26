@@ -914,6 +914,7 @@ class Transaction extends BaseTransaction
             // if empty ccavenue response
             if (empty($responseData)) {
                 Transaction::updateAll([
+                    'status' => self::TYPE_STATUS_FAILED,
                     'is_processed' => self::IS_PROCESSED_FAILED,
                     'failed_msg' => 'No Response Captured from ccavenue'
                 ],
