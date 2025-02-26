@@ -361,7 +361,7 @@ class SabPaisa extends \yii\base\Component
                 ]
             );
             // die('sdfs');
-            $res->getStatusCode();
+           // print_r($res->getStatusCode());exit;
             if ($res->getStatusCode() !== 200) {
                 throw new Exception('Not a valid response');
             }
@@ -375,7 +375,7 @@ class SabPaisa extends \yii\base\Component
             // print_r($respArr);die;
             return $respArr;
         } catch (\GuzzleHttp\Exception\ClientException $e) {
-           // echo "hh";exit;
+           //echo "hh";exit;
            LogTransaction::savePgResponse(null, null, $txnid, "Client Error: " . $e->getMessage());
            Transaction::updateAll(['is_processed' => \common\models\Transaction::IS_PROCESSED_FAILED,'failed_msg'=> $e->getMessage(), 'status' => \common\models\Transaction::BOI_STATUS_FAILED],['transaction_id' => $txnid]);
             // echo "Client Error: " . $e->getMessage();
