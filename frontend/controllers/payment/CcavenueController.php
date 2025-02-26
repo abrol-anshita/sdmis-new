@@ -99,6 +99,9 @@ class CcavenueController extends BasePaymentController
             return parent::actionSuccess($decryptedResponse);
         } elseif ($orderStatus == self::CCAVENUE_ABORTED) {
             // if aborted 
+            // then also keeping it in Failure
+            $decryptedResponse['status'] = \common\models\Transaction::PAYMENT_FAILURE;
+            return parent::actionFailed($decryptedResponse);
             return $this->redirect(Yii::$app->request->referrer ?: Yii::$app->homeUrl);
         } else {
             $decryptedResponse['status'] = \common\models\Transaction::PAYMENT_FAILURE;
