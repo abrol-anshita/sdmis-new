@@ -914,12 +914,23 @@ class Transaction extends BaseTransaction
             // if empty ccavenue response
             if (empty($responseData)) {
                 Transaction::updateAll([
+                    'status' => self::TYPE_STATUS_FAILED,
                     'is_processed' => self::IS_PROCESSED_FAILED,
                     'failed_msg' => 'No Response Captured from ccavenue'
                 ],
                 'transaction_id =:transactionId', [':transactionId' => $pendingTxid]);
                 continue;
             }
+
+            // if($responseData['success'] == 111){
+            //     Transaction::updateAll([
+            //         // 'status' => self::TYPE_STATUS_FAILED,
+            //         // 'is_processed' => self::IS_PROCESSED_FAILED,
+            //         'failed_msg' => $responseData['error_message']
+            //     ],
+            //     'transaction_id =:transactionId', [':transactionId' => $pendingTxid]);
+            //     continue;
+            // }
          
             if($responseData['success'] == 0){
                 Transaction::updateAll([
