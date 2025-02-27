@@ -114,6 +114,17 @@ class CCAvenue extends \yii\base\Component
         return $responseArray;
     }
 
+    public function processResponse($responseString){
+        $responseArray = [];
+        $decryptValues = explode('&', $responseString);
+        $dataSize = sizeof($decryptValues);
+        for($i = 0; $i < $dataSize; $i++){
+            list($key,$value) = explode('=',$decryptValues[$i]);
+            $responseArray[$key] = $value;
+        }
+        return $responseArray;
+    }
+
     public function checkStatus($transactionId, $testing = false)
     {
         $command = "orderStatusTracker";
@@ -140,27 +151,42 @@ class CCAvenue extends \yii\base\Component
             return $this->apiDetailsResponse;
         }
         if(!empty($this->apiDetailsResponse)){
-            $response = json_decode($this->apiDetailsResponse,true);
-            if(isset($response['status'])){
-                // status 0 is sent on success 
-                if($response['status'] == 0){
-                    $encResponse = $response['enc_response'];
-                    $decryptResponse = $this->decrypt($encResponse);
-                    return [
-                        'success' => 1, // check api response status internally 
-                        'response' => $decryptResponse
-                    ];
-                } elseif($response['status'] == 1) {
-                    // status 1 is sent on failure 
-                    return [
-                        'success' => 0, // check api response status internally
-                        'response' => [
-                            'status' => 1, // ccavenue status 1 is error
-                            'error_message' => !empty($response['error_desc']) ? $response['error_desc'] : $response['enc_response'],
-                            'error_code' => $response['enc_error_code']
-                        ]
-                    ];
+            try {
+                $response = json_decode($this->apiDetailsResponse,true);
+                // if(empty($response)){
+                //     return [
+                //         'success' => 111, // sending for debug
+                //         'response' => [
+                //             'status' => 1, // ccavenue status 1 is error
+                //             'error_message' => $response,
+                //             'error_code' => ''
+                //         ]
+                //     ];
+                //     // throw new exceptions\AppException("CCAVENUE Check Status Error - " . $ex->getMessage());
+                // }
+                if(isset($response['status'])){
+                    // status 0 is sent on success 
+                    if($response['status'] == 0){
+                        $encResponse = $response['enc_response'];
+                        $decryptResponse = $this->decrypt($encResponse);
+                        return [
+                            'success' => 1, // check api response status internally 
+                            'response' => $decryptResponse
+                        ];
+                    } elseif($response['status'] == 1) {
+                        // status 1 is sent on failure 
+                        return [
+                            'success' => 0, // check api response status internally
+                            'response' => [
+                                'status' => 1, // ccavenue status 1 is error
+                                'error_message' => !empty($response['error_desc']) ? $response['error_desc'] : $response['enc_response'],
+                                'error_code' => $response['enc_error_code']
+                            ]
+                        ];
+                    }
                 }
+            } catch (\Exception $ex) {
+                throw new exceptions\AppException("CCAVENUE Check Status Error - " . $ex->getMessage());
             }
         }
         return [];

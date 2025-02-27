@@ -85,7 +85,7 @@ class Transaction extends BaseTransaction
     const CURRENCY_INR = 'INR';
     const CURRENCY_USD = 'USD';
 
-    const LIMIT = 200;
+    const LIMIT = 50;
 
     const PORTAL_SDMIS = 'sdmis';
 
@@ -630,10 +630,17 @@ class Transaction extends BaseTransaction
             foreach ($transactionModel as $transaction) {
 
                 $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
-                Transaction::updateAll([
-                    'is_processed' => self::IS_READY_TO_PROCESS,
-                    'beanstalk_job_id' => $beanstalkJobId,
-                ], ['id' => $transaction['id']]);
+                try {
+                    $dbTransaction = \Yii::$app->db->beginTransaction();
+                    Transaction::updateAll([
+                        'is_processed' => self::IS_READY_TO_PROCESS,
+                        'beanstalk_job_id' => $beanstalkJobId,
+                    ], ['id' => $transaction['id']]);
+                    $dbTransaction->commit();
+                } catch (\Exception $ex) {
+                    $dbTransaction->rollBack();
+                    throw new \components\exceptions\AppException($ex->getMessage());
+                }
             }
         } catch (\Exception $ex) {
             echo $ex->getMessage();
@@ -914,12 +921,23 @@ class Transaction extends BaseTransaction
             // if empty ccavenue response
             if (empty($responseData)) {
                 Transaction::updateAll([
+                    'status' => self::TYPE_STATUS_FAILED,
                     'is_processed' => self::IS_PROCESSED_FAILED,
                     'failed_msg' => 'No Response Captured from ccavenue'
                 ],
                 'transaction_id =:transactionId', [':transactionId' => $pendingTxid]);
                 continue;
             }
+
+            // if($responseData['success'] == 111){
+            //     Transaction::updateAll([
+            //         // 'status' => self::TYPE_STATUS_FAILED,
+            //         // 'is_processed' => self::IS_PROCESSED_FAILED,
+            //         'failed_msg' => $responseData['error_message']
+            //     ],
+            //     'transaction_id =:transactionId', [':transactionId' => $pendingTxid]);
+            //     continue;
+            // }
          
             if($responseData['success'] == 0){
                 Transaction::updateAll([
