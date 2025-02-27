@@ -225,9 +225,9 @@ class TocForm extends Model
             $query->select($selectCols);
             $query->andWhere('temp.confirm_date >= :fromDate', [':fromDate' => $fromDateConfirm]);
         }
-        if(($blockCode = 1 OR $blockCode = 2 OR $blockCode = 3) && !empty($fromDate) && $fromDate != 'NULL' ){
-            $query->andWhere('student.created_on >= UNIX_TIMESTAMP(:fromDate)', [':fromDate' => $fromDate]);
-        }
+        // if(($blockCode = 1 OR $blockCode = 2 OR $blockCode = 3) && !empty($fromDate) && $fromDate != 'NULL' ){
+        //     $query->andWhere('student.created_on >= UNIX_TIMESTAMP(:fromDate)', [':fromDate' => $fromDate]);
+        // }
         if(($blockCode = 1 OR $blockCode = 2 OR $blockCode = 3) && !empty($toDate) && $toDate  != 'NULL'){
             $query->andWhere('student.created_on <= UNIX_TIMESTAMP(:toDate)', [':toDate' => $toDate]);
         }
