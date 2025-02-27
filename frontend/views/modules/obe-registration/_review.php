@@ -319,7 +319,7 @@ $form = ActiveForm::begin([
                                 </li> 
                                 <li class="single">
                                     <span class="is__review-section__list--field">Board</span>
-                                    <span class="is__review-section__list--detail"><?= \common\models\Board::getName($studentModel->previous_board); ?></span>
+                                    <span class="is__review-section__list--detail"><?= isset($studentModel->previous_board) ? \common\models\Board::getName($studentModel->previous_board) : NULL; ?></span>
                                 </li>
 
                             </ul>    
