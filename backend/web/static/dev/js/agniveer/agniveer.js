@@ -469,6 +469,23 @@ var AgniveerController = (function ($) {
                 });
             });
         },
+        viewRejectedComments: function() {
+            $('.js-viewComments').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var comments = elem.data('comments');
+                if (typeof comments === 'undefined' || comments === '') {
+                    return;
+                }
+                
+                bootbox.alert({
+                    title: "Reason For The Rejection of Award Entry Agniveer?",
+                    message: comments,
+                    className: "modal__wrapper",
+                    size: 'medium',
+                });
+            });
+        },
     };
 }(jQuery));
 
@@ -482,6 +499,7 @@ AgniveerController.CreateUpdate = (function ($) {
         AgniveerController.markAttendance();
         AgniveerController.agniveerAwardEntry();
         AgniveerController.rejectAgniveerAwardEntry();
+        AgniveerController.viewRejectedComments();
         
     };
     return {

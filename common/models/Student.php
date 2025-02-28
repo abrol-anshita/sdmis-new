@@ -187,6 +187,7 @@ class Student extends BaseStudent implements IdentityInterface
     public $is_practical;
     public $studentSubjectId;
     public $awd_status;
+    public $awd_comments;
     
     /**
      * @inheritdoc
