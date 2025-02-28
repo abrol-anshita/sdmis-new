@@ -203,7 +203,7 @@
                                 'template' => '<div class="action-bars dropdown show">'
                                 . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                 . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                . '{view}{reject}'
+                                . '{view}{reject}{comments}'
                                 . '</ul>'
                                 . '</div>',
                                 'buttons' => [
@@ -214,7 +214,12 @@
                                         $rejectUrl = Url::toRoute(['reject-award-entry']);
                                         return '<li class="red"><a  class="dropdown-item js-rejectAwardEntry" data-url='.$rejectUrl.' data-student-id = '.$model->id.' data-subject-code = '.$model->subject_code.'><i class="icon fa fa-key"></i> Reject</a></li>';
                                     },
-                                    
+                                    'comments' => function ($url, $model, $key) {
+                                        $comment = isset($model->awd_comments) ? $model->awd_comments : 'Reason not Mentioned';
+                                        if($model->awd_status == StudentSubject::AGNIVEER_AWARD_ENTRY_REJECTED){
+                                            return '<li><a  class="dropdown-item js-viewComments" href="'.'javascript:void(0);'.'" data-comments="'.$comment.'"><i class="icon fa fa-key"></i> View Comments</a></li>';
+                                        }
+                                    },
                                     
                                 ],
                                 'headerOptions' => [
