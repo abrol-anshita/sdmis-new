@@ -529,21 +529,12 @@ class HomeController extends AppController
         $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
 
         if($isFaExam == 1){
-            //end date hard coded for some time
-            $endDateTime = date('Y-m-d 24:00:00', strtotime('2025-03-09'));
-            $currentDateTime = date('Y-m-d H:i:s');
-            $activeExamBlock['academicYearCode'] = 2025;
-            $activeExamBlock['blockCode'] = 11;
-
-            if($currentDateTime > $endDateTime){
-                throw new \components\exceptions\AppException('Oops!! FA Exam Fee is closed');
-            }
-        }else{
+           $activeExamBlock = \common\models\BlockDate::getActiveFAExamBlock(\common\models\Stream::STREAM_1CODE);
+        }
+        if(empty($activeExamBlock)){
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
 
-//        $activeExamBlock['academicYearCode'] = 2023;
-//        $activeExamBlock['blockCode'] = 12;
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);

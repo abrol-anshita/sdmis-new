@@ -4393,11 +4393,10 @@ class Student extends BaseStudent implements IdentityInterface
         
         $activePublicExam = false;
         if(!empty($params) && $params['publicExam'] == true){
-            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+            $activeExamBlock = \common\models\BlockDate::getActiveFAExamBlock(\common\models\Stream::STREAM_1CODE);
             if(empty($activeExamBlock)){
                 return false;
             }
-            
             $yearfrom = substr($blockDateModel['exam_valid_from'], 0, 4);
             $dateMonthfrom = substr($blockDateModel['exam_valid_from'], -5);
             $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);

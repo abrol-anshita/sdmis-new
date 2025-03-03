@@ -389,6 +389,38 @@ class BlockDate extends BaseBlockDate
         ];
     }
 
+     public static function getActiveFAExamBlock($streamCode, $params = [])
+    {
+        $blockData = BlockDate::findByStreamCode($streamCode, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        if(empty($blockData)){
+            return false;
+        }
+        $currentDateTime = date('Y-m-d H:i:s');
+        $activeBlock = [];
+        foreach ($blockData as $key => $value) {
+            $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['exam_fee_start_date']));
+            $endDateTime = date('Y-m-d 24:00:00', strtotime($value['tma_fee_extended_date']));
+            if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+                $activeBlock = $value;
+                break;
+            }
+        }
+        if(empty($activeBlock)){
+            return false;
+        }
+        return [
+            'academicYearCode' => $activeBlock['exam_year'],
+            'blockCode' => $activeBlock['block_code'],
+            'examStartDate' => $activeBlock['exam_fee_start_date'],
+            'examEndDate' => $activeBlock['tma_fee_end_date'],
+            'examExtensionDate' => $activeBlock['tma_fee_extended_date'],
+            'examEndDate' => $endDateTime,
+            'examExtensionDate' => $endDateTime
+        ];
+    }
+
     public static function isEligibleForPayment($studentId, $params = [])
     {
         $studentModel = Student::findById($studentId);
