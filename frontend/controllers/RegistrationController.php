@@ -2318,7 +2318,10 @@ class RegistrationController extends AppController
     public function actionExamFa()
     {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-        if (empty($activeExamBlock)) {
+        //end date hard coded for some time
+        $endDateTime = date('Y-m-d 24:00:00', strtotime('2025-03-09'));
+        $currentDateTime = date('Y-m-d H:i:s');
+        if($currentDateTime > $endDateTime){
             throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
         }
 
