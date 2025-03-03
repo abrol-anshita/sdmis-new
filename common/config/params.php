@@ -246,7 +246,7 @@ return [
     'awardEntryAgniveer' => [
         'entry' => [
             'startDate' => '2024-07-25',
-            'endDate' => '2025-02-28',
+            'endDate' => '2025-03-31',
         ],
     ],
 ];
