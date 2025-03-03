@@ -90,8 +90,8 @@ class HallTicketForm extends \yii\base\Model
             $queryData = $this->actionGetFaData(self::FA_HALL_TICKET_URL, [
                 'enrollmentNo' => $this->roll_number,
                 'type' => $this->type,
-                'examYear' => '2024',
-                'examBlock' => '12',
+                'examYear' => '2025',
+                'examBlock' => '11',
             ]);
             if(empty($queryData)){
                 return false;
@@ -218,8 +218,20 @@ class HallTicketForm extends \yii\base\Model
     {
         $curl = curl_init();
 
+        try {
+            $data = [
+                "enrollmentNo"=> $params['enrollmentNo'], 
+                "type" => $params['type'], 
+                "examYear" => $params['examYear'], 
+                "examBlock" => $params['examBlock']
+            ];
+            $urlData = http_build_query($data);
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException('Invalid Data! Please try again.');
+        }
+
         curl_setopt_array($curl, array(
-          CURLOPT_URL => $url,
+          CURLOPT_URL => $url ."?" . $urlData,
           CURLOPT_RETURNTRANSFER => true,
           CURLOPT_SSL_VERIFYHOST => false,
           CURLOPT_SSL_VERIFYPEER => false,
@@ -227,8 +239,13 @@ class HallTicketForm extends \yii\base\Model
           CURLOPT_MAXREDIRS => 10,
           CURLOPT_TIMEOUT => 30,
           CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-          CURLOPT_CUSTOMREQUEST => "POST",
-          CURLOPT_POSTFIELDS => "enrollmentNo={$params['enrollmentNo']}&type={$params['type']}&examYear={$params['examYear']}&examBlock={$params['examBlock']}",
+          CURLOPT_CUSTOMREQUEST => "GET",
+        //   CURLOPT_HTTPHEADER => ['Content-Type:application/json'],
+            // CURLOPT_POSTFIELDS => array(["enrollmentNo"=> $params['enrollmentNo'], 
+            //     "type" => $params['type'], 
+            //     "examYear" => $params['examYear'], 
+            //     "examBlock" => $params['examBlock']
+            //     ])
         ));
 
         $response = curl_exec($curl);
