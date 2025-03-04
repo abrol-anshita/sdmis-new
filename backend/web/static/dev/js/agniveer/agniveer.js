@@ -14,13 +14,13 @@ var AgniveerController = (function ($) {
         },
         
         updateTmaMarks: function() {
-          $('.tmaMarks').on('change', function(e) {
+          $('.tmaMarks').off().on('change', function(e) {
                 e.preventDefault();
                 var elem = $(this);
                 var subjectCode = elem.data('subject-code');
                 var studentGuid = elem.data('student-guid');
-                var maxMarks = elem.data('tma-marks');
-                var tmaMarks = elem.val();
+                var maxMarks = parseInt(elem.data('tma-marks'));
+                var tmaMarks = parseInt(elem.val());
                 if(tmaMarks < 0){
                     $().General_ShowErrorMessage({message: "Tma Marks cannot be negative"}); 
                     $(this).focus();
@@ -61,13 +61,13 @@ var AgniveerController = (function ($) {
         },
 
         updateTheoryMarks: function() {
-            $('.theoryMarks').on('change', function(e) {
+            $('.theoryMarks').off().on('change', function(e) {
                 e.preventDefault();
                 var elem = $(this);
                 var subjectCode = elem.data('subject-code');
                 var studentGuid = elem.data('student-guid');
-                var maxMarks = elem.data('theory-marks');
-                var theoryMarks = elem.val();
+                var maxMarks = parseInt(elem.data('theory-marks'));
+                var theoryMarks = parseInt(elem.val());
                 if(theoryMarks < 0){
                     $().General_ShowErrorMessage({message: "Theory Marks cannot be negative"}); 
                     $(this).focus();
@@ -108,14 +108,14 @@ var AgniveerController = (function ($) {
         },
 
         updatePracticalMarks: function() {
-            $('.practMarks').on('change', function(e) {
+            $('.practMarks').off().on('change', function(e) {
                 e.preventDefault();
                 var elem = $(this);
             
                 var subjectCode = elem.data('subject-code');
                 var studentGuid = elem.data('student-guid');
-                var maxMarks = elem.data('practical-marks');
-                var practicalMarks = elem.val();
+                var maxMarks = parseInt(elem.data('practical-marks'));
+                var practicalMarks = parseInt(elem.val());
                 if(practicalMarks < 0){
                     $().General_ShowErrorMessage({message: "Practical Marks cannot be negative"}); 
                     $(this).focus();

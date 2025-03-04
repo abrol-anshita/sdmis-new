@@ -151,9 +151,9 @@
                                     }
                                     $marks = $model->theory_marks;
                                     return '<div class="field-registrationform-name required"> 
-                                        <input type="text"  maxlength = 2 style="width:100px;text-align: right;" class="theoryMarks marks form-control is__form__field text-uppercase"  
+                                        <input type="text"  maxlength="3" style="width:100px;text-align: right;" class="theoryMarks marks form-control is__form__field text-uppercase"  
                                         value="' . $marks . '" name="" data-subject-code="' . $model->subject_code . '" 
-                                        data-student-guid="' . $model->guid . ' " data-theory-marks="' . $model->theoryMaxMarks .' "placeholder="Marks" aria-required="true" '.$disabled .'"> 
+                                        data-student-guid="' . $model->guid . ' " data-theory-marks="' . $model->theoryMaxMarks .'" placeholder="Marks" aria-required="true" '.$disabled .'"> 
                                     </div>';
                                 }
                                 
@@ -169,7 +169,7 @@
                                     }
                                     $marks = $model->practical_marks;
                                     return '<div class="field-registrationform-name required"> 
-                                        <input type="text"  maxlength = 2 style="width:100px;text-align: right;" class="practMarks marks form-control is__form__field text-uppercase"  
+                                        <input type="text"  maxlength="3" style="width:100px;text-align: right;" class="practMarks marks form-control is__form__field text-uppercase"  
                                         value="' . $marks . '" name="" data-subject-code="' . $model->subject_code . '" 
                                         data-student-guid="' . $model->guid . ' "data-practical-marks="' . $model->practMaxMarks .' "placeholder="Marks" aria-required="true" '.$disabled .'"> 
                                     </div>';
@@ -187,7 +187,7 @@
                                     }
                                     $marks = $model->tma_marks;
                                     return '<div class="field-registrationform-name required"> 
-                                        <input type="text"  maxlength = 2 style="width:100px;text-align: right;" class="tmaMarks marks form-control is__form__field text-uppercase"  
+                                        <input type="text"  maxlength="3" style="width:100px;text-align: right;" class="tmaMarks marks form-control is__form__field text-uppercase"  
                                         value="' . $marks . '" name="" data-subject-code="' . $model->subject_code . '" 
                                         data-student-guid="' . $model->guid . ' "data-tma-marks="' . $model->tmaMaxMarks .'" placeholder="Marks" aria-required="true"'.$disabled .'"> 
                                     </div>';
