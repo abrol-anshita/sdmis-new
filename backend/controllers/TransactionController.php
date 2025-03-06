@@ -52,8 +52,12 @@ class TransactionController extends AdminController
                 if($method == \common\models\Transaction::PAYMENT_TYPE_ICICI){
                     $icici = new \components\Icici(['paymentMethod' => $method]);
                     $response = $icici->retrieveTransactionDetail($txnId);
-                    if (!$response) {
+                    if (!$response || empty($response['pgreferenceno']) || $response['pgreferenceno'] == 'null') {
                         $this->setErrorMessage('Invalid response from payment gateway');
+                        Transaction::updateAll([
+                            'status' => Transaction::TYPE_STATUS_FAILED,
+                            'response' => json_encode($response)
+                        ], ['transaction_id' => $txnId]);
                         return $this->redirect(\yii\helpers\Url::toRoute(['transaction/index']));
                     }
                     $this->updateIciciTransaction($response);
