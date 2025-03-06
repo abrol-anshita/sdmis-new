@@ -60,7 +60,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                   return $model->subject_code.'-'. $model->subjectCode->name;
+                                                //    return $model->subject_code.'-'. $model->subjectCode->name;
+                                                   return $model->subjectName;
                                                 },
                                             ],
                                             [

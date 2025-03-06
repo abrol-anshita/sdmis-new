@@ -12,6 +12,8 @@ use common\models\base\TmaDetail as BaseTmaDetail;
  */
 class TmaDetail extends BaseTmaDetail
 {
+
+    public $subjectName;
     
     public function behaviors()
     {
