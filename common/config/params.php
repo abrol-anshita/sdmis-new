@@ -40,7 +40,7 @@ return [
     
     'applicationEnv' => 'PROD',
 
-    'cacheBustingTimestamp' => '2024043033', 
+    'cacheBustingTimestamp' => '2024043035', 
 
     'master.password' => 'ispl@nios!@12',
     
@@ -184,8 +184,8 @@ return [
     'public.exam.hallticketlabel' => 'Oct/Nov 2024',
     'public.exam.year' => '2023',
     'public.exam.block' => '12',
-    'hall.ticket.theory' => true,
-    'hall.ticket.practical' => true,
+    'hall.ticket.theory' => false,
+    'hall.ticket.practical' => false,
     'mime.type' => 'image/jpeg, image/png, image/x-png,image/gif, image/webp, image/tiff, image/svg+xml, application/pdf, application/octet-stream',
     'currencyApi' => 'https://api.exchangeratesapi.io/latest?base=USD',
     'currencyApiNew' => 'https://free.currconv.com/api/v7/convert?q=USD_INR&compact=ultra&apiKey=7e4d06d28143165018d0',
@@ -246,7 +246,7 @@ return [
     'awardEntryAgniveer' => [
         'entry' => [
             'startDate' => '2024-07-25',
-            'endDate' => '2025-02-28',
+            'endDate' => '2025-03-31',
         ],
     ],
 ];

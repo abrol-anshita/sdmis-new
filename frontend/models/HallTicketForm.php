@@ -33,6 +33,7 @@ class HallTicketForm extends \yii\base\Model
     
     const HALL_TICKET_URL = "https://examsapi.nios.ac.in/v1/student/index";
     const FA_HALL_TICKET_URL = "https://examsapi.nios.ac.in/v1/student/fa-hall-ticket";
+   // const FA_HALL_TICKET_URL = "http://dev.exam-portal-api.com/v1/student/fa-hall-ticket";
     const CENTER_DATA_URL = "https://examsapi.nios.ac.in/v1/exam-center/get";
 
     /**
@@ -90,8 +91,8 @@ class HallTicketForm extends \yii\base\Model
             $queryData = $this->actionGetFaData(self::FA_HALL_TICKET_URL, [
                 'enrollmentNo' => $this->roll_number,
                 'type' => $this->type,
-                'examYear' => '2024',
-                'examBlock' => '12',
+                'examYear' => '2025',
+                'examBlock' => '11',
             ]);
             if(empty($queryData)){
                 return false;
@@ -217,7 +218,14 @@ class HallTicketForm extends \yii\base\Model
     public function actionGetFaData($url, $params = [])
     {
         $curl = curl_init();
-
+        $data =  array(
+                "enrollmentNo"=> $params['enrollmentNo'], 
+                "type" => $params['type'], 
+                "examYear" => $params['examYear'], 
+                "examBlock" => $params['examBlock']);
+           
+        $data = \yii\helpers\Json::encode($data);
+        
         curl_setopt_array($curl, array(
           CURLOPT_URL => $url,
           CURLOPT_RETURNTRANSFER => true,
@@ -226,12 +234,16 @@ class HallTicketForm extends \yii\base\Model
           CURLOPT_ENCODING => "",
           CURLOPT_MAXREDIRS => 10,
           CURLOPT_TIMEOUT => 30,
+          CURLOPT_HTTPHEADER => array("Content-Type: application/json"),
           CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
           CURLOPT_CUSTOMREQUEST => "POST",
-          CURLOPT_POSTFIELDS => "enrollmentNo={$params['enrollmentNo']}&type={$params['type']}&examYear={$params['examYear']}&examBlock={$params['examBlock']}",
+          CURLOPT_POSTFIELDS => $data
+         // CURLOPT_POSTFIELDS => "enrollmentNo={$params['enrollmentNo']}&type={$params['type']}&examYear={$params['examYear']}&examBlock={$params['examBlock']}",
         ));
 
+
         $response = curl_exec($curl);
+       // print_r($response);exit;
         $err = curl_error($curl);
 
         curl_close($curl);

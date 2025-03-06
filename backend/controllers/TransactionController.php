@@ -38,11 +38,13 @@ class TransactionController extends AdminController
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
             $response = [];
-            $method = NULL;
+            $method = $transactionModel = NULL;
             if (Yii::$app->request->isPost) {
                 $txnId = Yii::$app->request->post('txnid');
                 $method = Yii::$app->request->post('method');
-                $transactionModel = Transaction::findByTransactionId($txnId);
+                $transactionModel = Transaction::findByTransactionId($txnId,[
+                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                ]);
                 if (empty($txnId) || empty($method)) {
                     $this->setErrorMessage('Transaction Id or payment method cannot be empty.');
                     return $this->redirect(\yii\helpers\Url::toRoute(['transaction/index']));
@@ -76,6 +78,13 @@ class TransactionController extends AdminController
                     }
                     // print_r($response);die;
                     $this->updateBoiTransaction($response);
+                } elseif($method = \common\models\Transaction::PAYMENT_TYPE_CCAVENUE){
+                    // processCCavenueScheduler
+                    $obj = new \components\CCAvenue(['paymentMethod' => \common\models\Transaction::PAYMENT_TYPE_CCAVENUE]);
+                    
+                    // check status api request
+                    $responseData = $obj->checkStatus($txnId);
+                    $this->updateCCAvenueTransaction($responseData,$transactionModel);
                 } else{
                     $payu = new \components\PayuMoney(['paymentMethod' => $method]);
                     $payu->verifyPayment($txnId);
@@ -91,13 +100,85 @@ class TransactionController extends AdminController
             return $this->render('index', [
                         'transaction' => $response,
                         'method' => $method,
-                        'admission_type'=> !empty($transactionModel['admission_type']) ? $transactionModel['admission_type'] : \common\models\Student::ADMISSION_TYPE_DOMESTIC
+                        'admission_type'=> !empty($transactionModel->admission_type) ? $transactionModel->admission_type : \common\models\Student::ADMISSION_TYPE_DOMESTIC
             ]);    
         } catch (Exception $e) {
             throw new \components\exceptions\AppException($e->getMessage());
         }
     }
+
+    private function updateCCAvenueTransaction($responseData, $transactionModel)
+    {
+        if (!Yii::$app->user->can(AuthItem::TRANSACTION_UPDATE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        // if no response 
+        if (empty($responseData)) {
+            $this->setErrorMessage('No Response Captured from ccavenue');
+            return $this->redirect(\yii\helpers\Url::toRoute(['transaction/index']));
+        }
+
+        // if api responses with a failure of request in someway
+        if($responseData['success'] == 0){
+            $this->setErrorMessage($responseData['error_message']);
+            return $this->redirect(\yii\helpers\Url::toRoute(['transaction/index']));
+        }
+
+        $transaction = \Yii::$app->db->beginTransaction();
+        try {
+            // if api responses with a response data
+            if($responseData['success'] == 1 && isset($responseData['response'])){
+                $response = $responseData['response'];
     
+                // $transactionModel = Transaction::findByTransactionId($response['txnid'], [
+                //     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+                // ]);
+    
+                $transactionModel->is_processed = Transaction::IS_PROCESSED;
+                $transactionModel->response_amount = !empty($response['order_amt']) ? $response['order_amt'] : (
+                    !empty($transactionModel->response_amount) ? $transactionModel->response_amount : null
+                );
+                $transactionModel->gateway_id = !empty($response['reference_no']) ? $response['reference_no'] : (
+                    empty($transactionModel->gateway_id) ? null : $transactionModel->gateway_id
+                );
+
+                if ($response['order_status'] == Transaction::CCAVENUE_SUCCESS) {
+                    $transactionModel->status = Transaction::TYPE_STATUS_PAID;
+                    $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
+                } elseif (in_array($response['order_status'],Transaction::ccavenuePendingStatuses())) {
+                    $transactionModel->status = Transaction::TYPE_STATUS_PENDING;
+                    $transactionModel->gateway_id = !empty($response['reference_no']) ? $response['reference_no'] : (
+                        empty($transactionModel->gateway_id) ? null : $transactionModel->gateway_id
+                    );
+                } else {
+                    $transactionModel->status = Transaction::TYPE_STATUS_FAILED;
+                    $transactionModel->gateway_id = !empty($response['reference_no']) ? $response['reference_no'] : (
+                        empty($transactionModel->gateway_id) ? null : $transactionModel->gateway_id
+                    );
+                }
+    
+                $responseData = \yii\helpers\Json::encode($response);
+                if (empty($responseData)) {
+                    $responseData = serialize($response);
+                }
+                $transactionModel->responseData = $responseData;
+                $transactionModel->response = $responseData;
+                if ($transactionModel->save()) {
+                    $transaction->commit();
+                    if ($transactionModel->status == Transaction::TYPE_STATUS_PAID) {
+                        //After Success Payment Perform some action
+                        Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
+                    }
+                }
+            }
+        } catch (\Exception $ex) {
+            $transaction->rollBack();
+            throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
+        }
+
+    }
+
     private function updateTransaction($gatewayResponse)
     {
         if (!Yii::$app->user->can(AuthItem::TRANSACTION_UPDATE)) {

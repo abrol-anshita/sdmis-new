@@ -76,6 +76,19 @@ class Transaction extends BaseTransaction
     const CCAVENUE_INVALID  = 'Invalid';
     const CCAVENUE_TIMEOUT = 'Timeout';
 
+    // ccavenue other order statuses ( specially on status api )
+    const CCAVENUE_AUTO_CANCELLED     = "Auto-Cancelled";
+    const CCAVENUE_REVERSED           = "Reversed";
+    const CCAVENUE_AWAITED            = "Awaited";
+    const CCAVENUE_CANCELLED          = "Cancelled";
+    const CCAVENUE_CHARGEBACK         = "Chargeback";
+    const CCAVENUE_FRAUD              = "Fraud";
+    const CCAVENUE_INITIATED          = "Initiated";
+    const CCAVENUE_REFUNDED           = "Refunded";
+    const CCAVENUE_SHIPPED            = "Shipped";
+    const CCAVENUE_SYSTEM_REFUND      = "System refund";
+    const CCAVENUE_UNSUCCESSFUL       = "Unsuccessful";
+
     const IS_CONSUMED_YES = 1;
     const IS_CONSUMED_NO = 0;
     const IS_CONSUMED_REFUND = 2;
@@ -969,15 +982,14 @@ class Transaction extends BaseTransaction
                 throw new \components\exceptions\AppException('Sorry, Transaction Id Not Found');
             }
 
-            $params['response'] = \yii\helpers\Json::encode($response);
-            $params['is_processed'] = self::IS_PROCESSED;
+            $params['id'] =  $transaction->id;
+            $params['response'] = $response;
+            $params['amt'] = $response['order_amt'];
             if (isset($response['order_status']) && $response['order_status'] == self::CCAVENUE_SUCCESS) {
                 // updating transaction success
-                $params['gateway_id'] = $response['reference_no'];
-                $params['response_amount'] = $response['order_amt'];
-                $params['response'] = $response;
-                $params['status'] = self::TYPE_STATUS_PAID;
-                $params['is_consumed'] = self::IS_CONSUMED_YES;
+                $params['gateway_id'] = !empty($response['reference_no']) ? $response['reference_no'] : (
+                    empty($transaction->gateway_id) ? null : $transaction->gateway_id
+                );
                 $this->_updateSuccessfulTransaction($params);
                 
                 try {
@@ -987,11 +999,15 @@ class Transaction extends BaseTransaction
                     $this->updateFailedTransaction($transaction->id, $ex->getMessage());
                     continue;
                 }
+            } elseif(in_array($response['order_status'],self::ccavenuePendingStatuses())){
+                $params['gateway_id'] = !empty($response['reference_no']) ? $response['reference_no'] : (
+                    empty($transaction->gateway_id) ? null : $transaction->gateway_id
+                );
+                $this->_updatePendingTransaction($params);
             } else {
                 $params['gateway_id'] = !empty($response['reference_no']) ? $response['reference_no'] : (
                     empty($transaction->gateway_id) ? null : $transaction->gateway_id
                 );
-                $params['status'] = self::TYPE_STATUS_FAILED;
                 $this->_updateFailedTransaction($params);
             }
         }
@@ -1780,6 +1796,27 @@ class Transaction extends BaseTransaction
             self::IS_CONSUMED_REFUND_INITIATED => 'Refund Initiated',
             self::IS_CONSUMED_REFUND_REJECTED => 'Refund Rejected',
             self::IS_CONSUMED_REFUND_FAILED => 'Refund Failed',
+        ];
+    }
+
+    public static function ccavenuePendingStatuses()
+    {
+        return [
+            self::CCAVENUE_AWAITED,
+            self::CCAVENUE_INITIATED
+        ];
+    }
+
+    public static function ccavenueFailedStatuses()
+    {
+        return [
+            self::CCAVENUE_AUTO_CANCELLED,
+            self::CCAVENUE_REVERSED,
+            self::CCAVENUE_CANCELLED,
+            self::CCAVENUE_FRAUD,
+            self::CCAVENUE_REFUNDED,
+            self::CCAVENUE_SYSTEM_REFUND,
+            self::CCAVENUE_UNSUCCESSFUL
         ];
     }
 }

@@ -10,8 +10,13 @@ $this->registerJs('ExamFeeController.selectSubject();');
 $title = '';
 $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 if(!empty($activeExamBlock)){
-    $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
+    $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May Examination ". $activeExamBlock['academicYearCode'] : "Oct-Nov Examination ". $activeExamBlock['academicYearCode'];
     //$title = Yii::$app->params['public.exam.label'];
+}
+if($isFaExam){
+    $fa = 'FA';
+}else{
+    $fa = '';
 }
 ?>
 <?php
@@ -32,7 +37,7 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center">Exam Fee Submission <?= $title;?> Examination</div>
+                                    <div class="inner__wrapper__head text-center"><?= $fa ?> Exam Fee Submission <?= $title;?></div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4">
                                             <div class="page__head-detail">
@@ -75,7 +80,7 @@ $form = ActiveForm::begin([
                                                     <?php endif;?>
                                                     <?php if(!empty($paidSubjects)): ?>
                                                         <tr>
-                                                            <td><strong>Exam Fees Paid Subjects</strong></td>  
+                                                            <td><strong><?= $fa ?> Exam Fees Paid Subjects</strong></td>  
                                                             <td>
                                                                 <?php foreach ($paidSubjects as $paidSubject): ?>
                                                                     <?= $paidSubject. "<br>" ?>
