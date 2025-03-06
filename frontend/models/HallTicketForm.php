@@ -153,7 +153,12 @@ class HallTicketForm extends \yii\base\Model
     public function actionGetData($url, $params = [])
     {
         $curl = curl_init();
-
+        $data =  array(
+            "enrollmentNo"=> $params['enrollmentNo'], 
+            "type" => $params['type']);
+       
+        $data = \yii\helpers\Json::encode($data);
+        
         curl_setopt_array($curl, array(
           CURLOPT_URL => $url,
           CURLOPT_RETURNTRANSFER => true,
@@ -162,9 +167,11 @@ class HallTicketForm extends \yii\base\Model
           CURLOPT_ENCODING => "",
           CURLOPT_MAXREDIRS => 10,
           CURLOPT_TIMEOUT => 30,
+          CURLOPT_HTTPHEADER => array("Content-Type: application/json"),
           CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
           CURLOPT_CUSTOMREQUEST => "POST",
-          CURLOPT_POSTFIELDS => "enrollmentNo={$params['enrollmentNo']}&type={$params['type']}}",
+          CURLOPT_POSTFIELDS => $data
+          //CURLOPT_POSTFIELDS => "enrollmentNo={$params['enrollmentNo']}&type={$params['type']}}",
         ));
 
         $response = curl_exec($curl);
