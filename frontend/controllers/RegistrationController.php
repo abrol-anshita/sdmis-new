@@ -2385,9 +2385,22 @@ class RegistrationController extends AppController
 //             'examEndDate' => '2024-10-31',
 //             'examExtensionDate' => '2024-10-31',
 //         ];
-        if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        //commented for some time
+        // if (empty($activeExamBlock)) {
+        //     throw new \components\exceptions\AppException('Oops!! No active exam block found');
+        // }
+
+        //condition added temporarily
+        $currentDateTime = date('Y-m-d');
+        $endDateTime = date('Y-m-d', strtotime('2025-03-31'));
+        if($currentDateTime > $endDateTime){
+            throw new \components\exceptions\AppException('Oops!! No active exam block foundv vb');
         }
+        $activeExamBlock['academicYearCode'] = 2025;
+        $activeExamBlock['blockCode'] = 11;
+        $activeExamBlock['examStartDate'] = 2025-01-28;
+        //condition added temporarily
+        
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         if (Yii::$app->request->isPost) {
