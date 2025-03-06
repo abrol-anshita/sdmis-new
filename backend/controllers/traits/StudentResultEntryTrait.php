@@ -50,8 +50,8 @@ trait StudentResultEntryTrait
         if($student->stream_code != Stream::STREAM_5CODE){
             throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry Only Opened For Stream-5 Students'));
         }
-        //OBE result entry only allowed for exam fee elegible students
-        if($student->is_exam_fee != Student::EXAM_FEE_ELIGIBLE){
+        //Eligiblity Check for previous year students allowed
+        if($student->academic_year_code != AcademicYear::ACADEMIC_YEAR_2024 && $student->is_exam_fee != Student::EXAM_FEE_ELIGIBLE){
             throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed'));
         }
         if($student->application_status != Student::APPLICATION_STATUS_APPROVED ){
