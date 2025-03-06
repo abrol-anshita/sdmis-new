@@ -528,12 +528,13 @@ class HomeController extends AppController
     {
         $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
 
-        if (empty($activeExamBlock)) {
+        if($isFaExam == 1){
+           $activeExamBlock = \common\models\BlockDate::getActiveFAExamBlock(\common\models\Stream::STREAM_1CODE);
+        }
+        if(empty($activeExamBlock)){
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
 
-//        $activeExamBlock['academicYearCode'] = 2023;
-//        $activeExamBlock['blockCode'] = 12;
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);

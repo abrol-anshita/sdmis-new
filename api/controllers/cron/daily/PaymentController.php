@@ -23,6 +23,7 @@ class PaymentController extends \api\controllers\cron\CronController
         (new Transaction)->createFailedSchedulerJobDaily(Transaction::PAYMENT_TYPE_ICICI);
         (new Transaction)->createFailedSchedulerJobDaily(Transaction::PAYMENT_TYPE_CSC);
         (new Transaction)->createFailedSchedulerJobDaily(Transaction::PAYMENT_TYPE_BOI);
+        (new Transaction)->createFailedSchedulerJobDaily(Transaction::PAYMENT_TYPE_CCAVENUE);
         
         (new BulkTransaction)->createFailedSchedulerJobDaily(StudentFee::PAYMENT_MODE_UBI);
         (new BulkTransaction)->createFailedSchedulerJobDaily(StudentFee::PAYMENT_MODE_IDBI);

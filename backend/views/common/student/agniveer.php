@@ -151,9 +151,9 @@
                                     }
                                     $marks = $model->theory_marks;
                                     return '<div class="field-registrationform-name required"> 
-                                        <input type="text"  maxlength = 2 style="width:100px;text-align: right;" class="theoryMarks marks form-control is__form__field text-uppercase"  
+                                        <input type="text"  maxlength="3" style="width:100px;text-align: right;" class="theoryMarks marks form-control is__form__field text-uppercase"  
                                         value="' . $marks . '" name="" data-subject-code="' . $model->subject_code . '" 
-                                        data-student-guid="' . $model->guid . ' " data-theory-marks="' . $model->theoryMaxMarks .' "placeholder="Marks" aria-required="true" '.$disabled .'"> 
+                                        data-student-guid="' . $model->guid . ' " data-theory-marks="' . $model->theoryMaxMarks .'" placeholder="Marks" aria-required="true" '.$disabled .'"> 
                                     </div>';
                                 }
                                 
@@ -169,7 +169,7 @@
                                     }
                                     $marks = $model->practical_marks;
                                     return '<div class="field-registrationform-name required"> 
-                                        <input type="text"  maxlength = 2 style="width:100px;text-align: right;" class="practMarks marks form-control is__form__field text-uppercase"  
+                                        <input type="text"  maxlength="3" style="width:100px;text-align: right;" class="practMarks marks form-control is__form__field text-uppercase"  
                                         value="' . $marks . '" name="" data-subject-code="' . $model->subject_code . '" 
                                         data-student-guid="' . $model->guid . ' "data-practical-marks="' . $model->practMaxMarks .' "placeholder="Marks" aria-required="true" '.$disabled .'"> 
                                     </div>';
@@ -187,7 +187,7 @@
                                     }
                                     $marks = $model->tma_marks;
                                     return '<div class="field-registrationform-name required"> 
-                                        <input type="text"  maxlength = 2 style="width:100px;text-align: right;" class="tmaMarks marks form-control is__form__field text-uppercase"  
+                                        <input type="text"  maxlength="3" style="width:100px;text-align: right;" class="tmaMarks marks form-control is__form__field text-uppercase"  
                                         value="' . $marks . '" name="" data-subject-code="' . $model->subject_code . '" 
                                         data-student-guid="' . $model->guid . ' "data-tma-marks="' . $model->tmaMaxMarks .'" placeholder="Marks" aria-required="true"'.$disabled .'"> 
                                     </div>';
@@ -203,7 +203,7 @@
                                 'template' => '<div class="action-bars dropdown show">'
                                 . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                 . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                . '{view}{reject}'
+                                . '{view}{reject}{comments}'
                                 . '</ul>'
                                 . '</div>',
                                 'buttons' => [
@@ -214,7 +214,12 @@
                                         $rejectUrl = Url::toRoute(['reject-award-entry']);
                                         return '<li class="red"><a  class="dropdown-item js-rejectAwardEntry" data-url='.$rejectUrl.' data-student-id = '.$model->id.' data-subject-code = '.$model->subject_code.'><i class="icon fa fa-key"></i> Reject</a></li>';
                                     },
-                                    
+                                    'comments' => function ($url, $model, $key) {
+                                        $comment = isset($model->awd_comments) ? $model->awd_comments : 'Reason not Mentioned';
+                                        if($model->awd_status == StudentSubject::AGNIVEER_AWARD_ENTRY_REJECTED){
+                                            return '<li><a  class="dropdown-item js-viewComments" href="'.'javascript:void(0);'.'" data-comments="'.$comment.'"><i class="icon fa fa-key"></i> View Comments</a></li>';
+                                        }
+                                    },
                                     
                                 ],
                                 'headerOptions' => [

@@ -451,7 +451,9 @@ class AuthController extends AdminController
         $records = $activeExamBlock = [];
         if (empty($queryParams)) {
             $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+            if(isset($activeExamBlock) && !empty($activeExamBlock)){
             $records = $this->__commonRcWiseActiveReport($activeExamBlock);
+            }
         } else {
             $records = $this->__commonRcWiseReport($queryParams);
         }
@@ -527,6 +529,7 @@ class AuthController extends AdminController
 
     private function __commonRcWiseActiveReport($activeExamBlock)
     {
+       // echo "<pre>";print_r($activeExamBlock);exit;
         $currentAccountHead = \common\models\AccountHead::getPublicExamAccountHeadData([]);
 
         $params = [];
@@ -649,6 +652,7 @@ class AuthController extends AdminController
      */
     public function actionPcpBatch()
     {
+        ini_set('memory_limit', '1024M');
         //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = 'public-report';
 

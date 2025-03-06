@@ -237,6 +237,10 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->andWhere($tableName . '.tma_reupload_date =:tmaReUploadDate', [':tmaReUploadDate' => $params['tmaReUploadDate']]);
         }
 
+        if(isset($params['tmaUploadDateGreaterThanAndEqual']) && !empty($params['tmaUploadDateGreaterThanAndEqual'])){
+            $modelAQ->andWhere($tableName . '.tma_upload_date >= :tmaUploadDateGreaterThanAndEqual', [':tmaUploadDateGreaterThanAndEqual' => $params['tmaUploadDateGreaterThanAndEqual']]);
+        }
+
         if(isset($params['isTmaReUploadDateNull'])){
             $modelAQ->andWhere($tableName . '.tma_reupload_date IS NULL');
         }

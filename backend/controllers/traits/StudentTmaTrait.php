@@ -1052,6 +1052,7 @@ trait StudentTmaTrait
      * @return type
      */
     private function _getTmaUploaded($params){
+        $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
         $queryParams = [
            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -1061,7 +1062,8 @@ trait StudentTmaTrait
            'joinWithStudent' => 'innerJoin',
            //'studyCenterId' => $params['studyCentreId'],
            'inTmaReceived' => [\common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
-           'isTmaAllocated' => \common\models\StudentSubject::TMA_ALLOCATION_STATUS_PENDING
+           'inTmaAllocated' => [\common\models\StudentSubject::TMA_ALLOCATION_STATUS_PENDING, NULL],
+           'tmaUploadDateGreaterThanAndEqual' => $blockData['tmaStartDate'],
            
         ];
         $mapped = $params['mapped'];
@@ -1096,10 +1098,11 @@ trait StudentTmaTrait
            'subjectCode' => $params['subjectCode'],
            'tmaMediumCode' => $params['mediumCode'],
            'joinWithStudent' => 'innerJoin',
-           'joinWithStudentSubjectTmaLog' => 'innerJoin',
+           //'joinWithStudentSubjectTmaLog' => 'innerJoin',
            //'studyCenterId' => $params['studyCentreId'],
-           'blockCodeTmaLog' => $blockData['blockCode'],
-           'academicYearCode' => $blockData['academicYearCode'],
+           //'blockCodeTmaLog' => $blockData['blockCode'],
+           //'academicYearCode' => $blockData['academicYearCode'],
+           'tmaUploadDateGreaterThanAndEqual' => $blockData['tmaStartDate'],
            'inTmaReceived' => [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
            
         ];

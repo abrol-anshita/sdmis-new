@@ -2317,11 +2317,10 @@ class RegistrationController extends AppController
 
     public function actionExamFa()
     {
-        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        $activeExamBlock = BlockDate::getActiveFAExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
+           throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
         }
-
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');

@@ -359,9 +359,9 @@ class PgWebhook extends BasePgWebhook
             
             $transactionModel->status = $transStatus;
             if (in_array($webhookResponse->pg_type,[Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC])) {
-                $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
-                $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
-                $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
+                $transactionModel->response_amount = !empty($pgResponse['amount']) ? $pgResponse['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($pgResponse['mihpayid']) ? $pgResponse['mihpayid'] : NULL;
+                $transactionModel->failed_msg = !empty($pgResponse['error_Message']) ? $pgResponse['error_Message'] : NULL;
             }
 
             if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_BOI) {

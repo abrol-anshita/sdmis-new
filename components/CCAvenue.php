@@ -15,7 +15,14 @@ class CCAvenue extends \yii\base\Component
 
     private $defaultParameters;
 
-    public $url = "https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction";
+    public $testingOnly = false; // for staging only 
+
+    
+    public $url = "https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction"; // payment request url 
+    
+    // apiUrl Doc https://mars.ccavenue.com/downloads/Updated_API_Document.pdf
+    public $apiDetailsUrl = "https://api.ccavenue.com/apis/servlet/DoWebTran"; // status and other commands api
+    private $apiDetailsResponse;
 
     public function __construct($config = [])
     {
@@ -40,9 +47,11 @@ class CCAvenue extends \yii\base\Component
         $this->merchantId = $params['merchantId'];
         $this->workingKey = $params['workingKey'];
         $this->accessCode = $params['accessCode'];
+        $this->apiDetailsUrl = $params['apiDetailsUrl'];
 
         if (!empty($config['testing']) && $config['testing']) {
             $this->url = 'https://test.ccavenue.com/transaction/transaction.do?command=initiateTransaction';
+            $this->apiDetailsUrl = 'https://apitest.ccavenue.com/apis/servlet/DoWebTrans';
         }
 
         $this->defaultParameters = $this->defaultInitParams();
@@ -105,6 +114,84 @@ class CCAvenue extends \yii\base\Component
         return $responseArray;
     }
 
+    public function processResponse($responseString){
+        $responseArray = [];
+        $decryptValues = explode('&', $responseString);
+        $dataSize = sizeof($decryptValues);
+        for($i = 0; $i < $dataSize; $i++){
+            list($key,$value) = explode('=',$decryptValues[$i]);
+            $responseArray[$key] = $value;
+        }
+        return $responseArray;
+    }
+
+    public function checkStatus($transactionId, $testing = false)
+    {
+        $command = "orderStatusTracker";
+        $request = [
+            'order_no' => $transactionId
+        ];
+        $request = json_encode($request);
+        $encRequest = $this->encrypt($request);
+
+        $postParams = [
+            "enc_request" => $encRequest,
+            "access_code" => $this->accessCode,
+            "request_type" => "JSON",
+            "command" => $command,
+            "order_no" => $transactionId,
+            "version" => "1.2"
+        ];
+
+        $postQueryString = http_build_query($postParams);
+        
+        $this->apiDetailsResponse = null;
+        $this->apiRequest($this->apiDetailsUrl, $postQueryString, 'Check Status');
+        if($testing){
+            return $this->apiDetailsResponse;
+        }
+        if(!empty($this->apiDetailsResponse)){
+            try {
+                $response = json_decode($this->apiDetailsResponse,true);
+                // if(empty($response)){
+                //     return [
+                //         'success' => 111, // sending for debug
+                //         'response' => [
+                //             'status' => 1, // ccavenue status 1 is error
+                //             'error_message' => $response,
+                //             'error_code' => ''
+                //         ]
+                //     ];
+                //     // throw new exceptions\AppException("CCAVENUE Check Status Error - " . $ex->getMessage());
+                // }
+                if(isset($response['status'])){
+                    // status 0 is sent on success 
+                    if($response['status'] == 0){
+                        $encResponse = $response['enc_response'];
+                        $decryptResponse = $this->decrypt($encResponse);
+                        return [
+                            'success' => 1, // check api response status internally 
+                            'response' => $decryptResponse
+                        ];
+                    } elseif($response['status'] == 1) {
+                        // status 1 is sent on failure 
+                        return [
+                            'success' => 0, // check api response status internally
+                            'response' => [
+                                'status' => 1, // ccavenue status 1 is error
+                                'error_message' => !empty($response['error_desc']) ? $response['error_desc'] : $response['enc_response'],
+                                'error_code' => $response['enc_error_code']
+                            ]
+                        ];
+                    }
+                }
+            } catch (\Exception $ex) {
+                throw new exceptions\AppException("CCAVENUE Check Status Error - " . $ex->getMessage());
+            }
+        }
+        return [];
+    }
+
     public function encrypt($plainText)
     {
         $key = $this->hextobin(md5($this->workingKey));
@@ -140,5 +227,35 @@ class CCAvenue extends \yii\base\Component
             $count += 2;
         }
         return $binString;
+    }
+
+    private function apiRequest($url, $postData, $command)
+    {
+        try {
+
+            $curl = curl_init();
+            curl_setopt($curl, CURLOPT_URL, $url);
+            curl_setopt($curl, CURLOPT_POST, 1);
+            curl_setopt($curl, CURLOPT_POSTFIELDS, $postData);
+            curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 30);
+            curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
+            curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
+            $this->apiDetailsResponse = curl_exec($curl);
+            if($this->testingOnly){
+                $returnData['post'] = $postData;
+                $returnData['resp'] = $this->apiDetailsResponse;
+                $returnData['error'] = curl_getinfo($curl);
+                $this->apiDetailsResponse = $returnData;
+            }
+            if (curl_errno($curl)) {
+                throw new exceptions\AppException(curl_error($curl));
+            }
+
+            curl_close($curl);
+        }
+        catch (\Exception $ex) {
+            throw new exceptions\AppException("CCAVENUE {$command} Request Error - " . $ex->getMessage());
+        }
     }
 }

@@ -18,14 +18,22 @@ $form = \yii\bootstrap\ActiveForm::begin([
         'autocomplete' => 'off'
     ],
 ]);
+
+//Check applied for agniveer subjects are only for agniveer students
+$is_agniveer_yes_no = Subject::IS_AGNIVEER_SUBJECT_NO;
+if(in_array(Yii::$app->student->identity->is_special_category, array(Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE))){
+    $is_agniveer_yes_no = Subject::IS_AGNIVEER_SUBJECT; 
+}
 if (Yii::$app->student->identity->stream_code == Stream::STREAM_1CODE) {
     $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
-        'tradeIsNull' => TRUE
+        'tradeIsNull' => TRUE,
+        'isAgniveerOnly' => $is_agniveer_yes_no
     ]);
 }else{
     $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
         'tradeIsNull' => TRUE,
-        'isvocational' => Subject::IS_VOCATIONAL_NO
+        'isvocational' => Subject::IS_VOCATIONAL_NO,
+        'isAgniveerOnly' => $is_agniveer_yes_no
     ]);
 }
 $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
@@ -35,7 +43,8 @@ if ((Yii::$app->student->identity->existing_learner == 1 && Yii::$app->student->
     $newSubjects = \common\models\Subject::getSubjectDropdown(Yii::$app->student->identity->course_code, [
         'onDemand' => 1,
         'tradeIsNull' => TRUE,
-        'isvocational' => Subject::IS_VOCATIONAL_NO
+        'isvocational' => Subject::IS_VOCATIONAL_NO,
+        'isAgniveerOnly' => $is_agniveer_yes_no
     ]);
 }
 foreach ($subjects as $key => $val) {
