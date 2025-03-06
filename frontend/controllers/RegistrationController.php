@@ -2378,29 +2378,18 @@ class RegistrationController extends AppController
     {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
       //  print_r($activeExamBlock);exit;
-//         $activeExamBlock = [
-//             'academicYearCode' => 2024,
-//             'blockCode' => 12,
-//             'examStartDate' => '2024-06-07',
-//             'examEndDate' => '2024-10-31',
-//             'examExtensionDate' => '2024-10-31',
-//         ];
-        //commented for some time
-        // if (empty($activeExamBlock)) {
-        //     throw new \components\exceptions\AppException('Oops!! No active exam block found');
-        // }
-
-        //condition added temporarily
-        $currentDateTime = date('Y-m-d');
-        $endDateTime = date('Y-m-d', strtotime('2025-03-31'));
-        if($currentDateTime > $endDateTime){
-            throw new \components\exceptions\AppException('Oops!! No active exam block foundv vb');
+        // Added for time being
+         $activeExamBlock = [
+             'academicYearCode' => 2025,
+             'blockCode' => 11,
+             'examStartDate' => '2025-01-28',
+             'examEndDate' => '2025-05-31',
+             'examExtensionDate' => '2025-03-31',
+         ];
+        if (empty($activeExamBlock)) {
+             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
-        $activeExamBlock['academicYearCode'] = 2025;
-        $activeExamBlock['blockCode'] = 11;
-        $activeExamBlock['examStartDate'] = 2025-01-28;
-        //condition added temporarily
-        
+      
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         if (Yii::$app->request->isPost) {
