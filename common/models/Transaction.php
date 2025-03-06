@@ -3,6 +3,7 @@
 namespace common\models;
 
 use common\models\base\Transaction as BaseTransaction;
+use common\models\caching\ModelCache;
 use common\models\LogSchedular;
 use components\Helper;
 use Exception;
@@ -380,9 +381,19 @@ class Transaction extends BaseTransaction
         return $model->id;
     }
 
-    public function saveRecord($data)
+    public function saveRecord($data, $checkDuplicate = false)
     {
-        $model = new Transaction;
+        $model = null;
+        if ($checkDuplicate && is_array($data) && !empty($data['transaction_id'])) {
+            $model = Transaction::findByTransactionId($data['transaction_id'], [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+        }
+
+        if (!is_object($model)) {
+            $model = new Transaction;
+        }
+        
         $model->attributes = $data;
         if (!$model->save()) {
             throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->getErrors()));
@@ -623,6 +634,7 @@ class Transaction extends BaseTransaction
             ];
 
             $transactionModel = self::findByParams($params);
+            
             // echo '<pre>'; print_r($transactionModel);die;
             if ($transactionModel == null) {
                 return false;
