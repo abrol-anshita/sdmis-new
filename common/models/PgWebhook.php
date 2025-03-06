@@ -168,7 +168,7 @@ class PgWebhook extends BasePgWebhook
 
     public static function processWebhook()
     {
-
+        set_time_limit(0);
         $webhookResponses = self::findByParams([
                 'isProcessed' => self::IS_PROCESSED_NO,
                 'resultCount' => ModelCache::RETURN_ALL,
