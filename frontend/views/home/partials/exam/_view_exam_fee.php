@@ -22,6 +22,12 @@ if (!empty($activeExamBlock)) {
 //$title = '(RL cases)';
 $this->registerJs('RegistrationController.createUpdate();');
 $action = ['/payment/payu/public-exam'];
+
+if($isFaExam){
+    $fa = 'FA';
+}else{
+    $fa = '';
+}
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -43,7 +49,7 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center">Exam Fees Details for <?= $title; ?></div>
+                                    <div class="inner__wrapper__head text-center"><?= $fa ?> Exam Fees Details for <?= $title; ?></div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4"> 
                                             <div class="page__head-applied">
@@ -80,10 +86,10 @@ $form = ActiveForm::begin([
                                                         </tr>
                                                     <?php endif; ?>
                                                     <tr>
-                                                        <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The Subjects for which you have applied for Examination are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid, 'isFaExam' => $isFaExam]) ?>"><span class="fa fa-pencil mr-1"></span>Edit Subjects</a></span></td>   
+                                                        <td colspan="2" valign="middle" style="background: #efefef; line-height: 2.6;"><strong>The <?= $fa ?> Subjects for which you have applied for Examination are. </strong><span><a id="edit-subject" class="button button--right-res-full button--small button--radius blue" name="button" href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid, 'isFaExam' => $isFaExam]) ?>"><span class="fa fa-pencil mr-1"></span>Edit Subjects</a></span></td>   
                                                     </tr> 
                                                     <tr>
-                                                        <td><strong>Selected Subjects</strong></td>
+                                                        <td><strong>Selected <?= $fa ?> Subjects</strong></td>
                                                         <td colspan="2">
                                                             <?php if (!empty($examSubjects)): ?>
                                                                 <?php foreach ($examSubjects as $subject): ?>
@@ -94,7 +100,7 @@ $form = ActiveForm::begin([
                                                     </tr>
                                                     <?php if (!empty($fee)): ?>
                                                         <tr>
-                                                            <td><strong>Exam Fee Details</strong></td>  
+                                                            <td><strong><?= $fa ?> Exam Fee Details</strong></td>  
                                                             <td>
                                                                 <table class="table table-bordered table-responsive">
                                                                     <tbody>
