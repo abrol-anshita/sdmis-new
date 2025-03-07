@@ -467,9 +467,9 @@ class Transaction extends BaseTransaction
         ];
     }
 
-    public static function getTypeDropdown()
+    public static function getTypeDropdown($removeOptions = [])
     {
-        return [
+        $list=  [
             \common\models\StudentFee::PAYMENT_MODE_UBI => 'UBI',
             \common\models\StudentFee::PAYMENT_MODE_IDBI => 'IDBI',
             \common\models\StudentFee::PAYMENT_MODE_HDFC => 'HDFC',
@@ -478,6 +478,13 @@ class Transaction extends BaseTransaction
             \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET => 'CSC WALLET',
             \common\models\StudentFee::PAYMENT_MODE_CCAVENUE => 'CCAVENUE',
         ];
+
+        if(!empty($removeOptions)){
+            $list = array_filter($list,function($val) use($removeOptions){
+                return !in_array($val, $removeOptions);
+            });
+        }
+        return $list;
     }
 
     public static function getStatusDropdown()

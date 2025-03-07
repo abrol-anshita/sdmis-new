@@ -3097,9 +3097,10 @@ class EserviceController extends AppController
      */
     private function redirectByPaymentMethod($paymentMethod)
     {
-        if ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-            $this->redirect('/payment/icici/eservice');
-        } elseif ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_BOI) {
+        // if ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
+        //     $this->redirect('/payment/icici/eservice');
+        // } else
+        if ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_BOI) {
             $this->redirect('/payment/sab-paisa/eservice');
         } elseif ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_CCAVENUE) {
             $this->redirect('/payment/ccavenue/eservice');
