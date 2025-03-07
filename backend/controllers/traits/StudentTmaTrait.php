@@ -828,9 +828,9 @@ trait StudentTmaTrait
             'studyCentre' => $studyCentre,
         ];
         $data = $model->search($params);
-        $unAllocatedStudents = $data['TotUnAllocatedSubjects'];
-        $unAllocatedbutUnEvaluatedStudents = $data['TotAllocated_UnEvaluatedSubjects'];
-
+            $unAllocatedStudents = isset($data['TotUnAllocatedSubjects'])?$data['TotUnAllocatedSubjects']:'';
+            $unAllocatedbutUnEvaluatedStudents = isset($data['TotAllocated_UnEvaluatedSubjects'])?$data['TotAllocated_UnEvaluatedSubjects']:'';
+     
         //print_r($unAllocatedStudents);die;
         $studyCenterDropdownParams = [];
         if(!empty($regionalCode)){
@@ -854,7 +854,7 @@ trait StudentTmaTrait
             'unAllocatedStudents' => $unAllocatedStudents,
             'unAllocatedbutUnEvaluatedStudents' => $unAllocatedbutUnEvaluatedStudents
         ]);
-       
+    
     }
 
     
