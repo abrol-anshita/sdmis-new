@@ -46,7 +46,7 @@ var EserviceController = (function ($) {
                 }
                 var showStudyCenter = true;
                 $.ajax({
-                    url: baseHttp + '/registration/get-state',
+                    url: baseHttpPath + '/registration/get-state',
                     method: 'post',
                     data: {country: country, showStudyCenter: showStudyCenter},
                     success: function (data) {
@@ -65,7 +65,7 @@ var EserviceController = (function ($) {
                 }
                 var district = $('#changestudycenter-study_center_district').val();
                 $.ajax({
-                    url: baseHttp + '/registration/get-district',
+                    url: baseHttpPath + '/registration/get-district',
                     method: 'post',
                     data: {state: state},
                     success: function (data) {
