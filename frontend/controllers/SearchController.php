@@ -308,12 +308,12 @@ class SearchController extends AppController
         pr($result);
     }
 
-    public function actionTestIcici()
-    {
-        $cscObj = new \components\Icici(['paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_ICICI]);
-        $result = $cscObj->retrieveTransactionDetail('51d4b969351cabf53720');
-        pr($result);
-    }
+    // public function actionTestIcici()
+    // {
+    //     $cscObj = new \components\Icici(['paymentMethod' => \common\models\StudentFee::PAYMENT_MODE_ICICI]);
+    //     $result = $cscObj->retrieveTransactionDetail('51d4b969351cabf53720');
+    //     pr($result);
+    // }
 
     public function actionWalletRefund()
     {
