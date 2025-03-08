@@ -126,11 +126,14 @@ $ip_address = \components\Helper::GetUserIp();
                     <td width="100%"  valign="top" align="left">
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
-                                <td style="width:70%;"  align="left">
-                                    <img align="left" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo-2024-new.png" style="margin-left:0mm; height:90px"/>
+                                <td style="width:15%;" valign="middle" align="left">
+                                    <img align="" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-icon-2025.jpeg" style="margin-left:4mm; height:100px; width: 80%;"/>
+                                </td>
+                                <td style="width:55%;"  align="left">
+                                    <img align="left" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo-2025.png" style="margin-left:0mm; height:90px; margin-top: 7px;"/>
                                 </td>
                                 <td style="width:30%;" valign="middle" align="left">
-                                    <img align="" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/ajadi_hall_ticket.JPG" style="margin-left:10mm; height:100px"/>
+                                    <img align="" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/viksit-bharat-official-logo.jpg" style="margin-left:4mm; height:100px; width: 95%;"/>
                                 </td>
                             </tr>
                         </table>
