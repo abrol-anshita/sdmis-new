@@ -23,8 +23,7 @@ $this->title = 'Hall Ticket';
         <div class="check__element-content is__form"> 
             
             <figure>
-                <img align="left" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-icon-2025.jpeg" alt="Intimation / Hall Ticket For <?= \Yii::$app->params['public.exam.label'] ?> - Secondary & Sr. Secondary Examination" class="img-fluid" style="width:24%; height: 170px;"/>
-                <img align="right" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo-2025.png" alt="Intimation / Hall Ticket For <?= \Yii::$app->params['public.exam.label'] ?> - Secondary & Sr. Secondary Examination" class="img-fluid" style="width:70%; margin-top: 30px;"/>
+                <img align="center" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/logo-nios-2025-new.png" alt="Intimation / Hall Ticket For <?= \Yii::$app->params['public.exam.label'] ?> - Secondary & Sr. Secondary Examination" class="img-fluid" />
             </figure> 
             <h2 class="title">Hall Ticket for Secondary and Senior Secondary courses for  <?= \Yii::$app->params['public.exam.hallticketlabel'] ?>  Public Exams
 </h2>
