@@ -78,7 +78,7 @@ class TransactionController extends AdminController
                     }
                     // print_r($response);die;
                     $this->updateBoiTransaction($response);
-                } elseif($method = \common\models\Transaction::PAYMENT_TYPE_CCAVENUE){
+                } elseif($method == \common\models\Transaction::PAYMENT_TYPE_CCAVENUE){
                     // processCCavenueScheduler
                     $obj = new \components\CCAvenue(['paymentMethod' => \common\models\Transaction::PAYMENT_TYPE_CCAVENUE]);
                     
@@ -89,7 +89,7 @@ class TransactionController extends AdminController
                     $payu = new \components\PayuMoney(['paymentMethod' => $method]);
                     $payu->verifyPayment($txnId);
                     $response = $payu->response;
-                    if(!empty($response) && in_array($method, [StudentFee::PAYMENT_MODE_UBI, StudentFee::PAYMENT_MODE_IDBI, StudentFee::PAYMENT_MODE_HDFC])){
+                    if(!empty($response) && in_array($method, [StudentFee::PAYMENT_MODE_UBI, StudentFee::PAYMENT_MODE_IDBI, StudentFee::PAYMENT_MODE_HDFC, StudentFee::PAYMENT_MODE_IHDFC, StudentFee::PAYMENT_MODE_SYNDICATE])){
                         $responseData = $response['transaction_details'][$txnId];
                         $this->updateTransaction($responseData);
                     }
@@ -278,10 +278,11 @@ class TransactionController extends AdminController
                 $transaction->rollBack();
                 throw new AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());
             }
-        } elseif($gatewayResponse['status'] == Transaction::PAYMENT_FAILURE) {
-            $transactionModel = Transaction::findByTransactionId($gatewayResponse['txnid'], [
+        } elseif(!empty($gatewayResponse['pgreferenceno'])) {
+            $transactionModel = Transaction::findByTransactionId($gatewayResponse['pgreferenceno'], [
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
             ]);
+            // print_r($transactionModel);die;
             
             if (empty($transactionModel)) {
                 throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
@@ -290,8 +291,8 @@ class TransactionController extends AdminController
             $transStatus = Transaction::TYPE_STATUS_FAILED;
 
             $transactionModel->status = $transStatus;
-            $transactionModel->response_amount = !empty($gatewayResponse['amount']) ? $gatewayResponse['amount'] : NULL;
-            $transactionModel->gateway_id = !empty($gatewayResponse['mihpayid']) ? $gatewayResponse['mihpayid'] : NULL;
+            $transactionModel->response_amount = is_numeric($gatewayResponse['amount']) ? $gatewayResponse['amount'] : NULL;
+            $transactionModel->gateway_id = !empty($gatewayResponse['ezpaytranid']) ? $gatewayResponse['ezpaytranid'] : NULL;
             $transactionModel->failed_msg = !empty($gatewayResponse['error_Message']) ? $gatewayResponse['error_Message'] : NULL;
             
             $responseData = \yii\helpers\Json::encode($gatewayResponse);
