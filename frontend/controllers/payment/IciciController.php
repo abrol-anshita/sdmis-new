@@ -28,32 +28,37 @@ class IciciController extends BasePaymentController
     
     public function actionRegistration()
     {
-        $this->appModule = StudentFee::MODULE_REGISTRATION;
-        return parent::actionRequest();
+        throw new AppException("Invalid Payment Gateway.");
+        // $this->appModule = StudentFee::MODULE_REGISTRATION;
+        // return parent::actionRequest();
     }
     
     public function actionEservice()
     {
-        $this->appModule = StudentFee::MODULE_E_SERVICES;
-        return parent::actionRequest();
+        throw new AppException("Invalid Payment Gateway.");
+        // $this->appModule = StudentFee::MODULE_E_SERVICES;
+        // return parent::actionRequest();
     }
     
     public function actionResultCorrection()
     {
-        $this->appModule = StudentFee::MODULE_RESULT_CORRECTION;
-        return parent::actionRequest();
+        throw new AppException("Invalid Payment Gateway.");
+        // $this->appModule = StudentFee::MODULE_RESULT_CORRECTION;
+        // return parent::actionRequest();
     }
     
     public function actionPublicExam()
     {
-        $this->appModule = StudentFee::MODULE_EXAM_FEE;
-        return parent::actionRequest();
+        throw new AppException("Invalid Payment Gateway.");
+        // $this->appModule = StudentFee::MODULE_EXAM_FEE;
+        // return parent::actionRequest();
     }
 
     public function actionRecheck()
     {
-        $this->appModule = StudentFee::MODULE_RECHECK_FEE;
-        return parent::actionRequest();
+        throw new AppException("Invalid Payment Gateway.");
+        // $this->appModule = StudentFee::MODULE_RECHECK_FEE;
+        // return parent::actionRequest();
     }
     
     public function actionResponse()

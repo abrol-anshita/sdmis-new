@@ -483,7 +483,7 @@ class BulkTransaction extends BaseBulkTransaction
                 'inPayStatus' => [
                     self::TYPE_STATUS_FOR_CREATED,
                     self::TYPE_STATUS_PENDING,
-                    self::TYPE_STATUS_FAILED,
+                    // self::TYPE_STATUS_FAILED,
 //                    self::TYPE_STATUS_FOR_APPROVAL
                 ],
                 'bankType' => $paymentGateway,
@@ -648,6 +648,7 @@ class BulkTransaction extends BaseBulkTransaction
     
     public static function updateAfterPaymentSuccess($bulkTransactionModel)
     {
+        set_time_limit(0);
         $bulkTransactionDetails = BulkTransactionDetail::findByBulkTransactionId($bulkTransactionModel->id, [
             'resultCount' => caching\ModelCache::RETURN_ALL
         ]);
@@ -661,6 +662,7 @@ class BulkTransaction extends BaseBulkTransaction
             else{
                 $transactionId =  $bulkTransactionModel->transaction_id . '-'. $i;
             }
+            
             $data = [
                 'gateway_id' => $bulkTransactionDetail['student_id']."_".$bulkTransactionModel->gateway_id,
                 'transaction_id' => $transactionId,
@@ -681,7 +683,7 @@ class BulkTransaction extends BaseBulkTransaction
             ];
 
             $transactionObj = new Transaction;
-            $transactionModel = $transactionObj->saveRecord($data);
+            $transactionModel = $transactionObj->saveRecord($data, true);
             $i = $i + 1;
 
             Transaction::updateStudentFee($transactionModel->student_id, $transactionModel->student_fees_id, $transactionModel->id);
