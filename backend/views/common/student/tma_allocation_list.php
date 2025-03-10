@@ -15,6 +15,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
 
 $mediumData = components\Helper::buildModelData(\common\models\Medium::getAll(['selectCols' => ['code','name']]),'code');
 $subjectData = components\Helper::buildModelData(\common\models\Subject::getAll(['selectCols' => ['code','name']]),'code');
+
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
@@ -91,7 +92,7 @@ $subjectData = components\Helper::buildModelData(\common\models\Subject::getAll(
                                 'label' => 'Subject',
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($model) use($subjectData){
-                                    return $model->subject_code . ( !empty($subjectData[ $model->subject_code ]) ? (' - ' . $subjectData[ $model->subject_code ]) : '');
+                                    return $model->subject_code . ( !empty($subjectData[ $model->subject_code ]['name']) ? (' - ' . $subjectData[ $model->subject_code ]['name']) : '');
                                 }
                             ],
                             [
@@ -99,7 +100,7 @@ $subjectData = components\Helper::buildModelData(\common\models\Subject::getAll(
                                 'label' => 'Medium',
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($model) use($mediumData) {
-                                    return $model->tma_medium_code . ( !empty($subjectData[ $model->tma_medium_code ]) ? (' - ' . $mediumData[ $model->tma_medium_code ]) : '');
+                                    return $model->tma_medium_code . ( !empty($mediumData[ $model->tma_medium_code ]['name']) ? (' - ' . $mediumData[ $model->tma_medium_code ]['name']) : '');
                                 }
                             ],
 
