@@ -12,6 +12,9 @@ $this->registerJs('TmaAllocationController.createUpdate();');
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / TMA Marking ', 'url' => Url::toRoute(['student/tma-student-subject-list'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
+$mediumData = components\Helper::buildModelData(\common\models\Medium::getAll(['selectCols' => ['code','name']]),'code');
+$subjectData = components\Helper::buildModelData(\common\models\Subject::getAll(['selectCols' => ['code','name']]),'code');
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
@@ -87,16 +90,16 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'attribute' => 'subject_code',
                                 'label' => 'Subject',
                                 'sortLinkOptions' => ['class' => 'sort'],
-                                'value' => function ($model) {
-                                    return $model->subject_code . ' - ' . $model->subjectCode->name;
+                                'value' => function ($model) use($subjectData){
+                                    return $model->subject_code . ( !empty($subjectData[ $model->subject_code ]) ? (' - ' . $subjectData[ $model->subject_code ]) : '');
                                 }
                             ],
                             [
                                 'attribute' => 'tma_medium_code',
                                 'label' => 'Medium',
                                 'sortLinkOptions' => ['class' => 'sort'],
-                                'value' => function ($model) {
-                                    return !empty($model->tmaMediumCode->name) ? $model->tmaMediumCode->name : '';
+                                'value' => function ($model) use($mediumData) {
+                                    return $model->tma_medium_code . ( !empty($subjectData[ $model->tma_medium_code ]) ? (' - ' . $mediumData[ $model->tma_medium_code ]) : '');
                                 }
                             ],
 
