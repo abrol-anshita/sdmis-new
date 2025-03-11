@@ -32,6 +32,7 @@ class HallTicketForm extends \yii\base\Model
     public $enableTheroyHallTicket = TRUE;
     
     const HALL_TICKET_URL = "https://examsapi.nios.ac.in/v1/student/index";
+    //const HALL_TICKET_URL = "http://dev.exam-portal-api.com/v1/student/index";
     const FA_HALL_TICKET_URL = "https://examsapi.nios.ac.in/v1/student/fa-hall-ticket";
    // const FA_HALL_TICKET_URL = "http://dev.exam-portal-api.com/v1/student/fa-hall-ticket";
     const CENTER_DATA_URL = "https://examsapi.nios.ac.in/v1/exam-center/get";
@@ -175,6 +176,7 @@ class HallTicketForm extends \yii\base\Model
         ));
 
         $response = curl_exec($curl);
+        //print_r($response);exit;
         $err = curl_error($curl);
 
         curl_close($curl);
