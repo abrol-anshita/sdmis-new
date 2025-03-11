@@ -1,10 +1,12 @@
 <?php
+
 namespace common\models\search;
 
 use Yii;
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 use common\models\CourseGroup;
+
 /**
  * Description of CourseGroupSearch
  *
@@ -41,7 +43,7 @@ class CourseGroupSearch extends CourseGroup
     public function search($params)
     {
         $query = CourseGroup::find()
-                ->where('course_group.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+            ->where('course_group.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -51,7 +53,7 @@ class CourseGroupSearch extends CourseGroup
         ]);
 
         $this->load($params);
-        
+
         $query->andFilterWhere([
             'parent_id' => $this->parent_id,
             'course_code' => $this->course_code
