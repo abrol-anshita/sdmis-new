@@ -41,6 +41,14 @@ class CourseGroupSubjectSearch extends CourseGroupSubject
     {
         $query = CourseGroupSubject::find();
         
+        $query->select([
+            'course_group_subject.*',
+            'course_group.name as courseGroupName',
+            'subject.name as subjectName'
+        ]);
+        $query->leftJoin('course_group', 'course_group_subject.course_group_id=course_group.id');
+        $query->leftJoin('subject', 'subject.code=course_group.subject_code');
+        
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [

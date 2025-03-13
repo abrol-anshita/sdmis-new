@@ -41,17 +41,14 @@ class BlockDateController extends AdminController
         if (!Yii::$app->user->can(AuthItem::BLOCK_DATE_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
-        if($streamCode !== NULL && $blockCode !== NULL && $academicYearCode !== NULL) {
+
+        $model = new BlockDate;
+        $model->created_by = Yii::$app->user->id;
+        if ($streamCode !== NULL && $blockCode !== NULL && $academicYearCode !== NULL) {
             $model = $this->findByModel($streamCode, $blockCode, $academicYearCode);
-            $model->modified_by = Yii::$app->user->id;
         }
-        else {
-            $model = new BlockDate;
-            $model->created_by = Yii::$app->user->id;
-            $model->modified_by = Yii::$app->user->id;
-        }        
-        
+        $model->modified_by = Yii::$app->user->id;
+
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
             if ($model->load($postParams) && $model->validate() && $model->save()) {
@@ -60,7 +57,7 @@ class BlockDateController extends AdminController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        
+
         return $this->render('save', ['model' => $model]);
     }
 
@@ -78,8 +75,7 @@ class BlockDateController extends AdminController
 
             $this->setSuccessMessage('Block Date deleted successfully.');
             return $this->redirect(\yii\helpers\Url::toRoute(['block-date/index']));
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
@@ -96,8 +92,7 @@ class BlockDateController extends AdminController
             $model->save(TRUE, ['is_active']);
 
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
@@ -113,8 +108,7 @@ class BlockDateController extends AdminController
             foreach ($blocks as $block) {
                 echo "<option value='" . $block['code'] . "'>" . $block['name'] . "</option>";
             }
-        }
-        else {
+        } else {
             echo "<option value=''>Select Block</option>";
         }
     }
@@ -122,17 +116,16 @@ class BlockDateController extends AdminController
     private function findByModel($streamCode, $blockCode = NULL, $academicYearCode = NULL)
     {
         $model = BlockDate::findByKeys([
-                    'streamCode' => $streamCode,
-                    'blockCode' => $blockCode,
-                    'academicYearCode' => $academicYearCode,
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'streamCode' => $streamCode,
+            'blockCode' => $blockCode,
+            'academicYearCode' => $academicYearCode,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         if ($model === NULL) {
             throw new \components\exceptions\AppException("Oops! You trying to access block date doesn't exist or deleted.");
         }
-        
+
         return $model;
     }
-
 }

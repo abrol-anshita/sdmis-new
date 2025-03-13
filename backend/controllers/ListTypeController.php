@@ -14,13 +14,13 @@ use common\models\AuthItem;
  */
 class ListTypeController extends AdminController
 {
-    
+
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasModulePermission(AuthItem::LISTTYPE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         return parent::beforeAction($action);
     }
 
@@ -32,8 +32,8 @@ class ListTypeController extends AdminController
         $searchModel = new \common\models\search\ListTypeSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -83,8 +83,7 @@ class ListTypeController extends AdminController
 
             $this->setSuccessMessage('List type has been deleted successfully.');
             return $this->redirect(\yii\helpers\Url::toRoute(['list-type/index']));
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
@@ -101,12 +100,11 @@ class ListTypeController extends AdminController
             $model->save(TRUE, ['is_active']);
 
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-    
+
     private function findByModel($guid)
     {
         $model = ListType::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
@@ -115,5 +113,4 @@ class ListTypeController extends AdminController
         }
         return $model;
     }
-
 }
