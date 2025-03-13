@@ -37,17 +37,6 @@ $showSearchCls = (isset($searchParams['SubjectSearch']) && array_filter($searchP
             <div class="form-grider design1">
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                     <div class="form-group field-subjectsearch-course_code">
-
-<!--                        <select id="subjectsearch-course_code" class="chzn-select" name="SubjectSearch[course_code]" style="display: none;">
-                            <option value="">Select Course</option>
-                            <?php $data = common\models\Course::getCourseDropdown(); ?>
-                            <?php foreach($data as $value => $title) : ?>
-                                <option value="<?= $value ?>" <?= $model->course_code == $value ? 'selected' : '' ?> ><?= $title;?></option>
-                            <?php endforeach; ?>
-                             <option value="">Select Course</option>
-                            <option value="2">Secondary</option>
-                            <option value="3">Senior Secondary</option> 
-                        </select>-->
                         <?=
                             $form->field($model, 'course_code', [
                                 'template' => "{label}\n{input}\n{hint}\n{error}",
@@ -83,10 +72,10 @@ $showSearchCls = (isset($searchParams['SubjectSearch']) && array_filter($searchP
 
 <!--                        <select id="subjectsearch-is_practical" class="chzn-select" name="SubjectSearch[is_practical]" style="display: none;">
                             <option value="">Is Practical</option>
-                            <?php $data = ['1' => 'Yes', '0' => 'No']; ?>
-                            <?php foreach($data as $value => $title) : ?>
-                                <option value="<?= $value ?>" <?= (!in_array($model->is_practical,[null,""],true) && $model->is_practical == $value) ? 'selected' : '' ?> ><?= $title;?></option>
-                            <?php endforeach; ?>
+                            <?php // $data = ['1' => 'Yes', '0' => 'No']; ?>
+                            <?php // foreach($data as $value => $title) : ?>
+                                <option value="<?= ''//$value ?>" <?= ''//(!in_array($model->is_practical,[null,""],true) && $model->is_practical == $value) ? 'selected' : '' ?> ><?=''// $title;?></option>
+                            <?php //endforeach; ?>
                         </select>
                         <p class="help-block help-block-error"></p>-->
                         <?=

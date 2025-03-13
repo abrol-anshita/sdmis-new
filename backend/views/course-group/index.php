@@ -52,14 +52,16 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($data) {
-                                    return (isset($data->courseCode->name)) ? $data->courseCode->name : '';
+                                    return $data->courseName;
+                                    // return (isset($data->courseCode->name)) ? $data->courseCode->name : '';
                                 }
                             ],
                             [
                                 'attribute' => 'parent_id',
                                 'label' => 'Parent Course Group ',
                                 'value' => function ($data) {
-                                    return (isset($data->parent->name)) ? $data->courseCode->name . ' - ' . $data->parent->name : '';
+                                    return $data->courseName . ' - ' . $data->parentName;
+                                    // return (isset($data->parent->name)) ? $data->courseCode->name . ' - ' . $data->parent->name : '';
                                 }
                             ],
                             [
@@ -68,11 +70,10 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($data) {
-                                    return (isset($data->courseCode->name)) ? $data->courseCode->name . ' - ' . $data->name : '';
+                                    return $data->courseName . ' - ' . $data->name;
+                                    // return (isset($data->courseCode->name)) ? $data->courseCode->name . ' - ' . $data->name : '';
                                 }
                             ],
-
-
                             [
                                 'attribute' => 'is_active',
                                 'label' => 'Status',

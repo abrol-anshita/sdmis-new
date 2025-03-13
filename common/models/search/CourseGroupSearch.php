@@ -42,8 +42,19 @@ class CourseGroupSearch extends CourseGroup
      */
     public function search($params)
     {
+        $selectCols = [
+            'course_group.*',
+            'course.name as courseName',
+            'parent.name as parentName'
+
+        ];
         $query = CourseGroup::find()
+            ->select($selectCols)
             ->where('course_group.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+
+
+        $query->leftJoin('course_group parent', 'parent.id=course_group.parent_id');
+        $query->leftJoin('course', 'course_group.course_code=course.code');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

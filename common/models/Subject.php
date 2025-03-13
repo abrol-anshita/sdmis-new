@@ -33,6 +33,9 @@ class Subject extends BaseSubject
     const SUBJECT_INDIAN_SIGN_LANGUAGE = 230;
     const SUBJECT_FABRICATION_MODULING_AND_WELDING = 900;
 
+    // for SubjectSearch
+    public $courseName;
+
     public function rules()
     {
         $baseRules = parent::rules();
