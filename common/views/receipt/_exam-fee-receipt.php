@@ -24,6 +24,12 @@ if ($type == Student::TMA_REGISRTATION) {
     $this->title = 'Exam Fee Receipt';
     $header = 'Exam Fees Receipt for '. $title;
     $applicationStatus = 'Exam Fee Confirmed';
+
+    if($isFaExam){
+        $this->title = 'FA Exam Fee Receipt';
+        $header = 'FA Exam Fees Receipt for '. $title;
+        $applicationStatus = 'FA Exam Fee Confirmed';
+    }
 }
 ?>
 <style>
@@ -112,9 +118,15 @@ if ($type == Student::TMA_REGISRTATION) {
                                                             <?php endif; ?>
                                                         </td>   
                                                     </tr>
-                                                    <?php if (!empty($studentFee)): ?>
-                                                        <tr>
-                                                            <td><strong>Exam Fee Details</strong></td>
+                                                    <?php if (!empty($studentFee)): 
+                                                        if($isFaExam){
+                                                            $examFeeTitle = 'FA Exam Fee Details';
+                                                        }else{
+                                                            $examFeeTitle = 'Exam Fee Details';
+                                                        }
+                                                        ?>
+                                                        <tr> 
+                                                            <td><strong><?= $examFeeTitle ?></strong></td>
                                                             <td>
                                                                 <table class="table table-bordered table-responsive">
                                                                     <tbody>

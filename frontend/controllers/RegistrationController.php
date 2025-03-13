@@ -2425,6 +2425,24 @@ class RegistrationController extends AppController
                 $this->setErrorMessage('No exam fee found.');
                 return $this->refresh();
             }
+
+            //check for exam fee paid for FA exams or not
+            if(!empty($studentExamFee)){
+                $list = [];
+                foreach (($studentExamFee['feeIds']) as $key => $value) {
+                    if(!empty($value)){
+                        $studentFeeOtherDetails = StudentFee::findById($value, [
+                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                        ]);
+                    }
+                    if(!empty($studentFeeOtherDetails['other_details'])){
+                        $list['otherDetails'] = json_decode($studentFeeOtherDetails['other_details'], true);
+                    }else{
+                        $list['otherDetails'] = NULL;
+                    }
+                }
+                $isFaExam = ($list['otherDetails']['isFaExam']) == 1 ? '1' : '';
+            }
             
             $transactions = \common\models\Transaction::findByStudentId($studentModel['id'], [
                         'studentFeeId' => $studentExamFee['feeIds'],
@@ -2437,7 +2455,8 @@ class RegistrationController extends AppController
                         'studentFee' => $studentExamFee,
                         'subjects' => $examSubjects,
                         'transactions' => $transactions,
-                        'type' => Student::EXAM_REGISRTATION
+                        'type' => Student::EXAM_REGISRTATION,
+                        'isFaExam' => $isFaExam
             ]);
         }
         return $this->render('exam/_registration', [
