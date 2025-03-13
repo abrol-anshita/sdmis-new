@@ -522,6 +522,11 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                         Download Exam Fee Receipt
                                                     </a> 
                                                 </li>
+                                                <li class="">
+                                                    <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
+                                                        Download FA Exam Fee Receipt
+                                                    </a> 
+                                                </li>
                                                <li>
                                                     <a href="<?= Url::toRoute(['/search']) ?>" target="_blank">
                                                     Hall Ticket <?= \Yii::$app->params['public.exam.hallticketlabel'] ?> 
