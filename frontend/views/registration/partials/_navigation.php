@@ -523,7 +523,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     </a> 
                                                 </li>
                                                 <li class="">
-                                                    <a href="<?= Url::toRoute(['/registration/exam-fee-receipt']); ?>"> 
+                                                    <a href="<?= Url::toRoute(['/registration/exam-fee-receipt?fa=1']); ?>"> 
                                                         Download FA Exam Fee Receipt
                                                     </a> 
                                                 </li>

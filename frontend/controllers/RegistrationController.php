@@ -2374,7 +2374,7 @@ class RegistrationController extends AppController
         return $this->render('exam/_basic-detail-exam', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
     }
 
-   public function actionExamFeeReceipt()
+   public function actionExamFeeReceipt($fa = null)
     {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
       //  print_r($activeExamBlock);exit;
@@ -2382,14 +2382,14 @@ class RegistrationController extends AppController
          $activeExamBlock = [
              'academicYearCode' => 2025,
              'blockCode' => 11,
-             'examStartDate' => '2025-01-28',
+             'examStartDate' => '2024-12-28',
              'examEndDate' => '2025-05-31',
              'examExtensionDate' => '2025-03-31',
          ];
         if (empty($activeExamBlock)) {
              throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
-      
+        $isFa = !empty($fa)? "1": "";
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         if (Yii::$app->request->isPost) {
@@ -2407,41 +2407,27 @@ class RegistrationController extends AppController
                         'joinWithSubject' => 'innerJoin',
                         'orderBy' => ['subject.name' => SORT_ASC],
                         'academicYearCode' => $activeExamBlock['academicYearCode'],
-                        'blockCode' => $activeExamBlock['blockCode']
+                        'blockCode' => $activeExamBlock['blockCode'],
+                        'isFa' => isset($fa)? $fa :0
             ]);
             if (empty($examSubjects)) {
                 $this->setErrorMessage('You have not submitted the exam subjects.');
                 return $this->refresh();
             }
-            $isExamFeePaid = StudentFee::checkStudentFeeStatus(['studentId' => $studentModel['id'], 'module' => StudentFee::MODULE_EXAM_FEE]);
+            $isExamFeePaid = StudentFee::checkStudentFeeStatus(['studentId' => $studentModel['id'], 'module' => StudentFee::MODULE_EXAM_FEE, 'isFa' => $isFa]);
             if (empty($isExamFeePaid)) {
                 $this->setErrorMessage('You have not paid the exam fee.');
                 return $this->refresh();
             }
+           // print_r($activeExamBlock);exit;
             $studentExamFee = StudentFee::getStudentExamFeeByStudentId($studentModel['id'], [
-                       'createdOn' => strtotime($activeExamBlock['examStartDate'])
+                       'createdOn' => strtotime($activeExamBlock['examStartDate']),
+                       'isFaExam' => $isFa,
             ]);
+            
             if (empty($studentExamFee)) {
                 $this->setErrorMessage('No exam fee found.');
                 return $this->refresh();
-            }
-
-            //check for exam fee paid for FA exams or not
-            if(!empty($studentExamFee)){
-                $list = [];
-                foreach (($studentExamFee['feeIds']) as $key => $value) {
-                    if(!empty($value)){
-                        $studentFeeOtherDetails = StudentFee::findById($value, [
-                            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-                        ]);
-                    }
-                    if(!empty($studentFeeOtherDetails['other_details'])){
-                        $list['otherDetails'] = json_decode($studentFeeOtherDetails['other_details'], true);
-                    }else{
-                        $list['otherDetails'] = NULL;
-                    }
-                }
-                $isFaExam = ($list['otherDetails']['isFaExam']) == 1 ? '1' : '';
             }
             
             $transactions = \common\models\Transaction::findByStudentId($studentModel['id'], [
@@ -2456,7 +2442,7 @@ class RegistrationController extends AppController
                         'subjects' => $examSubjects,
                         'transactions' => $transactions,
                         'type' => Student::EXAM_REGISRTATION,
-                        'isFaExam' => $isFaExam
+                        'isFaExam' => $isFa
             ]);
         }
         return $this->render('exam/_registration', [
