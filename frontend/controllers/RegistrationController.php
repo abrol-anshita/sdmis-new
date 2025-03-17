@@ -2382,7 +2382,7 @@ class RegistrationController extends AppController
          $activeExamBlock = [
              'academicYearCode' => 2025,
              'blockCode' => 11,
-             'examStartDate' => '2024-12-28',
+             'examStartDate' => '2024-11-21',
              'examEndDate' => '2025-05-31',
              'examExtensionDate' => '2025-03-31',
          ];
