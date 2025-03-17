@@ -1129,13 +1129,35 @@ class Transaction extends BaseTransaction
                 $response = $Obj->retrieveTransactionDetail($pendingTransactionId);
                 // empty ICICI response
                 if (empty($response)) {
-                    Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED, 'status' => self::TYPE_STATUS_FAILED], ['id' => $transactionIds]);
+                    Transaction::updateAll([
+                        'is_processed' => self::IS_PROCESSED_FAILED, 
+                        'status' => self::TYPE_STATUS_FAILED,
+                        'failed_msg' => 'No Response Captured from ICICI',
+                        'modified_on' => strtotime('now')
+                    ], ['transaction_id' => $pendingTransactionId]);
+                    continue;
+                }
+                if(empty($response['pgreferenceno'])){
+                    Transaction::updateAll([
+                        'is_processed' => self::IS_PROCESSED_FAILED, 
+                        'status' => self::TYPE_STATUS_FAILED,
+                        'failed_msg' => is_array($response) ? json_encode($response) : $response,
+                        'modified_on' => strtotime('now')
+                    ], ['transaction_id' => $pendingTransactionId]);
                     continue;
                 }
                 $model = Transaction::findByParams(['transactionId' => $response['pgreferenceno']]);
                 if ($model === null) {
+                    Transaction::updateAll([
+                        'is_processed' => self::IS_PROCESSED_FAILED, 
+                        'status' => self::TYPE_STATUS_FAILED,
+                        'failed_msg' => 'transaction_id: ' . $response['pgreferenceno'] .' not found('.$pendingTransactionId.')',
+                        'modified_on' => strtotime('now')
+                    ], ['transaction_id' => $pendingTransactionId]);
                     continue;
                 }
+                
+                // setting up params
                 $params = array();
                 $params['id'] =  $model['id'];
                 $params['gateway_id'] = !empty($response['ezpaytranid']) ? $response['ezpaytranid'] : null;
