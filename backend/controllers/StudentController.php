@@ -64,7 +64,6 @@ class StudentController extends common\StudentController
 
     public function actionTestIcici()
     {
-
         $records = Yii::$app->db->createCommand("
         SELECT `transaction`.`id` FROM `transaction` WHERE  `status`='CREATED' AND `type`='ICICI' AND DATE(FROM_UNIXTIME(`transaction`.`created_on`)) >= '2024-04-01'
         ")->queryAll();
@@ -74,6 +73,8 @@ class StudentController extends common\StudentController
         }
 
         $records = \yii\helpers\ArrayHelper::getColumn($records, 'id', false);
+        $recordsCount = count($records);
+        set_time_limit(($recordsCount * (2 * 60) )); // setting time limit per record
         echo "<pre>";
         print_r($records);
         echo "<br>";
