@@ -1136,6 +1136,11 @@ class Transaction extends BaseTransaction
                     Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED, 'status' => self::TYPE_STATUS_FAILED], ['id' => $transactionIds]);
                     continue;
                 }
+                
+                if($response['status'] == 'NotInitiated'){
+                    Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED, 'status' => self::TYPE_STATUS_FAILED], ['id' => $transactionIds]);
+                    continue;
+                }
                 $model = Transaction::findByParams(['transactionId' => $response['pgreferenceno']]);
                 if ($model === null) {
                     continue;
