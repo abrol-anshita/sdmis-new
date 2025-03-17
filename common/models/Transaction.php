@@ -535,7 +535,11 @@ class Transaction extends BaseTransaction
                 if (!empty($otherDetails[0]['eservice_id'])) {
                     $transactionData[$key]['eservice_id'] = $otherDetails[0]['eservice_id'];
                 }
+                if (!empty($otherDetails['isFaExam'])) {
+                    $transactionData[$key]['isFaExam'] = $otherDetails['isFaExam'];
+                }
             }
+            
         }
         return $transactionData;
     }
