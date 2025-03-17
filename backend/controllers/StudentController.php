@@ -96,5 +96,6 @@ class StudentController extends common\StudentController
         echo "Failed";
         echo "<br>";
         print_r($failed);
+        exit(1);
     }
 }
