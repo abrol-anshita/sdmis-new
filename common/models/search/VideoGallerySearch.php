@@ -65,6 +65,13 @@ class VideoGallerySearch extends Model
     {
         $query = VideoGallery::find();
 
+        $query->select([
+            'video_gallery.*',
+            'media.cdn_path as cdnPath',
+            'media.filename as mediaFileName'
+        ]);
+        $query->leftJoin('media','media.id=video_gallery.media_id');
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [

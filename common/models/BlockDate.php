@@ -33,6 +33,9 @@ class BlockDate extends BaseBlockDate
     const ON_DEMAND_CALENDAR_START_MONTH = '02';
     const ON_DEMAND_CALENDAR_START_YEAR = 2025;
 
+    // for BannerSearch 
+    public $academicYearCodeText;
+
     public static function primaryKey()
     {
         return ['stream_code', 'block_code', 'academic_year_code'];

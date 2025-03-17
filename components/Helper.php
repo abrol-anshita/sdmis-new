@@ -615,7 +615,7 @@ class Helper
         $returnData = [];
         foreach ($modelData as $data) {
             if(empty($data[$groupByColumn])) continue;
-            $returnData[$groupByColumn] = $data;
+            $returnData[$data[$groupByColumn]] = $data;
         }
         return $returnData;
     }

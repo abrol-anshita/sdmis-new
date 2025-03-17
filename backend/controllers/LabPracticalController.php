@@ -37,21 +37,13 @@ class LabPracticalController extends AdminController
         if (!Yii::$app->user->can(AuthItem::LAB_PRACTICAL_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
+
+        $model = new LabPractical;
+        $model->created_by = Yii::$app->user->id;
         if($guid !== NULL) {
-            $model = LabPractical::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
-            }
-            $model->modified_by = Yii::$app->user->id;
+            $model = $this->findLabPractical($guid);
         }
-        else {
-            $model = new LabPractical;
-            $model->created_by = Yii::$app->user->id;
-            $model->modified_by = Yii::$app->user->id;
-        }        
+        $model->modified_by = Yii::$app->user->id;
         
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
@@ -78,13 +70,7 @@ class LabPracticalController extends AdminController
         if (!Yii::$app->user->can(AuthItem::LAB_PRACTICAL_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
-        $model = LabPractical::findByGuid($guid, [
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-        ]);
-
-        if ($model === NULL) {
-            throw new \components\exceptions\AppException("Invalid Academic Year!");
-        }
+        $model = $this->findLabPractical($guid);
             
         try {
             $model->delete();
@@ -102,13 +88,7 @@ class LabPracticalController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         } 
         try {
-            $model = LabPractical::findByGuid($guid, [
-                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-            ]);
-            
-            if ($model === NULL) {
-                throw new \components\exceptions\AppException("Invalid details!");
-            }
+            $model = $this->findLabPractical($guid);
             
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
@@ -119,6 +99,18 @@ class LabPracticalController extends AdminController
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
+    }
+
+    private function findLabPractical($guid)
+    {
+        $model = LabPractical::findByGuid($guid, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        
+        if ($model === NULL) {
+            throw new \components\exceptions\AppException("Invalid details!");
+        }
+        return $guid;
     }
 }
 

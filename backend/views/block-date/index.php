@@ -10,11 +10,13 @@ use yii\helpers\Url;
 
 $this->title = ' Block Date';
 $url =  Url::toRoute(['/block-date/save']);
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 
+$streamData = components\Helper::buildModelData(\common\models\Stream::getAll(['selectCols' => ['code', 'name']]), 'code');
+$blockData = components\Helper::buildModelData(\common\models\Block::getAll(['selectCols' => ['code', 'name']]), 'code');
 
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -22,16 +24,16 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
     <div class="adm-c-alert__customized">
         <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
-    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
         <div class="adm-c-tableGrid__wrapper">
             <div class="adm-c-tableGrid__wrapper__head">
-                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>      
+                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
             </div>
             <div class="adm-c-tableGrid__container">
                 <div class="table__structure table__structure-scrollable">
                     <div class="table__structure__head">
                     </div>
-                            
+
                     <?php
                     $gridView = GridView::begin([
                         'tableOptions' => [
@@ -56,7 +58,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($data) {
-                                    return (isset($data->academicYearCode->name)) ? $data->academicYearCode->name : '';
+                                    return (isset($data->academicYearCodeText)) ? $data->academicYearCodeText : '';
                                 }
                             ],
                             [
@@ -64,8 +66,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'label' => 'Stream',
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
-                                'value' => function ($data) {
-                                    return isset($data->blockCode->streamCode->name) ? $data->blockCode->streamCode->name : '';
+                                'value' => function ($model) use ($streamData) {
+                                    return isset($streamData[$model->stream_code]['name']) ? $streamData[$model->stream_code]['name']  : '';
                                 }
                             ],
                             [
@@ -73,15 +75,15 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'label' => 'Block',
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
-                                'value' => function ($data) {
-                                    return (isset($data->blockCode->name)) ? $data->blockCode->name : '';
+                                'value' => function ($model) use ($blockData) {
+                                    return isset($blockData[$model->block_code]['name']) ? $blockData[$model->block_code]['name']  : '';
                                 }
-                            ],                                    
+                            ],
                             [
                                 'attribute' => 'start_date',
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
-                                'value' => function($model){
+                                'value' => function ($model) {
                                     return date('d-m-Y', strtotime($model->start_date));
                                 }
                             ],
@@ -89,7 +91,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'attribute' => 'end_date',
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
-                                'value' => function($model){
+                                'value' => function ($model) {
                                     return date('d-m-Y', strtotime($model->end_date));
                                 }
                             ],
@@ -102,8 +104,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'value' => function ($model) {
                                     if ($model->is_active) {
                                         return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['block-date/status', 'streamCode' => $model->stream_code, 'blockCode' => $model->block_code, 'academicYearCode' => $model->academic_year_code])]);
-                                    }
-                                    else {
+                                    } else {
                                         return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['block-date/status', 'streamCode' => $model->stream_code, 'blockCode' => $model->block_code, 'academicYearCode' => $model->academic_year_code])]);
                                     }
                                 },
@@ -141,6 +142,6 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                     ?>
                 </div>
             </div>
-        </div> 
-    </section>        
+        </div>
+    </section>
 </div>

@@ -17,6 +17,8 @@ class VideoGallery extends BaseVideoGallery
     const TYPE_PDF = 3;
     
     public $file;
+    public $cdnPath;
+    public $mediaFileName;
     
     public function rules()
     {
