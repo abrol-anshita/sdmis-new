@@ -61,4 +61,40 @@ class StudentController extends common\StudentController
         echo "<br>";
         print_r($failed);
     }
+
+    public function actionTestIcici()
+    {
+
+        $records = Yii::$app->db->createCommand("
+        SELECT `transaction`.`id` FROM `transaction` WHERE  `status`='CREATED' AND `type`='ICICI' AND DATE(FROM_UNIXTIME(`transaction`.`created_on`)) >= '2024-04-01'
+        ")->queryAll();
+
+        if(empty($records)){
+            die('No Records');
+        }
+        
+        $records = \yii\helpers\ArrayHelper::getColumn($records,'id',false);
+        echo "<pre>";
+        print_r($records);
+        echo "<br>";
+        
+        $transactionModel = new \common\models\Transaction;
+        $successFull = $failed = [];
+        foreach($records as $transactionId){
+            try {
+                $transactionModel->processIciciScheduler($transactionId, \common\models\StudentFee::PAYMENT_MODE_ICICI);
+                $successFull[] = $transactionId;
+            } catch (\Exception $ex) {
+                $failed[$transactionId]= $ex->getMessage();
+            }
+        }
+
+        echo "Successful";
+        echo "<br>";
+        print_r($successFull);
+        echo "<br>";
+        echo "Failed";
+        echo "<br>";
+        print_r($failed);
+    }
 }
