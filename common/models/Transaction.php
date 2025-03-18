@@ -52,6 +52,7 @@ class Transaction extends BaseTransaction
     const PAYMENT_TYPE_BULK = 'BULK';
     const PAYMENT_TYPE_OFFLINE = 'OFFLINE';
     const PAYMENT_TYPE_CCAVENUE = 'CCAVENUE';
+    const PAYMENT_MODE_BLEAP = 'BLEAP';
 
     const PAYMENT_SUCCESS = 'success';
     const PAYMENT_FAILURE = 'failure';

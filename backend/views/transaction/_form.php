@@ -36,7 +36,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
                        \common\models\Transaction::PAYMENT_TYPE_ICICI => 'ICICI',
                        \common\models\Transaction::PAYMENT_TYPE_BOI => 'BOI',
                        \common\models\Transaction::PAYMENT_MODE_SYNDICATE => 'SYNDICATE', 
-                       \common\models\Transaction::PAYMENT_TYPE_CCAVENUE => 'CCAVENUE',
+                       \common\models\Transaction::PAYMENT_TYPE_CCAVENUE => 'CCAVENUE', \common\models\Transaction::PAYMENT_MODE_BLEAP => 'BLEAP',
                         ], [
                         'class' => 'chzn-select', 'prompt' => 'Select Gateway'
                     ]);
