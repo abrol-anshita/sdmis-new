@@ -549,7 +549,9 @@ class EserviceController extends AppController
         }
         if (in_array($eserviceModel['id'], [Eservice::NAME_CORRECTION, Eservice::FATHER_NAME_CORRECTION, Eservice::MOTHER_NAME_CORRECTION])) {
             $studentAcademicYear = Yii::$app->student->identity->academic_year_code;
-            if ($studentAcademicYear < \common\models\AcademicYear::ACADEMIC_YEAR_2018) {
+            $currentAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
+            $allowedYear = $currentAcademicYear - 10;
+            if ($studentAcademicYear < $allowedYear) {
                 throw new \components\exceptions\AppException('Not Allowed, Duration Expired ', 403);
             }
         }
@@ -3097,9 +3099,10 @@ class EserviceController extends AppController
      */
     private function redirectByPaymentMethod($paymentMethod)
     {
-        if ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
-            $this->redirect('/payment/icici/eservice');
-        } elseif ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_BOI) {
+        // if ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_ICICI) {
+        //     $this->redirect('/payment/icici/eservice');
+        // } else
+        if ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_BOI) {
             $this->redirect('/payment/sab-paisa/eservice');
         } elseif ($paymentMethod == \common\models\StudentFee::PAYMENT_MODE_CCAVENUE) {
             $this->redirect('/payment/ccavenue/eservice');

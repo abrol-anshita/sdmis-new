@@ -612,7 +612,7 @@ $form = ActiveForm::begin([
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
+                                            <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?='' // \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
                                             <span for="exampleRadios4">ICICI</span>
                                         </label>
                                     </div>
@@ -694,7 +694,7 @@ $form = ActiveForm::begin([
                                                 <th>Transaction Date</th>
                                                 <th>Transaction Updated Date</th>
                                                 <th>Is Chargeback</th>
-                                                <th>Chargeback Remark</th
+                                                <th>Chargeback Remark</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -704,7 +704,7 @@ $form = ActiveForm::begin([
                                                         <td><?= ++$key; ?></td>
                                                         <td><?= $value['transaction_id']; ?></td>
                                                         <td><?= $value['gateway_id']; ?></td>
-                                                        <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
+                                                        <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?> <?= $value['module'] == \common\models\StudentFee::MODULE_EXAM_FEE && !empty($value['isFaExam']) && $value['isFaExam'] == 1 ? ' ( FA )' : '' ?></td>
                                                         <td><?= $value['type'] ?></td>
                                                         <td><?= Student::currencySign($studentModel->admission_type).$value['amount'] ?></td>
                                                         <td><?= $value['status'] ?></td>

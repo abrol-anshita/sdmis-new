@@ -178,14 +178,14 @@ $form = \yii\bootstrap\ActiveForm::begin([
                                                     </label>
                                                 </div>
                                             </li>
-                                            <li class="is__form is__form__check-inc">
+                                            <!-- <li class="is__form is__form__check-inc">
                                                 <div class="radio pull-left">
                                                     <label>
-                                                        <input name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio">
+                                                        <input name="paymentMethod" id="exampleRadios4" value="<?=''// \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio">
                                                         <span for="exampleRadios2">ICICI</span>
                                                     </label>
                                                 </div>
-                                            </li>
+                                            </li> -->
                                             <li class="is__form is__form__check-inc">
                                                 <div class="radio pull-left">
                                                     <label>

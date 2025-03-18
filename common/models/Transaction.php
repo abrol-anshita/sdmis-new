@@ -389,7 +389,8 @@ class Transaction extends BaseTransaction
                 return false;
             }
         } catch (\Exception $ex) {
-            echo $ex->getMessage();die;
+            echo $ex->getMessage();
+            die;
             return false;
         }
         return $model->id;
@@ -407,7 +408,7 @@ class Transaction extends BaseTransaction
         if (!is_object($model)) {
             $model = new Transaction;
         }
-        
+
         $model->attributes = $data;
         if (!$model->save()) {
             throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->getErrors()));
@@ -468,9 +469,9 @@ class Transaction extends BaseTransaction
         ];
     }
 
-    public static function getTypeDropdown()
+    public static function getTypeDropdown($removeOptions = [])
     {
-        return [
+        $list =  [
             \common\models\StudentFee::PAYMENT_MODE_UBI => 'UBI',
             \common\models\StudentFee::PAYMENT_MODE_IDBI => 'IDBI',
             \common\models\StudentFee::PAYMENT_MODE_HDFC => 'HDFC',
@@ -479,6 +480,13 @@ class Transaction extends BaseTransaction
             \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET => 'CSC WALLET',
             \common\models\StudentFee::PAYMENT_MODE_CCAVENUE => 'CCAVENUE',
         ];
+
+        if (!empty($removeOptions)) {
+            $list = array_filter($list, function ($val) use ($removeOptions) {
+                return !in_array($val, $removeOptions);
+            });
+        }
+        return $list;
     }
 
     public static function getStatusDropdown()
@@ -528,7 +536,11 @@ class Transaction extends BaseTransaction
                 if (!empty($otherDetails[0]['eservice_id'])) {
                     $transactionData[$key]['eservice_id'] = $otherDetails[0]['eservice_id'];
                 }
+                if (!empty($otherDetails['isFaExam'])) {
+                    $transactionData[$key]['isFaExam'] = $otherDetails['isFaExam'];
+                }
             }
+            
         }
         return $transactionData;
     }
@@ -638,7 +650,7 @@ class Transaction extends BaseTransaction
                     StudentFee::MODULE_E_SERVICES,
                     StudentFee::MODULE_RESULT_CORRECTION
                 ],
-               'limit' => self::LIMIT,
+                'limit' => self::LIMIT,
                 'orderBy' => [
                     'id' => SORT_DESC,
                 ],
@@ -648,7 +660,7 @@ class Transaction extends BaseTransaction
             ];
 
             $transactionModel = self::findByParams($params);
-            
+
             // echo '<pre>'; print_r($transactionModel);die;
             if ($transactionModel == null) {
                 return false;
@@ -834,57 +846,57 @@ class Transaction extends BaseTransaction
         return true;
     }
 
-//    public function createFailedSchedulerJobDailyOther($paymentGateway)
-//    {
-//        try {
-//            $params = [
-//                'selectCols' => 'transaction.id',
-//                'isProcessed' => self::IS_NOT_PROCESS,
-//                //  'notRecheckProcessed' => self::IS_PROCESSED_RECHECK,
-//                'inPayStatus' => [
-//                    self::TYPE_STATUS_FAILED,
-//                ],
-//                'type' => $paymentGateway,
-//                'joinStudentFee' => 'innerJoin',
-//                'inModule' => [
-//                    StudentFee::MODULE_REGISTRATION,
-//                    StudentFee::MODULE_SHORT_FEE,
-//                    StudentFee::MODULE_RE_APPEAR,
-//                    StudentFee::MODULE_ONDEMAND_BOOK,
-//                    StudentFee::MODULE_EXAM_FEE,
-//                    StudentFee::MODULE_RECHECK_FEE,
-//                    StudentFee::MODULE_TMA_FEE,
-//                    StudentFee::MODULE_E_SERVICES,
-//                    StudentFee::MODULE_RESULT_CORRECTION
-//                ],
-//                'limit' => self::LIMIT,
-//                'orderBy' => [
-//                    'id' => SORT_DESC,
-//                ],
-//                'InEqualCreatedOn' => [strtotime('-2 days'), strtotime('-7 days'), strtotime('-15 days')],
-//
-//                'resultCount' => caching\ModelCache::RETURN_ALL,
-//
-//            ];
-//
-//            $transactionModel = self::findByParams($params);
-//            if ($transactionModel == null) {
-//                return false;
-//            }
-//
-//            foreach ($transactionModel as $transaction) {
-//
-//                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
-//                Transaction::updateAll([
-//                    'is_processed' => self::IS_READY_TO_PROCESS,
-//                    'beanstalk_job_id' => $beanstalkJobId,
-//                ], 'id=:id', [':id' => $transaction['id']]);
-//            }
-//        } catch (\Exception $ex) {
-//            \Yii::error('Failed Transaction Scheduler Job Error - ' . $ex->getMessage());
-//        }
-//        return true;
-//    }
+    //    public function createFailedSchedulerJobDailyOther($paymentGateway)
+    //    {
+    //        try {
+    //            $params = [
+    //                'selectCols' => 'transaction.id',
+    //                'isProcessed' => self::IS_NOT_PROCESS,
+    //                //  'notRecheckProcessed' => self::IS_PROCESSED_RECHECK,
+    //                'inPayStatus' => [
+    //                    self::TYPE_STATUS_FAILED,
+    //                ],
+    //                'type' => $paymentGateway,
+    //                'joinStudentFee' => 'innerJoin',
+    //                'inModule' => [
+    //                    StudentFee::MODULE_REGISTRATION,
+    //                    StudentFee::MODULE_SHORT_FEE,
+    //                    StudentFee::MODULE_RE_APPEAR,
+    //                    StudentFee::MODULE_ONDEMAND_BOOK,
+    //                    StudentFee::MODULE_EXAM_FEE,
+    //                    StudentFee::MODULE_RECHECK_FEE,
+    //                    StudentFee::MODULE_TMA_FEE,
+    //                    StudentFee::MODULE_E_SERVICES,
+    //                    StudentFee::MODULE_RESULT_CORRECTION
+    //                ],
+    //                'limit' => self::LIMIT,
+    //                'orderBy' => [
+    //                    'id' => SORT_DESC,
+    //                ],
+    //                'InEqualCreatedOn' => [strtotime('-2 days'), strtotime('-7 days'), strtotime('-15 days')],
+    //
+    //                'resultCount' => caching\ModelCache::RETURN_ALL,
+    //
+    //            ];
+    //
+    //            $transactionModel = self::findByParams($params);
+    //            if ($transactionModel == null) {
+    //                return false;
+    //            }
+    //
+    //            foreach ($transactionModel as $transaction) {
+    //
+    //                $beanstalkJobId = \common\models\BeanstalkJob::createSchedulerJob(['transactionData' => $transaction['id'], 'paymentApi' => $paymentGateway]);
+    //                Transaction::updateAll([
+    //                    'is_processed' => self::IS_READY_TO_PROCESS,
+    //                    'beanstalk_job_id' => $beanstalkJobId,
+    //                ], 'id=:id', [':id' => $transaction['id']]);
+    //            }
+    //        } catch (\Exception $ex) {
+    //            \Yii::error('Failed Transaction Scheduler Job Error - ' . $ex->getMessage());
+    //        }
+    //        return true;
+    //    }
 
     public function processScheduler($transactionIds, $paymentApi)
     {
@@ -909,7 +921,7 @@ class Transaction extends BaseTransaction
         } catch (\Exception $ex) {
             $this->schedulerJobError = 'Transaction Error - ' . $ex->getMessage();
             // Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
-            Transaction::updateAll(['failed_msg' => $ex->getMessage(),'status' => self::TYPE_STATUS_FAILED,'is_processed' => self::IS_PROCESSED], ['id' => $transactionIds]);
+            Transaction::updateAll(['failed_msg' => $ex->getMessage(), 'status' => self::TYPE_STATUS_FAILED, 'is_processed' => self::IS_PROCESSED], ['id' => $transactionIds]);
             return false;
         }
 
@@ -937,7 +949,7 @@ class Transaction extends BaseTransaction
         if ($transactionModel == null || empty($transactionModel)) {
             throw new \components\exceptions\AppException('Sorry, Transaction Model cannot be null');
         }
-       
+
         $obj = new \components\CCAvenue(['paymentMethod' => $paymentApi]);
         $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
 
@@ -946,12 +958,15 @@ class Transaction extends BaseTransaction
             $responseData = $obj->checkStatus($pendingTxid);
             // if empty ccavenue response
             if (empty($responseData)) {
-                Transaction::updateAll([
-                    'status' => self::TYPE_STATUS_FAILED,
-                    'is_processed' => self::IS_PROCESSED_FAILED,
-                    'failed_msg' => 'No Response Captured from ccavenue'
-                ],
-                'transaction_id =:transactionId', [':transactionId' => $pendingTxid]);
+                Transaction::updateAll(
+                    [
+                        'status' => self::TYPE_STATUS_FAILED,
+                        'is_processed' => self::IS_PROCESSED_FAILED,
+                        'failed_msg' => 'No Response Captured from ccavenue'
+                    ],
+                    'transaction_id =:transactionId',
+                    [':transactionId' => $pendingTxid]
+                );
                 continue;
             }
 
@@ -964,14 +979,17 @@ class Transaction extends BaseTransaction
             //     'transaction_id =:transactionId', [':transactionId' => $pendingTxid]);
             //     continue;
             // }
-         
-            if($responseData['success'] == 0){
-                Transaction::updateAll([
-                    'status' => self::TYPE_STATUS_FAILED,
-                    'is_processed' => self::IS_PROCESSED_FAILED,
-                    'failed_msg' => $responseData['error_message']
-                ],
-                'transaction_id =:transactionId', [':transactionId' => $pendingTxid]);
+
+            if ($responseData['success'] == 0) {
+                Transaction::updateAll(
+                    [
+                        'status' => self::TYPE_STATUS_FAILED,
+                        'is_processed' => self::IS_PROCESSED_FAILED,
+                        'failed_msg' => $responseData['error_message']
+                    ],
+                    'transaction_id =:transactionId',
+                    [':transactionId' => $pendingTxid]
+                );
                 continue;
             }
 
@@ -992,7 +1010,7 @@ class Transaction extends BaseTransaction
                     empty($transaction->gateway_id) ? null : $transaction->gateway_id
                 );
                 $this->_updateSuccessfulTransaction($params);
-                
+
                 try {
                     self::processAfterTransaction($transaction->student_id, $transaction->id);
                 } catch (\Exception $ex) {
@@ -1000,7 +1018,7 @@ class Transaction extends BaseTransaction
                     $this->updateFailedTransaction($transaction->id, $ex->getMessage());
                     continue;
                 }
-            } elseif(in_array($response['order_status'],self::ccavenuePendingStatuses())){
+            } elseif (in_array($response['order_status'], self::ccavenuePendingStatuses())) {
                 $params['gateway_id'] = !empty($response['reference_no']) ? $response['reference_no'] : (
                     empty($transaction->gateway_id) ? null : $transaction->gateway_id
                 );
@@ -1097,24 +1115,30 @@ class Transaction extends BaseTransaction
         try {
             $transactionModel = Transaction::findByParams([
                 'selectCols' => [
-                    'transaction.id', 'transaction.transaction_id',
+                    'transaction.id',
+                    'transaction.transaction_id',
                 ],
                 //'inIds' => $transactionIds,
                 'id' => $transactionIds,
                 'resultCount' => caching\ModelCache::RETURN_ALL,
             ]);
-    
+
             if ($transactionModel == null || empty($transactionModel)) {
                 throw new \components\exceptions\AppException('Sorry, Transaction Model cannot be null');
             }
-    
+
             $Obj = new \components\Icici(['paymentMethod' => $paymentApi]);
             $pendingTransactionIds = \yii\helpers\ArrayHelper::getColumn($transactionModel, 'transaction_id');
-    
+
             foreach ($pendingTransactionIds as $key => $pendingTransactionId) {
                 $response = $Obj->retrieveTransactionDetail($pendingTransactionId);
                 // empty ICICI response
                 if (empty($response)) {
+                    Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED, 'status' => self::TYPE_STATUS_FAILED], ['id' => $transactionIds]);
+                    continue;
+                }
+                
+                if($response['status'] == 'NotInitiated'){
                     Transaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED, 'status' => self::TYPE_STATUS_FAILED], ['id' => $transactionIds]);
                     continue;
                 }
@@ -1127,32 +1151,32 @@ class Transaction extends BaseTransaction
                 $params['gateway_id'] = !empty($response['ezpaytranid']) ? $response['ezpaytranid'] : null;
                 $params['amt'] = is_numeric($response['amount']) ? $response['amount'] : null;
                 $params['response'] = $response;
-               
+
                 if (isset($response['status']) && in_array($response['status'], [self::ICICI_SUCCESS_1, self::ICICI_SUCCESS_2, self::ICICI_SUCCESS_3])) {
-    //                $model = Transaction::findByParams(['transactionId' => $response['pgreferenceno']]);
-    //                if ($model === null) {
-    //                    continue;
-    //                }
-                    
-    //                $updateAttr = [
-    //                    'gateway_id' => $response['ezpaytranid'],
-    //                    'response_amount' => $response['amount'],
-    //                    'status' => self::TYPE_STATUS_PAID,
-    //                    'is_processed' => self::IS_PROCESSED,
-    //                    'is_consumed' => self::IS_CONSUMED_YES,
-    //                ];
-    //
-    //                Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
+                    //                $model = Transaction::findByParams(['transactionId' => $response['pgreferenceno']]);
+                    //                if ($model === null) {
+                    //                    continue;
+                    //                }
+
+                    //                $updateAttr = [
+                    //                    'gateway_id' => $response['ezpaytranid'],
+                    //                    'response_amount' => $response['amount'],
+                    //                    'status' => self::TYPE_STATUS_PAID,
+                    //                    'is_processed' => self::IS_PROCESSED,
+                    //                    'is_consumed' => self::IS_CONSUMED_YES,
+                    //                ];
+                    //
+                    //                Transaction::updateAll($updateAttr, 'id=:id', [':id' => $model['id']]);
                     $this->_updateSuccessfulTransaction($params);
-    //                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
-    //                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
-    //                ]);
-    //
-    //                if (!empty($transactionDetails)) {
-    //                    $transactionDetails->response_data = \yii\helpers\Json::encode($response);
-    //                    $transactionDetails->save(true, ['response_data']);
-    //                }
-    
+                    //                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($model['id'], [
+                    //                    'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+                    //                ]);
+                    //
+                    //                if (!empty($transactionDetails)) {
+                    //                    $transactionDetails->response_data = \yii\helpers\Json::encode($response);
+                    //                    $transactionDetails->save(true, ['response_data']);
+                    //                }
+
                     try {
                         self::processAfterTransaction($model['student_id'], $model['id']);
                     } catch (\Exception $ex) {
@@ -1163,11 +1187,11 @@ class Transaction extends BaseTransaction
                 } else {
                     $params['status'] = self::TYPE_STATUS_FAILED;
                     $this->_updateFailedTransaction($params);
-    //                Transaction::updateAll([
-    //                    'status' => self::TYPE_STATUS_FAILED,
-    //                    'is_processed' => self::IS_PROCESSED,
-    //                    'gateway_id' => !empty($response['ezpaytranid']) ? $response['ezpaytranid'] : null,
-    //                ], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
+                    //                Transaction::updateAll([
+                    //                    'status' => self::TYPE_STATUS_FAILED,
+                    //                    'is_processed' => self::IS_PROCESSED,
+                    //                    'gateway_id' => !empty($response['ezpaytranid']) ? $response['ezpaytranid'] : null,
+                    //                ], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
                 }
             }
             return true;
@@ -1418,9 +1442,9 @@ class Transaction extends BaseTransaction
         $transaction->responseData = \yii\helpers\Json::encode($params['response']);
         // $transaction->status = $params['status'] ;
         $transaction->status =    self::TYPE_STATUS_FAILED;
-        $transaction['response_amount'] = isset($params['amt']) && is_numeric($params['amt'])? $params['amt']: null;
+        $transaction['response_amount'] = isset($params['amt']) && is_numeric($params['amt']) ? $params['amt'] : null;
         $transaction->is_processed = self::IS_PROCESSED;
-        if(!$transaction->save()){
+        if (!$transaction->save()) {
             throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($transaction->errors));
         }
     }
@@ -1450,7 +1474,7 @@ class Transaction extends BaseTransaction
         $transaction->status =    self::TYPE_STATUS_PENDING;
         $transaction['response_amount'] = is_numeric($params['amt']) ? $params['amt'] : null;
         $transaction->is_processed = self::IS_PROCESSED;
-        if(!$transaction->save()){
+        if (!$transaction->save()) {
             throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($transaction->errors));
         }
     }

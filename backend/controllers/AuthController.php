@@ -1013,10 +1013,11 @@ class AuthController extends AdminController
         set_time_limit(0);
         $students = Student::find()
             ->select('id')
-            ->where(['pay_status' => 1, 'existing_learner' => 0])
+            ->where(['pay_status' => 0, 'existing_learner' => 0])
             ->andWhere('reference_no IS NULL')
             ->andWhere('regional_code is NOT NULL')
-                ->andWhere(['is_special_category' => 15])
+            ->andWhere(['mobile_no' => 8650767716])
+               // ->andWhere(['is_special_category' => 15])
             ->andWhere(['academic_year_code' => 2024])
            // ->andWhere(['id' => 4461001])
               //  ->limit(50)

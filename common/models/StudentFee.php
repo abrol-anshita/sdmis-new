@@ -141,6 +141,10 @@ class StudentFee extends BaseStudentFee
             $modelAQ->andWhere(['>=', $tableName . '.created_on', $params['createdOn']]);
         }
 
+        if (isset($params['isFaExam'])) {
+            $modelAQ->andWhere($tableName.'.other_details->"$.isFaExam" =:isFaExam', [':isFaExam' => $params['isFaExam']]);
+        }
+        
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if ($rawSql == 'SELECT `student_fee`.* FROM `student_fee`') {
             throw new \components\exceptions\AppException('Student Fee Model parameter empty case.');
@@ -149,7 +153,7 @@ class StudentFee extends BaseStudentFee
              throw new \components\exceptions\AppException('Student Short Fee Model parameter empty case.');
         }
 
-       // echo $modelAQ->createCommand()->rawSql; die;
+        //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -170,13 +174,17 @@ class StudentFee extends BaseStudentFee
 
     public static function checkStudentFeeStatus($params)
     {
-        $studentFeeModel = self::findByStudentId($params['studentId'], [
+        $queryParams =[
             'module' => $params['module'],
             'payStatus' => self::STATUS_PAID,
             'joinTransactionTable' => true,
             'transactionStatus' => Transaction::TYPE_STATUS_PAID,
             'transactionIsConsumend' => Transaction::IS_CONSUMED_YES,
-        ]);
+        ];
+        if(isset($params['isFa'])){
+            $queryParams['isFaExam'] = $params['isFa'];
+        }
+        $studentFeeModel = self::findByStudentId($params['studentId'],$queryParams );
 
         if (empty($studentFeeModel)) {
             return false;

@@ -328,9 +328,10 @@ class BasePaymentController extends \backend\controllers\HomeController
             $this->_setPayuConfig($paymentMethod);
         } else if ($this->integration === self::GATEWAY_CSC) {
             $this->_setCscConfig($paymentMethod);
-        } else if ($this->integration === self::GATEWAY_ICICI) {
-            $this->_setIciciConfig($paymentMethod);
-        }
+        } 
+        // else if ($this->integration === self::GATEWAY_ICICI) {
+        //     $this->_setIciciConfig($paymentMethod);
+        // }
     }
     
     /**
