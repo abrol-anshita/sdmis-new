@@ -75,8 +75,8 @@ class Icici extends \yii\base\Component
         $response = curl_exec($ch);
         curl_close($ch);
         LogTransaction::savePgResponse(null, null, $transactionId, $response);
+        $data = [];
         if(!empty($response)){
-            $data = [];
             $response = explode('&', $response);
             foreach ($response as $key => $value) {
                 $arr = explode('=', $value);

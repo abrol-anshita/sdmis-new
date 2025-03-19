@@ -20,6 +20,8 @@ class StudentExamSubject extends BaseStudentExamSubject
 {
     const OCTOBER_EXAM = 12;
     const APRIL_EXAM = 11;
+    const IS_FA_YES = 1;
+    const IS_FA_NO = 0;
 
     public static function primaryKey()
     {
