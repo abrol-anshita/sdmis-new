@@ -52,7 +52,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     'label' => 'User Name',
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return (!empty($model->user_id)) ? $model->user->username : '';
+                                        return (!empty($model->user_id)) ? $model->userUsername : '';
                                     }
                                 ],
                                 [
@@ -61,7 +61,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     'label' => 'Student Name',
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return (!empty($model->student_id)) ? $model->student->name : '';
+                                        return (!empty($model->student_id)) ? $model->studentName : '';
                                     }
                                 ],
                                 [

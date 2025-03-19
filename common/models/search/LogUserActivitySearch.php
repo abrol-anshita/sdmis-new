@@ -41,8 +41,17 @@ class LogUserActivitySearch extends LogUserActivity
     public function search($params)
     {
         $this->load($params);
+        
+        $selectCols = [
+            'log_user_activity.*',
+            'student.name as studentName', 
+            'user.username as userUsername'
+        ];
         $query = LogUserActivity::find()
-            ->where('log_user_activity.status = :isSuccess', [':isSuccess' => LogUserActivity::SUCCESS]);
+                ->select($selectCols)
+                ->leftJoin('user','user.id=log_user_activity.user_id')
+                ->leftJoin('student','student.id=log_user_activity.student_id')
+                ->where('log_user_activity.status = :isSuccess', [':isSuccess' => LogUserActivity::SUCCESS]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
