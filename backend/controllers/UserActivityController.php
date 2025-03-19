@@ -22,13 +22,13 @@ class UserActivityController extends AdminController
 {
     public function beforeAction($action)
     {
-        
+
         if (!Yii::$app->user->hasModulePermission(AuthItem::USER_ACTIVITY)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
     }
-    
+
     public function actionIndex()
     {
         if (!Yii::$app->user->can(AuthItem::USER_ACTIVITY_VIEW)) {
@@ -36,11 +36,10 @@ class UserActivityController extends AdminController
         }
         $searchModel = new LogUserActivitySearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
-        
+
         return $this->render('index', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
-
 }
