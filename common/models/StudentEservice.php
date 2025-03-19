@@ -206,7 +206,7 @@ class StudentEservice extends BaseStudentEservice
                     $model->created_by = $studentId;
                     $model->modified_by = $studentId;
                     $model->status = $status;
-                    if (in_array($eserviceId, Eservice::autoApprovedEservices())) {
+                    if (in_array($eserviceId, Eservice::autoApprovedEservices()) && $eserviceId != Eservice::ADD_SUBJECT) {
                         $model->status = self::STATUS_APPROVED;
                     }
 //                    $existsPending = self::findByStudentId($studentId, [
@@ -259,6 +259,10 @@ class StudentEservice extends BaseStudentEservice
                             $temp['eserviceId'] = $eserviceId;
                             $temp['updatedDetails'] = isset($val->updated_details) ? $val->updated_details : '';
                             $temp['comments'] = isset($val->comments) ? $val->comments : '';
+                            if($eserviceId == Eservice::ADD_SUBJECT){
+                                $temp['studentEserviceId'] = $studentEserviceId;
+                            } 
+                            
                             self::autoApproveEservices($studentId, $temp);
                         }
 
@@ -326,11 +330,11 @@ class StudentEservice extends BaseStudentEservice
         }
     }
 
-    public static function addSubjects($subjectCode, $studentId)
+    public static function addSubjects($subjectCode, $studentId, $studentEserviceId)
     {
         $elegibilityCheck = self::isEligibleForAddSubjectOrToc($studentId, Eservice::ADD_SUBJECT);
         if(!$elegibilityCheck){
-            throw new \components\exceptions\AppException("You are not Elegible!!", 403);
+            throw new \components\exceptions\AppException("You are not Eligible!!", 403);
         }
         $data = array();
         $data['studentId'] = $studentId;
@@ -339,7 +343,13 @@ class StudentEservice extends BaseStudentEservice
             throw new \components\exceptions\AppException("Subject not found!!", 403);
         }
         $studentSubjectModel = new StudentSubject();
-        $studentSubjectModel->saveRecord($data);
+        if($studentSubjectModel->saveRecord($data)){
+            $studentEserviceModal = StudentEservice::findById($studentEserviceId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+            if(!empty($studentEserviceModal)){
+                $studentEserviceModal->status = self::STATUS_APPROVED;
+                $studentEserviceModal->save();
+            }
+        }
     }
     
     public static function removeSubject($model, $studentId)
@@ -1002,7 +1012,7 @@ class StudentEservice extends BaseStudentEservice
         }
 
         if ($params['eserviceId'] == Eservice::ADD_SUBJECT) {
-            self::addSubjects($params['updatedDetails'], $studentId);
+            self::addSubjects($params['updatedDetails'], $studentId, $params['studentEserviceId']);
         }
 
         if ($params['eserviceId'] == Eservice::CHANGE_MOBILE_NUMBER) {

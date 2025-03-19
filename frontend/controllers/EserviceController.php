@@ -74,6 +74,14 @@ class EserviceController extends AppController
         if($pendingRequestCheck > 0){
             throw new \components\exceptions\AppException('Not Eligible.. As your part admission eservice not approved yet');
         }
+
+        //check for part admission yes and max subject 4 then not allowed
+        $courseCode = Yii::$app->student->identity->course_code;
+        $partAdmission = Yii::$app->student->identity->part_admission;
+        $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+        if ($partAdmission == \common\models\Student::IS_PART_ADMISSION_YES && count($alreadyRegisteredSubjects) == \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode)) {
+            throw new \components\exceptions\AppException('You are not eligible to add more subjects ', 403);
+        }
         
         $model = new \common\models\Eservice;
 
