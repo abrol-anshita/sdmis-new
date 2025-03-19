@@ -806,8 +806,8 @@ class StudentController extends \backend\controllers\AdminController
 
         $documentModel->is_approved = (isset($postParams['approved']) && $postParams['approved']) ? \common\models\StudentDocument::IS_APPROVED_YES : \common\models\StudentDocument::IS_REJECTED_YES;
         $documentModel->modified_by = Yii::$app->user->id;
-        $documentModel->modified_date = time();
-        if ($documentModel->save(TRUE, ['is_approved', 'modified_by', 'modified_date'])) {
+        $documentModel->modified_on = time();
+        if ($documentModel->save(TRUE, ['is_approved', 'modified_by', 'modified_on'])) {
             if (isset($postParams['approved']) && !$postParams['approved']) {
                 $data = [
                     'student_id' => $model->id,
@@ -2594,8 +2594,8 @@ class StudentController extends \backend\controllers\AdminController
 
         $documentModel->is_approved = (isset($postParams['approved']) && $postParams['approved']) ? \common\models\StudentDocument::IS_APPROVED_YES : \common\models\StudentDocument::IS_REJECTED_YES;
         $documentModel->modified_by = Yii::$app->user->id;
-        $documentModel->modified_date = time();
-        if ($documentModel->save(TRUE, ['is_approved', 'modified_by', 'modified_date'])) {
+        $documentModel->modified_on = time();
+        if ($documentModel->save(TRUE, ['is_approved', 'modified_by', 'modified_on'])) {
             $notificationType = $documentModel->is_approved == \common\models\StudentDocument::IS_APPROVED_YES ? \common\models\Notification::TYPE_VIDEO_APPROVED : \common\models\Notification::TYPE_VIDEO_REJECTED;
             $data = [
                 'student_id' => $model->id,
