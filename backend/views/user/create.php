@@ -6,6 +6,7 @@ $this->registerJs("UserController.getRole()");
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / User Manager ', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 
+$userPermissions =  isset($userPermissions) ? $userPermissions : \common\models\UserPermission::findByUserId($model->id, ['resultCount' => common\models\caching\ModelCache::RETURN_ALL]);
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
@@ -32,10 +33,10 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                             </div>
                             <?php if (\Yii::$app->user->hasAdminRole() && (isset($model->id) && $model->id > 0)): ?>
                                 <div id="userPermission" class="tab-pane fade <?= (isset($tab) && $tab === 'permission') ? 'active in' : '' ?>">
-                                    <?= $this->render('partials/_permission.php', ['model' => $model]) ?>
+                                    <?= $this->render('partials/_permission.php', ['model' => $model, 'userPermissions' => $userPermissions]) ?>
                                 </div>
                                 <div id="studentPermission" class="tab-pane fade">
-                                    <?= $this->render('partials/_student-permission.php', ['model' => $model]) ?>
+                                    <?= $this->render('partials/_student-permission.php', ['model' => $model, 'userPermissions' => $userPermissions]) ?>
                                 </div>
                             <?php endif; ?>
                         </div>

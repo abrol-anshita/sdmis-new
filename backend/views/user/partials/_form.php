@@ -6,6 +6,7 @@ use yii\helpers\Html;
 use yii\bootstrap\ActiveForm;
 
 $disbled = $profile && !empty($model->guid) ? true : false;
+$regionalCentreDropdown = common\models\Regional::getRegionalCenterDropdown();
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -209,7 +210,7 @@ $form = ActiveForm::begin([
                             'errorOptions' => ['class' => ' cop-form--help-block'],
                             'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
                         ])
-                        ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
+                        ->dropDownList($regionalCentreDropdown, ['class' => 'chzn-select', 'prompt' => 'Select Regional Center']
                         )->label('Regional Center');
                 ?>
             </div>
@@ -264,7 +265,7 @@ $form = ActiveForm::begin([
                         'errorOptions' => ['class' => ' cop-form--help-block'],
                         'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"                                                
                     ])
-                            ->dropDownList(common\models\Regional::getRegionalCenterDropdown(), ['class' => 'chzn-multi chzn-search', 'multiple' => 'multiple'])
+                            ->dropDownList($regionalCentreDropdown, ['class' => 'chzn-multi chzn-search', 'multiple' => 'multiple'])
                     ->label('Regional Center');
             ?>
         </div>

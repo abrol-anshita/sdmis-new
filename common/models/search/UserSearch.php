@@ -45,7 +45,11 @@ class UserSearch extends User
      */
     public function search($params)
     {
-        $query = User::find()
+        $selectCols = [
+            'user.*',
+            new \yii\db\Expression('GROUP_CONCAT(auth_assignment.item_name) as authAssignmentsName')
+        ];
+        $query = User::find()->select($selectCols)
                 // ->innerJoin('role', 'role.id = user.role_id')
                 ->innerJoin('auth_assignment', 'auth_assignment.user_id = user.id')
                 // ->select(['user.*', 'group_concat(auth_assignment.item_name) as roles'])
@@ -79,7 +83,7 @@ class UserSearch extends User
             ['like', 'user.username', $this->search]
         ]);
 
-        // $query->groupBy(['user.id']);
+        $query->groupBy(['user.id']);
 
         return $dataProvider;
     }

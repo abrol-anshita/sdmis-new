@@ -85,15 +85,7 @@ $this->registerJs('UserController.delinkGoogleAuthenticator();');
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                    if (!empty($model->authAssignments)) {
-                                                        $roles = '';
-                                                        foreach($model->authAssignments as $authAssignment) {
-                                                            $roles .= $authAssignment->item_name . ', ';
-                                                        }
-                                                        $roles = rtrim($roles, ', ');
-                                                        return $roles;
-                                                    }
-                                                    return '';    
+                                                    return $model->authAssignmentsName;
                                                 },
                                             ],
                                             [
