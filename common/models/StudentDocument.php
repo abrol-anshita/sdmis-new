@@ -32,6 +32,22 @@ class StudentDocument extends BaseStudentDocument
     const IS_REJECTED_YES = 2;
     const IS_RE_UPLOADED = 3;
     
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+        ];
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
