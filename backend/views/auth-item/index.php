@@ -59,7 +59,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Create', 'icon' => 'fa fa-plus'
                 'filter' => false,
                 'sortLinkOptions' => ['class' => 'sort'],
                 'value' => function ($model) {
-                  return  "<a href='/user/index?UserSearch[role_id]=$model->name' target='_blank'>" . AuthAssignment::findByRoleId($model->name, ['countOnly' => true]) . "</a>";
+                  return "<a href='/user/index?UserSearch[role_id]=$model->name' target='_blank'>$model->userCount</a>";
                 }
               ],
               [

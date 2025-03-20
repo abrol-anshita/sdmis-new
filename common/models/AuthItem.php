@@ -811,6 +811,8 @@ class AuthItem extends BaseAuthItem
     const LOG_PLA_RESULT_ADD = 'LOG_PLA_RESULT_ADD';
     const LOG_PLA_RESULT_EDIT = 'LOG_PLA_RESULT_EDIT';
     const LOG_PLA_RESULT_DELETE = 'LOG_PLA_RESULT_DELETE';
+
+    public $userCount;
  
     public function behaviors()
     {
