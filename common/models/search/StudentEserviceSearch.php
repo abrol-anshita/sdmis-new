@@ -78,6 +78,8 @@ class StudentEserviceSearch extends StudentEservice
         if ($dataArr) {
             $query->select(
                 'eservice.title, student.academic_year_code, student.name, course.name as course_name, student.enrollment_no, '
+                    . 'student.course_code as studentCourseCode'
+                    . 'student.academic_year_code as academicYearCode'
                     . 'student.reference_no, FROM_UNIXTIME(student_eservice.created_on), student_eservice.request_id, '
                     . 'student_eservice.previous_details, student_eservice.updated_details, '
                     . 'CASE WHEN(student_eservice.status = 1) THEN "Approved" '
@@ -146,6 +148,18 @@ class StudentEserviceSearch extends StudentEservice
             $query->leftJoin('state permanentState', 'permanentState.code = permanentAddress.state_code');
             $query->leftJoin('country permanentCountry', 'permanentCountry.code = permanentAddress.country_code');
         }
+
+        $query->select(
+            \yii\helpers\ArrayHelper::merge(( !empty($query->select) ? $query->select : [] ), [
+                'student_eservice.*',
+                'student.academic_year_code as academicYearCode',
+                'student.course_code as studentCourseCode',
+                'student.name as studentName',
+                'student.reference_no as referenceNo',
+                'student.enrollment_no as enrollmentNo',
+                'student.enrollment_no as studentGuid',
+            ])
+        );
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

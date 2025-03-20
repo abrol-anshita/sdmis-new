@@ -25,6 +25,13 @@ class StudentEservice extends BaseStudentEservice
     const DELIVERY_BY_HAND = 1;
     const DELIVERY_BY_POST = 2;
 
+    public $academicYearCode;
+    public $studentCourseCode;
+    public $studentName;
+    public $referenceNo;
+    public $enrollmentNo;
+    public $studentGuid;
+
     /**
      * @inheritdoc
      */

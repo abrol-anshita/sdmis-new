@@ -5,9 +5,6 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 use common\models\StudentEservice;
 
-if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasStudyCenterAccrediationRole()) {
-}
-
 $typeArr = \common\models\Eservice::getList();
 $params['selectCols'] = array('id', 'guid');
 $historyUrl = 'history';
@@ -63,6 +60,10 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
+
+$coursesData = components\Helper::buildModelData(\common\models\Course::getAll(['selectCols' => ['code', 'name']]), 'code');
+$academicYearData = components\Helper::buildModelData(\common\models\AcademicYear::getAll(['selectCols' => ['code', 'name']]), 'code');
+
 ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -74,7 +75,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
     <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
         <div class="adm-c-tableGrid__wrapper">
             <div class="adm-c-tableGrid__wrapper__head">
-                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                <?= $this->render('partials/_search-form.php', ['model' => $searchModel, 'eserviceList' => $typeArr]) ?>
             </div>
             <div class="adm-c-tableGrid__container adm-c-tableGrid__container--scrolling">
                 <div class="table__structure table__structure-scrollable">
@@ -127,8 +128,11 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'label' => 'Academic Year',
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
-                                'value' => function ($model) {
-                                    return (isset($model->student->academic_year_code)) ? $model->student->academic_year_code : '';
+                                'value' => function ($model) use ($academicYearData) {
+                                    // echo "<pre>";
+                                    // print_r($model);
+                                    // die;
+                                    return isset($academicYearData[$model->academicYearCode]['name']) ? $academicYearData[$model->academicYearCode]['name'] : '';
                                 }
                             ],
                             [
@@ -136,8 +140,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'label' => 'Course Code',
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
-                                'value' => function ($model) {
-                                    return (isset($model->student->courseCode->name)) ? $model->student->courseCode->name : '';
+                                'value' => function ($model) use ($coursesData) {
+                                    return isset($coursesData[$model->studentCourseCode]['name']) ? $coursesData[$model->studentCourseCode]['name'] : '';
                                 }
                             ],
                             [
@@ -147,7 +151,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'format' => 'raw',
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($model) use ($actionUrl) {
-                                    return '<a href="' . (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);') . '" class="link-blue">' . strtoupper($model->student->name) . '</a>';
+                                    return '<a href="' . (isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);') . '" class="link-blue">' . strtoupper($model->studentName) . '</a>';
                                 }
                             ],
 
@@ -157,7 +161,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($model) {
-                                    return (isset($model->student->reference_no)) ? $model->student->reference_no : '';
+                                    return (isset($model->referenceNo)) ? $model->referenceNo : '';
                                 }
                             ],
                             [
@@ -166,7 +170,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($model) {
-                                    return (isset($model->student->enrollment_no)) ? $model->student->enrollment_no : '';
+                                    return (isset($model->enrollmentNo)) ? $model->enrollmentNo : '';
                                 }
                             ],
                             ['attribute' => 'request_id', 'sortLinkOptions' => ['class' => 'sort'],],
@@ -276,7 +280,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                     },
 
                                     'view-eservices' => function ($url, $model, $key) use ($historyUrl) {
-                                        return '<li><a  class="dropdown-item" href="' . (isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $model->student->guid]) : 'javascript:void(0);') . '" target ="_blank"><i class="icon fa fa-eye"></i> View History</a></li>';
+                                        return '<li><a  class="dropdown-item" href="' . (isset($historyUrl) ? yii\helpers\Url::toRoute([$historyUrl, 'guid' => $model->studentGuid]) : 'javascript:void(0);') . '" target ="_blank"><i class="icon fa fa-eye"></i> View History</a></li>';
                                     },
 
 
