@@ -11,23 +11,27 @@ use yii\helpers\Url;
 
 $this->title = 'Course Medium';
 $url =  Url::toRoute(['/course-medium/save']);
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
+
+$coursesData = components\Helper::buildModelData(\common\models\Course::getAll(['selectCols' => ['code', 'name']]), 'code');
+$mediumData = components\Helper::buildModelData(\common\models\Medium::getAll(['selectCols' => ['code', 'name']]), 'code');
+
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized">
         <?= $this->render('/layouts/partials/flash-message.php') ?>
     </div>
-    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2" >
+    <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
         <div class="adm-c-tableGrid__wrapper">
             <div class="adm-c-tableGrid__wrapper__head">
-                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>    
+                <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
             </div>
-           
+
             <div class="adm-c-tableGrid__container">
                 <div class="table__structure table__structure-scrollable">
                     <div class="table__structure__head"></div>
@@ -54,8 +58,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'label' => 'Course',
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
-                                'value' => function ($data) {
-                                    return (isset($data->courseCode->name)) ? $data->courseCode->name : '';
+                                'value' => function ($model) use ($coursesData) {
+                                    return isset($coursesData[$model->course_code]['name']) ? $coursesData[$model->course_code]['name'] : '';
                                 }
                             ],
                             [
@@ -63,8 +67,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'label' => 'Medium',
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
-                                'value' => function ($data) {
-                                    return (isset($data->mediumCode->name)) ? $data->mediumCode->name : '';
+                                'value' => function ($model) use ($mediumData) {
+                                    return isset($mediumData[$model->medium_code]['name']) ? $mediumData[$model->medium_code]['name'] : '';
                                 }
                             ],
                             [
@@ -76,8 +80,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'value' => function ($model) {
                                     if ($model->is_active) {
                                         return Html::a("<span class='badge badge-success'><span class='title'>Active</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", "javascript:;", ['class' => 'updateStatus', 'title' => 'Active', 'data-url' => yii\helpers\Url::toRoute(['course-medium/status', 'courseCode' => $model->course_code, 'mediumCode' => $model->medium_code])]);
-                                    }
-                                    else {
+                                    } else {
                                         return Html::a("<span class='badge badge-danger'><span class='title'>Inactive</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Inactive', 'data-url' => yii\helpers\Url::toRoute(['course-medium/status', 'courseCode' => $model->course_code, 'mediumCode' => $model->medium_code])]);
                                     }
                                 },
@@ -115,6 +118,6 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                     ?>
                 </div>
             </div>
-        </div> 
+        </div>
     </section>
 </div>
