@@ -26,7 +26,8 @@ class ExistingStudentSearch extends ExistingStudent
     public function rules()
     {
         return [
-            [['enrollment', 'name', 'mname', 'fname'], 'string'],
+            [['name', 'mname', 'fname'], 'string'],
+            [['enrollment'], 'integer'],
         ];
     }
 
@@ -55,28 +56,19 @@ class ExistingStudentSearch extends ExistingStudent
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
-                'pageSize' => Yii::$app->params['paginationLimit']
+                'pageSize' => Yii::$app->params['paginationLimit'] ?? 20,
             ]
         ]);
 
-        $this->load($params);
+        if (!$this->load($params) || !$this->validate()) {
+            return $dataProvider;
+        }
 
         // grid filtering conditions
-        $query->andFilterWhere([
-            'ENROL_N' => $this->enrollment
-        ]);
-        
-        if(!empty($this->name)) {
-            $query->andFilterWhere(['like', 'NAME', $this->name]);
-        }
-        
-        if(!empty($this->fname)) {
-            $query->andFilterWhere(['like', 'FNAME', $this->fname]);
-        }
-        
-        if(!empty($this->mname)) {
-            $query->andFilterWhere(['like', 'MNAME', $this->mname]);
-        }
+        $query->andFilterWhere(['ENROL_N' => $this->enrollment])
+              ->andFilterWhere(['like', 'NAME', $this->name])
+              ->andFilterWhere(['like', 'FNAME', $this->fname])
+              ->andFilterWhere(['like', 'MNAME', $this->mname]);
 
         return $dataProvider;
     }
