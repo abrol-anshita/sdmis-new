@@ -25,7 +25,7 @@ class AcademicYearController extends AdminController
 
     public function actionIndex()
     {
- //       \common\models\Transaction::processBoiScheduler(10054611, 'BOI');exit;
+        //       \common\models\Transaction::processBoiScheduler(10054611, 'BOI');exit;
         if (!Yii::$app->user->can(AuthItem::ACADEMIC_YEAR_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -43,12 +43,12 @@ class AcademicYearController extends AdminController
         if (!Yii::$app->user->can(AuthItem::ACADEMIC_YEAR_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
-        if($guid !== NULL) {
+
+        if ($guid !== NULL) {
             $model = AcademicYear::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
-            
+
             if ($model === NULL) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
             }
@@ -56,16 +56,15 @@ class AcademicYearController extends AdminController
             $code = $model->code;
             $model->from_date = date('d-m-Y', strtotime($model->from_date));
             $model->to_date = date('d-m-Y', strtotime($model->to_date));
-        }
-        else {
+        } else {
             $model = new AcademicYear;
             $model->created_by = Yii::$app->user->id;
             $model->modified_by = Yii::$app->user->id;
-        }        
-        
+        }
+
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
-            if($guid !== NULL) {
+            if ($guid !== NULL) {
                 $postParms['AcademicYear']['code'] = $code;
                 $postParms['AcademicYear']['from_date'] = date('Y-m-d', strtotime($postParms['AcademicYear']['from_date']));
                 $postParms['AcademicYear']['to_date'] = date('Y-m-d', strtotime($postParms['AcademicYear']['to_date']));
@@ -76,7 +75,7 @@ class AcademicYearController extends AdminController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        
+
         return $this->render('save', ['model' => $model]);
     }
 
@@ -92,7 +91,7 @@ class AcademicYearController extends AdminController
         if ($model === NULL) {
             throw new \components\exceptions\AppException("Invalid Academic Year!");
         }
-            
+
         try {
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
@@ -100,8 +99,7 @@ class AcademicYearController extends AdminController
 
             $this->setSuccessMessage('Academic Year deleted successfully.');
             return $this->redirect(\yii\helpers\Url::toRoute(['academic-year/index']));
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
@@ -111,23 +109,22 @@ class AcademicYearController extends AdminController
         if (!Yii::$app->user->can(AuthItem::ACADEMIC_YEAR_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         try {
             $model = AcademicYear::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
-            
+
             if ($model === NULL) {
                 throw new \components\exceptions\AppException("Invalid Academic Year!");
             }
-            
+
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->save(TRUE, ['is_active']);
 
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }

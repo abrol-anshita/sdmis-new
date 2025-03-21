@@ -1,4 +1,5 @@
 <?php
+
 namespace backend\controllers;
 
 use Yii;
@@ -17,7 +18,7 @@ use common\models\AuthItem;
  *
  * @author HP
  */
-class AccountHeadDetailController extends AdminController 
+class AccountHeadDetailController extends AdminController
 {
     public function beforeAction($action)
     {
@@ -27,13 +28,13 @@ class AccountHeadDetailController extends AdminController
 
         return parent::beforeAction($action);
     }
-    
+
     public function actionIndex($accountHeadCode)
     {
         if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         $searchModel = new AccountHeadDetailSearch();
         $searchModel->account_head_code = $accountHeadCode;
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
@@ -52,22 +53,20 @@ class AccountHeadDetailController extends AdminController
         if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-     
-        if($guid !== NULL) {
+
+        if ($guid !== NULL) {
             $model = AccountHeadDetail::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             if ($model === NULL) {
                 throw new \yii\web\HttpException("Invalid Head!");
             }
-             $model->created_by = Yii::$app->user->id;
-        }
-        else {
+            $model->created_by = Yii::$app->user->id;
+        } else {
             $model = new AccountHeadDetail;
             $model->created_by = Yii::$app->user->id;
-           
-        }        
-        
+        }
+
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
             if ($model->load($postParms) && $model->validate() && $model->save()) {
@@ -76,18 +75,18 @@ class AccountHeadDetailController extends AdminController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        
+
         return $this->render('save', ['model' => $model]);
     }
-     public function actionUpdate($guid = NULL)
+    public function actionUpdate($guid = NULL)
     {
         if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if($guid == NULL) {
+        if ($guid == NULL) {
             throw new \yii\web\HttpException("Invalid ID!");
         }
-        
+
         $model = AccountHeadDetail::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -95,8 +94,8 @@ class AccountHeadDetailController extends AdminController
         if ($model === NULL) {
             throw new \yii\web\HttpException("Invalid Head Detail!");
         }
-       // $model->modified_by = Yii::$app->user->id;
-        
+        // $model->modified_by = Yii::$app->user->id;
+
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
             if ($model->load($postParms) && $model->validate() && $model->save()) {
@@ -106,7 +105,7 @@ class AccountHeadDetailController extends AdminController
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             return $this->render('save', ['model' => $model]);
         }
-        
+
         return $this->render('save', ['model' => $model]);
     }
 
@@ -115,7 +114,7 @@ class AccountHeadDetailController extends AdminController
         if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         $model = AccountHeadDetail::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
@@ -123,7 +122,7 @@ class AccountHeadDetailController extends AdminController
         if ($model === NULL) {
             throw new \yii\web\HttpException("Invalid Head!");
         }
-            
+
         try {
             $model->is_delete = ModelCache::IS_DELETED_YES;
             //$model->modified_by = Yii::$app->user->id;
@@ -131,8 +130,7 @@ class AccountHeadDetailController extends AdminController
 
             $this->setSuccessMessage('Head deleted successfully.');
             return $this->redirect(\yii\helpers\Url::toRoute(['account-head/index']));
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \yii\web\HttpException($ex->getMessage());
         }
     }
@@ -141,23 +139,22 @@ class AccountHeadDetailController extends AdminController
         if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         try {
             $model = AccountHeadDetail::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
-            
+
             if ($model === NULL) {
                 throw new \yii\web\HttpException("Invalid Account Head!");
             }
-            
+
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->save(TRUE, ['is_active']);
 
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \yii\web\HttpException("Invalid request.");
         }
     }
