@@ -1,4 +1,5 @@
 <?php
+
 namespace backend\controllers;
 
 use backend\models\LoginForm;
@@ -7,6 +8,7 @@ use common\models\User;
 use common\models\caching\ModelCache;
 use common\models\Permission;
 use common\models\AuthItem;
+
 /**
  * Description of UserController
  *
@@ -15,8 +17,8 @@ use common\models\AuthItem;
 class UserController extends AdminController
 {
     public function beforeAction($action)
-    {      
-        if (!in_array($action->id, ['reset-subject-expert-password','reset-study-center-password', 'profile','reset-password'])  && !Yii::$app->user->hasModulePermission(Permission::USER)) {
+    {
+        if (!in_array($action->id, ['reset-subject-expert-password', 'reset-study-center-password', 'profile', 'reset-password'])  && !Yii::$app->user->hasModulePermission(Permission::USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -28,8 +30,8 @@ class UserController extends AdminController
         $searchModel = new \common\models\search\UserSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -39,7 +41,7 @@ class UserController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = new \backend\models\UserForm;
-        
+
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('User has been added successfully.');
@@ -56,53 +58,52 @@ class UserController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $userModel = $this->findByModel($guid);
-       
+
         $model = new \backend\models\UserForm;
         $model->setScenario(\backend\models\UserForm::SCENARIO_USER_UPDATE);
 
         // Bind User Role Also
-        if($userModel->role_id == \common\models\Role::ROLE_COORDINATOR){
+        if ($userModel->role_id == \common\models\Role::ROLE_COORDINATOR) {
             $params = [
-            'selectCols' => ['regional_code'],
+                'selectCols' => ['regional_code'],
                 'resultCount' => ModelCache::RETURN_ALL
             ];
             $userConnectionModel = \common\models\UserConnection::findByUserId($userModel->id, $params);
-            if(!empty($userConnectionModel)){
+            if (!empty($userConnectionModel)) {
                 $regionalCenter = \yii\helpers\ArrayHelper::getColumn($userConnectionModel, 'regional_code');
             }
             $model->co_ordinator_rc = $regionalCenter;
-        }else{
+        } else {
             $params = [
-            'selectCols' => ['regional_code', 'exam_center_code', 'public_exam_center_code', 'study_center_id', 'stream'],
+                'selectCols' => ['regional_code', 'exam_center_code', 'public_exam_center_code', 'study_center_id', 'stream'],
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ];
             $userConnectionModel = \common\models\UserConnection::findByUserId($userModel->id, $params);
-            if($userConnectionModel !== NULL) {
+            if ($userConnectionModel !== NULL) {
                 $model->attributes = $userConnectionModel->attributes;
                 $model->stream = explode(',', $userConnectionModel->stream);
             }
         }
-        
+
         $model->attributes = $userModel->attributes;
 
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('User has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
-            }
-            else {
+            } else {
                 $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('create', ['model' => $model]);
     }
-    
+
     public function actionChangePassword($guid)
     {
         if (!Yii::$app->user->hasModulePermission(Permission::USER)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         $model = new \backend\models\UserForm;
         $model->setScenario(\backend\models\UserForm::SCENARIO_CHANGE_PASSWORD);
         $userModel = $this->findByModel($guid);
@@ -111,9 +112,8 @@ class UserController extends AdminController
             if ($model->load($postParams) && $model->resetPassword($guid)) {
                 Yii::$app->session->setFlash('success', 'User Password has been changed successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
-            }else {
+            } else {
                 Yii::$app->session->setFlash('failed', 'Sorry, System cannot be allowed to use last 3 password again.');
-               
             }
         }
         return $this->render('_change-password', ['model' => $model]);
@@ -121,17 +121,17 @@ class UserController extends AdminController
 
     public function actionDlinkGoogleAuthenticator($guid)
     {
-        if (!( Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasModulePermission(Permission::USER) )) {
+        if (!(Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasModulePermission(Permission::USER))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         if (Yii::$app->request->isPost) {
             $userModel = $this->findByModel($guid);
-            if(!empty($userModel->google_secret_key)){
+            if (!empty($userModel->google_secret_key)) {
                 $userModel->google_secret_key = null;
                 $userModel->modified_by = Yii::$app->user->id;
                 $userModel->modified_on = strtotime('now');
-                if(!$userModel->save(true,['google_secret_key','modified_by','modified_on'])){
+                if (!$userModel->save(true, ['google_secret_key', 'modified_by', 'modified_on'])) {
                     return \components\Helper::outputJsonResponse(['success' => 0]);
                 }
             }
@@ -151,9 +151,8 @@ class UserController extends AdminController
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('User has been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['user/profile']));
-            }
-            else {
-               $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            } else {
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('create', ['model' => $model, 'profile' => TRUE]);
@@ -170,14 +169,13 @@ class UserController extends AdminController
             if ($model->id === Yii::$app->user->id) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'self.account.delete'));
             }
-            
+
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
             $model->save(TRUE, ['is_deleted', 'modified_by']);
             $this->setSuccessMessage(Yii::t('app', 'success.delete', ['title' => 'User']));
             return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
@@ -200,12 +198,11 @@ class UserController extends AdminController
             $model->save(TRUE, ['status', 'modified_by']);
             $returnStatus = !empty($status) ? 1 : 0;
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $returnStatus]);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-    
+
     public function actionPermission()
     {
         if (!Yii::$app->user->hasModulePermission(Permission::PERMISSION)) {
@@ -221,7 +218,7 @@ class UserController extends AdminController
         }
         return $this->redirect(\yii\helpers\Url::toRoute(['user/index']));
     }
-    
+
     public function findByModel($guid)
     {
         $model = User::findByGuid($guid, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
@@ -230,7 +227,7 @@ class UserController extends AdminController
         }
         return $model;
     }
-    
+
     public function actionResetStudyCenterPassword()
     {
         if (!Yii::$app->user->can(AuthItem::RESET_STUDY_CENTER_PASSWORD)) {
@@ -241,27 +238,26 @@ class UserController extends AdminController
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('AI password been updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['home/index']));
-            }
-            else {
-               $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            } else {
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('partials/_ai_password_reset_form', [
             'model' => $model
         ]);
     }
-    
+
     public function actionAutoLogin($guid)
     {
         $user = $this->findByModel($guid);
-        if(empty($user)){
+        if (empty($user)) {
             throw new \components\exceptions\AppException("Sorry, You are trying to access user doesn't exists or deleted.");
         }
-       
-        if((Yii::$app->user->hasSubAdminRole()) && ($user->role_id == \common\models\Role::ROLE_SUBADMIN || $user->role_id == \common\models\Role::ROLE_SUPERADMIN)){
+
+        if ((Yii::$app->user->hasSubAdminRole()) && ($user->role_id == \common\models\Role::ROLE_SUBADMIN || $user->role_id == \common\models\Role::ROLE_SUPERADMIN)) {
             throw new \components\exceptions\AppException("Sorry, you are not allowed to auto login into other Sub-Admin/Admin.");
         }
-        
+
         (new LoginForm())->loginWithUserModel($user);
         // Yii::$app->user->login($user, 3600 * 24 * 30);
         return $this->redirect(\Yii::$app->homeUrl);
@@ -272,13 +268,13 @@ class UserController extends AdminController
         if (!Yii::$app->user->can(AuthItem::RESET_SUBJECT_EXPERT_PASSWORD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         $user = $this->findByModel($guid);
-        if(empty($user)){
+        if (empty($user)) {
             throw new \components\exceptions\AppException("Sorry, You are trying to access Subject Expert doesn't exists or deleted.");
         }
-        
-        
+
+
         $model = new \backend\models\ResetSubjectExpertPassword();
         $model->user_id = $user->id;
 
@@ -286,9 +282,8 @@ class UserController extends AdminController
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Subject Expert password updated successfully.');
                 return $this->redirect(\yii\helpers\Url::toRoute(['home/index']));
-            }
-            else {
-               $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+            } else {
+                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
             }
         }
         return $this->render('/subject-expert/_change-password', [
@@ -318,7 +313,7 @@ class UserController extends AdminController
     //             'message' => 'New Password sent successfully to the Registered Email of the Subject Expert '
     //         ]);
     //     }
-        
+
     // }
 
     // private function generateRandomPasswordAndSendEmail($params = [])
@@ -328,12 +323,12 @@ class UserController extends AdminController
     //         $model = $this->findByModel($params['guid']);
 
     //         $randomPasswordModel = User::generateRandomPassword($model['email']);
-            
+
     //         return Yii::$app->email->resetSubjectExpertPasswordEmail($model['email'], $model['username'], $randomPasswordModel['password']);
     //     }
     //     return false;
     // }
 
     //Reset password for subject expert process commented for time being as change password option given
-    
+
 }

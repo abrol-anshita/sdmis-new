@@ -160,6 +160,8 @@ class Student extends BaseStudent implements IdentityInterface
 
     const X_PASSING_MONTH_APRIL = 11;
     const X_PASSING_MONTH_OCTOBER = 12;
+
+    const STUDENT_RE_REGISTER_YEARS_DIFF = 5;
     
     public $jobError;
     public $data = '';
@@ -188,6 +190,10 @@ class Student extends BaseStudent implements IdentityInterface
     public $studentSubjectId;
     public $awd_status;
     public $awd_comments;
+
+    // for student search model
+    public $state_code;
+    public $studentDocumentStatus;
     
     /**
      * @inheritdoc
@@ -482,8 +488,12 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        if (!empty($params['id'])) {
+            if(is_array($params['id'])){
+                $modelAQ->andWhere(['IN', $tableName . '.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            }
         }
 
         if (isset($params['guid'])) {
@@ -1126,7 +1136,7 @@ class Student extends BaseStudent implements IdentityInterface
         // if (isset($params['printQ'])) {
         //     print_R($rawSql);die;
         // }
-       
+       // \components\Helper::track(false); // for testing/debugging
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -3238,24 +3248,36 @@ class Student extends BaseStudent implements IdentityInterface
         return $StudentPaidFees;
     }
 
-    public static function rejectAdmission($studentId)
+    public static function rejectAdmission($studentId, $studentModel = null)
     {
-        $model = self::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if(!empty($studentModel) && $studentModel->id == $studentId){
+            $model = $studentModel;
+        } else {
+            $model = self::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        }
         $studyCenterId = $model->study_center_id;
 
         try {
 
             $model->enrollment_no = NULL;
             $model->application_status = Student::APPLICATION_PERMANENTLY_REJECTED;
-            if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE && $model->stream_code !== Stream::STREAM_5CODE) {
+            if (
+                $model->stream_code !== Stream::STREAM_1CODE 
+                && $model->stream_code !== Stream::STREAM_2CODE 
+                && $model->stream_code !== Stream::STREAM_5CODE
+            ) {
                 $model->study_center_id = NULL;
             }
+
             if ($model->save(TRUE, ['enrollment_no', 'application_status', ['study_center_id']])) {
 
-                if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE && $model->stream_code !== Stream::STREAM_5CODE) {
+                if (
+                    $model->stream_code !== Stream::STREAM_1CODE 
+                    && $model->stream_code !== Stream::STREAM_2CODE 
+                    && $model->stream_code !== Stream::STREAM_5CODE
+                ) {
                     self::rejectOnDemandAdmission($model->id);
-                }
-                else {
+                } else {
 
                     $updateAttr['seats_consumed'] = new \yii\db\Expression('seats_consumed-1');
                     $studentStudyCenter = StudentStudyCenter::findByStudentId($model->id, ['studyCenterId' => $studyCenterId]);

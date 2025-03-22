@@ -33,6 +33,9 @@ class BlockDate extends BaseBlockDate
     const ON_DEMAND_CALENDAR_START_MONTH = '02';
     const ON_DEMAND_CALENDAR_START_YEAR = 2025;
 
+    // for BannerSearch 
+    public $academicYearCodeText;
+
     public static function primaryKey()
     {
         return ['stream_code', 'block_code', 'academic_year_code'];
@@ -219,6 +222,15 @@ class BlockDate extends BaseBlockDate
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName . '.academic_year_code =:academic_year_code', [':academic_year_code' => $params['academicYearCode']]);
         }
+
+        if(!empty($params['currentlyActiveOnly'])){
+            $currentDateTime = strtotime('now');
+            $modelAQ->andWhere([
+                'AND',
+                ['>', $currentDateTime, new \yii\db\Expression("UNIX_TIMESTAMP($tableName.`start_date`)") ],
+                ['<=', $currentDateTime, new \yii\db\Expression("UNIX_TIMESTAMP(CONCAT($tableName.`extension_date`, ' 23:59:59' ))") ],
+            ]);
+        }
         // echo $modelAQ->createCommand()->getRawSql();;die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -243,7 +255,7 @@ class BlockDate extends BaseBlockDate
         return self::findByParams($params);
     }
 
-    public static function checkConfirmDate($params = [])
+    public static function checkConfirmDate($params = [], $blockDateModel = null)
     {
         if (empty($params)) {
             return false;
@@ -251,10 +263,12 @@ class BlockDate extends BaseBlockDate
         if (empty($params['streamCode']) || empty($params['blockCode'])) {
             return false;
         }
-        $blockDateModel = self::findByStreamCode($params['streamCode'], [
-                    'blockCode' => $params['blockCode'],
-                    'academicYearCode' => $params['academicYearCode'],
-        ]);
+        if($blockDateModel == null){
+            $blockDateModel = self::findByStreamCode($params['streamCode'], [
+                        'blockCode' => $params['blockCode'],
+                        'academicYearCode' => $params['academicYearCode'],
+            ]);
+        }
 
         if (empty($blockDateModel) || empty($blockDateModel['last_confirm_date'])) {
             return false;
@@ -269,7 +283,7 @@ class BlockDate extends BaseBlockDate
         return true;
     }
     
-    public static function checkVerificationDate($params = [])
+    public static function checkVerificationDate($params = [], $blockDateModel = null)
     {
         if (empty($params)) {
             return false;
@@ -277,10 +291,12 @@ class BlockDate extends BaseBlockDate
         if (empty($params['streamCode']) || empty($params['blockCode'])) {
             return false;
         }
-        $blockDateModel = self::findByStreamCode($params['streamCode'], [
-                    'blockCode' => $params['blockCode'],
-                    'academicYearCode' => $params['academicYearCode'],
-        ]);
+        if($blockDateModel == null){
+            $blockDateModel = self::findByStreamCode($params['streamCode'], [
+                        'blockCode' => $params['blockCode'],
+                        'academicYearCode' => $params['academicYearCode'],
+            ]);
+        }
 
         if (empty($blockDateModel) || empty($blockDateModel['last_verification_date'])) {
             return false;

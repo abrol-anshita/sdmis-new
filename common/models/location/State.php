@@ -84,7 +84,11 @@ class State extends BaseState
             $modelAQ->andWhere('state.is_active = :status', [':status' => $params['status']]);
         }
         if (isset($params['code'])) {
-            $modelAQ->andWhere('state.code = :code', [':code' => $params['code']]);
+            if(is_array($params['code'])){
+                $modelAQ->andWhere(['IN','state.code',$params['code']]);
+            } else {
+                $modelAQ->andWhere('state.code = :code', [':code' => $params['code']]);
+            }
         }
 
         if (isset($params['isDeleted'])) {
@@ -104,6 +108,16 @@ class State extends BaseState
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
+    /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
+    }
    
     public static function findByGuid($guid, $params = [])
     {

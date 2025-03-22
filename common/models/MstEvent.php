@@ -17,6 +17,9 @@ class MstEvent extends BaseMstEvent
     const CMS_NOTIFICATION = 2;
     const MARQUEE_NOTIFICATION = 3;
     const RESULT_NOTIFICATION = 4;
+
+    public $cdnPath;
+    public $mediaFileName;
     
     public function rules()
     {

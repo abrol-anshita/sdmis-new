@@ -74,8 +74,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        if ($model->media_id && !empty($model->media)) {
-                                            return Html::a("<span class='fa fa-image'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->media->cdn_path), ['class' => 'media', 'title' => $model->media->filename, 'data-fancybox' => '']);
+                                        if ($model->media_id && !empty($model->cdnPath)) {
+                                            return Html::a("<span class='fa fa-image'><span class='title'></span>", Yii::$app->amazons3->getPrivateMediaUrl($model->cdnPath), ['class' => 'media', 'title' => $model->mediaFileName, 'data-fancybox' => '']);
                                         }
                                     },
                                 ],

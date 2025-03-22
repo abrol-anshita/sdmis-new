@@ -1,7 +1,7 @@
 <?php
 $corePermission = \common\models\Permission::coreModules();
 $permissionList = array_chunk($corePermission, 7);
-$userPermissions = \common\models\UserPermission::findByUserId($model->id, ['resultCount' => common\models\caching\ModelCache::RETURN_ALL]);
+$userPermissions = isset($userPermissions) ? $userPermissions : \common\models\UserPermission::findByUserId($model->id, ['resultCount' => common\models\caching\ModelCache::RETURN_ALL]);
 $assignedPermission =yii\helpers\ArrayHelper::getColumn($userPermissions, 'permission_name');
 ?>
 

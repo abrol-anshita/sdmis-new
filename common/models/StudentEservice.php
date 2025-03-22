@@ -25,6 +25,13 @@ class StudentEservice extends BaseStudentEservice
     const DELIVERY_BY_HAND = 1;
     const DELIVERY_BY_POST = 2;
 
+    public $academicYearCode;
+    public $studentCourseCode;
+    public $studentName;
+    public $referenceNo;
+    public $enrollmentNo;
+    public $studentGuid;
+
     /**
      * @inheritdoc
      */
@@ -84,7 +91,11 @@ class StudentEservice extends BaseStudentEservice
         }
 
         if (isset($params['studentId'])) {
-            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+            if(is_array($params['studentId'])){
+                $modelAQ->andWhere(['IN', $tableName . '.student_id', $params['studentId']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.student_id=:studentId', [':studentId' => $params['studentId']]);
+            }
         }
 
         if (isset($params['eserviceId'])) {

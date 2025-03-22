@@ -75,7 +75,7 @@ class MessageLog extends BaseMessageLog
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
     }
     
-    public function saveMessage($data)
+    public function saveMessage($data, $returnModel = false)
     {
         try {
             $model = new MessageLog;
@@ -85,7 +85,7 @@ class MessageLog extends BaseMessageLog
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($model->errors));
             }
             
-            return $model->id;
+            return $returnModel ? $model : $model->id;
         }
         catch (\Exception $ex) {
             throw $ex;

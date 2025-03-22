@@ -41,16 +41,13 @@ class CourseController extends AdminController
         if (!Yii::$app->user->can(AuthItem::COURSE_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
+        $model = new Course;
+        $model->created_by = Yii::$app->user->id;
         if ($guid !== NULL) {
             $model = $this->findByModel($guid);
-            $model->modified_by = Yii::$app->user->id;
         }
-        else {
-            $model = new Course;
-            $model->created_by = Yii::$app->user->id;
-            $model->modified_by = Yii::$app->user->id;
-        }
+        $model->modified_by = Yii::$app->user->id;
 
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
@@ -59,7 +56,7 @@ class CourseController extends AdminController
             }
             $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
         }
-        
+
         return $this->render('save', ['model' => $model]);
     }
 
@@ -88,7 +85,7 @@ class CourseController extends AdminController
         if (!Yii::$app->user->can(AuthItem::COURSE_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         try {
             $model = $this->findByModel($guid);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
@@ -96,16 +93,15 @@ class CourseController extends AdminController
             $model->save(TRUE, ['is_active']);
 
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
-    
+
     private function findByModel($guid)
     {
         $model = Course::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         if ($model === NULL) {
@@ -113,5 +109,4 @@ class CourseController extends AdminController
         }
         return $model;
     }
-
 }
