@@ -25,7 +25,6 @@ class AcademicYearController extends AdminController
 
     public function actionIndex()
     {
-        //       \common\models\Transaction::processBoiScheduler(10054611, 'BOI');exit;
         if (!Yii::$app->user->can(AuthItem::ACADEMIC_YEAR_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -44,6 +43,8 @@ class AcademicYearController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
+        $model = new AcademicYear;
+        $model->created_by = Yii::$app->user->id;
         if ($guid !== NULL) {
             $model = AcademicYear::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -52,15 +53,11 @@ class AcademicYearController extends AdminController
             if ($model === NULL) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
             }
-            $model->modified_by = Yii::$app->user->id;
             $code = $model->code;
             $model->from_date = date('d-m-Y', strtotime($model->from_date));
             $model->to_date = date('d-m-Y', strtotime($model->to_date));
-        } else {
-            $model = new AcademicYear;
-            $model->created_by = Yii::$app->user->id;
-            $model->modified_by = Yii::$app->user->id;
         }
+        $model->modified_by = Yii::$app->user->id;
 
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();

@@ -50,6 +50,9 @@ class AccountHeadController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        $model = new AccountHead;
+        $model->created_by = Yii::$app->user->id;
         if ($guid !== NULL) {
             $model = AccountHead::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -59,9 +62,6 @@ class AccountHeadController extends \backend\controllers\AdminController
                 throw new \yii\web\HttpException("Invalid Head!");
             }
             $code = $model->code;
-            $model->created_by = Yii::$app->user->id;
-        } else {
-            $model = new AccountHead;
             $model->created_by = Yii::$app->user->id;
         }
 
