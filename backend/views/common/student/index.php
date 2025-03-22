@@ -206,18 +206,18 @@
                                     return ['class' => 'bg__red'];
                                 }
                                 elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
-                                    if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_RE_UPLOADED,explode(',', $model->studentDocumentStatus))) {
-                                        // previously => if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
+                                    // if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_RE_UPLOADED,explode(',', $model->studentDocumentStatus))) {
+                                    if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
                                         return ['class' => 'bg__orange'];
                                     }
                                     return ['class' => 'bg__yellow'];
                                 }
-                                else if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_REJECTED_YES,explode(',', $model->studentDocumentStatus))) {
-                                    // previously => else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
+                                // else if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_REJECTED_YES,explode(',', $model->studentDocumentStatus))) {
+                                    else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
                                     return ['class' => 'bg__yellow'];
                                 }
-                                else if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_RE_UPLOADED,explode(',', $model->studentDocumentStatus))) {
-                                    // previously => else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
+                                // else if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_RE_UPLOADED,explode(',', $model->studentDocumentStatus))) {
+                                    else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
                                     return ['class' => 'bg__orange'];
                                 }  
                             },
