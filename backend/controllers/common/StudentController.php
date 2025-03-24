@@ -1281,7 +1281,7 @@ class StudentController extends \backend\controllers\AdminController
 
             if (
                 !Yii::$app->user->hasOnDemandMakerRole()
-                && in_array($model->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE]) && $postParams['status'] == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED
+                && in_array($model->stream_code, [Stream::STREAM_1CODE, Stream::STREAM_2CODE]) && (isset($postParams['status']) && $postParams['status'] == Student::APPLICATION_STATUS_PROVISIONAL_APPROVED)
             ) {
                 $applicationStatus = \common\models\Student::APPLICATION_STATUS_PROVISIONAL_APPROVED;
             } else {
