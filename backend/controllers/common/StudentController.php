@@ -1236,7 +1236,11 @@ class StudentController extends \backend\controllers\AdminController
                 throw new \components\exceptions\AppException('Oops! Student admission has been already verified.');
             }
 
-            $checkVerificationDate = \common\models\BlockDate::checkVerificationDate([], $blockDateModel);
+            $checkVerificationDate = \common\models\BlockDate::checkVerificationDate([
+                'streamCode' => $model->stream_code,
+                'blockCode' => $model->block_code,
+                'academicYearCode' => $model->academic_year_code
+            ], $blockDateModel);
 
             if (!$checkVerificationDate) {
                 throw new \components\exceptions\AppException('Student verification is now closed  for stream-' . $model->stream_code . ' Block-' . substr($model->block_code, -1) . ' and Academic Year-' . $model->academic_year_code);
@@ -1254,7 +1258,11 @@ class StudentController extends \backend\controllers\AdminController
             || Yii::$app->user->hasNepiaMakerRole()
         ) {
 
-            $checkConfirmDate = \common\models\BlockDate::checkConfirmDate([], $blockDateModel);
+            $checkConfirmDate = \common\models\BlockDate::checkConfirmDate([
+                'streamCode' => $model->stream_code,
+                'blockCode' => $model->block_code,
+                'academicYearCode' => $model->academic_year_code
+            ], $blockDateModel);
 
             if (!$checkConfirmDate) {
                 throw new \components\exceptions\AppException('Student approval is now closed  for stream-' . $model->stream_code . ' Block-' . substr($model->block_code, -1) . ' and Academic Year-' . $model->academic_year_code);
