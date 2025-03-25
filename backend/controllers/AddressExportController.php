@@ -13,6 +13,10 @@ use yii\web\UploadedFile;
 
 class AddressExportController extends AdminController
 {
+
+    private $stateData;
+    private $districtData;
+
     public function beforeAction($action)
     {
         if (!Yii::$app->user->hasModulePermission(AuthItem::ADDRESS_EXPORT)) {
@@ -92,8 +96,8 @@ class AddressExportController extends AdminController
                         }
                         $addressData = ($data['same_as_permanent_address'] == 1) ? $data['permanent_address'] : $data['correspondance_address'];
                         if (!empty($addressData)) {
-                            $district = \common\models\location\District::getName($addressData['district_code']);
-                            $state = \common\models\location\State::getName($addressData['state_code']);
+                            $district = $this->getDistrictName($addressData['district_code']);
+                            $state = $this->getStateName($addressData['state_code']);
                             $studentAddress = $addressData['house_number'] . ' ' . $addressData['street'] . ' ' . $addressData['village'] . ', ' . $district . ', ' . $state . ', ' . $addressData['pincode'];
                             $output .= '"' . $studentAddress . '",';
                         }
@@ -216,8 +220,8 @@ class AddressExportController extends AdminController
                         }
                         $addressData = ($data['same_as_permanent_address'] == 1) ? $data['permanent_address'] : ((count($data['correspondance_address']) > 0 && $searchModel->address_type == AddressExportSearch::ADDRESS_TYPE_CORR) ? $data['correspondance_address'] : $data['permanent_address']);
                         if (!empty($addressData)) {
-                            $district = \common\models\location\District::getName($addressData['district_code']);
-                            $state = \common\models\location\State::getName($addressData['state_code']);
+                            $district = $this->getDistrictName($addressData['district_code']);
+                            $state = $this->getStateName($addressData['state_code']);
                             $studentAddress = $addressData['house_number'] . ' ' . $addressData['street'] . ' ' . $addressData['village'] . ', ' . $district . ', ' . $state . ', ' . $addressData['pincode'];
                             $output .= '"' . $studentAddress . '",';
                         }
@@ -256,5 +260,23 @@ class AddressExportController extends AdminController
         $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $defaultArr, 'prompt' => 'Select Block']);
 
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+
+    private function getDistrictName($districtCode)
+    {
+        if(empty($this->districtData[ $districtCode ])){
+            $district = \common\models\location\District::getName($districtCode,['selectCols' => 'name']);
+            $this->districtData[ $districtCode ] = $district;
+        }
+        return $this->districtData[ $districtCode ];
+    }
+
+    private function getStateName($stateCode)
+    {
+        if(empty($this->stateData[ $stateCode ])){
+            $state = \common\models\location\State::getName($stateCode,['selectCols' => 'name']);
+            $this->stateData[ $stateCode ] = $state;
+        }
+        return $this->stateData[ $stateCode ];
     }
 }

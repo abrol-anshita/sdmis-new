@@ -46,6 +46,12 @@ class DashboardNotificationSearch extends DashboardNotification
     public function search($params)
     {
         $query = DashboardNotification::find();
+        $query->select([
+            'dashboard_notification.*',
+            'media.cdn_path as cdnPath',
+            'media.filename as mediaFileName'
+        ]);
+        $query->leftJoin('media','media.id=dashboard_notification.media_id');
 
         // add conditions that should always apply here
 

@@ -82,7 +82,10 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
     {
         if (!Yii::$app->user->can(AuthItem::DASHBOARD_NOTIFICATION_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        } 
+        }
+
+        $model = new DashboardNotification;
+        $model->created_by = Yii::$app->user->id;
         if($guid !== NULL) {
             $model = DashboardNotification::findByGuid($guid, [
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
@@ -92,13 +95,8 @@ class DashboardNotificationController extends \backend\controllers\AdminControll
                 throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
             }
             $model->loadDetails();
-            $model->modified_by = Yii::$app->user->id;
         }
-        else {
-            $model = new DashboardNotification;
-            $model->created_by = Yii::$app->user->id;
-            $model->modified_by = Yii::$app->user->id;
-        }        
+        $model->modified_by = Yii::$app->user->id;
         
         if (Yii::$app->request->isPost) {
             $transaction = Yii::$app->db->beginTransaction();

@@ -37,6 +37,10 @@ class DashboardNotification extends BaseDashboardNotification
     public $applicationStatus;
     public $payStatus;
 
+    // for dashboard notification search
+    public $cdnPath;
+    public $mediaFileName;
+
     public function rules()
     {
         $baseRules = parent::rules();
