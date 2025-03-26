@@ -17,6 +17,10 @@ $form = ActiveForm::begin([
 $searchParams = Yii::$app->request->queryParams;
 $showSearchCls = (isset($searchParams['LogStudentDeleteSearch']) && array_filter($searchParams['LogStudentDeleteSearch'])) ? "" : "hide";
 
+$streamCodes = isset($streamCodes) ? $streamCodes : common\models\Stream::getStreamDropdown();
+$blockCodes = isset($blockCodes) ? $blockCodes : common\models\Block::getBlockDropdown();
+$courseCodes = isset($courseCodes) ? $courseCodes : common\models\Course::getCourseDropdown();
+
 $this->registerJs('CommonStudentController.createUpdate();');
 ?>
 <div class="clearfix"></div>
@@ -45,7 +49,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
                   'template' => "{label}\n{input}\n{hint}\n{error}",
               ])
               ->dropDownList(
-                  common\models\Stream::getStreamDropdown(),  ['class' => 'chzn-select', 'prompt' => 'Select stream']
+                  $streamCodes,  ['class' => 'chzn-select', 'prompt' => 'Select stream']
               )->label(FALSE);
             ?>
           </div>
@@ -59,7 +63,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
                     $form->field($model, 'block_code', [
                         'template' => "{label}\n{input}\n{hint}\n{error}",
                     ])
-                    ->dropDownList(common\models\Block::getBlockDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Block']
+                    ->dropDownList($blockCodes, ['class' => 'chzn-select', 'prompt' => 'Select Block']
                     )->label(FALSE);
                 ?>
             </div>
@@ -75,7 +79,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
                       'template' => "{label}\n{input}\n{hint}\n{error}",
                   ])
                   ->dropDownList(
-                      common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                      $courseCodes, ['class' => 'chzn-select', 'prompt' => 'Select Course']
                   )->label(FALSE);
                   ?>
               </div>

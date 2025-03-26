@@ -17,14 +17,14 @@ class LogStudentDeleteController extends AdminController
 {
     public function beforeAction($action)
     {
-        
+
         if (!Yii::$app->user->hasModulePermission(AuthItem::LOG_STUDENT_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         return parent::beforeAction($action);
     }
-    
+
     public function actionIndex()
     {
         if (!Yii::$app->user->can(AuthItem::LOG_STUDENT_DELETE_VIEW)) {
@@ -38,7 +38,7 @@ class LogStudentDeleteController extends AdminController
             'dataProvider' => $dataProvider
         ]);
     }
-    
+
     public function actionExport()
     {
         if (!Yii::$app->user->can(AuthItem::LOG_STUDENT_EXPORT)) {
@@ -51,9 +51,9 @@ class LogStudentDeleteController extends AdminController
             if (empty($records)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'No Records found for export'));
             }
-            
-            $filename = "Log_Student_Delete_".time().'.csv';
-            
+
+            $filename = "Log_Student_Delete_" . time() . '.csv';
+
             $headerFields = [
                 0 => 'Sr.No',
                 1 => 'Stream Code',
@@ -75,31 +75,33 @@ class LogStudentDeleteController extends AdminController
 
             $output .= "\r\n";
 
+            $streamData = \components\Helper::buildModelData(\common\models\Stream::getAll(['selectCols' => ['code','name']]),'code');
+            $blockData = \components\Helper::buildModelData(\common\models\Block::getAll(['selectCols' => ['code','name']]),'code');
+            $courseData = \components\Helper::buildModelData(\common\models\Course::getAll(['selectCols' => ['code','name']]),'code');
             if (!empty($records)) {
                 $count = 1;
                 foreach ($records as $data) {
-                    $output .= ('"' . $count++ .'",');
-                    $output .= '"' . \common\models\Stream::getStreamName($data['stream_code']) . '",';
-                    $output .= '"' . \common\models\Block::getNameByCode($data['block_code']) . '",';
-                    $output .= '"' . \common\models\Course::getCourseDropdown()[$data['course_code']] . '",';
-                    $output .= ('"' . $data['name'] .'",');
+                    $output .= ('"' . $count++ . '",');
+                    $output .= '"' . $streamData[$data['stream_code']] . '",';
+                    $output .= '"' . $blockData[$data['block_code']] . '",';
+                    $output .= '"' . $courseData[$data['course_code']] . '",';
+                    $output .= ('"' . $data['name'] . '",');
                     $output .= ('"' . $data['master_name'] . '",');
                     $output .= ('"' . \components\Helper::emailMasking($data['email']) . '",');
                     $output .= ('"' . \components\Helper::mobileMasking($data['mobile_no']) . '",');
                     $output .= ('"' . $data['registration_date'] . '",');
                     $output .= ('"' . $data['last_modified_date'] . '",');
-                    
+
                     $output .= "\r\n";
                 }
             }
 
             header('Content-Type: text/csv');
-            header('Content-Disposition: attachment; filename='.$filename);
-            echo $output; exit;
-        
-        }
-        catch (\Exception $ex) { 
-           throw new \components\exceptions\AppException($ex->getMessage());
+            header('Content-Disposition: attachment; filename=' . $filename);
+            echo $output;
+            exit;
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
 }

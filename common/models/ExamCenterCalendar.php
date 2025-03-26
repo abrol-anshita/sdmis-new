@@ -12,6 +12,8 @@ use common\models\base\ExamCenterCalendar as BaseExamCenterCalendar;
  */
 class ExamCenterCalendar extends BaseExamCenterCalendar {
 
+    public $examCenterName;
+
     public static function primaryKey() {
         return ['exam_center_code', 'date'];
     }

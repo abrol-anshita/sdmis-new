@@ -11,7 +11,8 @@
    $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
    $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
    $courseCode = common\models\Course::getCourseDropdown();
-   
+    $streamCodes = common\models\Stream::getStreamDropdown();
+    $blockCodes =  common\models\Block::getBlockDropdown();
    ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
@@ -23,7 +24,12 @@
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head">
-                    <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
+                    <?= $this->render('partials/_search-form.php', [
+                        'model' => $searchModel,
+                        'streamCodes' => $streamCodes,
+                        'blockCodes' => $blockCodes,
+                        'courseCodes' => $courseCode,
+                        ]) ?>
                 </div>
                 <div class="adm-c-tableGrid__container">
                     <div class="adm-c-tableGrid__box table-responsive">
@@ -51,17 +57,17 @@
                                         'attribute' => 'stream_code',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($data) {
-                                            return \common\models\Stream::getStreamName($data->stream_code);
-                                        },
+                                        'value' => function ($model) use($streamCodes) {
+                                            return isset( $streamCodes[$model->stream_code] ) ? $streamCodes[$model->stream_code] : '';
+                                        }
                                     ],
                                     [
                                         'attribute' => 'block_code',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function ($data)  {
-                                            return \common\models\Block::getNameByCode($data->block_code);
-                                        },
+                                        'value' => function ($model) use($blockCodes) {
+                                            return isset( $blockCodes[$model->block_code] ) ? $blockCodes[$model->block_code] : '';
+                                        }
                                     ],
                                     [
                                         'attribute' => 'course_code',

@@ -21,7 +21,7 @@ class RegionalController extends AdminController
         }
         return parent::beforeAction($action);
     }
-    
+
     public function actionIndex()
     {
         if (!Yii::$app->user->can(AuthItem::REGIONAL_CENTER_VIEW)) {
@@ -30,8 +30,8 @@ class RegionalController extends AdminController
         $searchModel = new \common\models\search\RegionalSearch;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
         return $this->render('index', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -74,14 +74,16 @@ class RegionalController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
-            
-            $model = $this->findByModel($guid);
-            $model->delete();
 
-            $this->setSuccessMessage('Regional center has been deleted successfully.');
+            $model = $this->findByModel($guid);
+            if($model->delete()){
+                $this->setSuccessMessage('Regional center has been deleted successfully.');
+            } else {
+                $this->setErrorMessage('Opps!Regional center could not be deleted.');
+            }
+            
             return $this->redirect(\yii\helpers\Url::toRoute(['regional/index']));
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \yii\web\HttpException($ex->getMessage());
         }
     }
@@ -95,11 +97,12 @@ class RegionalController extends AdminController
             $model = $this->findByModel($guid);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
-            $model->save(TRUE, ['is_active']);
+            if($model->save(TRUE, ['is_active'])){
+                return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+            }
 
-            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
-        }
-        catch (\Exception $ex) {
+            return \components\Helper::outputJsonResponse(['success' => 0, 'status' => $status]);
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
@@ -112,5 +115,4 @@ class RegionalController extends AdminController
         }
         return $model;
     }
-
 }

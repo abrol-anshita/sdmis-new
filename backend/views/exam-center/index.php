@@ -12,7 +12,9 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
 
-
+$regionalData = components\Helper::buildModelData(\common\models\Regional::getAll(['selectCols' => ['code','name']]),'code');
+$stateData = components\Helper::buildModelData(\common\models\location\State::getAll(['selectCols' => ['code','name']]),'code');
+$districtData = components\Helper::buildModelData(\common\models\location\District::getAll(['selectCols' => ['code','name']]),'code');
 ?>
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
 <div class="adm-c-mainContainer">
@@ -67,8 +69,8 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                                 'label' => 'Regional Center',
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return !empty($model->regionalCode) ? $model->regionalCode->name. '(' . $model->regional_code . ')' : '';
+                                                'value' => function ($model) use($regionalData) {
+                                                    return isset( $regionalData[$model->regional_code]['name'] ) ? ( $regionalData[$model->regional_code]['name'] . '(' . $regionalData[$model->regional_code]['code'] . ')' ) : '';
                                                 }
                                             ],
                                             [
@@ -85,15 +87,15 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                             [
                                                 'attribute' => 'state_code',
                                                 'label' => 'State',
-                                                'value' => function ($model) {
-                                                    return !empty($model->stateCode) ? $model->stateCode->name : '';
+                                                'value' => function ($model) use($stateData) {
+                                                    return isset( $stateData[$model->state_code]['name'] ) ? $stateData[$model->state_code]['name'] : '';
                                                 }
                                             ],
                                             [
                                                 'attribute' => 'district_code',
                                                 'label' => 'District',
-                                                'value' => function ($model) {
-                                                    return !empty($model->districtCode) ? $model->districtCode->name : ' ';
+                                                'value' => function ($model) use($districtData) {
+                                                    return isset( $districtData[$model->district_code]['name'] ) ? $districtData[$model->district_code]['name'] : '';
                                                 }
                                             ],
                                             [

@@ -51,7 +51,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                                 'filter' => false,
                                                 'sortLinkOptions' => ['class' => 'sort'],
                                                 'value' => function ($model) {
-                                                   return '('.$model->exam_center_code.') '.$model->examCenterCode->name;
+                                                   return '('.$model->exam_center_code.') '.$model->examCenterName;
                                                 },
                                             ],
                                             [

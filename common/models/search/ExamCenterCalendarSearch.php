@@ -47,6 +47,11 @@ class ExamCenterCalendarSearch extends ExamCenterCalendar
     public function search($params)
     {
         $query = ExamCenterCalendar::find();
+        $query->select([
+            'exam_center_calendar.*',
+            'exam_center.name as examCenterName'
+        ]);
+        $query->innerJoin('exam_center','exam_center.code=exam_center_calendar.exam_center_code');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

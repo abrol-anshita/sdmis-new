@@ -12,6 +12,9 @@ $this->params['breadcrumb'][] = ['label' => 'Dashboard ', 'url' => Url::toRoute(
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
+
+$stateData = components\Helper::buildModelData(\common\models\location\State::getAll(['selectCols' => ['code','name']]),'code');
+$districtData = components\Helper::buildModelData(\common\models\location\District::getAll(['selectCols' => ['code','name']]),'code');
 ?>
 
 <!-- Main container -->
@@ -64,18 +67,18 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                     'attribute' => 'state_code',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return $model->stateCode->name;
-                                    },
+                                    'value' => function ($model) use($stateData) {
+                                        return isset( $stateData[$model->state_code]['name'] ) ? $stateData[$model->state_code]['name'] : '';
+                                    }
                                 ],
                                 [
                                     'label' => 'District',
                                     'attribute' => 'district_code',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return $model->districtCode->name;
-                                    },
+                                    'value' => function ($model) use($districtData) {
+                                        return isset( $districtData[$model->district_code]['name'] ) ? $districtData[$model->district_code]['name'] : '';
+                                    }
                                 ],
                                 [
                                     'attribute' => 'email',
