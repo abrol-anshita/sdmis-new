@@ -130,7 +130,7 @@ class TmaController extends AdminController
         $languageSubjects = \common\models\Subject::getLanguageSubject($params);
         $mediumSubjects = \common\models\Subject::getMediumSubject($params);
         $mediums = $this->getCourseMediums($course);
-        
+
         $model = new \backend\models\UploadTmaForm;
         
         if (Yii::$app->request->isPost) {
@@ -168,7 +168,8 @@ class TmaController extends AdminController
             'selectCols' => [
                 'code',
                 'name'
-            ]
+            ],
+            'resultCount' => 'all',
         ]);
         $mediums = !empty($mediums) ? \yii\helpers\ArrayHelper::map($mediums, 'code','name') : [];
         
