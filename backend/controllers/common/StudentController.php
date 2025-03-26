@@ -1608,8 +1608,7 @@ class StudentController extends \backend\controllers\AdminController
         }
         $modelParams = [
             'selectCols' => $this->modelSelectCols([
-                'id',
-                'application_status'
+                'student.*'
             ])
         ];
         $model = $this->findByModel($guid, $modelParams);
@@ -1625,7 +1624,8 @@ class StudentController extends \backend\controllers\AdminController
             'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES
         ]);
         $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($model->id, [
-            'paidOnly' => true
+            // 'paidOnly' => true // previously only paid shown
+            'createdTransactions' => true // all transactions to be shown with status and updated date
         ]);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($model->id);
         return $this->renderAjax('@common/views/receipt/_print-form', [
