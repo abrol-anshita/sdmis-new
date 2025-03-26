@@ -1606,12 +1606,7 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::PRINT_FORM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $modelParams = [
-            'selectCols' => $this->modelSelectCols([
-                'student.*'
-            ])
-        ];
-        $model = $this->findByModel($guid, $modelParams);
+        $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
         $subjects = \common\models\StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
