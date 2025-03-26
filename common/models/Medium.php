@@ -65,7 +65,11 @@ class Medium extends BaseMedium
         }
 
         if (isset($params['code'])) {
-            $modelAQ->andWhere($tableName . '.code =:code', [':code' => $params['code']]);
+            if(is_array($params['code'])){
+                $modelAQ->andWhere(['IN', $tableName . '.code', $params['code']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.code =:code', [':code' => $params['code']]);
+            }
         }
 
         if (isset($params['guid'])) {

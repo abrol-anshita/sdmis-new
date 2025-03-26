@@ -16,7 +16,7 @@ if (!empty($studentAddress)) {
     }
 
     $stateData = !empty($stateParams) ? \common\models\location\State::getAll($stateParams) : $stateParams;
-    $stateNames = \yii\helpers\ArrayHelper::map($stateData, 'state_code', 'name');
+    $stateNames = \yii\helpers\ArrayHelper::map($stateData, 'code', 'name');
     if (!empty($studentAddress['permanentAddress']['state_code'])) {
         $permanentStateName = !empty($stateNames[$studentAddress['permanentAddress']['state_code']]) ? $stateNames[$studentAddress['permanentAddress']['state_code']] : $permanentStateName;
     }
@@ -28,17 +28,18 @@ if (!empty($studentAddress)) {
     if (!empty($studentAddress['permanentAddress']['district_code'])) {
         $districtParams['code'][] = $studentAddress['permanentAddress']['district_code'];
     }
-    if (!empty($studentAddress['correspondenceAddress']['district_code'])) {
+    if (!empty($studentAddress['correspondenceAddress']['district_code']) && $studentAddress['permanentAddress']['district_code'] != $studentAddress['correspondenceAddress']['district_code'] ) {
         $districtParams['code'][] = $studentAddress['correspondenceAddress']['district_code'];
     }
 
-    $districtData = !empty($stateParams) ? \common\models\location\District::getAll($districtParams) : $districtData;
-    $districtNames = \yii\helpers\ArrayHelper::map($districtData, 'state_code', 'name');
+    $districtData = !empty($districtParams) ? \common\models\location\District::getAll(array_unique($districtParams)) : $districtParams;
+    $districtNames = \yii\helpers\ArrayHelper::map($districtData, 'code', 'name');
+
     if (!empty($studentAddress['permanentAddress']['district_code'])) {
         $permanentDistrictName = !empty($districtNames[$studentAddress['permanentAddress']['district_code']]) ? $districtNames[$studentAddress['permanentAddress']['district_code']] : $permanentDistrictName;
     }
     if (!empty($studentAddress['correspondenceAddress']['district_code'])) {
-        $correspondenceDistrictName = !empty($districtNames[$studentAddress['correspondenceAddress']['district_code']]) ? $stateNames[$studentAddress['correspondenceAddress']['district_code']] : $correspondenceDistrictName;
+        $correspondenceDistrictName = !empty($districtNames[$studentAddress['correspondenceAddress']['district_code']]) ? $districtNames[$studentAddress['correspondenceAddress']['district_code']] : $correspondenceDistrictName;
     }
 }
 
@@ -230,7 +231,7 @@ if (!empty($studentAddress)) {
                                                                     <td><strong>Street / Village</strong> <span>: <?= $studentAddress['permanentAddress']['street']; ?>, <?= $studentAddress['permanentAddress']['village']; ?> </span></td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td><strong>State/UT</strong> <span>: <?= $permanentStateName; ?></span></td>
+                                                                    <td><strong>State/UT</strong> <span>: <?= $permanentStateName;?></span></td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td><strong>District</strong> <span>: <?= $permanentDistrictName; ?> </span></td>
@@ -609,7 +610,9 @@ if (!empty($studentAddress)) {
                                                     <td><span>Bank</span></td>
                                                     <td><span>Amount</span></td>
                                                     <td><span>Mode</span></td>
+                                                    <td><span>Status</span></td>
                                                     <td><span>Transaction Date</span></td>
+                                                    <td><span>Transaction Updated Date</span></td>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -624,6 +627,8 @@ if (!empty($studentAddress)) {
                                                             <td><?= $value['type']; ?></td>
                                                             <td><?= \common\models\Student::currencySign($student->admission_type) . $value['amount'] ?></td>
                                                             <td><?= $value['payment_mode'] ?></td>
+                                                            <td><?= $value['status'] ?></td>
+                                                            <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
                                                             <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
                                                         </tr>
                                                     <?php endforeach; ?>

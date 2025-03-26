@@ -1606,13 +1606,7 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::PRINT_FORM)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        $modelParams = [
-            'selectCols' => $this->modelSelectCols([
-                'id',
-                'application_status'
-            ])
-        ];
-        $model = $this->findByModel($guid, $modelParams);
+        $model = $this->findByModel($guid);
         $this->__validateAccess($model);
 
         $subjects = \common\models\StudentSubject::getStudentSubject($model->id, ['notToc' => true]);
@@ -1625,7 +1619,8 @@ class StudentController extends \backend\controllers\AdminController
             'isToc' => \common\models\StudentPreviousSubject::IS_TOC_YES
         ]);
         $studentTransaction = \common\models\Transaction::getAllSuccessfulTransaction($model->id, [
-            'paidOnly' => true
+            // 'paidOnly' => true // previously only paid shown
+            'createdTransactions' => true // all transactions to be shown with status and updated date
         ]);
         $studentAddress = \common\models\StudentAddress::getStudentAddress($model->id);
         return $this->renderAjax('@common/views/receipt/_print-form', [
