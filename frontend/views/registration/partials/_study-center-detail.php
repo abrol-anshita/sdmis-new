@@ -32,10 +32,13 @@ $genderList = StudyCenter::getGenderForList();
             <p><?= !empty($value['district_code']) ? ' '. District::getName($value['district_code']) : '' ?> <?= !empty($value['state_code']) ? ', '. State::getName($value['state_code']) : '' ?></p>
             <p> Regional Centre : <?php echo $value['regional_center_code'].' - ' .\common\models\Regional::getName($value['regional_center_code']); ?></p>
             <p><?= !empty($value['mobile_no']) ? ' Mobile No: '.$value['mobile_no']: ''?> <?= !empty($value['phone_no']) ? ' Phone No: '.$value['phone_no'] : ''?> <?= !empty($value['email']) ? ' Email: '. $value['email'] : ''?></p>
-            <p>Accreditation Date - <?= !empty($value['accreditation_date']) ? $value['accreditation_date'] : ''?> </p>
-            <p>Renewal Date - <?= !empty($value['renewal_date']) ? date('d-m-Y', $value['renewal_date']) : ''?> 
+            <p>Accreditation Date - <?= !empty($value['accreditation_date']) ? date('d-m-Y',strtotime($value['accreditation_date'])) : ''?> </p>
+            <p>Renewal Date - <?= !empty($value['accreditation_expiry_date']) ? date('d-m-Y',strtotime($value['accreditation_expiry_date'])) : ''?>
                 <?php
-                    if($value['renewal_required'] == 1){
+                    $currentDate = date('d-m-Y'); 
+                    $expiryDate = !empty($value['accreditation_expiry_date']) ? date('d-m-Y', strtotime($value['accreditation_expiry_date'])) : null;
+                    
+                        if($value['renewal_required'] == 1 && $currentDate > $expiryDate){
                         ?>
                         <a href="<?= Yii::$app->params['adminDomain'] ."/auth/non-functional-renewal?code=" . $value['code'] ?>" class="ai-code button  button--small blue">Pay Now</a>
                 <?php } ?>
