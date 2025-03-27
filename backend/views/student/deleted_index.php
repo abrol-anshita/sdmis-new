@@ -3,6 +3,10 @@
    use yii\grid\GridView;
    
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
+
+   $coursesData = components\Helper::buildModelData(\common\models\Course::getAll(['selectCols' => ['code','name']]),'code');
+   $streamData = components\Helper::buildModelData(\common\models\Stream::getAll(['selectCols' => ['code','name']]),'code');
+   $mediumData = components\Helper::buildModelData(\common\models\Medium::getAll(['selectCols' => ['code','name']]),'code');
    ?>
 <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
    <div class="adm-c-tableGrid__wrapper">
@@ -66,29 +70,28 @@
                                    'label' => 'Stream',
                                    'filter' => false,
                                    'sortLinkOptions' => ['class' => 'sort'],
-                                   'value' => function ($model) {
-                                      return isset($model->streamCode->name) ? $model->streamCode->name : '';
-                                   }
+                                    'value' => function ($model) use($streamData) {
+                                        return isset( $streamData[$model->stream_code]['name'] ) ? $streamData[$model->stream_code]['name'] : '';
+                                    }
                                ],
                                [
                                    'attribute' => 'course_code',
                                    'label' => 'Course',
                                    'filter' => false,
                                    'sortLinkOptions' => ['class' => 'sort'],
-                                   'value' => function ($model) {
-                                       return isset($model->courseCode->name) ? $model->courseCode->name : '';
-                                   }
+                                   'value' => function ($model) use($coursesData) {
+                                        return isset( $coursesData[$model->course_code]['name'] ) ? $coursesData[$model->course_code]['name'] : '';
+                                    }
                                ],
                                [
                                    'attribute' => 'medium_code',
                                    'label' => 'Medium',
                                    'filter' => false,
                                    'sortLinkOptions' => ['class' => 'sort'],
-                                   'value' => function ($model) {
-                                   	$mediumCode = json_decode($model->data)->studentData->medium_code;
-                                   	$medium = common\models\Medium::findByCode($mediumCode);
-                                      	return isset($medium['name']) ? $medium['name'] : '';
-                                   }
+                                   'value' => function ($model) use($mediumData) {
+                                        $mediumCode = json_decode($model->data)->studentData->medium_code;
+                                        return isset( $mediumData[$mediumCode]['name'] ) ? $mediumData[$mediumCode]['name'] : '';
+                                    }
                                ],
                                [
                                    'attribute' => 'enrollment_no',
@@ -96,7 +99,10 @@
                                    'filter' => false,
                                    'sortLinkOptions' => ['class' => 'sort'],
                                    'value' => function ($model) {
-                                      return isset(json_decode($model->data)->studentData->enrollment_no) ? json_decode($model->data)->studentData->enrollment_no : '';
+                                        try {
+                                            return json_decode($model->data)->studentData->enrollment_no;
+                                        } catch (\Exception $th) {}
+                                        return '';
                                    }
                                ],
                                [
