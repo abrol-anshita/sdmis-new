@@ -173,6 +173,7 @@ class TmaController extends AdminController
         ]);
         $mediums = !empty($mediums) ? \yii\helpers\ArrayHelper::map($mediums, 'code','name') : [];
         
+        $mediumList = [];
         foreach($courseModel as $key => $var){
             $mediumList[$var['medium_code']] = ( !empty($mediums[ $var['medium_code'] ]) ? $mediums[ $var['medium_code'] ] : '');
         }
