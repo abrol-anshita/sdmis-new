@@ -19,10 +19,10 @@ $this->title = 'Payment History';
                                                     <table class="table table--customize table-bordered"> 
                                                         <tbody>
                                                             <?php if(!empty($paymentDetails)): ?>
-                                                                <?php foreach($paymentDetails as $paymentDetail): ?>
+                                                                <?php foreach($paymentDetails as $key => $paymentDetail): ?>
                                                                     <tr>
                                                                         <td class="highlight">Ref. No. <strong><?= $paymentDetail['transaction_id'] ?></strong></td>
-                                                                        <td class="highlight">Module:  <strong><?= $paymentDetail['module'] ?></strong></td>
+                                                                        <td class="highlight">Module:  <strong><?= ($paymentDetail['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $paymentDetail['module']; ?> <?= !empty($paymentDetail['eservice_id']) ? ' ('.common\models\Eservice::getName($paymentDetail['eservice_id']).')' : ''?> <?= $paymentDetail['module'] == \common\models\StudentFee::MODULE_EXAM_FEE && !empty($paymentDetail['isFaExam']) && $paymentDetail['isFaExam'] == 1 ? ' ( FA )' : '' ?></strong></td>
                                                                         <td class="bg-info" colspan="1">
                                                                             <a href="<?= \yii\helpers\Url::toRoute(['/home/payment-receipt', 'transactionId' => Yii::$app->security->hashData($paymentDetail['id'], Yii::$app->params['hashKey'])])?>" target="_blank">
                                                                                 <span class="fa fa-print mr-1"></span>Print
