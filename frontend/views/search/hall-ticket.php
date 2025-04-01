@@ -53,7 +53,7 @@ $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();
 
-$currentDateTime = date('d-m-Y H:i:s');
+$currentDateTime = date('d-m-Y H:i');
 $ip_address = \components\Helper::GetUserIp();
 ?>
 
