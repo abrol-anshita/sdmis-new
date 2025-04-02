@@ -129,9 +129,16 @@ class HomeController extends AppController
         }
 
         $paymentDetails = \common\models\Transaction::findById($transactionId, [
-            'selectCols' => ['transaction.*', 'student_fee.module'],
+            'selectCols' => ['transaction.*', 'student_fee.module', 'student_fee.other_details'],
             'joinStudentFee' => 'leftJoin',
         ]);
+        if (!empty($paymentDetails['other_details'])) {
+            $otherDetails = json_decode($paymentDetails['other_details'], true);
+            
+            if (!empty($otherDetails['isFaExam'])) {
+                $paymentDetails['isFaExam'] = $otherDetails['isFaExam'];
+            }
+        }
         if (empty($paymentDetails)) {
             throw new \components\exceptions\AppException('No paid data found !!');
         }

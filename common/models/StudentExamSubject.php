@@ -141,7 +141,6 @@ class StudentExamSubject extends BaseStudentExamSubject
         if ($isEligibleForExam) {
             return true;
         }
-
         return false;
     }
 
@@ -233,7 +232,7 @@ class StudentExamSubject extends BaseStudentExamSubject
         return true;
     }
 
-    public static function checkExamSubjects($studentId)
+    public static function checkExamSubjects($studentId, $isFa = 0)
     {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
@@ -243,11 +242,13 @@ class StudentExamSubject extends BaseStudentExamSubject
                     'studentId' => $studentId,
                     'academicYearCode' => $activeExamBlock['academicYearCode'],
                     'blockCode' => $activeExamBlock['blockCode'],
-                    'resultCount' => ModelCache::RETURN_ALL
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    'isFa' => $isFa
         ]);
         $subjects = StudentSubject::findByStudentId($studentId, [
                     'resultCount' => ModelCache::RETURN_ALL
         ]);
+        //print_r()
         if (count($subjects) > count($examSubjects)) {
             return true;
         }

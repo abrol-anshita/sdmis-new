@@ -416,8 +416,8 @@ class BlockDate extends BaseBlockDate
         $currentDateTime = date('Y-m-d H:i:s');
         $activeBlock = [];
         foreach ($blockData as $key => $value) {
-            $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['exam_fee_start_date']));
-            $endDateTime = date('Y-m-d 24:00:00', strtotime($value['tma_fee_extended_date']));
+            $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['fa_fee_start_date']));
+            $endDateTime = date('Y-m-d 24:00:00', strtotime($value['fa_fee_extended_date']));
             if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
                 $activeBlock = $value;
                 break;

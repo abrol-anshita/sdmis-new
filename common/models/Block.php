@@ -211,37 +211,37 @@ class Block extends BaseBlock
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['streamCode' => $streamCode], $params));
     }
 
-    public static function getActiveBlockDate($streamCode)
-    {
-        $blockData = BlockDate::findByStreamCode($streamCode, [
-            'currentlyActiveOnly' => true
-        ]);
-        if(empty($blockData)){
-            return false;
-        }
-        return $blockData;
-    }
+//    public static function getActiveBlockDate($streamCode)
+//    {
+//        $blockData = BlockDate::findByStreamCode($streamCode, [
+//            'currentlyActiveOnly' => true
+//        ]);
+//        if(empty($blockData)){
+//            return false;
+//        }
+//        return $blockData;
+//    }
     
     // // NOTE: older implementation with foreach replaced with direct query filtering by date (commented on 22-01-2025) 
-    // public static function getActiveBlockDate($streamCode)
-    // {
-    //     $blockData = BlockDate::findByStreamCode($streamCode, [
-    //         'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
-    //     ]);
-    //     if(empty($blockData)){
-    //         return false;
-    //     }
-    //     $currentDateTime = date('Y-m-d H:i:s');
-    //     foreach ($blockData as $key => $value) {
-    //         $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['start_date']));
-    //         $endDateTime = date('Y-m-d 24:00:00', strtotime($value['extension_date']));
-    //         if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
-    //             return $value;
-    //             break;
-    //         }
-    //     }
-    //     return false;
-    // }
+     public static function getActiveBlockDate($streamCode)
+     {
+         $blockData = BlockDate::findByStreamCode($streamCode, [
+             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+         ]);
+         if(empty($blockData)){
+             return false;
+         }
+         $currentDateTime = date('Y-m-d H:i:s');
+         foreach ($blockData as $key => $value) {
+             $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['start_date']));
+             $endDateTime = date('Y-m-d 24:00:00', strtotime($value['extension_date']));
+             if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+                 return $value;
+                 break;
+             }
+         }
+         return false;
+     }
     
     public static function getLastActiveBlockDate($streamCode)
     {
