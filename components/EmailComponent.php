@@ -348,7 +348,7 @@ class EmailComponent extends \yii\base\Component
       $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
       if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
         $welcomeLetter = Null;
-        $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/WelcomeLetter_Academic_Stream1_27Feb2025.pdf';
+        $welcomeLetter = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
     }
     
       if ($studentModel === false) {
