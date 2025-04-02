@@ -74,16 +74,16 @@ class UploadFileController extends \backend\controllers\AdminController
                 $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
                 
                 
-                $handle = fopen($file, "r");
-                if ($handle) {
-                    while (($line = fgets($handle)) !== false) {
-                        print_r($line); die;
-                    }
+                // $handle = fopen($file, "r");
+                // if ($handle) {
+                //     while (($line = fgets($handle)) !== false) {
+                //         print_r($line); die;
+                //     }
 
-                    fclose($handle);
-                } else {
-                    // error opening the file.
-                }
+                //     fclose($handle);
+                // } else {
+                //     // error opening the file.
+                // }
                 
                 
                 $response = ['success' => 1, 'extension' => $extension, 'fileName' => $file->name, 'media' => $awsResponse];
@@ -124,7 +124,7 @@ class UploadFileController extends \backend\controllers\AdminController
                 }
                 
                 $result = \common\models\Media::saveOnS3($fileName . '.' . $extension, $extension);
-                pr($result);
+                // pr($result);
                 $response = ['success' => 1, 'extension' => $extension, 'fileName' => $file->name, 'media' => $result];
             }
             else {

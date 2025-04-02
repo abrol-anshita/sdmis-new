@@ -34,7 +34,7 @@ class PublicExamCenterController extends \backend\controllers\AdminController
             'examYear' => Yii::$app->params['examYear']
         ]);
         if(empty($publicExamCenterModel)){
-            throw new components\exceptions\AppException('Invalid Public exam center code');
+            throw new \components\exceptions\AppException('Invalid Public exam center code');
         }
 
         $this->publicExamCenterId = $publicExamCenterModel['id'];

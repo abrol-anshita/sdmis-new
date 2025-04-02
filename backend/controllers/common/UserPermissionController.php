@@ -20,6 +20,7 @@ use common\models\AuthItem;
  */
 class UserPermissionController extends AdminController
 {
+    /** Code not usable as UserRole table/model does not exist */
     public function actionAddUser()
     {
         $postParams = Yii::$app->request->post();
@@ -61,6 +62,7 @@ class UserPermissionController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1, 'errors' => $alreadyAttached]);
     }
     
+    /** Code not usable as UserRole table/model does not exist */
     public function actionRemoveUser()
     {
         $postParams = Yii::$app->request->post();
@@ -94,6 +96,7 @@ class UserPermissionController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
+    /** /add-permision is being used in /auth-item/update */ 
     public function actionAddPermission()
     {
         $postParams = Yii::$app->request->post();
@@ -125,6 +128,7 @@ class UserPermissionController extends AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
+    /** Code not usable as Group table/model does not exist */
     protected function findByModel($guid)
     {
         $model = Group::findByGuid($guid, ['networkId' => $this->networkId, 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);

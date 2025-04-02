@@ -22,20 +22,18 @@ trait StudentAttendanceTrait
         try {
             $model = new AttendanceViewSearch;
             $model->is_freezed = AttendanceView::ATTENDANCE_FREEZED_YES;
-            if(Yii::$app->user->hasMakerRole()){
+            if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasPublicExamCenterRole()) {
                 $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-                if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                if (empty($userConnectionModel) || (empty($userConnectionModel['regional_code']) && empty($userConnectionModel['public_exam_center_code'])) ) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
+            }
+            
+            if(Yii::$app->user->hasMakerRole()){
                 $model->regional_code = $userConnectionModel['regional_code'];   
             }
             
             if(Yii::$app->user->hasPublicExamCenterRole()){
-                $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-                if ($userConnectionModel == NULL || empty($userConnectionModel['public_exam_center_code'])) {
-                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-                }
-                
                 $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($userConnectionModel['public_exam_center_code'], [
                     'examYear' => Yii::$app->params['examYear']
                 ]);
