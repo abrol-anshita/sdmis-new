@@ -83,7 +83,9 @@ class TemplateController extends \backend\controllers\AdminController
 
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = \Yii::$app->user->id;
-            $model->save(TRUE, ['is_deleted', 'modified_by']);
+            if(!$model->save(TRUE, ['is_deleted', 'modified_by'])){
+                return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
@@ -100,7 +102,9 @@ class TemplateController extends \backend\controllers\AdminController
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
             $model->modified_by = \Yii::$app->user->id;
-            $model->save(TRUE, ['is_active', 'modified_by']);
+            if(!$model->save(TRUE, ['is_active', 'modified_by'])){
+                return \components\Helper::outputJsonResponse(['success' => 0]);
+            }
         }
         catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
