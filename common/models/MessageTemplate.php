@@ -122,6 +122,7 @@ class MessageTemplate extends BaseMessageTemplate
             self::SERVICE_EX_SERVICEMAN_CERTIFICATE_GUIDLINES => 'Ex-Serviceman Certificate guidelines', 
             self::SERVICE_OTHER_CERTIFICATE_GUIDLINES => 'Any Other Certificate guidelines', 
             self::SERVICE_X_CERTIFICATE_GUIDLINES => 'Xth passsing Certificate guidelines', 
+            self::STUDY_CENTER_RENEWAL_REMINDER_EMAIL => 'Study Center Renewal Reminder Email'
         ];
 
         return !empty($key) ? $services[$key] : $services;
