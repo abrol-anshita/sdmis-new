@@ -50,6 +50,15 @@ class AttendanceViewSearch extends AttendanceView
     public function search($params)
     {
         $query = AttendanceView::find();
+        $query->select([
+            'public_exam_center_attendance_summary.*',
+            'public_exam_center.name as publicExamCenterName',
+            'public_sub_exam_center.code as publicSubExamCenterCode',
+            'public_exam_datesheet.theory_exam_date as theoryExamDate',
+            'public_exam_datesheet.subject_code as subjectCode',
+        ]);
+        $query->leftJoin('public_exam_center','public_exam_center_attendance_summary.public_exam_center_id=public_exam_center.id');
+        $query->leftJoin('public_sub_exam_center','public_exam_center_attendance_summary.public_sub_exam_center_id=public_sub_exam_center.id');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -61,8 +70,8 @@ class AttendanceViewSearch extends AttendanceView
         $this->load($params);
         
         $query->andFilterWhere([
-            'public_exam_center_id' => $this->public_exam_center_id,
-            'public_sub_exam_center_id' => $this->public_sub_exam_center_id,
+            'public_exam_center_attendance_summary.public_exam_center_id' => $this->public_exam_center_id,
+            'public_exam_center_attendance_summary.public_sub_exam_center_id' => $this->public_sub_exam_center_id,
             'total_students' => $this->total_students,
             'total_present' => $this->total_present,
             'total_absent' => $this->total_absent,

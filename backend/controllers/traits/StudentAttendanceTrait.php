@@ -23,7 +23,11 @@ trait StudentAttendanceTrait
             $model = new AttendanceViewSearch;
             $model->is_freezed = AttendanceView::ATTENDANCE_FREEZED_YES;
             if(Yii::$app->user->hasMakerRole() || Yii::$app->user->hasPublicExamCenterRole()) {
-                $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+                if(isset($this->userConnectionModel) && !empty($this->userConnectionModel)){
+                    $userConnectionModel = $this->userConnectionModel;
+                } else {
+                    $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+                }
                 if (empty($userConnectionModel) || (empty($userConnectionModel['regional_code']) && empty($userConnectionModel['public_exam_center_code'])) ) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
@@ -34,9 +38,13 @@ trait StudentAttendanceTrait
             }
             
             if(Yii::$app->user->hasPublicExamCenterRole()){
-                $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($userConnectionModel['public_exam_center_code'], [
-                    'examYear' => Yii::$app->params['examYear']
-                ]);
+                if(isset($this->publicExamCenterModel) && !empty($this->publicExamCenterModel)){
+                    $publicExamCenterModel = $this->publicExamCenterModel;
+                } else {
+                    $publicExamCenterModel = \common\models\PublicExamCenter::findByCode($userConnectionModel['public_exam_center_code'], [
+                        'examYear' => Yii::$app->params['examYear']
+                    ]);
+                }
                 if(empty($publicExamCenterModel)){
                     throw new \components\exceptions\AppException('Invalid Public exam center code');
                 }

@@ -16,6 +16,10 @@ class AttendanceView extends BasePublicExamCenterAttendanceSummary
     const ATTENDANCE_FREEZED_NO = 0;
     public $regional_code;
 
+    public $publicExamCenterName;
+    public $publicSubExamCenterCode;
+    public $theoryExamDate;
+    public $subjectCode;
 
     private static function findByParams($params = [])
     {

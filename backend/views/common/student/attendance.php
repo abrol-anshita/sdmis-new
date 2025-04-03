@@ -8,7 +8,7 @@ use common\models\PublicExamCenter;
 
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
-
+$subjectData = components\Helper::buildModelData(\common\models\Subject::getAll(['selectCols' => ['code','name']]),'code');
 ?>
 <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
     <div class="adm-c-tableGrid__wrappe">
@@ -58,7 +58,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         'header' => 'Public Exam Center Code',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-                                            return $model->publicExamCenter->name;
+                                            return $model->publicExamCenterName;
                                         }
                                 ],
                                 [
@@ -66,7 +66,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         'header' => 'Public Sub Exam Center',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-                                            return $model->publicSubExamCenter->code;
+                                            return $model->publicSubExamCenterCode;
                                         }
                                 ],
                                 [
@@ -74,15 +74,15 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                         'header' => 'Exam Date',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
-                                            return $model->publicExamDatesheet->theory_exam_date;
+                                            return $model->theoryExamDate;
                                         }
                                 ],
                                 [
                                         'attribute' => 'public_exam_datesheet_id',
                                         'header' => 'Subject',
                                         'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model){
-                                            return $model->publicExamDatesheet->subjectCode->name;
+                                        'value' => function ($model) use($subjectData) {
+                                            return isset( $subjectData[$model->subjectCode]['name'] ) ? $subjectData[$model->subjectCode]['name'] : '';
                                         }
                                 ],
                                 [

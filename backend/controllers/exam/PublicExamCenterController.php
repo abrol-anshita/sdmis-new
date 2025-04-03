@@ -15,6 +15,9 @@ class PublicExamCenterController extends \backend\controllers\AdminController
     private $publicExamCenterCode;
     private $publicExamCenterId;
 
+    protected $userConnectionModel;
+    protected $publicExamCenterModel;
+
     use \backend\controllers\traits\StudentAttendanceTrait;
 
     public function beforeAction($action)
@@ -27,6 +30,7 @@ class PublicExamCenterController extends \backend\controllers\AdminController
         if ($userConnectionModel == NULL || empty($userConnectionModel['public_exam_center_code'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        $this->userConnectionModel = $userConnectionModel;
 
         $this->publicExamCenterCode = $userConnectionModel['public_exam_center_code'];
         
@@ -38,6 +42,7 @@ class PublicExamCenterController extends \backend\controllers\AdminController
         }
 
         $this->publicExamCenterId = $publicExamCenterModel['id'];
+        $this->publicExamCenterModel = $publicExamCenterModel;
         return parent::beforeAction($action);
     }
 
