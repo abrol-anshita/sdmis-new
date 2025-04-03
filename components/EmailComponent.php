@@ -348,7 +348,13 @@ class EmailComponent extends \yii\base\Component
       $studentSubject = \common\models\StudentSubject::getStudentSubject($studentId);
       $values = array_values($studentSubject);
       $subjects = implode(', ', $values);
-        
+      $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
+      $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
+      if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
+        $welcomeLetter = Null;
+        $welcomeLetter = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+    }
+    
       if ($studentModel === false) {
             return false;
         }
@@ -386,6 +392,7 @@ class EmailComponent extends \yii\base\Component
             'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
             'ipAddress' => $studentModel->ip_address,
             'staticPath' => $this->staticPath,
+            'welcomeLetter' => $welcomeLetter,
             'content' => $templateModel['template'],
         ];
 
