@@ -57,15 +57,7 @@ class AttendanceViewSearch extends AttendanceView
             'public_exam_datesheet.theory_exam_date as theoryExamDate',
             'public_exam_datesheet.subject_code as subjectCode',
         ]);
-        $query->leftJoin('public_exam_center','public_exam_center_attendance_summary.public_exam_center_id=public_exam_center.id');
         $query->leftJoin('public_sub_exam_center','public_exam_center_attendance_summary.public_sub_exam_center_id=public_sub_exam_center.id');
-
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'pagination' => [
-                'pageSize' => Yii::$app->params['paginationLimit']
-            ]
-        ]);
 
         $this->load($params);
         
@@ -82,6 +74,8 @@ class AttendanceViewSearch extends AttendanceView
         if(isset($this->regional_code) && !empty($this->regional_code)) {
             $query->innerJoin('public_exam_center', 'public_exam_center.id = public_exam_center_attendance_summary.public_exam_center_id');
             $query->andWhere('public_exam_center.regional_code = :regionalCode', [':regionalCode' => $this->regional_code]);
+        } else {
+            $query->leftJoin('public_exam_center','public_exam_center_attendance_summary.public_exam_center_id=public_exam_center.id');
         }
         
         $query->innerJoin('public_exam_datesheet', 'public_exam_datesheet.id = public_exam_center_attendance_summary.public_exam_datesheet_id');
@@ -89,6 +83,13 @@ class AttendanceViewSearch extends AttendanceView
             'public_exam_center_attendance_summary.public_exam_center_id'=>SORT_ASC, 
             'public_exam_center_attendance_summary.public_sub_exam_center_id' => SORT_ASC, 
             'public_exam_datesheet.theory_exam_date' => SORT_DESC
+        ]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ]
         ]);
         
         return $dataProvider;
