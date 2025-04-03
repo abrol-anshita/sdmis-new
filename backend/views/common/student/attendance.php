@@ -9,6 +9,7 @@ use common\models\PublicExamCenter;
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 $subjectData = components\Helper::buildModelData(\common\models\Subject::getAll(['selectCols' => ['code','name']]),'code');
+$regionalData = components\Helper::buildModelData(\common\models\Regional::getAll(['selectCols' => ['code','name']]),'code');
 ?>
 <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
     <div class="adm-c-tableGrid__wrappe">
@@ -49,13 +50,18 @@ $subjectData = components\Helper::buildModelData(\common\models\Subject::getAll(
                                         'header' => 'Regional Code',
                                         'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()),
                                         'sortLinkOptions' => ['class' => 'sort'],
-                                        'value' => function($model){
-                                            return PublicExamCenter::getRegionalCenter($model->publicExamCenterCode);
+                                        'value' => function ($model) use($regionalData) {
+                                                if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()){
+                                                        $regionalCode = $model->publicExamCenterRegionalCode;
+                                                } else {
+                                                        $regionalCode = $model->publicExamCenterCode;
+                                                }
+                                                return isset( $regionalData[$regionalCode]['name'] ) ? $regionalData[$regionalCode]['name'] : '';
                                         }
                                 ],
                                 [
                                         'attribute' => 'public_exam_center_id',
-                                        'header' => 'Public Exam Center Code',
+                                        'header' => 'Public Exam Center',
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
                                             return $model->publicExamCenterName;

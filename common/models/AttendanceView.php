@@ -20,6 +20,7 @@ class AttendanceView extends BasePublicExamCenterAttendanceSummary
     public $publicSubExamCenterCode;
     public $theoryExamDate;
     public $subjectCode;
+    public $publicExamCenterRegionalCode;
 
     private static function findByParams($params = [])
     {

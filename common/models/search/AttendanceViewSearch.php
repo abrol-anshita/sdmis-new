@@ -52,7 +52,8 @@ class AttendanceViewSearch extends AttendanceView
         $query = AttendanceView::find();
         $query->select([
             'public_exam_center_attendance_summary.*',
-            'public_exam_center.name as publicExamCenterName',
+            new \yii\db\Expression('CONCAT(public_exam_center.code, " - " ,public_exam_center.name) as publicExamCenterName'),
+            'public_exam_center.regional_code as publicExamCenterRegionalCode',
             'public_sub_exam_center.code as publicSubExamCenterCode',
             'public_exam_datesheet.theory_exam_date as theoryExamDate',
             'public_exam_datesheet.subject_code as subjectCode',
