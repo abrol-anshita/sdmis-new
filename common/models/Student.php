@@ -6082,6 +6082,57 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 
+    public static function getFormativeSubjects($enrollmentNo){
+        
+        $formativeSubjectDataUrl = "https://examsapi.nios.ac.in/v1/student/get-formative-subjects";
+        $queryData = self::getFormativeSubjectData($formativeSubjectDataUrl, [
+            'enrollmentNo' => $enrollmentNo,
+        ]);
 
+        if(empty($queryData)){
+            return false;
+        }
+        $queryData = \yii\helpers\Json::decode($queryData);
+        return $queryData['data'];
+    }
+
+    public static function getFormativeSubjectData($url, $params = [])
+    {
+
+        $curl = curl_init();
+        $data =  array(
+            "enrollmentNo"=> $params['enrollmentNo'],
+        );
+        
+        $data = \yii\helpers\Json::encode($data);
+        
+        curl_setopt_array($curl, array(
+          CURLOPT_URL => $url,
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_SSL_VERIFYHOST => false,
+          CURLOPT_SSL_VERIFYPEER => false,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 30,
+          CURLOPT_HTTPHEADER => array("Content-Type: application/json"),
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "POST",
+          CURLOPT_POSTFIELDS => $data
+        ));
+        
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+
+        curl_close($curl);
+
+        if ($err) {
+          echo "cURL Error #:" . $err;
+        } else {
+            if(!empty($response)){
+                return $response;
+            }
+            return false;
+        }
+    }
 }
 
