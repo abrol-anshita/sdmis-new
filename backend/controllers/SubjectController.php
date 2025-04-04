@@ -42,14 +42,13 @@ class SubjectController extends AdminController
         if (!Yii::$app->user->can(AuthItem::SUBJECT_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if ($guid !== NULL) {
+
+        $model = new Subject;
+        $model->created_by = Yii::$app->user->id;
+        if (!empty($guid)) {
             $model = $this->findByModel($guid);
-            $model->modified_by = Yii::$app->user->id;
-        } else {
-            $model = new Subject;
-            $model->created_by = Yii::$app->user->id;
-            $model->modified_by = Yii::$app->user->id;
         }
+        $model->modified_by = Yii::$app->user->id;
 
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
@@ -72,7 +71,9 @@ class SubjectController extends AdminController
             $model = $this->findByModel($guid);
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
-            $model->save(TRUE, ['is_deleted', 'modified_by']);
+            if($model->save(TRUE, ['is_deleted', 'modified_by'])){
+                throw new \components\exceptions\AppException("Opps! Subject could not be deleted.");
+            }
 
             $this->setSuccessMessage('Subject deleted successfully.');
             return $this->redirect(\yii\helpers\Url::toRoute(['subject/index']));
@@ -90,7 +91,9 @@ class SubjectController extends AdminController
             $model = $this->findByModel($guid);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
-            $model->save(TRUE, ['is_active']);
+            if($model->save(TRUE, ['is_active'])){
+                throw new \components\exceptions\AppException("Opps! Subject status could not be updated.");
+            }
 
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
         } catch (\Exception $ex) {

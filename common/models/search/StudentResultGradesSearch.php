@@ -73,13 +73,6 @@ class StudentResultGradesSearch extends \common\models\StudentResult
         $query->andWhere('student.stream_code = :streamCode', [':streamCode' => \common\models\Stream::STREAM_5CODE]);
         $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED]);
 
-        $dataProvider = new ActiveDataProvider([
-            'query' => $query,
-            'pagination' => [
-                'pageSize' => Yii::$app->params['paginationLimit']
-            ],
-        ]);
-
         $query->innerJoin('student', 'student.id = student_result.student_id');
         $query->innerJoin('subject', 'subject.code = student_result.subject_code');
         $query->innerJoin('regional', 'regional.code = student.regional_code');
@@ -111,6 +104,13 @@ class StudentResultGradesSearch extends \common\models\StudentResult
         if(isset($this->enrollment_no) && !empty($this->enrollment_no)){
             $query->andWhere('student.enrollment_no =:enrollNo', [':enrollNo' => $this->enrollment_no]);
         }
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Yii::$app->params['paginationLimit']
+            ],
+        ]);
         
         if (isset($isArray)&& !empty($isArray)) {
             return $query->asArray()->all();

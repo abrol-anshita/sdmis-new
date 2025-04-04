@@ -3,6 +3,21 @@
 $this->title = "View Details";
 
 $this->registerJs("TransactionController.summary();");
+$ids = [];
+if(!empty($model->created_by)){
+    $ids[] = $model->created_by;
+}
+if(!empty($model->modified_by)){
+    $ids[] = $model->modified_by;
+}
+$users = \common\models\User::findById($ids,[
+    'selectCols' => [
+        'id',
+        new \yii\db\Expression("CONCAT(firstname,' ',lastname) as name")
+    ],
+    'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+]);
+$users = !empty($users) ? \yii\helpers\ArrayHelper::map($users,'id','name') : []; 
 ?>
 
 <div class="adm-c-mainContainer">
@@ -86,13 +101,13 @@ $this->registerJs("TransactionController.summary();");
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Created By</div>
                         <div class="field-value">
-                        <?=($model->createdBy ? $model->createdBy->firstname.' '.$model->createdBy->lastname: '')?>
+                        <?=(!empty($users[$model->created_by]) ? $users[$model->created_by] : '')?>
                         </div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Modified By</div>
                         <div class="field-value">
-                        <?=($model->modifiedBy ? $model->modifiedBy->firstname.' '.$model->modifiedBy->lastname: '')?>
+                        <?=(!empty($users[$model->modified_by]) ? $users[$model->modified_by] : '')?>
                         </div>
                     </li>
                     

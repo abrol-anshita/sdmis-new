@@ -88,6 +88,8 @@ class BulkTransactionController extends AdminController
         return $model;
     }
 
+    // NOTE :: action link not found in project -- 
+    // NOTE ::  \packages\payment\Payu - does not exists 
     public function actionCheckStatus()
     {
         if(!Yii::$app->user->can(AuthItem::BULK_TRANSACTION_CHECK_STATUS)) {

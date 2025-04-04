@@ -55,11 +55,8 @@ class BannerController extends AdminController
             if ($model === NULL) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
             }
-            $model->modified_by = Yii::$app->user->id;
-        } else {
-          
-            $model->modified_by = Yii::$app->user->id;
         }
+        $model->modified_by = Yii::$app->user->id;
 
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();

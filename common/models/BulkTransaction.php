@@ -309,7 +309,11 @@ class BulkTransaction extends BaseBulkTransaction
 
         // empty payu response
         if (empty($payuObj->response)) {
-            BulkTransaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'id IN(' . implode(',', $transactionIds) . ')');
+            BulkTransaction::updateAll([
+                    'is_processed' => self::IS_PROCESSED_FAILED,
+                    'failed_msg' => 'No Response Captured from payu'
+                ], 'id IN(' . implode(',', $transactionIds) . ')'
+            );
             throw new \components\exceptions\AppException('No Response Captured from payu');
         }
 
@@ -388,10 +392,20 @@ class BulkTransaction extends BaseBulkTransaction
 
             // empty payu response
             if (empty($response)) {
-                BulkTransaction::updateAll(['is_processed' => self::IS_PROCESSED_FAILED], 'transaction_id =:transactionId', [':transactionId' => $pendingTransactionId]);
-                throw new \components\exceptions\AppException('No Response Captured from payu');
+                BulkTransaction::updateAll([
+                        'is_processed' => self::IS_PROCESSED_FAILED,
+                        'failed_msg' => "No Response Captured from SabPaisa"
+                    ],
+                    'transaction_id =:transactionId', 
+                    [':transactionId' => $pendingTransactionId]
+                );
+                // saving the error as well before throwing exception
+                throw new \components\exceptions\AppException('No Response Captured from SabPaisa'); 
             }
-            if (isset($response['statusCode']) && isset($response['status']) && in_array($response['statusCode'], [\common\models\Transaction::BOI_STATUS_FAILED_CODE, \common\models\Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($response['status'], [\common\models\Transaction::BOI_STATUS_FAILED, \common\models\Transaction::BOI_STATUS_SUCCESS])) {
+            if (isset($response['statusCode']) && isset($response['status']) 
+                && in_array($response['statusCode'], [\common\models\Transaction::BOI_STATUS_FAILED_CODE, \common\models\Transaction::BOI_STATUS_SUCCESS_CODE]) 
+                && in_array($response['status'], [\common\models\Transaction::BOI_STATUS_FAILED, \common\models\Transaction::BOI_STATUS_SUCCESS])
+            ){
                 $sabPaisaObj->acknowledgePayment($pendingTransactionId);
             }
             if (isset($response['status']) && $response['status'] == self::PAYMENT_SUCCESS) {

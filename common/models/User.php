@@ -563,8 +563,12 @@ class User extends BaseUser implements IdentityInterface
             $modelAQ->select('user.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere('user.id =:id', [':id' => $params['id']]);
+        if (!empty($params['id'])) {
+            if(is_array($params['id'])){
+                $modelAQ->andWhere(['IN','user.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere('user.id =:id', [':id' => $params['id']]);
+            }
         }
 
         if (isset($params['guid'])) {

@@ -41,15 +41,12 @@ class BoardController extends AdminController
         if(!Yii::$app->user->can(AuthItem::BOARD_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        $model = new Board;
+        $model->created_by = Yii::$app->user->id;
         if($guid !== NULL) {
             $model = $this->findByModel($guid);
-            $model->modified_by = Yii::$app->user->id;
         }
-        else {
-            $model = new Board;
-            $model->created_by = Yii::$app->user->id;
-            $model->modified_by = Yii::$app->user->id;
-        }        
+        $model->modified_by = Yii::$app->user->id;
         
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
