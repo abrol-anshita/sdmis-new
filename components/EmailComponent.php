@@ -310,7 +310,12 @@ class EmailComponent extends \yii\base\Component
         if ($studentModel === false) {
             return false;
         }
-
+        $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
+        $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
+        if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
+            $welcomeLetter = Null;
+            $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        }
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
             'service' => MessageTemplate::SERVICE_CONFIRM_ADMISSION,
         ]);
@@ -323,6 +328,7 @@ class EmailComponent extends \yii\base\Component
             'name' => $studentModel->name,
             'enrollmentNo' => $studentModel->enrollment_no,
             'staticPath' => $this->staticPath,
+            'welcomeLetter' => $welcomeLetter,
             'content' => $templateModel['template'],
         ];
 
@@ -348,7 +354,7 @@ class EmailComponent extends \yii\base\Component
       $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
       if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
         $welcomeLetter = Null;
-        $welcomeLetter = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
     }
     
       if ($studentModel === false) {
@@ -600,7 +606,12 @@ class EmailComponent extends \yii\base\Component
         if ($studentModel === false) {
             return false;
         }
-
+        $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
+        $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
+        if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
+            $welcomeLetter = Null;
+            $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        }
         $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
             'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL,
         ]);
@@ -614,6 +625,7 @@ class EmailComponent extends \yii\base\Component
             'username' => $studentModel->email,
             'password' => $password,
             'staticPath' => Yii::$app->params['staticHttpPath'],
+            'welcomeLetter' => $welcomeLetter,
             'siteUrl' => \yii\helpers\Url::base(true),
             'content' => $templateModel['template'],
         ];
