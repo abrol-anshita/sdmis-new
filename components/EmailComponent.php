@@ -312,6 +312,7 @@ class EmailComponent extends \yii\base\Component
         }
         $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
         $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
+        $welcomeLetter = '';
         if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
             $welcomeLetter = Null;
             $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
@@ -352,6 +353,7 @@ class EmailComponent extends \yii\base\Component
       $subjects = implode(', ', $values);
       $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
       $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
+      $welcomeLetter = '';
       if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
         $welcomeLetter = Null;
         $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
@@ -608,6 +610,7 @@ class EmailComponent extends \yii\base\Component
         }
         $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
         $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
+        $welcomeLetter = '';
         if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
             $welcomeLetter = Null;
             $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
