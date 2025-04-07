@@ -316,9 +316,12 @@ class EmailComponent extends \yii\base\Component
         }
         $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
         $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
+        
         if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
             $welcomeLetter = Null;
             $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        }else{
+            $welcomeLetter = '';
         }
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
             'service' => MessageTemplate::SERVICE_CONFIRM_ADMISSION,
@@ -356,10 +359,13 @@ class EmailComponent extends \yii\base\Component
       $subjects = implode(', ', $values);
       $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
       $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
+      
       if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
         $welcomeLetter = Null;
         $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
-    }
+        }else{
+            $welcomeLetter = '';
+        }
     
       if ($studentModel === false) {
             return false;
@@ -612,9 +618,12 @@ class EmailComponent extends \yii\base\Component
         }
         $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
         $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
+        
         if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
             $welcomeLetter = Null;
             $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        }else{
+            $welcomeLetter = '';
         }
         $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
             'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL,
