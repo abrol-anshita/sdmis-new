@@ -315,7 +315,7 @@ class EmailComponent extends \yii\base\Component
         
         if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
             $welcomeLetter = Null;
-            $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+            $welcomeLetter = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
         }else{
             $welcomeLetter = '';
         }
@@ -358,7 +358,7 @@ class EmailComponent extends \yii\base\Component
       
       if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
         $welcomeLetter = Null;
-        $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        $welcomeLetter = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
         }else{
             $welcomeLetter = '';
         }
@@ -617,7 +617,7 @@ class EmailComponent extends \yii\base\Component
         
         if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
             $welcomeLetter = Null;
-            $welcomeLetter = Yii::$app->params['staticHttpPath'] . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+            $welcomeLetter = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
         }else{
             $welcomeLetter = '';
         }
