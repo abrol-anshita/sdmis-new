@@ -337,7 +337,6 @@ class EmailComponent extends \yii\base\Component
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
             'bccEmail' => $templateModel['bcc_email'],
-            //$message->attach('/path/to/source/file.pdf');
 
         ];
         if (($studentModel->stream_code == \common\models\Stream::STREAM_1CODE)) {
@@ -401,7 +400,7 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => 'anshitaabrol@gmail.com',
+            'bccEmail' => $templateModel['bcc_email'],
         ];
         if (($studentModel->stream_code == \common\models\Stream::STREAM_1CODE)) {
             $emailParams['attachment'] = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
@@ -610,15 +609,7 @@ class EmailComponent extends \yii\base\Component
         if ($studentModel === false) {
             return false;
         }
-        $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
-        $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
-        
-        if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
-            $welcomeLetter = Null;
-            $welcomeLetter = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
-        }else{
-            $welcomeLetter = '';
-        }
+       
         $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
             'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL,
         ]);
@@ -643,7 +634,13 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel['email'],
             'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($studentModel->name, $studentModel->email, $password),
             'subject' => 'Login Details',
+            'bccEmail' => $templateModel['bcc_email'],
         ];
+        
+        if (($studentModel->stream_code == \common\models\Stream::STREAM_1CODE)) {
+            $emailParams['attachment'] = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        }
+        
         return $this->__sendEmail($emailParams);
     }
 
