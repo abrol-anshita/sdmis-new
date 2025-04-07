@@ -314,15 +314,7 @@ class EmailComponent extends \yii\base\Component
         if ($studentModel === false) {
             return false;
         }
-        $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
-        $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
         
-        if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
-            $welcomeLetter = Null;
-            $welcomeLetter = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
-        }else{
-            $welcomeLetter = '';
-        }
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
             'service' => MessageTemplate::SERVICE_CONFIRM_ADMISSION,
         ]);
@@ -345,7 +337,12 @@ class EmailComponent extends \yii\base\Component
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
             'bccEmail' => $templateModel['bcc_email'],
+            //$message->attach('/path/to/source/file.pdf');
+
         ];
+        if (($studentModel->stream_code == \common\models\Stream::STREAM_1CODE)) {
+            $emailParams['attachment'] = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        }
 
         return $this->__sendEmail($emailParams);
     }
@@ -357,16 +354,7 @@ class EmailComponent extends \yii\base\Component
       $studentSubject = \common\models\StudentSubject::getStudentSubject($studentId);
       $values = array_values($studentSubject);
       $subjects = implode(', ', $values);
-      $studentStream = \common\models\Stream::getStreamName($studentModel->stream_code);
-      $studentBlock = \common\models\Block::getNameByCode($studentModel->block_code);
       
-      if (($studentStream == 'Stream 1') && ($studentBlock == 'Block 1')) {
-        $welcomeLetter = Null;
-        $welcomeLetter = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
-        }else{
-            $welcomeLetter = '';
-        }
-    
       if ($studentModel === false) {
             return false;
         }
@@ -404,7 +392,7 @@ class EmailComponent extends \yii\base\Component
             'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
             'ipAddress' => $studentModel->ip_address,
             'staticPath' => $this->staticPath,
-            'welcomeLetter' => $welcomeLetter,
+            //'welcomeLetter' => $welcomeLetter,
             'content' => $templateModel['template'],
         ];
 
@@ -413,8 +401,11 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel->email,
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
-            'bccEmail' => $templateModel['bcc_email'],
+            'bccEmail' => 'anshitaabrol@gmail.com',
         ];
+        if (($studentModel->stream_code == \common\models\Stream::STREAM_1CODE)) {
+            $emailParams['attachment'] = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        }
 
         return $this->__sendEmail($emailParams);
     }
@@ -570,7 +561,10 @@ class EmailComponent extends \yii\base\Component
             if (isset($params['bccEmail']) && !empty($params['bccEmail'])) {
                 $emailAQ->setBcc($params['bccEmail']);
             }
-
+            if (isset($params['attachment']) && !empty($params['attachment'])) {
+                $emailAQ->attach($params['attachment']);
+            }
+            
             return $emailAQ->send();
         } catch (\Exception$ex) {
             \Yii::error($ex->getMessage());
