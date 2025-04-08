@@ -63,118 +63,6 @@ class StudentController extends \backend\controllers\AdminController
 
     public function beforeAction($action)
     {
-        //This is use in ajax calls
-
-        // $openActions = ['index', 'paid', 'unpaid', 'exam-fee-paid', 'recheck-fee-paid', 'export', 'view-details', 'deleted-index', 'restore-deleted-student', 'comment', 'change-is-consumed', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee', 'schedule', 'call-student', 'verify-student-digi-locker', 'change-subject-toc', 'student-video-screen', 're-register-student', 'clear-cache', 'download-address', 'attendance', 'activity', 'all-activity', 'activity-report', 'send-message', 'send-email', 'tma-student-subject-list', 'tma-mapped-student-subject-list', 'rc-and-ai-wise-re-allocate-tma', 're-allocation', 'allocate-tma', 're-allocate-rma', 'bulk-un-allocate-student-tma', 'result-entry', 'result-summary', 'unpaid-delete'];
-        // // $authorizedActions = ['posc-unpaid', 'notification', 'add-short-fee', 'update', 'update-student-basic-details', 'delete', 'document', 'reject-admission', 'un-reject-admission', 'reject-application', 'bulk-confirm-admission', 'verify-admission', 'allocate-center', 'hall-ticket', 'id-card', 'print-form', 'view-transaction', 'change-password', 'cancel-verification', 'qrcode', 'auto-login', 'queue-transaction', 'queue-reference', 'update-book-status', 'document-archive', 'change-block', 'bulk-id-card', 'delete-subject', 'get-user', 'assign-user', 'marksheet-status-update', 'delete-short-fee', 'approve-reject-video', 'secrecy', 'toc', 'admission-export', 'photo-export', 'export-student', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'preference', 'tma-list', 'tma-archived-list', 'tma-received-list', 'tma-archived-received-list', 'tma-late-ree-received-list', 'is-tma-checked', 'update-tma-marks', 'bulk-freeze-tma', 'bulk-receive-tma', 'export-previous-tma', 'export-late-tma', 'tma-report', 'tma-previous-report', 'tma-late-report', 'gma-marks', 'tma-student-re-allocation-subject-list', 'get-subject-expert-data', 'export-allocated-and-unevaluated-tma', 'result-details', 'obe-result-report', 'obe-result-export'];
-        // $allowActions = [];
-        // if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()) {
-        //     $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details', 'load-study-center-modal', 'find-study-center', 'save-study-center', 'delete-study-center', 'update-tma-marks','call-student','verify-student-digi-locker','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','queue-transaction','schedule', 'verify-admission', 'reject-application', 'allocate-center', 'attendance','add-short-fee','delete-short-fee'];
-        // }
-
-        // if (Yii::$app->user->hasRegionalCenterRole() ) {
-        //     $allowActions = ['approved', 'unpaid', 'paid', 'export', 'view-details','allocated-and-un-evaluated-tma','bulk-un-allocate-student-tma','rc-and-ai-wise-re-allocate-tma','tma-student-re-allocation-subject-list','re-allocation','re-allocate-tma','get-subject-expert-data','get-study-center','queue-transaction','schedule'];
-        // }
-
-        // if (Yii::$app->user->hasMakerRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()) {
-        //     array_push($allowActions, 'paid', 'approved', 'toc', 'view-details', 'queue-reference','verify-student-digi-locker','queue-transaction','schedule', 'verify-admission', 'allocate-center');
-        // }
-
-        // if (Yii::$app->user->hasAdmissionVerifierRole()) {
-        //     array_push($allowActions, 'paid', 'approved', 'view-details');
-        // }
-
-        // if (Yii::$app->user->hasStudyCenterProjectRole()) {
-        //     array_push($allowActions,'notification','document', 'reject-application', 'verify-admission');
-        // }
-
-
-        // if (Yii::$app->user->hasAdmissionApproverRole()) {
-        //     array_push($allowActions, 'paid', 'approved', 'admission-export', 'view-details');
-        // }
-
-        // if (Yii::$app->user->hasMakerRole() 
-        //         || Yii::$app->user->hasOnDemandMakerRole() 
-        //         || Yii::$app->user->hasOnDemandCheckerRole()
-        //         || Yii::$app->user->hasVerifierRole()) {
-        //     $allowActions[] = 'send-email';
-        //     $allowActions[] = 'send-message';
-        //     $allowActions[] = 'admission-export';
-        // }
-
-        // if (Yii::$app->user->hasStudentEserviceMakerRole() || Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceApproverRole()
-        //     || Yii::$app->user->hasAsstSSSRole()
-        //     || Yii::$app->user->hasSOSSSRole()  || Yii::$app->user->hasJDSSSRole()
-        //     || Yii::$app->user->hasResultCorrectionVeRole()
-        //         || Yii::$app->user->hasDdEvaluationRole()
-        //         || Yii::$app->user->hasRCellStaffRole() || Yii::$app->user->hasSpotEvaluationCentreRole()) {
-        //     $allowActions = ['view-details','verify-student-digi-locker', 'call-student','schedule'];
-        // }
-
-        // if (Yii::$app->user->hasStudyCenterRole() || Yii::$app->user->hasRcExaminationRole() ||
-        // Yii::$app->user->hasAllRcExaminationRole() || Yii::$app->user->hasProjectManagerRole()) {
-        //     $allowActions = ['approved', 'paid','unpaid', 'oosc-unpaid', 'register-student','allocate-tma', 'update-tma-marks', 'bulk-freeze-tma', 'tma-report', 'export-tma', 'bulk-receive-tma','verify-student-digi-locker', 'call-student','is-tma-checked','queue-transaction', 'schedule', 'tma-received-list', 'tma-archived-received-list', 'tma-late-fee-received-list', 'tma-recieved-rc-ai', 'tma-list', 'tma-archived-list', 'tma-late-fee-list', 'result-summary',];
-        // }
-
-        // if (Yii::$app->user->hasNodalCenterRole()) {
-        //     $allowActions = ['paid', 'bulk-id-card', 'qrcode','call-student','schedule'];
-        // }
-
-        // if (Yii::$app->user->hasSubjectExpertRole()) {
-        //     $allowActions = ['tma-marks', 'tma-listing'];
-        // }
-
-        // if ( Yii::$app->user->hasStudyCenterRole()) {
-        //     array_push($allowActions, 'allocated-and-un-evaluated-tma', 'bulk-un-allocate-student-tma', 'payment-history', 'study-material-dispatch', 'study-center-list', 'pcp-schedule-student-count', 'batch', 'calendar', 'edit-profile', 'renewal', 'accreditation-save', 'tma-student-subject-list', 'tma-mapped-student-subject-list', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee', 'view-details','result-entry','result-summary','result-details','obe-result-report','index');
-        // }
-
-        // if (Yii::$app->user->hasNodalCenterRole() || Yii::$app->user->hasStudyCenterRole()) {
-        //     $allowActions[] = 'send-email';
-        //     $allowActions[] = 'send-message';
-        // }
-
-        // if (Yii::$app->user->hasMediaUserRole()) {
-        //     $allowActions = ['student-video-screen', 'approve-reject-video'];
-        // }
-
-        // if(Yii::$app->user->hasAccountantRole()){
-        //     $allowActions = ['paid', 'unpaid', 'view-details','schedule'];
-        // }
-
-        // if(Yii::$app->user->hasNepiaCheckerRole()){
-        //     $allowActions = ['paid', 'approved', 'view-details', 'schedule', 'notification', 'document', 'reject-application', 'verify-admission', 'document-archive', 'add-short-fee'];
-        // }
-
-        // if(Yii::$app->user->hasNepiaMakerRole()){
-        //     $allowActions = ['paid', 'approved', 'view-details', 'schedule', 'notification', 'document', 'reject-application', 'verify-admission', 'document-archive', 'add-short-fee', 'allocate-center', 'cancel-verification', 'queue-reference', 'print-form', 'view-transaction', 'queue-transaction'];
-        // }
-
-        // if(Yii::$app->user->hasProjectManagerJEURole() || Yii::$app->user->hasProjectManagerRole()){
-        //     array_push($allowActions, 'index', 'approved', 'unpaid', 'paid', 'view-details', 'bulk-payment', 'bulk-payment-select-student-subjects', 'bulk-payment-exam-fee');
-        // }
-
-        // // print_r($allowActions);die;
-
-        // if (Yii::$app->user->hasTocManagerRole()){
-        //     $allowActions = ['index', 'view-details'];
-        // }
-        // array_push($allowActions, 'comment', 'activity', 'all-activity', 'activity-report');
-
-        // if (Yii::$app->user->hasMPDDRole()) {
-        //     array_push($allowActions, 'index');
-        // }
-        // if (Yii::$app->user->hasDevRole()){
-        //     $allowActions = ['index', 'view-details', 'deleted-index'];
-        // }
-        // // echo $action->id;die;
-        // //  print_r($allowActions);die;
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-        //     // if (Yii::$app->controller->id == "student" && 
-        //     if (!\yii\helpers\ArrayHelper::isIn($action->id, $allowActions) && \yii\helpers\ArrayHelper::isIn($action->id, $openActions)) {
-        //         throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        //     }
-        // }
-
         return parent::beforeAction($action);
     }
 
@@ -407,28 +295,16 @@ class StudentController extends \backend\controllers\AdminController
                 $districtData = \components\Helper::buildModelData(\common\models\location\District::getAll(['selectCols' => ['code','name']]),'code');
                 $coursesData = \components\Helper::buildModelData(\common\models\Course::getAll(['selectCols' => ['code','name']]),'code');
                 
-                // echo "<pre>";
-                // print_r($records);
-                // // print_r($subjects);
-                // die;
-                
                 $i = 1;
                 $ids = '';
                 $studentIds = \yii\helpers\ArrayHelper::getColumn($records,'id',false);
                 $subjects = \common\models\StudentSubject::getStudentSubject($studentIds);
                 $studentStudyCenterIds = \yii\helpers\ArrayHelper::getColumn($records,'study_center_id',false);
-                // echo "<pre>";
                 $studentStudyCenterIds = array_unique($studentStudyCenterIds);
                 
                 $studyCenters = \common\models\StudyCenter::getAll(['selectCols' => ['id','code'],'id' => $studentStudyCenterIds]);
-                // echo '------------------------------------------';
-                // print_r($studyCenters);
                 $studyCenters = \components\Helper::buildModelData($studyCenters,'id');
                
-                // echo "<pre>";
-                // print_r($studyCenters);
-                // // print_r($subjects);
-                // die;
                 foreach ($records as $data) {
 
                     // $subjects = \common\models\StudentSubject::getStudentSubject($data->id);
@@ -459,10 +335,6 @@ class StudentController extends \backend\controllers\AdminController
                     $output .= '"' . $data->medium_code . '",';
                     $output .= '"' . $studyCenter . '",';
                     $output .= '"' . $data->regional_code . '",';
-
-                    // foreach ($subjects as $key => $subject) {
-                    //     $output .= '"' . $subject . '",';
-                    // }
 
                     $output .= ( '",' . implode(',"', $subjects) . '",' );
 
@@ -518,21 +390,6 @@ class StudentController extends \backend\controllers\AdminController
         if (!isset($postParams['reason']) || empty($postParams['reason'])) {
             throw new \components\exceptions\AppException('Oops! Document rejection reason can not be empty.');
         }
-
-        // if (!Yii::$app->user->hasMakerRole() 
-        //         && !Yii::$app->user->hasOnDemandMakerRole() 
-        //         && !Yii::$app->user->hasSubAdminRole() 
-        //         && !Yii::$app->user->hasAdminRole() 
-        //         && !Yii::$app->user->hasVerifierRole() 
-        //         && !Yii::$app->user->hasOnDemandCheckerRole()
-        //         && !Yii::$app->user->hasNepiaMakerRole()
-        //         && !Yii::$app->user->hasNepiaCheckerRole()
-        //         && !Yii::$app->user->hasAdmissionVerifierRole()
-        //         && !Yii::$app->user->hasAdmissionApproverRole()
-        //         && !Yii::$app->user->hasStudyCenterProjectRole()
-        //         ) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        // }
 
         $model = $this->findByModel($postParams['studentGuid']);
         $this->__validateAccess($model);
@@ -614,14 +471,6 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::UPDATE_STUDENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        // if (!\Yii::$app->user->hasAdminRole() 
-        //         && !\Yii::$app->user->hasSubAdminRole() 
-        //         && !\Yii::$app->user->hasOnDemandMakerRole()
-        //         && !\Yii::$app->user->hasMakerRole()
-        //         && !\Yii::$app->user->hasNodalCenterRole()
-        //         && !\Yii::$app->user->hasProjectManagerRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        // }
 
         $studentModel = $this->findByModel($guid);
         if (!\Yii::$app->user->hasAdminRole() && !\Yii::$app->user->hasSubAdminRole()) {
@@ -629,10 +478,6 @@ class StudentController extends \backend\controllers\AdminController
                 throw new \components\exceptions\AppException("Oops! You cannot update student basic information.");
             }
         }
-
-        //        if (in_array($studentModel->application_status, [Student::APPLICATION_STATUS_APPROVED, Student::APPLICATION_STATUS_PROVISIONAL_APPROVED, Student::APPLICATION_STATUS_REJECTED])) {
-        //            throw new \components\exceptions\AppException("Oops! You cannot update student basic information.");
-        //        }
 
         $model = new \backend\models\BasicDetailForm;
         $model->attributes = $studentModel->attributes;
@@ -827,19 +672,6 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
-        // if (!Yii::$app->user->hasMakerRole() 
-        //            && !Yii::$app->user->hasOnDemandMakerRole()
-        //            && !Yii::$app->user->hasSubAdminRole()
-        //            && !Yii::$app->user->hasAdminRole()
-        //            && !Yii::$app->user->hasVerifierRole()
-        //            && !Yii::$app->user->hasOnDemandCheckerRole()
-        //            && !Yii::$app->user->hasNepiaCheckerRole()
-        //            && !Yii::$app->user->hasNepiaMakerRole()
-        //            && !Yii::$app->user->hasAdmissionVerifierRole()
-        //            && !Yii::$app->user->hasAdmissionApproverRole()) {
-        //    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
-        // }
-
         $model = $this->findByModel($postParams['studentGuid']);
         $this->__validateAccess($model);
         if ($model->application_status == Student::APPLICATION_STATUS_APPROVED || $model->application_status == Student::APPLICATION_STATUS_REJECTED || $model->application_status == Student::APPLICATION_PERMANENTLY_REJECTED) {
@@ -1011,20 +843,6 @@ class StudentController extends \backend\controllers\AdminController
         }
 
 
-        // if (!Yii::$app->user->hasMakerRole() 
-        //            && !Yii::$app->user->hasOnDemandMakerRole()
-        //            && !Yii::$app->user->hasSubAdminRole()
-        //            && !Yii::$app->user->hasAdminRole()
-        //            && !Yii::$app->user->hasVerifierRole()
-        //            && !Yii::$app->user->hasOnDemandCheckerRole()
-        //            && !Yii::$app->user->hasNepiaMakerRole()
-        //            && !Yii::$app->user->hasNepiaCheckerRole()
-        //            && !Yii::$app->user->hasStudyCenterProjectRole()
-        //         ) {
-        //    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
-        // }
-
-
         $model = $this->findByModel($postParams['studentGuid']);
         $this->__validateAccess($model);
         if ($model->application_status == Student::APPLICATION_STATUS_REJECTED || $model->application_status == Student::APPLICATION_PERMANENTLY_REJECTED) {
@@ -1164,33 +982,6 @@ class StudentController extends \backend\controllers\AdminController
         if (!isset($postParams['studentGuid']) || empty($postParams['studentGuid'])) {
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
-
-        // if (!Yii::$app->user->hasMakerRole() 
-        //            && !Yii::$app->user->hasOnDemandMakerRole()
-        //            && !Yii::$app->user->hasSubAdminRole()
-        //            && !Yii::$app->user->hasAdminRole()
-        //            && !Yii::$app->user->hasVerifierRole()
-        //            && !Yii::$app->user->hasOnDemandCheckerRole()
-        //            && !Yii::$app->user->hasNepiaMakerRole()
-        //            && !Yii::$app->user->hasNepiaCheckerRole()
-        //            && !Yii::$app->user->hasAdmissionVerifierRole()
-        //            && !Yii::$app->user->hasAdmissionApproverRole()
-        //           && !Yii::$app->user->hasStudyCenterProjectRole()) {
-        //    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
-        // }
-
-        //          if (!Yii::$app->user->hasStudyCenterRole() 
-        //                   && !Yii::$app->user->hasOnDemandMakerRole()
-        //                   && !Yii::$app->user->hasSubAdminRole()
-        //                   && !Yii::$app->user->hasAdminRole()
-        //                   && !Yii::$app->user->hasVerifierRole()
-        //                   && !Yii::$app->user->hasOnDemandCheckerRole()
-        //                   && !Yii::$app->user->hasNepiaMakerRole()
-        //                   && !Yii::$app->user->hasNepiaCheckerRole()
-        //                   && !Yii::$app->user->hasAdmissionVerifierRole()
-        //                   && !Yii::$app->user->hasAdmissionApproverRole()) {
-        //           throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
-        //        }
 
         $model = $this->findByModel($postParams['studentGuid']);
         $this->__validateAccess($model);
@@ -1385,16 +1176,6 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
-
-        // if (!Yii::$app->user->hasMakerRole() 
-        //            && !Yii::$app->user->hasAdmissionApproverRole()
-        //            && !Yii::$app->user->hasOnDemandMakerRole()
-        //            && !Yii::$app->user->hasSubAdminRole()
-        //            && !Yii::$app->user->hasAdminRole()
-        //            && !Yii::$app->user->hasNepiaMakerRole()) {
-        //    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
-        // }
-
         $model = $this->findByModel($postParams['studentGuid']);
         $this->__validateAccess($model);
 
@@ -1576,28 +1357,6 @@ class StudentController extends \backend\controllers\AdminController
                 }
             }
         }
-        // elseif(Yii::$app->user->hasSpotEvaluationCentreRole() 
-        //     || Yii::$app->user->hasRCellStaffRole() 
-        //     || Yii::$app->user->hasDdEvaluationRole()
-        //     || Yii::$app->user->hasResultCorrectionVeRole()
-        //     || Yii::$app->user->hasProjectManagerJEURole()
-        //     || Yii::$app->user->hasProjectManagerRole()
-        //     || Yii::$app->user->hasJDSSSRole()
-        //     || Yii::$app->user->hasSOSSSRole()
-        //     || Yii::$app->user->hasTocManagerRole()
-        //     || Yii::$app->user->hasStudentEserviceApproverRole()
-        //     || Yii::$app->user->hasStudentEserviceMakerRole()
-        //     || Yii::$app->user->hasStudentEserviceVerifierRole()
-        //     || Yii::$app->user->hasAccountantRole()
-        //     || Yii::$app->user->hasMPDDRole()
-        //     || Yii::$app->user->hasAsstSSSRole()
-        //     || Yii::$app->user->hasDevRole()
-        // ) {
-        //     return true;
-        // }
-        // else {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
 
     }
 
@@ -1717,14 +1476,6 @@ class StudentController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
         }
 
-        // if (!Yii::$app->user->hasMakerRole() 
-        //            && !Yii::$app->user->hasOnDemandMakerRole()
-        //            && !Yii::$app->user->hasSubAdminRole()
-        //            && !Yii::$app->user->hasAdminRole()
-        //            && !Yii::$app->user->hasNepiaMakerRole()) {
-        //    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request')); 
-        // }
-
         $modelParams = [
             'selectCols' => $this->modelSelectCols([
                 'id',
@@ -1830,9 +1581,7 @@ class StudentController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::AUTO_LOGIN_STUDENT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        // if (!Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasProjectManagerRole() && !Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasProjectManagerJEURole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+      
 
         $model = $this->findByModel($guid);
 
@@ -1847,9 +1596,7 @@ class StudentController extends \backend\controllers\AdminController
 
     public function actionQueueTransaction()
     {
-        // if (!Yii::$app->user->hasSubAdminRole() || !Yii::$app->user->hasAdminRole() || !Yii::$app->user->hasMakerRole() || !Yii::$app->user->hasVerifierRole() || !Yii::$app->user->hasStudyCenterRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
+
         if (!Yii::$app->user->can(AuthItem::QUEUE_TRANSACTION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
