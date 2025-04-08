@@ -327,7 +327,6 @@ class EmailComponent extends \yii\base\Component
             'name' => $studentModel->name,
             'enrollmentNo' => $studentModel->enrollment_no,
             'staticPath' => $this->staticPath,
-            'welcomeLetter' => $welcomeLetter,
             'content' => $templateModel['template'],
         ];
 
@@ -391,7 +390,6 @@ class EmailComponent extends \yii\base\Component
             'date' => date('d-m-Y H:i:s', $transactionModel['created_on']),
             'ipAddress' => $studentModel->ip_address,
             'staticPath' => $this->staticPath,
-            //'welcomeLetter' => $welcomeLetter,
             'content' => $templateModel['template'],
         ];
 
@@ -623,7 +621,6 @@ class EmailComponent extends \yii\base\Component
             'username' => $studentModel->email,
             'password' => $password,
             'staticPath' => Yii::$app->params['staticHttpPath'],
-            'welcomeLetter' => $welcomeLetter,
             'siteUrl' => \yii\helpers\Url::base(true),
             'content' => $templateModel['template'],
         ];
