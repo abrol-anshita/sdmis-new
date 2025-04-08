@@ -110,7 +110,6 @@ class StudentEserviceController extends AdminController
         if ($existMastername) {
             $existStudentModel = \common\models\Student::findByMasterName($existMastername);
         }
-        // var_dump($existMastername);die;
         return $this->render('view', [
             'model' => $model,
             'studentDocuments' => $studentDocuments,
@@ -141,7 +140,6 @@ class StudentEserviceController extends AdminController
         }
 
         $model = $this->findByModel($postParams['requestGuid']);
-        // $this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -204,7 +202,6 @@ class StudentEserviceController extends AdminController
         }
 
         $model = $this->findByModel($postParams['requestGuid']);
-        // $this->__validateAccess($model);
         if ($model->status == StudentEservice::IS_NOT_PROCESS) {
             throw new \components\exceptions\AppException('Oops! This Request has been already pending state.');
         }
@@ -349,7 +346,6 @@ class StudentEserviceController extends AdminController
 
         if (
             !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasOnDemandMakerRole() && !Yii::$app->user->hasStudentEserviceMakerRole() && !Yii::$app->user->hasStudentEserviceApproverRole()
-            // && !Yii::$app->user->hasEvalApproverRole()
         ) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
@@ -434,7 +430,6 @@ class StudentEserviceController extends AdminController
         if ($studentModal['is_deleted'] == 1) {
             throw new \components\exceptions\AppException('Oops! This student doesn\'t exist.');
         }
-        //$this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -467,14 +462,6 @@ class StudentEserviceController extends AdminController
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             $eserviceModel = \common\models\Eservice::findById($model->eservice_id);
-            //            $params['validUpto'] = $eserviceModel['valid_upto'];
-            //            $params['academicCode'] = $studentModel->academic_year_code;
-            //            $params['blockCode'] = $studentModel->block_code;
-            //            $params['streamCode'] = $studentModel->stream_code;
-            //            $params['result'] = $studentModel->is_result;
-            //            $params['validationType'] = $eserviceModel['validation_type'];
-            //            $params['eserviceId'] = $model->eservice_id;
-            //\common\models\Eservice::checkValidation($params, $studentId);
 
             $model->status = $status;
             if ($model->save(TRUE, ['status'])) {
@@ -487,11 +474,7 @@ class StudentEserviceController extends AdminController
                 } elseif ($status == StudentEservice::STATUS_FORWARDED) {
                     $type = \common\models\Notification::TYPE_FORWARDED_ESERVICE;
                 }
-                //                elseif($status == StudentEservice::STATUS_FORWARDED_EVAL_VERIFIER){
-                //                    $type = \common\models\Notification::TYPE_FORWARDED_EVAL_VERIFIER;
-                //                }elseif($status == StudentEservice::STATUS_FORWARDED_EVAL_APPROVER){
-                //                    $type = \common\models\Notification::TYPE_FORWARDED_EVAL_APPROVER;
-                //                }
+
                 $data = [
                     'student_id' => $model->student_id,
                     'student_eservice_id' => $model->id,
@@ -536,7 +519,6 @@ class StudentEserviceController extends AdminController
         }
 
         $model = $this->findByModel($postParams['requestGuid']);
-        //$this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -581,7 +563,6 @@ class StudentEserviceController extends AdminController
         }
 
         $model = $this->findByModel($postParams['requestGuid']);
-        //$this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -623,7 +604,6 @@ class StudentEserviceController extends AdminController
         }
 
         $model = $this->findByModel($postParams['requestGuid']);
-        //$this->__validateAccess($model);
         if ($model->status == StudentEservice::STATUS_REJECTED) {
             throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
         }
@@ -639,78 +619,6 @@ class StudentEserviceController extends AdminController
         $this->_changeStatus($model, $status, $comments);
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-
-    //    public function actionForwardToEvalVerifier()
-    //    {
-    //        $postParams = Yii::$app->request->post();
-    //
-    //        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
-    //            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
-    //        }
-    //        $status = StudentEservice::STATUS_FORWARDED_EVAL_VERIFIER;
-    //        $comments = $postParams['comments'];
-    //        
-    //        if (
-    //             !Yii::$app->user->hasStudentEserviceApproverRole() 
-    //                && !Yii::$app->user->hasAdminRole()) {
-    //            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-    //        }
-    //
-    //        $model = $this->findByModel($postParams['requestGuid']);
-    //        //$this->__validateAccess($model);
-    //        if ($model->status == StudentEservice::STATUS_REJECTED) {
-    //            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
-    //        }
-    //
-    //        if ($model->status == StudentEservice::STATUS_APPROVED) {
-    //            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not verify this request.');
-    //        }
-    //        
-    //        if($model->eservice_id == \common\models\Eservice::CHANGE_SUBJECT  
-    //                && isset($model->comments)
-    //                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
-    //            throw new \components\exceptions\AppException('Oops! Not Elegible for change');
-    //        }
-    //        
-    //        $this->_changeStatus($model, $status, $comments);
-    //        return \components\Helper::outputJsonResponse(['success' => 1]);
-    //    }
-    //    
-    //    public function actionForwardToEvalApprover()
-    //    {
-    //        $postParams = Yii::$app->request->post();
-    //
-    //        if (!isset($postParams['requestGuid']) || empty($postParams['requestGuid'])) {
-    //            throw new \components\exceptions\AppException("Oops! You trying to update eservice request doesn't exist.");
-    //        }
-    //        $status = StudentEservice::STATUS_FORWARDED_EVAL_APPROVER;
-    //        $comments = $postParams['comments'];
-    //        
-    //        if (
-    //              !Yii::$app->user->hasEvalVerifierRole()
-    //                && !Yii::$app->user->hasAdminRole()) {
-    //            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-    //        }
-    //
-    //        $model = $this->findByModel($postParams['requestGuid']);
-    //        //$this->__validateAccess($model);
-    //        if ($model->status == StudentEservice::STATUS_REJECTED) {
-    //            throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
-    //        }
-    //
-    //        if ($model->status == StudentEservice::STATUS_APPROVED) {
-    //            throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not verify this request.');
-    //        }
-    //        
-    //        if($model->eservice_id == \common\models\Eservice::CHANGE_SUBJECT  
-    //                && isset($model->comments)
-    //                && !in_array($model->comments, array(\common\models\StudentSubject::IS_ELIGIBLE_FOR_CHANGE, \common\models\StudentSubject::IS_FAILED))){
-    //            throw new \components\exceptions\AppException('Oops! Not Elegible for change');
-    //        }
-    //        
-    //        $this->_changeStatus($model, $status, $comments);
-    //        return \components\Helper::outputJsonResponse(['success' => 1]);
-    //    }
 
     private function _checkMasternameExists($model)
     {
@@ -791,7 +699,6 @@ class StudentEserviceController extends AdminController
         $newStudentDataString = \components\Helper::convertParamsToString($params);
         if ($existMasterName) {
             return $newStudentDataString;
-            //throw new \components\exceptions\AppException('Oops! Not Elegible for change. Unique Name, Mother\'s Name, Father\'s Name, Date of Birth, Gender validation failed - Mastername exists -  ' . $newStudentDataString);
         }
 
         return false;
@@ -938,34 +845,9 @@ class StudentEserviceController extends AdminController
             }
         }
 
-        //        if ($model->eservice_id == \common\models\Eservice::ALTERNATE_MOBILE) {
-        //            $mobileType = $model->comments;
-        //            StudentEservice::checkMobileValidation($model->updated_details, $mobileType);
-        //
-        //            if ($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY) {
-        //                $oldMobile = $studentModel->mobile_no;
-        //                $newMobile = $model->updated_details;
-        //                $studentModel->mobile_no = $newMobile;
-        //                $studentModel->alternate_mobile = $oldMobile;
-        //                $studentModel->modified_by = Yii::$app->user->id;
-        //                if (!$studentModel->save()) {
-        //                    throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
-        //                }
-        //            }
-        //            else {
-        //                $studentModel->alternate_mobile = $model->updated_details;
-        //                $studentModel->modified_by = Yii::$app->user->id;
-        //                if (!$studentModel->save()) {
-        //                    throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
-        //                }
-        //            }
-        //        }
-
         if ($model->eservice_id == \common\models\Eservice::CHANGE_MOBILE_NUMBER) {
-            //$mobileType = $model->comments;
             StudentEservice::checkMobileValidation($model->updated_details);
 
-            // if ($mobileType == \common\models\Eservice::MOBILE_TYPE_PRIMARY) {
             $oldMobile = $studentModel->mobile_no;
             $newMobile = $model->updated_details;
             $studentModel->mobile_no = $newMobile;
@@ -974,14 +856,6 @@ class StudentEserviceController extends AdminController
             if (!$studentModel->save()) {
                 throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
             }
-            // }
-            //            else {
-            //                $studentModel->alternate_mobile = $model->updated_details;
-            //                $studentModel->modified_by = Yii::$app->user->id;
-            //                if (!$studentModel->save()) {
-            //                    throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
-            //                }
-            //            }
         }
 
         if ($model->eservice_id == \common\models\Eservice::SOCIAL_CATEGORY_CHANGE) {
@@ -1023,7 +897,6 @@ class StudentEserviceController extends AdminController
         if ($model->eservice_id == \common\models\Eservice::RE_UPLOAD_TMA) {
 
             $updatedDetails = json_decode($model->updated_details, true);
-            // var_dump($updatedDetails);die;
             $subjectCode = $updatedDetails['subject_code'];
             $tmaMediumCode = $updatedDetails['tma_medium_code'];
             $studentSubjectModal = \common\models\StudentSubject::findByStudentId($studentId, [
@@ -1074,7 +947,6 @@ class StudentEserviceController extends AdminController
 
         if ($model->eservice_id == \common\models\Eservice::STUDY_CENTER_CHANGE) {
             StudentEservice::allocateStudyCenter($model, $studentId);
-            //$this->_allocateStudyCenter($model, $studentModel);
         }
 
         if ($model->eservice_id == \common\models\Eservice::ADD_SUBJECT) {
@@ -1153,43 +1025,11 @@ class StudentEserviceController extends AdminController
             if (!$studentModel->save()) {
                 throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
             }
-            // $Subjects =\common\models\StudentSubject::findByStudentId($studentModel->id,['resultCount' => ModelCache::RETURN_ALL]);
             \common\models\StudentSubject::deleteAll(['student_id' => $studentModel->id]);
             \common\models\StudentStudyCenter::deleteAll(['student_id' => $studentModel->id]);
             $this->setSuccessMessage('Course changed successfully.');
         }
     }
-
-    //    private function _allocateStudyCenter($model, $studentModel)
-    //    {
-    //        if ($studentModel->stream_code == \common\models\Stream::STREAM_1CODE) {
-    //            $streamCode = $studentModel->stream_code;
-    //            $blockCode = $studentModel->block_code;
-    //            $academicYear = $studentModel->academic_year_code;
-    //            $activeBlock = \common\models\Block::getActiveBlock(\common\models\Stream::STREAM_1CODE);
-    //            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
-    //            // Updates Study center seats if belong to current block and academic year
-    //            if($activeBlock == \common\models\Block::STREAM_1BLOCK_1_CODE){
-    //                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
-    //                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == ($activeAcademicYear - 1))){
-    //                    StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
-    //                }
-    //            }
-    //            
-    //            if($activeBlock == \common\models\Block::STREAM_1BLOCK_2_CODE){
-    //                if(($blockCode == \common\models\Block::STREAM_1BLOCK_1_CODE && $academicYear == $activeAcademicYear)
-    //                        || ($blockCode == \common\models\Block::STREAM_1BLOCK_2_CODE && $academicYear == $activeAcademicYear)){
-    //                    StudentEservice::updateStudyCenter($model, $streamCode, $blockCode,$academicYear, true);
-    //                }
-    //            }
-    //            
-    //        }
-    //        $params['selectCols'] = array('id', 'regional_center_code');
-    //        $studyCenterModel = \common\models\StudyCenter::findById($model->updated_details, $params);
-    //        $studentModel->regional_code = $studyCenterModel['regional_center_code'];
-    //        $studentModel->study_center_id = $model->updated_details;
-    //        $studentModel->save();
-    //    }
 
     private function _deallocateStudyCenter($model, $studentModel)
     {
@@ -1265,9 +1105,8 @@ class StudentEserviceController extends AdminController
     {
         $studentId = $model->student_id;
         $params['selectCols'] = array('id', 'regional_code', 'pay_status', 'name', 'stream_code');
-        //$params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studentModel = \common\models\Student::findById($studentId, $params);
-        //Validation against regional verifier and maker
+        // Validation against regional verifier and maker
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasStudentEserviceVerifierRole() || Yii::$app->user->hasStudentEserviceMakerRole()) {
             if ($studentModel['regional_code'] != $this->regionalCode) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -1325,7 +1164,6 @@ class StudentEserviceController extends AdminController
         }
         $params['selectCols'] = array('id', 'enrollment_no', 'reference_no', 'name', 'course_code', 'block_code', 'academic_year_code', 'stream_code', 'regional_code', 'pay_status');
         $studentModel = \common\models\Student::findByGuid($guid, $params);
-        //Validate Access
         if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
             if ((int) $studentModel['regional_code'] !== (int) $this->regionalCode || $studentModel['pay_status'] != \common\models\Student::PAY_STATUS_PAID) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -1424,19 +1262,10 @@ class StudentEserviceController extends AdminController
 
         ini_set('memory_limit', '-1');
         set_time_limit(-1);
-        //echo "<pre>";
         $params = \Yii::$app->request->queryParams;
-        // print_r($params);exit;
         $searchModel = new \common\models\search\StudentEserviceSearch();
         $searchModel->regional_code = $this->regionalCode;
         $exportData = $searchModel->search(\Yii::$app->request->queryParams, [], false, TRUE);
-        // print_r($exportData);exit;
-        // foreach ($exportData as $key => $val) {
-        //     //print_r($data);exit;
-        // $address = \common\models\StudentAddress::getpostalAddress($val['student_id']);
-        //     unset($exportData[$key]['student_id']);
-        //     $exportData[$key]['address'] = $val['updated_details']; // it is saved in updated_details instead of postal details
-        // }
         $headerFields = [
             'S.No.',
             'Eservice',
@@ -1497,19 +1326,16 @@ class StudentEserviceController extends AdminController
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
             if ($model->status == StudentEservice::STATUS_REJECTED) {
-                //throw new \components\exceptions\AppException('Oops! This Request has been already rejected.');
                 $messages[] = "Student Eservice -$model->id , Request Id :- $model->request_id can't be approved ,It has  already been rejected.";
                 continue;
             }
 
             if ($model->status == StudentEservice::STATUS_APPROVED) {
-                //throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
                 $messages[] = "Student Eservice -$model->id , Request Code :- $model->request_id can't be approved , It has  already been approved";
                 continue;
             }
 
             if ($model->status == StudentEservice::STATUS_SUSPENDED) {
-                //throw new \components\exceptions\AppException('Oops! This Request has been already approved. so you can not reject this request.');
                 $messages[] = "Student Eservice -$model->id , Request Code :- $model->request_id can't be approved , It has already been suspended";
                 continue;
             }
@@ -1521,7 +1347,6 @@ class StudentEserviceController extends AdminController
                 if ($model->save(TRUE, ['status'])) {
                     $data = [
                         'student_id' => $model->student_id,
-                        // 'message' => isset($postParams['comments']) ? $postParams['comments'] : 'Request Confirmed',
                         'message' => 'Request Confirmed',
                         'student_eservice_id' => $model->id,
                         'type' => \common\models\Notification::TYPE_CONFIRM_ESERVICE,
@@ -1557,7 +1382,6 @@ class StudentEserviceController extends AdminController
                     'user_by' => Yii::$app->user->id
                 ]);
                 $messages[] = "Student Id:- $model->student_id, Request Id :- $model->request_id raised error:-" . $ex->getMessage();
-                //throw new \components\exceptions\AppException($ex->getMessage());
             }
         }
         return \components\Helper::outputJsonResponse(['success' => 1, 'failedMessages' => $messages]);
@@ -1689,36 +1513,12 @@ class StudentEserviceController extends AdminController
     {
         ini_set('memory_limit', '-1');
         set_time_limit(-1);
-        //        $postParams = Yii::$app->request->post();
-        //        if (empty($postParams['students'])) {
-        //            throw new \components\exceptions\AppException("Sorry student(s) can not be empty.");
-        //        }
-        //
-        //        $mobiles = [];
-        //        foreach ($postParams['students'] as $student) {
-        //            $temp = json_decode($student);
-        //            $model = StudentEservice::findById($temp, [
-        //                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
-        //            if ($model === null) {
-        //                continue;
-        //            }
-        //
-        //            $mobiles[] = $model->student->mobile_no;
-        //
-        //        }
-        //
-        //        try {
-
-        // $searchModel = new \common\models\search\StudentEserviceSearch();
-        //$searchModel->regional_code = $this->regionalCode;
-        // $exportData = $searchModel->search(\Yii::$app->request->queryParams, [], true);
         $exportData = array();
         $headerFields = ['S.No.', 'Eservice', 'Academic Year Code', 'Student Name', 'Course Code', 'Enrollment No', 'Reference No', 'Address'];
         $delimiter = ",";
         $filename = "student_addresses_" . time() . ".csv";
 
 
-        //create a file pointer
         $fileObj = fopen('php://memory', 'w');
         fputcsv($fileObj, $headerFields, $delimiter);
 
@@ -1733,15 +1533,8 @@ class StudentEserviceController extends AdminController
         header('Content-Type: text/csv');
         header('Content-Disposition: attachment; filename="' . $filename . '";');
 
-        //output all remaining data on a file pointer
         fpassthru($fileObj);
         exit();
-        //        }
-        //        catch (\Exception $ex) {
-        //            throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());
-        //        }
-
-        //return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
     public function actionSendEmail()
@@ -1808,24 +1601,13 @@ class StudentEserviceController extends AdminController
         $model = $this->findByModel($guid);
 
         $studentModel = \common\models\Student::findById($model->student_id);
-        // echo "<pre>";
-        //  print_r($studentModel);exit;
-        // $params['call_to'] = str_pad($model->mobile_no,11,"0",STR_PAD_LEFT);
         $params['call_to'] = $studentModel['mobile_no'];
         if (empty(\Yii::$app->user->identity->mobile) || \Yii::$app->user->identity->mobile == '') {
             throw new \components\exceptions\AppException('Update Calling No');
         }
-        // $params['calling_no'] = str_pad(\Yii::$app->user->identity->mobile,11,"0",STR_PAD_LEFT);
         $params['calling_no'] = \Yii::$app->user->identity->mobile;
-        //$date = date('Y-m-d h:i:s a', time());
         $c2ccall = \components\C2CCall::getInstance();
         $c2ccall->callUser($params);
-        // $easygo = \components\EasygoCall::getInstance();
-        // if($date > \components\EasygoCall::$token_expiry){
-        //     $easygo->_generateToken();
-        // }
-
-        // $easygo->callUser($params);
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
