@@ -1,11 +1,5 @@
 <?php
 
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 namespace backend\controllers\traits;
 
 use common\models\AcademicYear;
@@ -31,18 +25,11 @@ trait StudentResultEntryTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
-        $this->_checkResultEntryOpen();
         $model = new \backend\models\StudentResultForm();
         $stdParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $student = Student::findByGuid($guid, $stdParams);
-//        echo "<pre>";
-//        print_r($student);exit;
-        // Added temporarily due to Covid 19
-//        if($student->academic_year_code < $activeAcademicYear - 3 || $student->academic_year_code == $activeAcademicYear){
-//            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed for this year'));
-//        }
 
-        //result entry opened for 2020 to 2024 students only
+         //result entry opened for 2020 to 2024 students only
         if($student->academic_year_code < $activeAcademicYear - 4 || $student->academic_year_code > AcademicYear::ACADEMIC_YEAR_2024){
             throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed for this year'));
         }
@@ -72,7 +59,6 @@ trait StudentResultEntryTrait
         if (Yii::$app->request->isPost) {
             $request = Yii::$app->request->post();
             $subjects = $request['StudentResultForm']['subjects'];
-           // $overallResult = $request['StudentResultForm']['result'];
             $transaction = \Yii::$app->db->beginTransaction();
              try {
                  if(!empty($records)){
@@ -97,7 +83,6 @@ trait StudentResultEntryTrait
                  }
                  $student = \common\models\Student::findByGuid($guid, $stdParams);
 
-                 //$student->is_result = $overallResult;
                  $student->modified_by = Yii::$app->user->id;
                  $student->save();
                  $transaction->commit();
@@ -201,14 +186,14 @@ trait StudentResultEntryTrait
             'Subject 5', 'Grade','Subject 6', 'Grade','Subject 7', 'Grade',
              'Talent 1', 'Talent 2', 'Virtue 1', 'Virtue 2', 'Virtue 3'
             ];
-       		
-		$delimiter = ",";
-		$filename = "obe_result_" . time() . ".csv";
-		
+       
+        $delimiter = ",";
+        $filename = "obe_result_" . time() . ".csv";
+        
     
 		//create a file pointer
-		$fileObj = fopen('php://memory', 'w');
-		fputcsv($fileObj, $headerFields, $delimiter);
+        $fileObj = fopen('php://memory', 'w');
+        fputcsv($fileObj, $headerFields, $delimiter);
         
         $i = 1;
         foreach($exportData as $data) {
@@ -218,8 +203,7 @@ trait StudentResultEntryTrait
             }
                 unset($data['talent1_other']);
             
-            
-             if(!empty($data['talent2_other'])){
+            if(!empty($data['talent2_other'])){
                 $other_talent2 = " - ". $data['talent2_other'];
             }
                 unset($data['talent2_other']);
@@ -243,31 +227,19 @@ trait StudentResultEntryTrait
             $data['virtue1'] = !empty($data['virtue1'])? $virtues[$data['virtue1']]: '';
             $data['virtue2'] = !empty($data['virtue2'])? $virtues[$data['virtue2']]: '';
             $data['virtue3'] = !empty($data['virtue3'])? $virtues[$data['virtue3']]: '';
-            //$data['is_result'] = !empty($data['is_result'])? $results[$data['is_result']]: '';
             array_unshift($data, $i);
             fputcsv($fileObj, $data, $delimiter);
             $i++;
         }
-		
-		fseek($fileObj, 0);
-		header('Content-Type: text/csv');
-		header('Content-Disposition: attachment; filename="' . $filename . '";');
-		
+        
+        fseek($fileObj, 0);
+        header('Content-Type: text/csv');
+        header('Content-Disposition: attachment; filename="' . $filename . '";');
+        
 		//output all remaining data on a file pointer
-		fpassthru($fileObj);
-		exit();
+        fpassthru($fileObj);
+        exit();
     }
     
-    private function _checkResultEntryOpen(){
-        $entryOpen = true;
-//        if (Yii::$app->user->hasStudyCenterRole())
-//        {       
-//            $entryOpen = \common\models\BlockDate::getAIObeValidity();
-//        }
-//       if(!$entryOpen){
-//            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry have been stopped'));
-//        }
-        
-    }
      
 }

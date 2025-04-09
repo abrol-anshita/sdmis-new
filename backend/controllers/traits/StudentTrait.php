@@ -17,10 +17,6 @@ trait StudentTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
-
         $validate = TRUE;
         if (Yii::$app->request->isPost) {
             $postParams = Yii::$app->request->post();
@@ -253,17 +249,7 @@ trait StudentTrait
         }
 
         $query = "call sp_toc_export({$fromDate}, {$toDate}, '{$blockCode}', '{$academicYearCode}', $regionalCode)";
-        $studentModel = YII::$app->db->createCommand($query)->queryAll();
-        //        $query = "call sp_toc_export(:fromDate, :toDate, :blockCode, :academicYearCode, :regionalCode)";
-        //        
-        //        $studentModel = \Yii::$app->db->createCommand($query) 
-        //                      ->bindValue(':fromDate', $fromDate, \PDO::PARAM_STR )
-        //                      ->bindValue(':toDate', $toDate, \PDO::PARAM_STR)
-        //                      ->bindValue(':blockCode' , $blockCode , \PDO::PARAM_STR)
-        //                      ->bindValue(':academicYearCode', $academicYearCode, \PDO::PARAM_STR)
-        //                      ->bindValue(':regionalCode', $regionalCode, \PDO::PARAM_STR)
-        //                      ->queryAll();
-        //        
+        $studentModel = YII::$app->db->createCommand($query)->queryAll();    
 
         if ($studentModel == NULL || empty($studentModel)) {
             $this->setErrorMessage("Sorry, No Student toc records found.");

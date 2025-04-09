@@ -33,15 +33,7 @@ class AuthController extends AdminController
                     [
                         'actions' => ['logout','test-info'],
                         'allow' => true,
-                        'roles' => ['@'],
-                        /*'matchCallback' => function($rule, $action) {
-                            // check session hijacking prevention
-                            if (!\common\models\User::checkSessionHijackingPreventions(User::BACKEND_LOGIN_KEY, User::BACKEND_FIXATION_COOKIE, User::BACKEND_SESSION_VALUE)) {
-                                Yii::$app->user->logout();
-                                return false;
-                            }
-                            return true;
-                        }*/
+                        'roles' => ['@']
                     ],
                 ],
             ],
@@ -51,23 +43,6 @@ class AuthController extends AdminController
     public function actionTestInfo(){
         phpinfo();exit;
     }
-
-    // /**
-    //  * {@inheritdoc}
-    //  */
-    // public function actions()
-    // {
-    //     return [
-    //         'captcha' => [
-    //             'class' => 'common\components\captcha\CaptchaAction',
-    //             'width' => 150,
-    //             'height' => 70,
-    //             //'padding' => 20,
-    //             'fontFile' => Yii::getAlias('@webroot') . '/static/dist/deploy/times-new-roman.ttf',
-    //             'fixedVerifyCode' => YII_ENV_TEST ? 'testme' : null,
-    //         ],
-    //     ];
-    // }
 
     /**
      * Login action.
@@ -1877,8 +1852,6 @@ class AuthController extends AdminController
 
         $records = \common\models\StudentSubject::getSubjectExpertAndStudentName($regionalCenterCode, $studyCenterCode, $params);
 
-        // echo "<pre>";
-        // print_r($records);die;
         return $this->render('subject-expert-and-student-name-tma-report.php', [
             'records' =>  $records,
             'regionalCenterCode' => $regionalCenterCode,
@@ -1886,82 +1859,6 @@ class AuthController extends AdminController
             'pages' =>  $pages
         ]);
     }
-
-    // public function actionSubjectAndSubjectExpertNameReportStudentWise()
-    // {
-    //     if (!Yii::$app->user->can(AuthItem::SUBJECT_AND_SUBJECT_EXPERT_NAME_REPORT_STUDENT_WISE)) {
-    //         throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-    //     }
-    //     $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-
-    //     $regionalCenterCode = null;
-    //     $studyCenterCode = null;
-
-    //     if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-    //         if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
-    //             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-    //         }
-
-    //         $regionalCenterCode = $userConnectionModel['regional_code'];
-    //     }
-
-    //     if (Yii::$app->user->hasStudyCenterRole()) {
-    //         if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
-    //             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-    //         }
-
-    //         $studyCenterId = $userConnectionModel['study_center_id'];
-    //         $studyCenterModel = \common\models\StudyCenter::findById($studyCenterId);
-    //         //print_r($studyCenterModel);die;
-    //         $studyCenterCode = $studyCenterId;
-    //         $regionalCenterCode = $studyCenterModel['regional_center_code'];
-    //     }
-
-    //     $queryParams = Yii::$app->request->queryParams;
-    //     $params = [];
-
-
-    //     if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
-    //         $regionalCenterCode = $queryParams['regionalCode'];
-    //     }
-
-    //     if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
-    //         $studyCenterCode = $queryParams['studyCenterCode'];
-    //     }
-
-    //     if (isset($queryParams['subjectCode']) && !empty($queryParams['subjectCode'])) {
-    //         $params['subjectCode'] = $queryParams['subjectCode'];
-    //     }
-
-    //     if (isset($queryParams['SubjectExpertName']) && !empty($queryParams['SubjectExpertName'])) {
-    //         $params['SubjectExpertName'] = $queryParams['SubjectExpertName'];
-    //     }
-
-    //     if (isset($queryParams['enrollmentNumber']) && !empty($queryParams['enrollmentNumber'])) {
-    //         $params['enrollmentNumber'] = $queryParams['enrollmentNumber'];
-    //     }
-
-    //     $records = [];
-
-    //     $recordCountParams = $params;
-    //     $recordCountParams['countOnly'] = true;
-    //     $recordCountAll = \common\models\Student::getSubjectAndSubjectExpertNameStudentWise($regionalCenterCode, $studyCenterCode, $recordCountParams);
-    //     $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
-
-    //     $params['offset'] = $pages->offset;
-    //     $params['limit'] = $pages->limit;
-
-    //     $records = \common\models\Student::getSubjectAndSubjectExpertNameStudentWise($regionalCenterCode, $studyCenterCode, $params);
-
-    //     // echo "<pre>";
-    //     // print_r($records);die;
-    //     return $this->render('subject-and-subject-expert-name-student-wise.php', [
-    //         'records' =>  $records,
-    //         'regionalCenterCode' => $regionalCenterCode,
-    //         'studyCenterCode' => $studyCenterCode,
-    //         'pages' =>  $pages
-    //     ]);
-    // }
 
     public function actionTmaAllocationAndEvaluationStatusReport()
     {
@@ -2180,17 +2077,13 @@ class AuthController extends AdminController
         $records = [];
         $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
         $queryParams = Yii::$app->request->queryParams;
-        //print_r($queryParams);exit;
+
         if (!empty($queryParams)) {
             $params = [];
 
             if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
                 $regionalCenterCode = $queryParams['regionalCenterCode'];
             }
-
-            //             if(!empty($queryParams) && (empty($queryParams['academicYearCode']) || empty($queryParams['blockCode']))){
-            //                 throw new \components\exceptions\AppException("Academic Year and Block can't be empty.");
-            //             }
 
             if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
                 $params['academicYearCode'] = $queryParams['academicYearCode'];
@@ -2256,10 +2149,6 @@ class AuthController extends AdminController
         if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
             $regionalCenterCode = $queryParams['regionalCenterCode'];
         }
-
-        //             if (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
-        //                $params['streamCode'] = $queryParams['streamCode'];
-        //             }
 
         if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
             $params['blockCode'] = $queryParams['blockCode'];
@@ -2575,97 +2464,6 @@ class AuthController extends AdminController
         ]);
     }
 
-    // public function actionAiUploadedPcpScheduleRcWiseReport()
-    // {
-    //     $this->layout = "public-report";
-    //     $regionalCenterCode = null;
-    //     if (!Yii::$app->user->isGuest && !empty(Yii::$app->user->id)) {
-    //         $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
-
-    //         if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
-    //             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
-    //                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-    //             }
-    //             $regionalCenterCode = $userConnectionModel['regional_code'];
-    //         }
-    //     }
-        
-    //     $records = [];
-    //     $pages = new \yii\data\Pagination(['totalCount' => 0, 'pageSize' => \Yii::$app->params['paginationLimit']]);
-    //     $queryParams = Yii::$app->request->queryParams;
-        
-    //     $params = [];
-
-    //     if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
-    //         $regionalCenterCode = $queryParams['regionalCenterCode'];
-    //     }
-
-    //     $params['offset'] = $pages->offset;
-    //     $params['limit'] = $pages->limit;
-    //     $params['forceCache'] = true;
-    //     $params['cacheTime'] = \common\components\caching\base\Cache::CACHE_FOR_1HR;
-
-    //     $records = \common\models\PcpBatch::getAiUploadedPcpScheduleRcWiseReport($regionalCenterCode, $params);
-    //     $recordCountAll = count($records);
-    //     $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
-        
-    //     return $this->render('ai-uploaded-pcp-schedule-rc-wise-report.php', [
-    //         'records' =>  $records,
-    //         'regionalCenterCode' => $regionalCenterCode,
-    //         'pages' =>  $pages,
-    //         'queryParam' => $queryParams
-    //     ]);
-    // }
-
-    // public function actionAiUploadedPcpScheduleReport($regionalCenterCode = null, $courseCode = null)
-    // {
-    //     $this->layout = "public-report";
-    //     ini_set("memory_limit", "-1");
-    //     set_time_limit(0);
-
-    //     $studyCenterCode = null;
-
-    //     $queryParams = Yii::$app->request->queryParams;
-        
-    //     $params = [];
-
-    //     if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
-    //         $regionalCenterCode = $queryParams['regionalCenterCode'];
-    //     }
-
-    //     if (isset($queryParams['studyCenterCode']) && !empty($queryParams['studyCenterCode'])) {
-    //         $studyCenterCode = $queryParams['studyCenterCode'];
-    //     }
-
-    //     if (!empty($queryParams) && (empty($queryParams['regionalCenterCode']))) {
-    //         throw new \components\exceptions\AppException("Regional Code can't be empty.");
-    //     }
-
-    //     if (isset($courseCode) && !empty($courseCode)) {
-    //         $params['courseCode'] = $courseCode;
-    //     }
-
-    //     $records = [];
-
-    //     $recordCountParams = $params;
-    //     $recordCountParams['countOnly'] = true;
-    //     $recordCountAll = \common\models\PcpBatch::getAiUploadedPcpScheduleReport($regionalCenterCode, $studyCenterCode, $recordCountParams);
-    //     $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
-
-    //     $params['offset'] = $pages->offset; 
-    //     $params['limit'] = $pages->limit;
-
-    //     $records = \common\models\PcpBatch::getAiUploadedPcpScheduleReport($regionalCenterCode, $studyCenterCode, $params);
-
-    //     return $this->render('ai-uploaded-pcp-schedule-report.php', [
-    //         'records' =>  $records,
-    //         'regionalCenterCode' => $regionalCenterCode,
-    //         'studyCenterCode' => $studyCenterCode,
-    //         'pages' =>  $pages,
-            
-    //     ]);
-    // }
-
     public function actionGenerateAuthItemSql()
     {
         ini_set('memory_limit', '-1');
@@ -2979,7 +2777,6 @@ class AuthController extends AdminController
 
         $encRequest = $this->encrypt($merchant_data,$encKey);
 
-        // echo '<form method="post" name="redirect" action="https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction">';
         echo "<form method='post' name='redirect' action='$testUrl'>";
             echo "<input type='hidden' name='encRequest' value=$encRequest>";
             echo "<input type='hidden' name='access_code' value=$accKey>";
