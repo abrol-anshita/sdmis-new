@@ -11,16 +11,11 @@ use Yii;
  */
 class AttendanceSheetController extends \backend\controllers\AdminController
 {
-
     public $regionalCenterCode;
     public $studyCenterCode;
 
     public function beforeAction($action)
     {
-        // if (!Yii::$app->user->hasMakerRole() && !Yii::$app->user->hasStudyCenterRole() && !Yii::$app->user->hasAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
-
         if (Yii::$app->user->hasMakerRole()) {
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
             if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
