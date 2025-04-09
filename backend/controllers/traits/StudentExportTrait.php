@@ -18,10 +18,6 @@ trait StudentExportTrait
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
-        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        // }
-
         ini_set("memory_limit", "-1");
         set_time_limit(0);
         if (Yii::$app->request->isPost) {
