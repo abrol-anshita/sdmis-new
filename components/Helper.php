@@ -632,4 +632,11 @@ class Helper
             die;
         } 
     }
+
+    /**
+     * Format date to given format
+     */
+    public static function formatDate($date ,$toFormat = 'Y-m-d'){
+        return date($toFormat, strtotime($date));
+    }
 }

@@ -54,8 +54,8 @@ class AcademicYearController extends AdminController
                 throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
             }
             $code = $model->code;
-            $model->from_date = date('d-m-Y', strtotime($model->from_date));
-            $model->to_date = date('d-m-Y', strtotime($model->to_date));
+            $model->from_date = \components\Helper::formatDate($model->from_date);
+            $model->to_date = \components\Helper::formatDate($model->to_date);
         }
         $model->modified_by = Yii::$app->user->id;
 
@@ -63,8 +63,8 @@ class AcademicYearController extends AdminController
             $postParms = Yii::$app->request->post();
             if ($guid !== NULL) {
                 $postParms['AcademicYear']['code'] = $code;
-                $postParms['AcademicYear']['from_date'] = date('Y-m-d', strtotime($postParms['AcademicYear']['from_date']));
-                $postParms['AcademicYear']['to_date'] = date('Y-m-d', strtotime($postParms['AcademicYear']['to_date']));
+                $postParms['AcademicYear']['from_date'] = \components\Helper::formatDate(($postParms['AcademicYear']['from_date']));
+                $postParms['AcademicYear']['to_date'] = \components\Helper::formatDate(($postParms['AcademicYear']['to_date']));
             }
             if ($model->load($postParms) && $model->validate() && $model->save()) {
                 $this->setSuccessMessage('Academic Year saved successfully.');
@@ -92,7 +92,9 @@ class AcademicYearController extends AdminController
         try {
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
-            $model->save(TRUE, ['is_deleted', 'modified_by']);
+            if(!$model->save(TRUE, ['is_deleted', 'modified_by'])){
+                $this->setErrorMessage('Opps! Academic Year could not be deleted!');
+            }
 
             $this->setSuccessMessage('Academic Year deleted successfully.');
             return $this->redirect(\yii\helpers\Url::toRoute(['academic-year/index']));
