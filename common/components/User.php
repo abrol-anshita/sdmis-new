@@ -198,7 +198,6 @@ class User extends \yii\web\User
     public function hasStudentEserviceViewerRole()
     {
         return $this->hasRole(AuthItem::ROLE_STUDENT_ESERVICE_VIEWER);
-        // return ($this->getIdentity()->role_id == Role::ROLE_STUDENT_ESERVICE_VIEWER) ? TRUE : FALSE;
     }
     
     public function hasStudentEserviceApproverRole()
@@ -249,7 +248,6 @@ class User extends \yii\web\User
     public function hasAccountsMakerRole()
     {
         return $this->hasRole(AuthItem::ROLE_ACCOUNTS_MAKER);
-        // return !empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_ACCOUNTS_MAKER) ? TRUE : FALSE;
     }
 
     public function hasProjectManagerRole()
@@ -440,12 +438,6 @@ class User extends \yii\web\User
                 $this->_userRoles = array_keys($roles);
             }
         }
-
-         // check if superadmin
-        if (ArrayHelper::isIn(AuthItem::ROLE_SUPERADMIN, $this->_userRoles)) {
-             //return true;
-        }
-        return ArrayHelper::isIn($role, $this->_userRoles);
     }
 
     public function can($permissionName, $params = [], $allowCaching = true)
