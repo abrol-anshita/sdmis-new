@@ -41,6 +41,7 @@ class LogStudentDeleteController extends AdminController
 
     public function actionExport()
     {
+        // Checking if the user has permission to export
         if (!Yii::$app->user->can(AuthItem::LOG_STUDENT_EXPORT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -54,6 +55,7 @@ class LogStudentDeleteController extends AdminController
 
             $filename = "Log_Student_Delete_" . time() . '.csv';
 
+            // Set the header for the CSV file
             $headerFields = [
                 0 => 'Sr.No',
                 1 => 'Stream Code',
@@ -69,12 +71,14 @@ class LogStudentDeleteController extends AdminController
 
             $output = "";
 
+            // Add the header to the output
             for ($f = 0; $f < count($headerFields); $f++) {
                 $output .= '"' . $headerFields[$f] . '",';
             }
 
             $output .= "\r\n";
 
+            // Get the stream, block and course data for the export
             $streamData = \components\Helper::buildModelData(\common\models\Stream::getAll(['selectCols' => ['code','name']]),'code');
             $blockData = \components\Helper::buildModelData(\common\models\Block::getAll(['selectCols' => ['code','name']]),'code');
             $courseData = \components\Helper::buildModelData(\common\models\Course::getAll(['selectCols' => ['code','name']]),'code');
