@@ -80,6 +80,7 @@ class HomeController extends AppController
     public function actionDashboard()
     {
         $this->sendMessage();
+        Yii::$app->session->set('leaflet_notification', true);
         return $this->render('dashboard');
     }
 
