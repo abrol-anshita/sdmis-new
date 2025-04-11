@@ -51,18 +51,6 @@ class User extends \yii\web\User
         }
 
         return $this->can($module);
-
-        if ($this->_userModules === NULL) {
-            $params = [
-                'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
-            ];
-            $userPermission = \common\models\UserPermission::findByUserId($this->getId(), $params);
-            if ($userPermission !== NULL) {
-                $this->_userModules = ArrayHelper::getColumn($userPermission, 'permission_name');
-            }
-        }
-
-        return ArrayHelper::isIn($module, $this->_userModules);
     }
 
     public function hasAdminRole()
@@ -72,8 +60,6 @@ class User extends \yii\web\User
         }
 
         return $this->hasRole(AuthItem::ROLE_ADMIN);
-
-        return ($this->getIdentity()->role_id === Role::ROLE_ADMIN) ? TRUE : FALSE;
     }
 
     public function hasExamCenterRole()
@@ -313,7 +299,6 @@ class User extends \yii\web\User
 
     public function hasOoscManagerRole()
     {
-        // $studyCenterRole = (!empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_STUDYCENTER) ? TRUE : FALSE);
         $studyCenterRole = $this->hasRole(AuthItem::ROLE_STUDYCENTER);
 
         if ($studyCenterRole) {
@@ -438,6 +423,8 @@ class User extends \yii\web\User
                 $this->_userRoles = array_keys($roles);
             }
         }
+
+        return ArrayHelper::isIn($role, $this->_userRoles);
     }
 
     public function can($permissionName, $params = [], $allowCaching = true)
@@ -450,10 +437,12 @@ class User extends \yii\web\User
             $this->_currentUserRole = Yii::$app->authManager->getRolesByUser(Yii::$app->user->id);
             $this->_userRoles = array_keys($this->_currentUserRole);
         }
-        $currentUserRole = $this->_currentUserRole; 
+
+        $currentUserRole = $this->_currentUserRole;
         if (empty($currentUserRole)) {
             return false;
         }
+
         $role = array_shift($currentUserRole);
         if ($role->is_system && !$role->is_end_user_role) {
             return true;
