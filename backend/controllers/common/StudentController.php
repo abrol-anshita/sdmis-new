@@ -2858,9 +2858,12 @@ class StudentController extends \backend\controllers\AdminController
                 }
 
                 $studyCentreModal = StudyCenter::findById($userConnectionModel['study_center_id']);
-                if ($studyCentreModal['study_center_type'] != StudyCenter::TYPE_AGNIVEER_ARMY) {
+                // if ($studyCentreModal['study_center_type'] != StudyCenter::TYPE_AGNIVEER_ARMY) {
+                //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                // }
+                if (!in_array($studyCentreModal['study_center_type'], [StudyCenter::TYPE_AGNIVEER_ARMY, StudyCenter::TYPE_AGNIVEER_NAVY])) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-                }
+                }               
 
                 $this->studyCenterId = $userConnectionModel['study_center_id'];
             }
@@ -2897,7 +2900,10 @@ class StudentController extends \backend\controllers\AdminController
                     }
 
                     $studyCentreModal = StudyCenter::findById($userConnectionModel['study_center_id']);
-                    if ($studyCentreModal['study_center_type'] != StudyCenter::TYPE_AGNIVEER_ARMY) {
+                    // if ($studyCentreModal['study_center_type'] != StudyCenter::TYPE_AGNIVEER_ARMY) {
+                    //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                    // }
+                    if (!in_array($studyCentreModal['study_center_type'], [StudyCenter::TYPE_AGNIVEER_ARMY, StudyCenter::TYPE_AGNIVEER_NAVY])) {
                         throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                     }
                     $this->studyCenterId = $userConnectionModel['study_center_id'];
