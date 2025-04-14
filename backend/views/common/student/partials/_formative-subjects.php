@@ -20,7 +20,7 @@ if (Yii::$app->user->hasVerifierRole()) {
     <div class="adm-c-sectionHeader design4">
       <div class="adm-c-sectionHeader__container">
         <div class="adm-c-sectionHeader__label">
-          <div class="adm-c-sectionHeader__label__title fs16__medium">Formative Subject Details </div>
+          <div class="adm-c-sectionHeader__label__title fs16__medium">Formative Subjects Detail </div>
         </div>
       </div>
     </div>

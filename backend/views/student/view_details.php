@@ -18,5 +18,6 @@ $this->registerJs('VerifierController.summary();');
 $this->render('/common/student/view_details.php', [
     'model' => $model,
     'formativeSubjectData' => $formativeSubjectData,
+    'summativeSubjectData' => $summativeSubjectData,
 ]);
 ?>
