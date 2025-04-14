@@ -5,6 +5,10 @@ namespace common\models\base;
 use Yii;
 
 /**
+ * NOTE: ---------------------------------- Account Head Details table does not exist in the live database.
+ */
+
+/**
  * This is the model class for table "account_head_detail".
  *
  * @property int $code

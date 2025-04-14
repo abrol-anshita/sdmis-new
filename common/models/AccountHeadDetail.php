@@ -6,9 +6,7 @@ use Yii;
 use common\models\base\AccountHeadDetail as BaseAccountHeadDetail;
 
 /**
- * Description of AccountHeadDetail
- *
- * @author Azam
+ * NOTE: ---------------------------------- Account Head Details table does not exist in the live database.
  */
 
 class AccountHeadDetail extends BaseAccountHeadDetail
