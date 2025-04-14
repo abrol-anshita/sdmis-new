@@ -29,44 +29,51 @@ class RegionalController extends \backend\controllers\AdminController
         return parent::beforeAction($action);
     }
 
+    /**
+     * ProcessING student data for display in a common format
+     * @param array $students
+     * @param string $groupByKey
+     * @return array
+     */
+    private function processStudentData($students, $groupByKey) {
+        $list = [];
+        foreach ($students as $student) {
+            $studentCourseCode = $student[$groupByKey];
+            $list[$studentCourseCode]['name'] = $student['name'];
+            $list[$studentCourseCode]['total'] = (isset($list[$studentCourseCode]['total'])) ? $list[$studentCourseCode]['total'] + $student['total'] : $student['total'];
+            if ($student['pay_status']) {
+                $list[$studentCourseCode]['paid'] = (isset($list[$studentCourseCode]['paid'])) ? $list[$studentCourseCode]['paid'] + $student['total'] : $student['total'];
+            } else {
+                $list[$studentCourseCode]['unpaid'] = (isset($list[$studentCourseCode]['unpaid'])) ? $list[$studentCourseCode]['unpaid'] + $student['total'] : $student['total'];
+            }
+            $status = \common\models\Student::getApplicationStatusNameById([
+                'application_status' => $student['application_status'], 
+                'pay_status' => $student['pay_status']
+            ]);
+            $list[$studentCourseCode][$status] = (isset($list[$studentCourseCode][$status])) ? $list[$studentCourseCode][$status] + $student['total'] : $student['total'];
+        }
+        return $list;
+    }
+
     public function actionIndex()
     {
-        if (!Yii::$app->user->can(AuthItem::REGIONAL_VIEW)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        $this->checkPermission(AuthItem::REGIONAL_VIEW);
+
         if (!Yii::$app->user->hasRegionalCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
-        $list = [];
+
         $totalStudentModel = \common\models\Student::getStudentGroupByCourse();
-        if ($totalStudentModel !== NULL) {
-            foreach ($totalStudentModel as $student) {
-                $list[$student['course_code']]['name'] = $student['name'];
-                $list[$student['course_code']]['total'] = (isset($list[$student['course_code']]['total'])) ? $list[$student['course_code']]['total'] + $student['total'] : $student['total'];
-                if ($student['pay_status']) {
-                    $list[$student['course_code']]['paid'] = (isset($list[$student['course_code']]['paid'])) ? $list[$student['course_code']]['paid'] + $student['total'] : $student['total'];
-                }
-                else {
-                    $list[$student['course_code']]['unpaid'] = (isset($list[$student['course_code']]['unpaid'])) ? $list[$student['course_code']]['unpaid'] + $student['total'] : $student['total'];
-                }
-                $status = \common\models\Student::getApplicationStatusNameById(['application_status' => $student['application_status'], 'pay_status' => $student['pay_status']]);
-                
-                $list[$student['course_code']][$status] = (isset($list[$student['course_code']][$status])) ? $list[$student['course_code']][$status] + $student['total'] : $student['total'];
-                
-            }
-        }
-        
+        $list = ($totalStudentModel !== NULL) ? $this->processStudentData($totalStudentModel, 'course_code') : [];
+
         return $this->render('index', [
-                    'totalStudentModel' => $list
+            'totalStudentModel' => $list
         ]);
     }
 
     public function actionStudyCenter($code)
     {
-        if (!Yii::$app->user->can(AuthItem::REGIONAL_STUDY_CENTER)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        $this->checkPermission(AuthItem::REGIONAL_STUDY_CENTER);
         
         if (!Yii::$app->user->hasRegionalCenterRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -77,32 +84,18 @@ class RegionalController extends \backend\controllers\AdminController
             throw new \components\exceptions\AppException("Sorry, You are trying to access course doesn't exists or deleted.");
         }
 
-        $list = [];
         $totalStudentModel = \common\models\Student::getStudentStudyCenter($courseModel['code']);
-        if ($totalStudentModel !== NULL) {
-            foreach ($totalStudentModel as $student) {
-                $list[$student['study_center_id']]['name'] = $student['name'];
-                $list[$student['study_center_id']]['total'] = (isset($list[$student['study_center_id']]['total'])) ? $list[$student['study_center_id']]['total'] + $student['total'] : $student['total'];
-                if ($student['pay_status']) {
-                    $list[$student['study_center_id']]['paid'] = (isset($list[$student['study_center_id']]['paid'])) ? $list[$student['study_center_id']]['paid'] + $student['total'] : $student['total'];
-                }
-                else {
-                    $list[$student['study_center_id']]['unpaid'] = (isset($list[$student['study_center_id']]['unpaid'])) ? $list[$student['study_center_id']]['unpaid'] + $student['total'] : $student['total'];
-                }
-                $status = \common\models\Student::getApplicationStatusNameById(['application_status' => $student['application_status'], 'pay_status' => $student['pay_status']]);
-                $list[$student['study_center_id']][$status] = (isset($list[$student['study_center_id']][$status])) ? $list[$student['study_center_id']][$status] + $student['total'] : $student['total'];
-            }
-        }
+        $list = ($totalStudentModel !== NULL) ? $this->processStudentData($totalStudentModel, 'study_center_id') : [];
 
         return $this->render('study-center', [
-                    'totalStudentModel' => $list
+            'totalStudentModel' => $list
         ]);
     }
     
-    public function actionPublicExamCenter() {
-        if (!Yii::$app->user->can(AuthItem::PUBLIC_EXAM_CENTER)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+    public function actionPublicExamCenter() 
+    {
+        $this->checkPermission(AuthItem::PUBLIC_EXAM_CENTER);
+
         if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole()
                 && !Yii::$app->user->hasAllRcExaminationRole()) {
@@ -132,9 +125,8 @@ class RegionalController extends \backend\controllers\AdminController
      */
     public function actionSubExamCenter($guid)
     {
-        if (!Yii::$app->user->can(AuthItem::SUB_EXAM_CENTER)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        $this->checkPermission(AuthItem::SUB_EXAM_CENTER);
+
         if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole()) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -172,7 +164,7 @@ class RegionalController extends \backend\controllers\AdminController
      * @param type $subExamCenter
      * @return type
      */
-    public function actionAttendanceGetData($page = NULL, $publicExamCenter, $subExamCenter)
+    public function actionAttendanceGetData($page = 0, $publicExamCenter, $subExamCenter)
     {
         if (!Yii::$app->user->hasRegionalCenterRole() && !Yii::$app->user->hasAdminRole() 
                 && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasRcExaminationRole() && !Yii::$app->user->hasMakerRole()) {
@@ -180,7 +172,7 @@ class RegionalController extends \backend\controllers\AdminController
         }
         
         if (Yii::$app->request->isAjax) {
-            $offset = ($page == 0) ? $page : ($page * \common\models\PublicExamAttendance::ATTENDANCE_RECORD_LIMIT);
+            $offset = ($page == 0) ? $page : ((int)$page * \common\models\PublicExamAttendance::ATTENDANCE_RECORD_LIMIT);
             
             $queryParams['publicExamCenterCode'] = $publicExamCenter;
             $queryParams['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;

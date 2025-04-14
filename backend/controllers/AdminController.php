@@ -62,4 +62,19 @@ class AdminController extends \yii\web\Controller
         Yii::$app->session->setFlash('error', $message);
     }
 
+    /**
+     * common function to check access permission, throws exception if not allowed
+     * checking if user has permission or not and throwing exception based on ifNot parameter
+     * @param string $permission permission name to check
+     * @param bool $ifNot if true, checks if user does not have permission, else check if user has permission to throw exception
+     * @throws \components\exceptions\AppException if user does not have permission
+     */
+    protected function checkPermission($permission, $ifNot = true)
+    {
+        $hasPermission = Yii::$app->user->can($permission);
+        if (($ifNot && !$hasPermission) || (!$ifNot && $hasPermission)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+    }
+
 }
