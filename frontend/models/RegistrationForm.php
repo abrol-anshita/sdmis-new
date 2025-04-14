@@ -1348,12 +1348,21 @@ class RegistrationForm extends \yii\base\Model
         }
 
         //check applied for part admission 
-        if(($this->previous_qualification_status == Student::PREV_QUAL_STATUS_FAIL_COMP) && 
-            (($student->course_code == Course::SECONDARY && $this->previous_qualification == ListType::PREV_QUAL_X)
-            || ($student->course_code == Course::SENIOR_SECONDARY && $this->previous_qualification == ListType::PREV_QUAL_XII)))
-        {
+        if(($student->course_code == Course::SECONDARY) && (($this->previous_qualification == ListType::PREV_QUAL_X)  && ($this->previous_qualification_status == Student::PREVIOS_QUAL_STATUS_PASS))){
+            $this->part_admission = Student::IS_PART_ADMISSION_YES;
+        }else if(($student->course_code == Course::SENIOR_SECONDARY) && ($this->previous_qualification == ListType::PREV_QUAL_XII || $this->previous_qualification == ListType::PREV_QUAL_MORE_XII) && ($this->previous_qualification_status == Student::PREVIOS_QUAL_STATUS_PASS)){
+            $this->part_admission = Student::IS_PART_ADMISSION_YES;
+        }else{
             $this->part_admission = Student::IS_PART_ADMISSION_NO;
         }
+
+        //check applied for part admission 
+        // if(($this->previous_qualification_status == Student::PREV_QUAL_STATUS_FAIL_COMP) && 
+        //     (($student->course_code == Course::SECONDARY && $this->previous_qualification == ListType::PREV_QUAL_X)
+        //     || ($student->course_code == Course::SENIOR_SECONDARY && $this->previous_qualification == ListType::PREV_QUAL_XII)))
+        // {
+        //     $this->part_admission = Student::IS_PART_ADMISSION_NO;
+        // }
 
         //check for Strean 2 registration 
         if($student->stream_code == Stream::STREAM_2CODE){
