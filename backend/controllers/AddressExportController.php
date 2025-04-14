@@ -151,15 +151,12 @@ class AddressExportController extends AdminController
                 throw new \components\exceptions\AppException(Yii::t('app', 'Not a valid action'));
             }
 
-            if (!isset($postParams['submit']) || ($postParams['submit'] != 'csvFormat' && $postParams['submit'] != 'export')) {
-                throw new \components\exceptions\AppException(Yii::t('app', 'Not a valid action'));
-            }
-
             $searchModel->load($postParams);
             if (empty($searchModel->identity_type)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'Not a valid student identity type'));
             }
 
+            // checking if the user is trying to download the CSV format
             if ($postParams['submit'] == 'csvFormat') {
                 $filename = "Student_Details" . time() . '.csv';
                 $headerFields = [
