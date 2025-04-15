@@ -2,12 +2,11 @@
 
 namespace backend\controllers;
 
-use common\models\AuthItem;
 use Yii;
+use common\models\AuthItem;
 use common\models\Block;
 use common\models\search\BlockSearch;
 use common\models\caching\ModelCache;
-use common\models\Permission;
 
 /**
  * Description of BlockController
@@ -18,6 +17,7 @@ class BlockController extends AdminController
 {
     public function beforeAction($action)
     {
+        // check if the user has permission to access the Block module
         if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -31,9 +31,9 @@ class BlockController extends AdminController
      */
     public function actionIndex()
     {
-        if (!Yii::$app->user->can(AuthItem::BLOCK_VIEW)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // check if the user has permission to view the Block page
+        $this->checkPermission(AuthItem::BLOCK_VIEW);
+
         $searchModel = new BlockSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
@@ -45,9 +45,9 @@ class BlockController extends AdminController
     
     public function actionSave($guid = NULL)
     {
-        if (!Yii::$app->user->can(AuthItem::BLOCK_ADD)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // check if the user has permission to add a Block
+        $this->checkPermission(AuthItem::BLOCK_ADD);
+        
         $model = new Block;
         $model->created_by = Yii::$app->user->id;
         if($guid !== NULL) {
@@ -68,9 +68,8 @@ class BlockController extends AdminController
 
     public function actionDelete($guid)
     {
-        if (!Yii::$app->user->can(AuthItem::BLOCK_DELETE)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        $this->checkPermission(AuthItem::BLOCK_DELETE);
+        
         try {
             $model = $this->findByModel($guid);
             $model->is_deleted = ModelCache::IS_DELETED_YES;
@@ -87,9 +86,9 @@ class BlockController extends AdminController
 
     public function actionStatus($guid)
     {
-        if (!Yii::$app->user->can(AuthItem::BLOCK_EDIT)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // check if the user has permission to edit Block 
+        $this->checkPermission(AuthItem::BLOCK_EDIT);
+        
         try {
 
             $model = $this->findByModel($guid);
