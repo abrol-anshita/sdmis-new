@@ -453,6 +453,33 @@ $form = ActiveForm::begin([
                             </div>   
                         </div>
                     <?php endif; ?>
+                    <?php if(!empty($summativeSubjectData)): ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Summative Subject Details</span></div>
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Subject Code-Name</th>
+                                                <th>Status</th>
+                                                
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($summativeSubjectData as $subject => $hasMarks): ?>
+                                                <tr>
+                                                    <td style="color: #007bff;"><?= $subject; ?></td>
+                                                    <td style="color: #007bff;"><?= $hasMarks == 1 ? 'Marks Awarded' : 'Marks Not Awarded'; ?></td>
+                                                    
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
+                        </div>
+                    <?php endif; ?>
                     <?php if ($studentModel->stream_code <= 2 && !$isExistingLearner) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="<?= Url::toRoute(['study-center']) ?>"><span class="fa fa-pencil"></span></a></div>

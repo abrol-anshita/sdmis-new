@@ -6085,7 +6085,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function getFormativeSubjects($enrollmentNo){
         
         $formativeSubjectDataUrl = "https://examsapi.nios.ac.in/v1/student/get-formative-subjects";
-        $queryData = self::getFormativeSubjectData($formativeSubjectDataUrl, [
+        $queryData = self::getAwardSubjectData($formativeSubjectDataUrl, [
             'enrollmentNo' => $enrollmentNo,
         ]);
 
@@ -6096,7 +6096,21 @@ class Student extends BaseStudent implements IdentityInterface
         return $queryData['data'];
     }
 
-    public static function getFormativeSubjectData($url, $params = [])
+    public static function getSummativeSubjects($enrollmentNo){
+        
+        $formativeSubjectDataUrl = "https://examsapi.nios.ac.in/v1/student/get-summative-subjects";
+        $queryData = self::getAwardSubjectData($formativeSubjectDataUrl, [
+            'enrollmentNo' => $enrollmentNo,
+        ]);
+
+        if(empty($queryData)){
+            return false;
+        }
+        $queryData = \yii\helpers\Json::decode($queryData);
+        return $queryData['data'];
+    }
+
+    public static function getAwardSubjectData($url, $params = [])
     {
 
         $curl = curl_init();
