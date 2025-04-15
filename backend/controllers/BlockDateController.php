@@ -16,6 +16,7 @@ class BlockDateController extends AdminController
 {
     public function beforeAction($action)
     {
+        // check if the user has permission to access the Block Date module
         if (!Yii::$app->user->hasModulePermission(AuthItem::BLOCK_DATE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -24,9 +25,9 @@ class BlockDateController extends AdminController
 
     public function actionIndex()
     {
-        if (!Yii::$app->user->can(AuthItem::BLOCK_DATE_VIEW)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // check if the user has permission to view the Block Date View page
+        $this->checkPermission(AuthItem::BLOCK_DATE_VIEW);
+        
         $searchModel = new \common\models\search\BlockDateSearch();
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
@@ -38,9 +39,8 @@ class BlockDateController extends AdminController
 
     public function actionSave($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->can(AuthItem::BLOCK_DATE_ADD)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // check if the user has permission to add a Block Date add
+        $this->checkPermission(AuthItem::BLOCK_DATE_ADD);
 
         $model = new BlockDate;
         $model->created_by = Yii::$app->user->id;
@@ -63,9 +63,8 @@ class BlockDateController extends AdminController
 
     public function actionDelete($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->can(AuthItem::BLOCK_DATE_DELETE)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // check if the user has permission to delete a Block Date
+        $this->checkPermission(AuthItem::BLOCK_DATE_DELETE);
 
         try {
             $model = $this->findByModel($streamCode, $blockCode, $academicYearCode);
@@ -82,9 +81,9 @@ class BlockDateController extends AdminController
 
     public function actionStatus($streamCode = NULL, $blockCode = NULL, $academicYearCode = NULL)
     {
-        if (!Yii::$app->user->can(AuthItem::BLOCK_DATE_EDIT)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // check if the user has permission to edit a Block Date
+        $this->checkPermission(AuthItem::BLOCK_DATE_EDIT);
+        
         try {
             $model = $this->findByModel($streamCode, $blockCode, $academicYearCode);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
