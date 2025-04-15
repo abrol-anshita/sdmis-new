@@ -652,7 +652,7 @@ class BasePaymentController extends \frontend\controllers\AppController
             'cancel_url' => Yii::$app->params['rootHttpPath'] . '/payment/ccavenue/response',
             'language' => $this->obj->language,
             'merchant_param1' => $this->_studentModel->academic_year_code . '-' . $this->_studentModel->block_code,
-            'merchant_param2' => $accountSubHead,
+            'merchant_param2' => $accountSubHead . "|". $this->appModule,
             'merchant_param3' => $this->_studentModel->course_code,
             'merchant_param4' => $this->_studentModel->father_name,
             'merchant_param5' => Transaction::PORTAL_SDMIS
