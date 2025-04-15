@@ -849,38 +849,54 @@ class AuthController extends AdminController
             throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
         }
 
+        $url = 'home/eservices';
+        
+        $valid = time() + (5 * 60); //5 min
+        $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
+        $secObj = Security::encrypt(Yii::$app->params['hashKeySSO'], $token);
+        $token = $secObj->getData();
+        // $token = urlencode($token);
+        $token = strtr($token, '+/=', '._-');
+        $secObj = Security::encrypt(Yii::$app->params['hashKeySSO'], $studyCenterModel->code);
+        $code = $secObj->getData();
+        // $code = urlencode($code);
+        $code = strtr($code, '+/=', '._-');
+        $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$code.'&url='.$url;
+        
+        return $this->redirect($redirectUrl);
+
         // \common\models\OtherFee::processAfterSuccessfullPayment();exit;
-        $model = new \backend\models\RenewalForm;
+        // $model = new \backend\models\RenewalForm;
 
-        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
-            $postParams = Yii::$app->request->post();
-            $model->load(Yii::$app->request->post());
-            if ($model->validate()) {
-                $referenceId = $studyCenterModel->id;
-                $params = [];
-                $renewalFees = \common\models\OtherFee::calculateRenewalFees($isForeignAI);
-                $otherFeeId = \common\models\OtherFee::addRenewalFees($renewalFees, $studyCenterModel->id);
-                $params['other_fee_id'] = $otherFeeId;
-                $params['no_of_units'] = 1;
-                $params['payment_method'] = $postParams['paymentMethod'];
-                $params['fees'] = $renewalFees['totalFees'];
-                $params['study_center_id'] = $studyCenterModel['id'];
-                //$params['fees'] = 1;
-                $this->setSession($params);
-                return $this->redirect(['/payment/payu-payment']);
-            } else {
-                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
-            }
+        // if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+        //     $postParams = Yii::$app->request->post();
+        //     $model->load(Yii::$app->request->post());
+        //     if ($model->validate()) {
+        //         $referenceId = $studyCenterModel->id;
+        //         $params = [];
+        //         $renewalFees = \common\models\OtherFee::calculateRenewalFees($isForeignAI);
+        //         $otherFeeId = \common\models\OtherFee::addRenewalFees($renewalFees, $studyCenterModel->id);
+        //         $params['other_fee_id'] = $otherFeeId;
+        //         $params['no_of_units'] = 1;
+        //         $params['payment_method'] = $postParams['paymentMethod'];
+        //         $params['fees'] = $renewalFees['totalFees'];
+        //         $params['study_center_id'] = $studyCenterModel['id'];
+        //         //$params['fees'] = 1;
+        //         $this->setSession($params);
+        //         return $this->redirect(['/payment/payu-payment']);
+        //     } else {
+        //         $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        //     }
 
-            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
-        }
-        \Yii::$app->view->params['bodyClass'] = 'login__Class';
-        return $this->render('non-functional-renewal-form', [
-            'model' => $model,
-            'code' => $code,
-            'aiName' => $studyCenterModel->name,
-            'isForeignAI' => $isForeignAI
-        ]);
+        //     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        // }
+        // \Yii::$app->view->params['bodyClass'] = 'login__Class';
+        // return $this->render('non-functional-renewal-form', [
+        //     'model' => $model,
+        //     'code' => $code,
+        //     'aiName' => $studyCenterModel->name,
+        //     'isForeignAI' => $isForeignAI
+        // ]);
     }
 
     public function actionNonFunctionalRenewalReceipt($code)
@@ -893,22 +909,38 @@ class AuthController extends AdminController
             throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
         }
 
-        $otherTmaFee = \common\models\OtherFee::getRenewalFeesByReferenceId($studyCenterModel->id);
-        if (empty($otherTmaFee)) {
-            $this->setErrorMessage('No Renewal fee found.');
-            return $this->refresh();
-        }
+        $url = 'home/eservice-history';
+        
+        $valid = time() + (5 * 60); //5 min
+        $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
+        $secObj = Security::encrypt(Yii::$app->params['hashKeySSO'], $token);
+        $token = $secObj->getData();
+        // $token = urlencode($token);
+        $token = strtr($token, '+/=', '._-');
+        $secObj = Security::encrypt(Yii::$app->params['hashKeySSO'], $studyCenterModel->code);
+        $code = $secObj->getData();
+        // $code = urlencode($code);
+        $code = strtr($code, '+/=', '._-');
+        $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$code.'&url='.$url;
+        
+        return $this->redirect($redirectUrl);
 
-        $transaction = \common\models\OtherTransaction::findByReferenceId($studyCenterModel->id, [
-            'otherFeeId' => $otherTmaFee['id'],
-            'payStatus' => \common\models\OtherTransaction::TYPE_STATUS_PAID,
-        ]);
+        // $otherTmaFee = \common\models\OtherFee::getRenewalFeesByReferenceId($studyCenterModel->id);
+        // if (empty($otherTmaFee)) {
+        //     $this->setErrorMessage('No Renewal fee found.');
+        //     return $this->refresh();
+        // }
 
-        return $this->render('@common/views/receipt/renewal-payment-receipt.php', [
-            'receipt' => true,
-            'paymentDetails' => $transaction,
-            'studyCenterModel' => $studyCenterModel
-        ]);
+        // $transaction = \common\models\OtherTransaction::findByReferenceId($studyCenterModel->id, [
+        //     'otherFeeId' => $otherTmaFee['id'],
+        //     'payStatus' => \common\models\OtherTransaction::TYPE_STATUS_PAID,
+        // ]);
+
+        // return $this->render('@common/views/receipt/renewal-payment-receipt.php', [
+        //     'receipt' => true,
+        //     'paymentDetails' => $transaction,
+        //     'studyCenterModel' => $studyCenterModel
+        // ]);
     }
 
     private function setSession($params)
