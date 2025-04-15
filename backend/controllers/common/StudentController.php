@@ -499,9 +499,16 @@ class StudentController extends \backend\controllers\AdminController
         }
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
-
+        $formativeSubjectData = [];
+        $summativeSubjectData = [];
+        if($model->stream_code == Stream::STREAM_1CODE){
+            $formativeSubjectData = \common\models\Student::getFormativeSubjects($model->enrollment_no);
+        }
+        $summativeSubjectData = \common\models\Student::getSummativeSubjects($this->_studentModel->enrollment_no);
         return $this->render('view_details', [
-            'model' => $model
+            'model' => $model,
+            'formativeSubjectData' => $formativeSubjectData,
+            'summativeSubjectData' => $summativeSubjectData
         ]);
     }
 

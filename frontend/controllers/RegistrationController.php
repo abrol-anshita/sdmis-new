@@ -657,11 +657,13 @@ class RegistrationController extends AppController
             }
         }
         $formativeSubjectData = [];
+        $summativeSubjectData = [];
         $studentFees = \common\models\StudentFee::getStudentFees($this->studentId);
         
         if($this->_studentModel->stream_code == Stream::STREAM_1CODE){
             $formativeSubjectData = \common\models\Student::getFormativeSubjects($this->_studentModel->enrollment_no);
         }
+        $summativeSubjectData = \common\models\Student::getSummativeSubjects($this->_studentModel->enrollment_no);
         
         return $this->render('_review', [
                     'subjects' => $subjects,
@@ -673,7 +675,8 @@ class RegistrationController extends AppController
                     'studentTransaction' => $studentTransaction,
                     'studentAddress' => $studentAddress,
                     'token' => $token,
-                    'formativeSubjectData' => $formativeSubjectData
+                    'formativeSubjectData' => $formativeSubjectData,
+                    'summativeSubjectData' => $summativeSubjectData
         ]);
     }
 

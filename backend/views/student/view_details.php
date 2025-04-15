@@ -16,6 +16,8 @@ $this->registerJs('VerifierController.summary();');
 </div>
 <?=
 $this->render('/common/student/view_details.php', [
-    'model' => $model
+    'model' => $model,
+    'formativeSubjectData' => $formativeSubjectData,
+    'summativeSubjectData' => $summativeSubjectData,
 ]);
 ?>
