@@ -76,25 +76,25 @@ class TmaController extends AppController
 
             //Process to check tma late fee paid or not
             $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee(\common\models\Stream::STREAM_1CODE);
-            //print_r($blockData);exit;
             if(empty($blockData)){
                 throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
-            }else{
-                $subjectModelForLateFee = StudentSubject::findByStudentId($this->_studentModel->id, [ 
-                    'isTmaReceived' => StudentSubject::TMA_FEE_RECEIVED,
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
-                    'resultCount' => ModelCache::RETURN_ALL,
-                ]);
-                //print_r($subjectModelForLateFee);exit;
-                if(empty($subjectModelForLateFee)){
-                     $eligible = $this->_checkTmaUploadEligibility($blockData); 
-                   // throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
-                }else{
-                    $eligible = true;
-                }
             }
-            
         }
+        $subjectModelForLateFee = StudentSubject::findByStudentId($this->_studentModel->id, [ 
+            'isTmaReceived' => StudentSubject::TMA_FEE_RECEIVED,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
+            'resultCount' => ModelCache::RETURN_ALL,
+        ]);
+        //print_r($subjectModelForLateFee);exit;
+        if(empty($subjectModelForLateFee)){
+            $eligible = $this->_checkTmaUploadEligibility($blockData); 
+            // throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
+        }else{
+            $eligible = true;
+        }
+            
+            
+        
        // $eligible = $this->_checkTmaUploadEligibility($blockData); 
        // print_r($eligible);exit;
         if(!$eligible){
@@ -128,32 +128,30 @@ class TmaController extends AppController
 //        if(empty($blockData)){
 //            throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
 //        }
-        
         $blockData = \common\models\BlockDate::getActiveTmaBlock(\common\models\Stream::STREAM_1CODE);
         if(empty($blockData)){
-
             //Process to check tma late fee paid or not
             $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee(\common\models\Stream::STREAM_1CODE);
-            //print_r($blockData);exit;
             if(empty($blockData)){
                 throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
-            }else{
-                $subjectModelForLateFee = StudentSubject::findByStudentId($this->_studentModel->id, [ 
-                    'isTmaReceived' => StudentSubject::TMA_FEE_RECEIVED,
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
-                    'resultCount' => ModelCache::RETURN_ALL,
-                ]);
-                //print_r($subjectModelForLateFee);exit;
-                if(empty($subjectModelForLateFee)){
-                     $eligible = $this->_checkTmaUploadEligibility($blockData); 
-                    // print_r($eligible);exit;
-                   // throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
-                }else{
-                    $eligible = true;
-                }
             }
-            
         }
+        $subjectModelForLateFee = StudentSubject::findByStudentId($this->_studentModel->id, [ 
+            'isTmaReceived' => StudentSubject::TMA_FEE_RECEIVED,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT, 
+            'resultCount' => ModelCache::RETURN_ALL,
+        ]);
+        //print_r($subjectModelForLateFee);exit;
+        if(empty($subjectModelForLateFee)){
+                $eligible = $this->_checkTmaUploadEligibility($blockData); 
+            // print_r($eligible);exit;
+            // throw new \components\exceptions\AppException('TMA Uploading has been stopped', 403);
+        }else{
+            $eligible = true;
+        }
+            
+            
+        
         if(!$eligible){ 
            throw new \components\exceptions\AppException('You are not allowed to perform this action ', 403);
         } 
