@@ -22,6 +22,10 @@ class EmailComponent extends \yii\base\Component
     const EMAIL_SENDGRID_API = 'sendGrid';
     const EMAIL_AWS_SES_API = 'awsSes';
 
+    private $_studentModel;
+    private $_templateModel;
+    private $_messageLogModel;
+
     public function sendWelcomeStudentEmail($studentId, $password)
     {
         $studentModel = $this->findStudentModel($studentId);
@@ -310,7 +314,7 @@ class EmailComponent extends \yii\base\Component
         if ($studentModel === false) {
             return false;
         }
-
+        
         $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
             'service' => MessageTemplate::SERVICE_CONFIRM_ADMISSION,
         ]);
@@ -332,7 +336,11 @@ class EmailComponent extends \yii\base\Component
             'template' => $this->_buildTemplate($templateParams),
             'subject' => $templateModel['title'],
             'bccEmail' => $templateModel['bcc_email'],
+
         ];
+        if (($studentModel->stream_code == \common\models\Stream::STREAM_1CODE)) {
+            $emailParams['attachment'] = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        }
 
         return $this->__sendEmail($emailParams);
     }
@@ -344,7 +352,7 @@ class EmailComponent extends \yii\base\Component
       $studentSubject = \common\models\StudentSubject::getStudentSubject($studentId);
       $values = array_values($studentSubject);
       $subjects = implode(', ', $values);
-        
+      
       if ($studentModel === false) {
             return false;
         }
@@ -392,6 +400,9 @@ class EmailComponent extends \yii\base\Component
             'subject' => $templateModel['title'],
             'bccEmail' => $templateModel['bcc_email'],
         ];
+        if (($studentModel->stream_code == \common\models\Stream::STREAM_1CODE)) {
+            $emailParams['attachment'] = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        }
 
         return $this->__sendEmail($emailParams);
     }
@@ -547,7 +558,10 @@ class EmailComponent extends \yii\base\Component
             if (isset($params['bccEmail']) && !empty($params['bccEmail'])) {
                 $emailAQ->setBcc($params['bccEmail']);
             }
-
+            if (isset($params['attachment']) && !empty($params['attachment'])) {
+                $emailAQ->attach($params['attachment']);
+            }
+            
             return $emailAQ->send();
         } catch (\Exception$ex) {
             \Yii::error($ex->getMessage());
@@ -593,7 +607,7 @@ class EmailComponent extends \yii\base\Component
         if ($studentModel === false) {
             return false;
         }
-
+       
         $templateModel = \common\models\MessageTemplate::findByType(\common\models\MessageTemplate::TEMPLATE_EMAIL, [
             'service' => \common\models\MessageTemplate::SERVICE_LOGIN_DETAIL,
         ]);
@@ -617,7 +631,13 @@ class EmailComponent extends \yii\base\Component
             'toEmail' => $studentModel['email'],
             'template' => !empty($templateModel['template']) ? Yii::$app->template->GenerateTemplate($templateParams) : Yii::$app->template->LoginDetailsMail($studentModel->name, $studentModel->email, $password),
             'subject' => 'Login Details',
+            'bccEmail' => $templateModel['bcc_email'],
         ];
+        
+        if (($studentModel->stream_code == \common\models\Stream::STREAM_1CODE)) {
+            $emailParams['attachment'] = $this->staticPath . '/dist/pdf/Welcome_Letter_Academic_Common_01042025.pdf';
+        }
+        
         return $this->__sendEmail($emailParams);
     }
 
@@ -805,22 +825,37 @@ class EmailComponent extends \yii\base\Component
 
     public function sendStudentEmail($studentId, $messageLogId)
     {
-        $studentModel = $this->findStudentModel($studentId);
-        if ($studentModel === false) {
-            return false;
+        if(!empty($this->_studentModel) && $this->_studentModel->id == $studentId){
+            $studentModel = $this->_studentModel;
+        } else {
+            $studentModel = $this->findStudentModel($studentId);
+            if ($studentModel === false) {
+                return false;
+            }
+            $this->_studentModel = $studentModel;
         }
 
-        $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
-            'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE,
-        ]);
+        if(!empty($this->_templateModel) && $this->_templateModel['service'] == MessageTemplate::SERVICE_GENERAL_TEMPLATE && $this->_templateModel['type'] == MessageTemplate::TEMPLATE_EMAIL ){
+            $templateModel = $this->_templateModel;
+        } else {
+            $templateModel = MessageTemplate::findByType(MessageTemplate::TEMPLATE_EMAIL, [
+                'service' => MessageTemplate::SERVICE_GENERAL_TEMPLATE,
+            ]);
 
-        if (empty($templateModel)) {
-            return false;
+            if (empty($templateModel)) {
+                return false;
+            }
+            $this->_templateModel = $templateModel;
         }
 
-        $messageLogModel = \common\models\MessageLog::findById($messageLogId);
-        if (empty($messageLogModel)) {
-            return false;
+        if(!empty($this->_messageLogModel) && $this->_messageLogModel['id'] == $messageLogId ){
+            $messageLogModel = $this->_messageLogModel;
+        } else {
+            $messageLogModel = \common\models\MessageLog::findById($messageLogId);
+            if (empty($messageLogModel)) {
+                return false;
+            }
+            $this->_messageLogModel = $messageLogModel;
         }
 
         $templateParams = [
@@ -839,6 +874,16 @@ class EmailComponent extends \yii\base\Component
         ];
 
         return $this->__sendEmail($emailParams);
+    }
+
+    public function setStudentModel($studentModel)
+    {
+        $this->_studentModel = $studentModel;
+    }
+
+    public function setMessageLogModel($messageLogModel)
+    {
+        $this->_messageLogModel = $messageLogModel;
     }
 
     private function initConfig()

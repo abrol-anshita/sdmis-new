@@ -108,7 +108,7 @@ class StudyCenter extends BaseStudyCenter {
             [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['course_code','study_medium_code'], 'required','except' => self::SCENARIO_ACCREDITATION],
-            [['accreditation_date','accreditation_media_id'], 'safe'], // 'renewal_date',
+            [['accreditation_date','accreditation_expiry_date','accreditation_media_id'], 'safe'], // 'renewal_date',
             [['accreditation_media_id'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],            
             [['seat'], 'integer'],
             ['email', 'uniqueEmail', 'when' => function($model){
@@ -184,6 +184,7 @@ class StudyCenter extends BaseStudyCenter {
                         'mobile_no' => 'cleanEncodeUTF8',
                         'accreditation_date' => 'cleanEncodeUTF8',
                         'accreditation_media_id' => 'cleanEncodeUTF8',
+                        'accreditation_expiry_date' => 'cleanEncodeUTF8'
                         // 'renewal_date' => 'cleanEncodeUTF8',
                         
                     ],
@@ -211,6 +212,7 @@ class StudyCenter extends BaseStudyCenter {
                         'mobile_no' => 'cleanEncodeUTF8',
                         'accreditation_date' => 'cleanEncodeUTF8',
                         'accreditation_media_id' => 'cleanEncodeUTF8',
+                        'accreditation_expiry_date' => 'cleanEncodeUTF8',
                         // 'renewal_date' => 'cleanEncodeUTF8',
                     ]
                 ]
@@ -229,7 +231,11 @@ class StudyCenter extends BaseStudyCenter {
         }
 
         if (isset($params['id'])) {
-            $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
+            if (is_array($params['id'])) {
+                $modelAQ->andWhere(['IN', self::tableName() . '.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
+            }
         }
         
         if (isset($params['code'])) {
@@ -507,6 +513,17 @@ class StudyCenter extends BaseStudyCenter {
         $modelAQ->andWhere(self::tableName() . '.is_deleted =:isDeleted', [':isDeleted' => ModelCache::IS_DELETED_NO]);
       //var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
     }
 
     public static function findById($id, $params = []) {

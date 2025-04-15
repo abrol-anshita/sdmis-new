@@ -4,6 +4,7 @@ namespace backend\controllers\traits;
 
 use Yii;
 use common\models\AuthItem;
+
 /**
  *
  * @author Anshita
@@ -13,11 +14,11 @@ trait StudentPhotoTrait
 
     public function actionPhotoExport()
     {
-        
+
         // if (!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole()) {
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
-        
+
         if (!Yii::$app->user->can(AuthItem::STUDENT_PHOTO)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -39,18 +40,17 @@ trait StudentPhotoTrait
                 $validate = FALSE;
                 $this->setErrorMessage("Oops! Block Code cannot be blank.");
             }
-            
+
             if (empty($academicYearCode)) {
                 $validate = FALSE;
                 $this->setErrorMessage("Oops! Academic Year Code cannot be blank.");
             }
-            
+
             if ($validate) {
                 $results = $this->getExamOnDemandData($fromDate, $toDate, $blockCode, $academicYearCode);
                 if ($results == NULL || empty($results)) {
                     $this->setErrorMessage("Sorry, No Data found.");
-                }
-                else {
+                } else {
                     $this->createStudentPhotosZip($results);
                 }
             }
@@ -87,15 +87,15 @@ trait StudentPhotoTrait
         $tempFile = tempnam('.', '');
         $zip->open($tempFile, \ZipArchive::CREATE);
         foreach ($results as $result) {
-             if (!empty($result['cdn_path'])) {
+            if (!empty($result['cdn_path'])) {
                 $file = @file_get_contents($result['cdn_path'], true);
-                if($file === false) {
+                if ($file === false) {
                     continue;
                 } else {
                     $name = $result['enrollment_no'] . ".png";
                     $zip->addFromString($name, $file);
                 }
-             }
+            }
         }
         $zip->close();
         $filename = 'student_photos-' . date('d-M-Y');
@@ -105,5 +105,4 @@ trait StudentPhotoTrait
         unlink($tempFile);
         exit;
     }
-
 }

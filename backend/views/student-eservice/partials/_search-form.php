@@ -11,7 +11,8 @@ $this->registerJs('StudentEserviceController.approvedFromDatePicker();');
 $this->registerJs('StudentEserviceController.approvedToDatePicker();');
 $this->registerJs('StudentEserviceController.exportReport();');
 $this->registerJs('StudentEserviceController.exportAddressReport();');
-$eserviceList = common\models\Eservice::getList([
+
+$eserviceList = isset($eserviceList) ? $eserviceList : common\models\Eservice::getList([
                     'forceCache' => TRUE,
                     'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY
                 ]);

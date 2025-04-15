@@ -5,13 +5,25 @@
    use common\models\Student;
    use yii\bootstrap\ActiveForm;
    use common\models\search\StudentSearch;
-   
+   use common\models\StudentDocument;
+
    $studyCenterIsNodal = (isset($isNodal)) ? true : false;
    Yii::$app->session->set('backUrl', Url::current([], TRUE));
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
    $identityTypes = \frontend\models\RegistrationForm::getIdentityType();
    $queryString = '';
    $role = '';
+
+   $coursesData = components\Helper::buildModelData(\common\models\Course::getAll(['selectCols' => ['code','name']]),'code');
+   $streamData = components\Helper::buildModelData(\common\models\Stream::getAll(['selectCols' => ['code','name']]),'code');
+   $blockData = components\Helper::buildModelData(\common\models\Block::getAll(['selectCols' => ['code','name']]),'code');
+   $stateData = components\Helper::buildModelData(\common\models\location\State::getAll(['selectCols' => ['code','name']]),'code');
+   $religionData = components\Helper::buildModelData(\common\models\ListType::getAll(['selectCols' => ['id','name'],'type' => \common\models\ListType::RELIGION]),'id');
+   $mediumData = components\Helper::buildModelData(\common\models\Medium::getAll(['selectCols' => ['code','name']]),'code');
+   $tradeData = components\Helper::buildModelData(\common\models\Trade::getAll(['selectCols' => ['id','name']]),'id');
+
+   $activeBlockDataByStreamCode = [];
+
     if(!empty(\Yii::$app->request->queryParams)) {
        $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
     }
@@ -190,19 +202,22 @@
                                 elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
                                     return ['class' => 'bg__red'];
                                 }
-                                elseif ($model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
+                                elseif ( $model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
                                     return ['class' => 'bg__red'];
                                 }
                                 elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
+                                    // if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_RE_UPLOADED,explode(',', $model->studentDocumentStatus))) {
                                     if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
                                         return ['class' => 'bg__orange'];
                                     }
                                     return ['class' => 'bg__yellow'];
                                 }
-                                else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
+                                // else if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_REJECTED_YES,explode(',', $model->studentDocumentStatus))) {
+                                    else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
                                     return ['class' => 'bg__yellow'];
                                 }
-                                else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
+                                // else if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_RE_UPLOADED,explode(',', $model->studentDocumentStatus))) {
+                                    else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
                                     return ['class' => 'bg__orange'];
                                 }  
                             },
@@ -353,8 +368,8 @@
                                     'label' => 'Stream',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return (isset($model->streamCode->name)) ? $model->streamCode->name. ' ' . $model->blockCode->name : '';
+                                    'value' => function ($model) use($streamData, $blockData) {
+                                        return isset( $streamData[$model->stream_code]['name'] ) ? ( $streamData[$model->stream_code]['name'] . ( isset($blockData[ $model->block_code ]['name']) ? ' ' . $blockData[ $model->block_code ]['name']  : '' ) ) : '';
                                     }
                                 ],
                                 [
@@ -362,8 +377,8 @@
                                     'label' => 'Course',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->courseCode->name) ? $model->courseCode->name : '';
+                                    'value' => function ($model) use($coursesData) {
+                                        return isset( $coursesData[$model->course_code]['name'] ) ? $coursesData[$model->course_code]['name'] : '';
                                     }
                                 ],
                                 
@@ -372,28 +387,27 @@
                                     'label' => 'State',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return  isset($model->stateCode->name) ? $model->stateCode->name : '';
+                                    'value' => function ($model) use($stateData) {
+                                        return isset( $stateData[$model->state_code]['name'] ) ? $stateData[$model->state_code]['name'] : '';
                                     }
                                 ],
-
                                 [
                                     'attribute' => 'religion_id',
                                     'label' => 'Religion',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->religion->name) ? $model->religion->name: '';
+                                    'value' => function ($model) use ($religionData) {
+                                        return isset( $religionData[$model->religion_id]['name'] ) ? $religionData[$model->religion_id]['name'] : '';
                                     }
                                 ],
-
+                                
                                 [
                                     'attribute' => 'medium_code',
                                     'label' => 'Medium',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->mediumCode->name) ? $model->mediumCode->name: '';
+                                    'value' => function ($model) use($mediumData) {
+                                        return isset( $mediumData[$model->medium_code]['name'] ) ? $mediumData[$model->medium_code]['name'] : '';
                                     }
                                 ],
                                 [
@@ -425,8 +439,8 @@
                                     'label' => 'Trade',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->trade->name) ? $model->trade->name: '';
+                                    'value' => function ($model) use($tradeData) {
+                                        return isset( $tradeData[$model->trade_id]['name'] ) ? $tradeData[$model->trade_id]['name'] : '';
                                     }
                                 ],
                                 [
@@ -608,13 +622,20 @@
                                         'user-activity' => function ($url, $model, $key) {
                                             return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> User Activity</a></li>';
                                         },
-                                        're-register' => function ($url, $model, $key) {
-
-                                            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode($model->stream_code);
-                                            $activeBlock = \common\models\Block::getActiveBlock($model->stream_code);
-                                            $yearDiff = $activeAcademicYear - $model->academic_year_code;
-                                            if ($yearDiff >= 5 && $activeBlock == $model->block_code) {
-                                                return '<li class="red"><a  class="dropdown-item js-re-register" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-registered"></i> Re-Register Student</a></li>';
+                                        're-register' => function ($url, $model, $key) use(&$activeBlockDataByStreamCode) {
+                                            $activeAcademicYear = $activeBlockCode = null; 
+                                            if(!isset($activeBlockDataByStreamCode[ $model->stream_code ])){
+                                                $data = \common\models\Block::getActiveBlockDate($model->stream_code);
+                                                $data['academic_year_code'] = !empty($data['academic_year_code']) ? $data['academic_year_code'] : date('Y');
+                                                $activeBlockDataByStreamCode[ $model->stream_code ] = $data;
+                                            }
+                                            if(!empty($activeBlockDataByStreamCode[ $model->stream_code ]['academic_year_code']) && !empty($activeBlockDataByStreamCode[ $model->stream_code ]['block_code'])){
+                                                $activeAcademicYear = $activeBlockDataByStreamCode[ $model->stream_code ]['academic_year_code'];
+                                                $activeBlockCode = $activeBlockDataByStreamCode[ $model->stream_code ]['block_code'];
+                                                $yearDiff = $activeAcademicYear - $model->academic_year_code;
+                                                if ($yearDiff >= Student::STUDENT_RE_REGISTER_YEARS_DIFF && $activeBlockCode == $model->block_code) {
+                                                    return '<li class="red"><a  class="dropdown-item js-re-register" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-registered"></i> Re-Register Student</a></li>';
+                                                }
                                             }
                                         },
                             ],

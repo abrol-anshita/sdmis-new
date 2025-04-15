@@ -38,6 +38,8 @@ class User extends BaseUser implements IdentityInterface
     public $password;
     public $verifypassword;
 
+    public $authAssignmentsName;
+
     const ADMIN_USER_ID = '1';
 
     const UNMASK_VERIFICATION_CODE_SESSION_KEY = 'unmaskVerificationCode';

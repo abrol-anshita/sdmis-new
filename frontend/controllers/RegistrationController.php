@@ -656,7 +656,13 @@ class RegistrationController extends AppController
                 $fees = \common\models\StudentFee::calculateInternationalStudentFees($this->studentId);
             }
         }
+        $formativeSubjectData = [];
         $studentFees = \common\models\StudentFee::getStudentFees($this->studentId);
+        
+        if($this->_studentModel->stream_code == Stream::STREAM_1CODE){
+            $formativeSubjectData = \common\models\Student::getFormativeSubjects($this->_studentModel->enrollment_no);
+        }
+        
         return $this->render('_review', [
                     'subjects' => $subjects,
                     'studentPreviousSubjects' => $studentPreviousSubjects,
@@ -666,7 +672,8 @@ class RegistrationController extends AppController
                     'studentFees' => $studentFees,
                     'studentTransaction' => $studentTransaction,
                     'studentAddress' => $studentAddress,
-                    'token' => $token
+                    'token' => $token,
+                    'formativeSubjectData' => $formativeSubjectData
         ]);
     }
 

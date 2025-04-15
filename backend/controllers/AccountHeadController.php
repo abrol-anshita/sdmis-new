@@ -39,8 +39,8 @@ class AccountHeadController extends \backend\controllers\AdminController
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -50,9 +50,12 @@ class AccountHeadController extends \backend\controllers\AdminController
         if (!Yii::$app->user->can(AuthItem::ACCOUNT_HEAD_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        $model = new AccountHead;
+        $model->created_by = Yii::$app->user->id;
         if ($guid !== NULL) {
             $model = AccountHead::findByGuid($guid, [
-                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
 
             if ($model === NULL) {
@@ -61,14 +64,10 @@ class AccountHeadController extends \backend\controllers\AdminController
             $code = $model->code;
             $model->created_by = Yii::$app->user->id;
         }
-        else {
-            $model = new AccountHead;
-            $model->created_by = Yii::$app->user->id;
-        }
 
         if (Yii::$app->request->isPost) {
             $postParms = Yii::$app->request->post();
-            if($guid !== NULL) {
+            if ($guid !== NULL) {
                 $postParms['AccountHead']['code'] = $code;
             }
             if ($model->load($postParms) && $model->validate() && $model->save()) {
@@ -88,7 +87,7 @@ class AccountHeadController extends \backend\controllers\AdminController
         }
 
         $model = AccountHead::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         if ($model === NULL) {
@@ -102,8 +101,7 @@ class AccountHeadController extends \backend\controllers\AdminController
 
             $this->setSuccessMessage('Head deleted successfully.');
             return $this->redirect(\yii\helpers\Url::toRoute(['account-head/index']));
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \yii\web\HttpException($ex->getMessage());
         }
     }
@@ -116,7 +114,7 @@ class AccountHeadController extends \backend\controllers\AdminController
 
         try {
             $model = AccountHead::findByGuid($guid, [
-                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
 
             if ($model === NULL) {
@@ -128,10 +126,8 @@ class AccountHeadController extends \backend\controllers\AdminController
             $model->save(TRUE, ['is_active']);
 
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \yii\web\HttpException("Invalid request.");
         }
     }
-
 }

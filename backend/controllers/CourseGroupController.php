@@ -12,16 +12,19 @@ use common\models\AuthItem;
  *
  * @author Azam
  */
-class CourseGroupController extends AdminController {
+class CourseGroupController extends AdminController
+{
 
-    public function beforeAction($action) {
+    public function beforeAction($action)
+    {
         if (!Yii::$app->user->hasModulePermission(AuthItem::COURSE_GROUP)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         return parent::beforeAction($action);
     }
 
-    public function actionIndex() {
+    public function actionIndex()
+    {
         if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -29,18 +32,19 @@ class CourseGroupController extends AdminController {
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
-    public function actionSave($guid = NULL) {
+    public function actionSave($guid = NULL)
+    {
         if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         if ($guid !== NULL) {
             $model = CourseGroup::findByGuid($guid, [
-                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
 
             if ($model === NULL) {
@@ -64,12 +68,13 @@ class CourseGroupController extends AdminController {
         return $this->render('save', ['model' => $model]);
     }
 
-    public function actionDelete($guid) {
+    public function actionDelete($guid)
+    {
         if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_DELETE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         $model = CourseGroup::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         if ($model === NULL) {
@@ -88,13 +93,14 @@ class CourseGroupController extends AdminController {
         }
     }
 
-    public function actionStatus($guid) {
+    public function actionStatus($guid)
+    {
         if (!Yii::$app->user->can(AuthItem::COURSE_GROUP_EDIT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         try {
             $model = CourseGroup::findByGuid($guid, [
-                        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
 
             if ($model === NULL) {
@@ -111,7 +117,8 @@ class CourseGroupController extends AdminController {
         }
     }
 
-    public function actionGetSubject($code, $courseGroupId = NULL) {
+    public function actionGetSubject($code, $courseGroupId = NULL)
+    {
         $selectedSubjects = [];
         $params = [
             'resultCount' => 'all'
@@ -130,5 +137,4 @@ class CourseGroupController extends AdminController {
             }
         }
     }
-
 }

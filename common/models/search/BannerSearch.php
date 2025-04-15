@@ -43,6 +43,12 @@ class BannerSearch extends Model
     public function search($params)
     {
         $query = MstBanner::find();
+        $query->select([
+            'mst_banner.*',
+            'media.cdn_path as cdnPath',
+            'media.filename as mediaFileName'
+        ]);
+        $query->leftJoin('media','media.id=mst_banner.media_id');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

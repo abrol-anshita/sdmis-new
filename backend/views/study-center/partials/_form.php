@@ -311,6 +311,19 @@ $form = ActiveForm::begin([
             ])->label('Accreditation Date');
         ?>
         <?=
+            $form->field($model, 'accreditation_expiry_date', [
+                'options' => ['class' => 'form-grider cop-form design1'],
+                'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium', 'tag' => 'div'],
+                'errorOptions' => ['class' => ' cop-form--help-block'],
+                'template' => "<div class='head-wrapper'><div class='head-wrapper__title'>{label}</div></div><div class='cop-form--container'>{input}</div>{hint}\n{error}"
+            ])->textInput([
+                'autofocus' => true,
+                'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48 from__date',
+                'autocomplete' => 'off',
+                'placeholder' => 'Accreditation Renewal Date'
+            ])->label('Accreditation Renewal Date');
+        ?>
+        <?=
             $form->field($model, 'renewal_required', [
                 'options' => ['class' => 'form-grider cop-form design1'],
                 'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],

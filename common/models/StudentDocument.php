@@ -32,6 +32,22 @@ class StudentDocument extends BaseStudentDocument
     const IS_REJECTED_YES = 2;
     const IS_RE_UPLOADED = 3;
     
+    /**
+     * @inheritdoc
+     */
+    public function behaviors()
+    {
+        return [
+            [
+                'class' => \yii\behaviors\TimestampBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
+                ],
+            ],
+        ];
+    }
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -45,7 +61,11 @@ class StudentDocument extends BaseStudentDocument
         }
         
         if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            if(is_array($params['id'])){
+                $modelAQ->andWhere(['IN', $tableName . '.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            }
         }
 
         if (isset($params['studentId'])) {
@@ -53,7 +73,11 @@ class StudentDocument extends BaseStudentDocument
         }
         
         if (isset($params['type'])) {
-            $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
+            if(is_array($params['type'])){
+                $modelAQ->andWhere(['IN', $tableName . '.type', $params['type']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.type =:type', [':type' => $params['type']]);
+            }
         }
         
         if (isset($params['mediaId'])) {
@@ -83,8 +107,7 @@ class StudentDocument extends BaseStudentDocument
         
         if (isset($params['joinMedia'])) {
             $modelAQ->innerJoin('media', 'media.id = student_document.media_id');
-        }
-        else if(isset($params['leftJoinMedia'])) {
+        } else if(isset($params['leftJoinMedia'])) {
             $modelAQ->leftJoin('media', 'media.id = student_document.media_id');
         }
 
@@ -317,6 +340,57 @@ class StudentDocument extends BaseStudentDocument
         }
         
         return false;
+    }
+
+    /**
+     * @param array $studentsModelArray
+     * @return boolean|array ['id' => url]
+     */
+    public static function getStudentsPhotosForAttendance($studentsModelArray = [], $options = [], $getDefaultPhoto = true)
+    {
+        if(empty($studentsModelArray) || (!empty($studentsModelArray) && !is_array($studentsModelArray))){
+            return [];
+        }
+
+        $studentIds = \yii\helpers\ArrayHelper::getColumn(\yii\helpers\ArrayHelper::toArray($studentsModelArray), 'id', false);
+        $studentIds = implode(',',$studentIds);
+
+        $options['selectCols'] = [
+            'student_document.type',
+            'student_document.student_id',
+            'media.cdn_path'
+        ];
+        $options['leftJoinMedia'] = true;
+        $options['resultCount'] = \common\models\caching\ModelCache::RETURN_ALL;
+        $studentDocumentModels = self::findByStudentId($studentIds, $options);
+        
+        $returnStudentDocumentModels = [];
+        if(!empty($studentDocumentModels)){
+            foreach($studentDocumentModels as $i => $docs){
+                $returnStudentDocumentModels[$docs['student_id']][$docs['type']] = empty($options['returnPrivateUrl']) ? Yii::$app->amazons3->getPrivateMediaUrl($docs['cdn_path']) : $docs['cdn_path'];
+            }
+        }
+
+        foreach($studentsModelArray as $studentModel){
+            if(empty($returnStudentDocumentModels[$studentModel->id][self::PHOTO]) && in_array(self::PHOTO,$options['type'])) {
+                $dir = ($studentModel->course_code == Course::SECONDARY) ? \Yii::$app->params['existing_learner.s3.sec_photo'].'/' : \Yii::$app->params['existing_learner.s3.sr_sec_photo'].'/';
+                $privatePhotoUrl = \Yii::$app->params['existing_learner.s3.uri'] . $dir.trim(strtolower($studentModel->enrollment_no)).'.jpg';
+                $photoUrl = Yii::$app->amazons3->getPrivateMediaUrl($privatePhotoUrl, true);
+    
+                $header_response = get_headers($photoUrl, 1); 
+                if ( $getDefaultPhoto && strpos( $header_response[0], "200" ) != true ){
+                    $returnStudentDocumentModels[$studentModel->id][self::PHOTO] = null;
+                }
+
+                $returnStudentDocumentModels[$studentModel->id][self::PHOTO] = !empty($options['returnPrivateUrl']) ? $privatePhotoUrl : $photoUrl;
+            }
+            
+            if(empty($returnStudentDocumentModels[$studentModel->id][self::SIGNATURE]) && in_array(self::SIGNATURE,$options['type'])) {            
+                $returnStudentDocumentModels[$studentModel->id][self::SIGNATURE] = null;
+            }
+        }
+        
+        return $returnStudentDocumentModels;
     }
     
     public static function getDocumentStatus($studentId)

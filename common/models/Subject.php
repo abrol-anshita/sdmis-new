@@ -33,6 +33,9 @@ class Subject extends BaseSubject
     const SUBJECT_INDIAN_SIGN_LANGUAGE = 230;
     const SUBJECT_FABRICATION_MODULING_AND_WELDING = 900;
 
+    // for SubjectSearch
+    public $courseName;
+
     public function rules()
     {
         $baseRules = parent::rules();
@@ -187,6 +190,17 @@ class Subject extends BaseSubject
         // echo $modelAQ->createCommand()->getRawSql();die;
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+     /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
     }
 
     public static function findByCode($code, $params = [])

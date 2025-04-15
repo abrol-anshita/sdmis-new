@@ -12,12 +12,14 @@ use common\models\Course;
  *
  * @author Azam
  */
-class CourseSearch extends Course {
+class CourseSearch extends Course
+{
 
     /**
      * * @inheritdoc
      */
-    public function rules() {
+    public function rules()
+    {
         return [
             [['code'], 'integer'],
             [['name'], 'safe'],
@@ -27,7 +29,8 @@ class CourseSearch extends Course {
     /**
      * @inheritdoc
      */
-    public function scenarios() {
+    public function scenarios()
+    {
         // bypass scenarios() implementation in the parent class
         return Model::scenarios();
     }
@@ -39,9 +42,10 @@ class CourseSearch extends Course {
      *
      * @return ActiveDataProvider
      */
-    public function search($params) {
+    public function search($params)
+    {
         $query = Course::find()
-                ->where('course.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
+            ->where('course.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
@@ -59,5 +63,4 @@ class CourseSearch extends Course {
 
         return $dataProvider;
     }
-
 }

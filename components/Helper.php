@@ -612,4 +612,27 @@ class Helper
         $ipaddress = implode(',', $ipaddress);
         return $ipaddress;
     }
+
+    public static function buildModelData($modelData, $groupByColumn)
+    {
+        $returnData = [];
+        foreach ($modelData as $data) {
+            if(empty($data[$groupByColumn])) continue;
+            $returnData[$data[$groupByColumn]] = $data;
+        }
+        return $returnData;
+    }
+
+    /**
+     * Debug print backtrace and die.
+     * NOTE: for testing purpose only
+     */
+    public static function track($exit = true)
+    {
+        echo "<pre>";
+        debug_print_backtrace();
+        if($exit){
+            die;
+        } 
+    }
 }

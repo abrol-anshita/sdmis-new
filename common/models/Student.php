@@ -160,6 +160,8 @@ class Student extends BaseStudent implements IdentityInterface
 
     const X_PASSING_MONTH_APRIL = 11;
     const X_PASSING_MONTH_OCTOBER = 12;
+
+    const STUDENT_RE_REGISTER_YEARS_DIFF = 5;
     
     public $jobError;
     public $data = '';
@@ -188,6 +190,10 @@ class Student extends BaseStudent implements IdentityInterface
     public $studentSubjectId;
     public $awd_status;
     public $awd_comments;
+
+    // for student search model
+    public $state_code;
+    public $studentDocumentStatus;
     
     /**
      * @inheritdoc
@@ -482,8 +488,12 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        if (!empty($params['id'])) {
+            if(is_array($params['id'])){
+                $modelAQ->andWhere(['IN', $tableName . '.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            }
         }
 
         if (isset($params['guid'])) {
@@ -1126,7 +1136,7 @@ class Student extends BaseStudent implements IdentityInterface
         // if (isset($params['printQ'])) {
         //     print_R($rawSql);die;
         // }
-       
+       // \components\Helper::track(false); // for testing/debugging
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -3006,12 +3016,21 @@ class Student extends BaseStudent implements IdentityInterface
                 }
             }
         }else{
+            // if($params['courseCode'] == Course::OBE_LEVEL_A){
+            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 7); 
+            // }elseif($params['courseCode'] == Course::OBE_LEVEL_B){
+            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 9);
+            // }elseif($params['courseCode'] == Course::OBE_LEVEL_C){
+            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 12);
+            // }
+
+            //new changes for obe registration
             if($params['courseCode'] == Course::OBE_LEVEL_A){
-                $maxDate = '31-03-'. ($params['academicYearCode'] - 7); 
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 14); 
             }elseif($params['courseCode'] == Course::OBE_LEVEL_B){
-                $maxDate = '31-03-'. ($params['academicYearCode'] - 9);
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 14);
             }elseif($params['courseCode'] == Course::OBE_LEVEL_C){
-                $maxDate = '31-03-'. ($params['academicYearCode'] - 12);
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 14);
             }
         }
         
@@ -3238,24 +3257,36 @@ class Student extends BaseStudent implements IdentityInterface
         return $StudentPaidFees;
     }
 
-    public static function rejectAdmission($studentId)
+    public static function rejectAdmission($studentId, $studentModel = null)
     {
-        $model = self::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if(!empty($studentModel) && $studentModel->id == $studentId){
+            $model = $studentModel;
+        } else {
+            $model = self::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        }
         $studyCenterId = $model->study_center_id;
 
         try {
 
             $model->enrollment_no = NULL;
             $model->application_status = Student::APPLICATION_PERMANENTLY_REJECTED;
-            if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE && $model->stream_code !== Stream::STREAM_5CODE) {
+            if (
+                $model->stream_code !== Stream::STREAM_1CODE 
+                && $model->stream_code !== Stream::STREAM_2CODE 
+                && $model->stream_code !== Stream::STREAM_5CODE
+            ) {
                 $model->study_center_id = NULL;
             }
+
             if ($model->save(TRUE, ['enrollment_no', 'application_status', ['study_center_id']])) {
 
-                if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE && $model->stream_code !== Stream::STREAM_5CODE) {
+                if (
+                    $model->stream_code !== Stream::STREAM_1CODE 
+                    && $model->stream_code !== Stream::STREAM_2CODE 
+                    && $model->stream_code !== Stream::STREAM_5CODE
+                ) {
                     self::rejectOnDemandAdmission($model->id);
-                }
-                else {
+                } else {
 
                     $updateAttr['seats_consumed'] = new \yii\db\Expression('seats_consumed-1');
                     $studentStudyCenter = StudentStudyCenter::findByStudentId($model->id, ['studyCenterId' => $studyCenterId]);
@@ -6051,6 +6082,57 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 
+    public static function getFormativeSubjects($enrollmentNo){
+        
+        $formativeSubjectDataUrl = "https://examsapi.nios.ac.in/v1/student/get-formative-subjects";
+        $queryData = self::getFormativeSubjectData($formativeSubjectDataUrl, [
+            'enrollmentNo' => $enrollmentNo,
+        ]);
 
+        if(empty($queryData)){
+            return false;
+        }
+        $queryData = \yii\helpers\Json::decode($queryData);
+        return $queryData['data'];
+    }
+
+    public static function getFormativeSubjectData($url, $params = [])
+    {
+
+        $curl = curl_init();
+        $data =  array(
+            "enrollmentNo"=> $params['enrollmentNo'],
+        );
+        
+        $data = \yii\helpers\Json::encode($data);
+        
+        curl_setopt_array($curl, array(
+          CURLOPT_URL => $url,
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_SSL_VERIFYHOST => false,
+          CURLOPT_SSL_VERIFYPEER => false,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 30,
+          CURLOPT_HTTPHEADER => array("Content-Type: application/json"),
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "POST",
+          CURLOPT_POSTFIELDS => $data
+        ));
+        
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+
+        curl_close($curl);
+
+        if ($err) {
+          echo "cURL Error #:" . $err;
+        } else {
+            if(!empty($response)){
+                return $response;
+            }
+            return false;
+        }
+    }
 }
 

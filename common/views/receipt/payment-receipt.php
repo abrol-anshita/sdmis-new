@@ -100,8 +100,9 @@ $deliveryModes = \common\models\Eservice::getDeliveryType();
                                                             </tr>
                                                         <?php endif; ?>
                                                         <tr>
+                                                            
                                                             <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Transaction By</td>
-                                                            <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['payment_mode']; ?></td>
+                                                            <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= $paymentDetails['type']; ?></td>
                                                         </tr>
                                                         <tr>
                                                             <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Transaction Reference Number</td>
@@ -113,7 +114,7 @@ $deliveryModes = \common\models\Eservice::getDeliveryType();
                                                         </tr>
                                                         <tr>
                                                             <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Module</td>
-                                                            <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= !empty($paymentDetails['module']) ? $paymentDetails['module'] : ''; ?></td>
+                                                            <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= ($paymentDetails['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $paymentDetails['module']; ?> <?= !empty($paymentDetails['eservice_id']) ? ' ('.common\models\Eservice::getName($paymentDetails['eservice_id']).')' : ''?> <?= $paymentDetails['module'] == \common\models\StudentFee::MODULE_EXAM_FEE && !empty($paymentDetails['isFaExam']) && $paymentDetails['isFaExam'] == 1 ? ' ( FA )' : '' ?></td>
                                                         </tr>
                                                         <tr>
                                                             <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Transaction Date</td>

@@ -48,6 +48,12 @@ class EventSearch extends Model
     public function search($params)
     {
         $query = MstEvent::find();
+        $query->select([
+            'mst_event.*',
+            'media.cdn_path as cdnPath',
+            'media.filename as mediaFileName'
+        ]);
+        $query->leftJoin('media','media.id=mst_event.media_id');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
