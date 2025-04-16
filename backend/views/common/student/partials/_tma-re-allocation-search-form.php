@@ -11,8 +11,8 @@ if(!empty($regionalCenterCode)){
 }
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
 $tmaAllocatedList = \common\models\StudentSubject::getTmaAllocatedUnAllocated();
-$academicList = common\models\AcademicYear::getAcademicYearsForFilter();
-$blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => common\models\Stream::STREAM_1CODE]);
+// $academicList = common\models\AcademicYear::getAcademicYearsForFilter();
+// $blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => common\models\Stream::STREAM_1CODE]);
 $this->registerJs('TmaAllocationController.createUpdate();');
 
 $tmaAllocationDropdown = \yii\helpers\ArrayHelper::merge([
