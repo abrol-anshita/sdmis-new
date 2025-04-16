@@ -24,6 +24,8 @@ $this->registerJs('CommonStudentController.getUnMaskData();');
 //$this->registerJs('StudentEserviceController.forwardEvalApprover();');
 $this->registerJs('StudentEserviceController.forwardToComputerUnitEservice();');
 Yii::$app->session->set('backUrl', Url::current([], TRUE));
+$params['selectCols'] = array('id', 'guid');
+$studentModel = \common\models\Student::findById($model->student_id, $params);
 ?>
 
 <section class="widget__wrapper">
@@ -32,7 +34,10 @@ Yii::$app->session->set('backUrl', Url::current([], TRUE));
             <?php if (!empty(\Yii::$app->session->has('summaryUrl'))): ?> 
                 <a class="btn btn-info pull-right small text-white" href="<?= \Yii::$app->session->get('summaryUrl') ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
             <?php endif; ?>
-            <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl, 'historyUrl' => $historyUrl, 'existMastername' => $existMastername,'existStudentModel' => $existStudentModel]) ?>
+            <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl, 'historyUrl' => $historyUrl, 'existMastername' => $existMastername,'existStudentModel' => $existStudentModel, 'studentModel' => $studentModel]) ?>
+            <?php if (Yii::$app->user->hasStudentEserviceVerifierRole()): ?>
+                <a href="<?= yii\helpers\Url::toRoute(['/student/add-short-fee', 'guid' => $studentModel['guid'], 'typeOnlyEservice' => true]) ?>" class="btn btn-info pull-right small text-white">Add Short Fee</a>
+            <?php endif; ?>
         </div>  
         <?php $metaData = json_decode($model->comments); 
         //print_r($metaData);exit;

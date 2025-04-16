@@ -570,7 +570,7 @@ class StudentController extends \backend\controllers\AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
-    public function actionAddShortFee($guid)
+    public function actionAddShortFee($guid, $typeOnlyEservice = false)
     {
         if (!Yii::$app->user->can(AuthItem::ADD_SHORT_FEE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -613,6 +613,7 @@ class StudentController extends \backend\controllers\AdminController
         return $this->render('short_fee', [
             'model' => $feeModel,
             'saved' => 0,
+            'typeOnlyEservice' => $typeOnlyEservice
         ]);
     }
 
