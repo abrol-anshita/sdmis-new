@@ -14,11 +14,8 @@ if (in_array($model->stream_code, [Stream::STREAM_5CODE])) {
     unset($accountHeadArr[AccountHead::TYPE_REGISTRATION]);
 }
 
-if($typeOnlyEservice){
-    unset($accountHeadArr[AccountHead::TYPE_REGISTRATION]);
-    unset($accountHeadArr[AccountHead::TYPE_ON_DEMAND]);
-    unset($accountHeadArr[AccountHead::TYPE_PUBLIC_EXAMINATION]);
-    unset($accountHeadArr[AccountHead::TYPE_RESULT]);
+if(!empty($type)){
+    $accountHeadArr = AccountHead::getParentCodes([$type]);
 }
 
 ?>

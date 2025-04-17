@@ -2,6 +2,7 @@
 use common\models\StudentEservice;
 use \yii\helpers\Url;
 use common\models\Eservice;
+use common\models\AccountHead;
 
 $docParams = [
     'selectCols' => ['student_eservice.media_id', 'media.cdn_path'],
@@ -36,7 +37,7 @@ $studentModel = \common\models\Student::findById($model->student_id, $params);
             <?php endif; ?>
             <?= $this->render('partials/_action-btn.php', ['model' => $model, 'actionUrl' => $actionUrl, 'historyUrl' => $historyUrl, 'existMastername' => $existMastername,'existStudentModel' => $existStudentModel, 'studentModel' => $studentModel]) ?>
             <?php if (Yii::$app->user->hasStudentEserviceVerifierRole()): ?>
-                <a href="<?= yii\helpers\Url::toRoute(['/student/add-short-fee', 'guid' => $studentModel['guid'], 'typeOnlyEservice' => true]) ?>" class="btn btn-info pull-right small text-white">Add Short Fee</a>
+                <a href="<?= yii\helpers\Url::toRoute(['/student/add-short-fee', 'guid' => $studentModel['guid'], 'type' => [AccountHead::TYPE_E_SERVICES]]) ?>" class="btn btn-info pull-right small text-white">Add Short Fee</a>
             <?php endif; ?>
         </div>  
         <?php $metaData = json_decode($model->comments); 
