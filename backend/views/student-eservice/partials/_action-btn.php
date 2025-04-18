@@ -2,6 +2,7 @@
 
 use common\models\StudentEservice;
 use common\models\Student;
+use common\models\Eservice;
 
 $params['selectCols'] = array('id', 'guid');
 $studentModel = \common\models\Student::findById($model->student_id, $params);
@@ -80,9 +81,16 @@ $studentId = $studentModel['id'];
             <?php endif; ?>
 
             
-            <?php if (
-                $model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT
-                && $model->status != StudentEservice::STATUS_APPROVED
+            <?php if (in_array($model->eservice_id,[Eservice::NAME_CORRECTION, 
+            Eservice::FATHER_NAME_CORRECTION, 
+            Eservice::MOTHER_NAME_CORRECTION, 
+            Eservice::DOB_CORRECTION,
+            Eservice::NAME_CHANGE,
+            Eservice::FATHER_NAME_CHANGE,
+            Eservice::MOTHER_NAME_CHANGE,
+            Eservice::DOB_CHANGE])&& 
+            ($model->status != StudentEservice::STATUS_FORWARD_TO_COMPUTER_UNIT
+                && $model->status != StudentEservice::STATUS_APPROVED)
             ) :
             ?>
                 <li>
