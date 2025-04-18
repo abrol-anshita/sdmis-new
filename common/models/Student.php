@@ -3612,6 +3612,7 @@ class Student extends BaseStudent implements IdentityInterface
         
         $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentId,[
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'type' => StudentParentChild::TYPE_UPGRADE_STUDENT,
         ]);
         
         if(empty($studentParentChild) && empty($data['message'])){
