@@ -121,7 +121,8 @@ var TmaAllocationController = (function ($) {
                     },
                     callback: function (result) {
                         if (result == true) {
-                            window.location = url;
+                            //window.location = url;
+                            window.open(url, '_blank');
                         }
                     }
                 });
