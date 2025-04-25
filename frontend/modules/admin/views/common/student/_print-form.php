@@ -338,7 +338,7 @@
                                                 <td><strong>Year of Passing</strong> <span>: <?= $student->previous_year_of_passing; ?></span></td>
                                             </tr>
                                             <tr>
-                                                <td colspan="2"><strong style="width:15%">Board</strong> <span style="width:83%">: <?= \common\models\Board::getName($student->previous_board); ?></span></td>
+                                                <td colspan="2"><strong style="width:15%">Board</strong> <span style="width:83%">: <?= isset($student->previous_board) ? \common\models\Board::getName($student->previous_board) : NULL; ?></span></td>
                                             </tr>
                                         </table></td>
                                 </tr>
