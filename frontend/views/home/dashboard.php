@@ -132,7 +132,17 @@ if(empty($studentModel->abc_apar_id)){
     }
 }
 // Dashboard APAAR/ABC Popup shown to all students end
-
+//Dashboard Leaflet Popup shown to all students start
+if( Yii::$app->session->has('leaflet_notification') && (Yii::$app->session['leaflet_notification'])){
+    $js =<<<JS
+        $(document).ready(function(){
+            $('#LeafletModalForAll').modal('show');
+    });
+    JS;
+    $this->registerJs($js, $this::POS_END);
+    Yii::$app->session->remove('leaflet_notification');
+ }
+ //Dashboard Leaflet Popup shown to all students end
 $this->title = 'Dashboard';
 ?>
 <div class="student-dashboard">

@@ -25,7 +25,7 @@
                                     </thead>
                                     <tbody>
                                         <tr>
-                                            <td><?= $model->previousBoard->name ?></td>
+                                            <td><?= isset($model->previousBoard) ? $model->previousBoard->name : NULL ?></td>
                                             <td><?= $model->previous_year_of_passing ?></td>
                                             <td><?= $model->previous_roll_number ?></td>
                                         </tr>

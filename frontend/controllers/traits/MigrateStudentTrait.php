@@ -56,8 +56,13 @@ trait MigrateStudentTrait
             'isDeleted' => false,
         ]);
 
+        //Check for master name already exist or not
         if ($existStudentModel) {
-            return $this->render('/registration/partials/_duplicate-student-modal', ['studentModel' => $existStudentModel, 'showBackBtn' => true]);
+            
+            $exception = 'Student Id:-'.$existStudentModel->id. "\n Student Name:-".$existStudentModel->name. "\n Father Name:-".$existStudentModel->father_name. "\n Mother Name:- ".$existStudentModel->mother_name . "\n Academic Year:-".$existStudentModel->academic_year_code. "\n Course:-". Course::getNameByCode($existStudentModel->course_code). "\n Stream:-".$existStudentModel->stream_code. " \n Block:-". Block::getNameByCode($existStudentModel->block_code). "\n Referance Number:-".$this->_studentModel->reference_no. "\n Enrollment No:-".$this->_studentModel->enrollment_no. "\n Application Status:-".$existStudentModel->application_status ;
+            throw new \components\exceptions\AppException("".$exception ,0,0,null,false,"Warning: Duplicate Master Name Exist \n Details: \n");
+            
+            //return $this->render('/registration/partials/_duplicate-student-modal', ['studentModel' => $existStudentModel, 'showBackBtn' => true]);
         }
 
         $transaction = Yii::$app->db->beginTransaction();
@@ -66,13 +71,6 @@ trait MigrateStudentTrait
             $this->_copyBasicDetails($studentModel, $this->_studentModel);
             $this->_copyOtherDetails($studentModel, $this->_studentModel);
             
-            //Check for master name already exist or not
-            $masterNameCheck = Student::findByMasterName($studentModel->master_name);
-            if(!empty($masterNameCheck) && count($masterNameCheck) > 0){
-                
-                $exception = 'Student Name:-'.$studentModel->name. "\n Father Name:-".$studentModel->father_name. "\n Mother Name:- ".$studentModel->mother_name . "\n Academic Year:-".$studentModel->academic_year_code. "\n Course:-". Course::getNameByCode($studentModel->course_code). "\n Stream:-".$studentModel->stream_code. " \n Block:-". Block::getNameByCode($studentModel->block_code). "\n Referance Number:-".$this->_studentModel->reference_no. "\n Enrollment No:-".$this->_studentModel->enrollment_no. "\n Application Status:-".$studentModel->application_status ;
-                throw new \components\exceptions\AppException("".$exception ,0,0,null,false,"Warning: Duplicate Master Name Exist \n Details: \n");
-            }
             if (!$studentModel->validate()) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentModel->getErrors()));
                 $transaction->rollBack();
@@ -616,7 +614,7 @@ trait MigrateStudentTrait
                 $masterNameCheck = Student::findByMasterName($studentModel->master_name);
                 if(!empty($masterNameCheck) && count($masterNameCheck) > 0){
                     
-                    $exception = 'Student Name:-'.$studentModel->name. "\n Father Name:-".$studentModel->father_name. "\n Mother Name:- ".$studentModel->mother_name . "\n Academic Year:-".$studentModel->academic_year_code. "\n Course:-". Course::getNameByCode($studentModel->course_code). "\n Stream:-".$studentModel->stream_code. " \n Block:-". Block::getNameByCode($studentModel->block_code). "\n Referance Number:-".$this->_studentModel->reference_no. "\n Enrollment No:-".$this->_studentModel->enrollment_no. "\n Application Status:-".$studentModel->application_status ;
+                    $exception = 'Student Name:-'.$studentModel->name. "\n Father Name:-".$studentModel->father_name. "\n Mother Name:- ".$studentModel->mother_name . "\n Academic Year:-".$studentModel->academic_year_code. "\n Course:-". Course::getNameByCode($studentModel->course_code). "\n Stream:-".$studentModel->stream_code. " \n Block:-". Block::getNameByCode($studentModel->block_code). "\n Student Id:-".$this->_studentModel->id. "\n Referance Number:-".$this->_studentModel->reference_no. "\n Enrollment No:-".$this->_studentModel->enrollment_no. "\n Application Status:-".$studentModel->application_status ;
                     throw new \components\exceptions\AppException("".$exception ,0,0,null,false,"Warning: Duplicate Master Name Exist \n Details: \n");
                 }
                 if (!$studentModel->validate()) {

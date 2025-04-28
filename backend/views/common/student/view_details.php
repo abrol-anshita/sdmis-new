@@ -485,6 +485,12 @@ $this->registerJs('CropController.crop();');
     <?= $this->render('partials/_previous_qualification.php', ['model' => $model]) ?>
     <?= $this->render('partials/_previous-subjects.php', ['model' => $model]) ?>
     <?= $this->render('partials/_subjects.php', ['model' => $model]) ?>
+    <?php if (!empty($formativeSubjectData) && $model->stream_code == common\models\Stream::STREAM_1CODE): ?>
+        <?= $this->render('partials/_formative-subjects.php', ['formativeSubjectData' => $formativeSubjectData]) ?>
+    <?php endif; ?>
+    <?php if (!empty($summativeSubjectData)): ?>
+        <?= $this->render('partials/_summative-subjects.php', ['summativeSubjectData' => $summativeSubjectData]) ?>
+    <?php endif; ?>
     <?php if (Student::isOndemandEligible($model->id)): ?>
         <?= $this->render('partials/_exam-center-details', ['model' => $model]) ?>
     <?php endif; ?>

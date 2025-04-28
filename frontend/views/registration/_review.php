@@ -370,7 +370,7 @@ $form = ActiveForm::begin([
                                 </li> 
                                 <li class="single">
                                     <span class="is__review-section__list--field">Board</span>
-                                    <span class="is__review-section__list--detail"><?= \common\models\Board::getName($studentModel->previous_board); ?></span>
+                                    <span class="is__review-section__list--detail"><?= isset($studentModel->previous_board) ? \common\models\Board::getName($studentModel->previous_board) : NULL; ?></span>
                                 </li>
 
                             </ul>    
@@ -441,6 +441,33 @@ $form = ActiveForm::begin([
                                         </thead>
                                         <tbody>
                                             <?php foreach($formativeSubjectData as $subject => $hasMarks): ?>
+                                                <tr>
+                                                    <td style="color: #007bff;"><?= $subject; ?></td>
+                                                    <td style="color: #007bff;"><?= $hasMarks == 1 ? 'Marks Awarded' : 'Marks Not Awarded'; ?></td>
+                                                    
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
+                        </div>
+                    <?php endif; ?>
+                    <?php if(!empty($summativeSubjectData)): ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Summative Subject Details</span></div>
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Subject Code-Name</th>
+                                                <th>Status</th>
+                                                
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($summativeSubjectData as $subject => $hasMarks): ?>
                                                 <tr>
                                                     <td style="color: #007bff;"><?= $subject; ?></td>
                                                     <td style="color: #007bff;"><?= $hasMarks == 1 ? 'Marks Awarded' : 'Marks Not Awarded'; ?></td>

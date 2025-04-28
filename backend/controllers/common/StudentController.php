@@ -371,9 +371,16 @@ class StudentController extends \backend\controllers\AdminController
         }
         $model = $this->findByModel($guid);
         $this->__validateAccess($model);
-
+        $formativeSubjectData = [];
+        $summativeSubjectData = [];
+        if($model->stream_code == Stream::STREAM_1CODE){
+            $formativeSubjectData = \common\models\Student::getFormativeSubjects($model->enrollment_no);
+        }
+        $summativeSubjectData = \common\models\Student::getSummativeSubjects($model->enrollment_no);
         return $this->render('view_details', [
-            'model' => $model
+            'model' => $model,
+            'formativeSubjectData' => $formativeSubjectData,
+            'summativeSubjectData' => $summativeSubjectData
         ]);
     }
 
@@ -420,7 +427,7 @@ class StudentController extends \backend\controllers\AdminController
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
 
-    public function actionAddShortFee($guid)
+    public function actionAddShortFee($guid, $type = [])
     {
         if (!Yii::$app->user->can(AuthItem::ADD_SHORT_FEE)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
@@ -463,6 +470,7 @@ class StudentController extends \backend\controllers\AdminController
         return $this->render('short_fee', [
             'model' => $feeModel,
             'saved' => 0,
+            'type' => $type
         ]);
     }
 
@@ -2605,9 +2613,12 @@ class StudentController extends \backend\controllers\AdminController
                 }
 
                 $studyCentreModal = StudyCenter::findById($userConnectionModel['study_center_id']);
-                if ($studyCentreModal['study_center_type'] != StudyCenter::TYPE_AGNIVEER_ARMY) {
+                // if ($studyCentreModal['study_center_type'] != StudyCenter::TYPE_AGNIVEER_ARMY) {
+                //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                // }
+                if (!in_array($studyCentreModal['study_center_type'], [StudyCenter::TYPE_AGNIVEER_ARMY, StudyCenter::TYPE_AGNIVEER_NAVY])) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-                }
+                }               
 
                 $this->studyCenterId = $userConnectionModel['study_center_id'];
             }
@@ -2644,7 +2655,10 @@ class StudentController extends \backend\controllers\AdminController
                     }
 
                     $studyCentreModal = StudyCenter::findById($userConnectionModel['study_center_id']);
-                    if ($studyCentreModal['study_center_type'] != StudyCenter::TYPE_AGNIVEER_ARMY) {
+                    // if ($studyCentreModal['study_center_type'] != StudyCenter::TYPE_AGNIVEER_ARMY) {
+                    //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                    // }
+                    if (!in_array($studyCentreModal['study_center_type'], [StudyCenter::TYPE_AGNIVEER_ARMY, StudyCenter::TYPE_AGNIVEER_NAVY])) {
                         throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                     }
                     $this->studyCenterId = $userConnectionModel['study_center_id'];

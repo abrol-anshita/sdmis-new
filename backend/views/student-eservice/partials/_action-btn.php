@@ -3,8 +3,6 @@
 use common\models\StudentEservice;
 use common\models\Student;
 
-$params['selectCols'] = array('id', 'guid');
-$studentModel = \common\models\Student::findById($model->student_id, $params);
 $studentId = $studentModel['id'];
 ?>
 <?php if (

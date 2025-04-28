@@ -345,15 +345,26 @@ class AccountHead extends BaseAccountHead
         return $list;
     }
     
-    public static function getParentCodes()
+    public static function getParentCodes($getKeys = [])
     {
-        return [
+        $list = [
             self::TYPE_REGISTRATION => 'Registrations',
             self::TYPE_ON_DEMAND => 'On Demand',
             self::TYPE_PUBLIC_EXAMINATION => 'Public Examination',
             self::TYPE_RESULT => 'Result',
             self::TYPE_E_SERVICES => 'E-Services',
         ];
+
+        if(!empty($getKeys)){
+            $returnList = [];
+            foreach($list as $key => $item){
+                if(in_array($key, $getKeys)){
+                    $returnList[$key] = $item; 
+                }
+            }
+            return $returnList;
+        }
+        return $list;
     }
     
     public static function getResultSubAccountHead()
