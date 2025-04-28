@@ -43,7 +43,7 @@ trait StudentResultEntryTrait
 //        }
 
         //result entry opened for 2020 to 2024 students only
-        if($student->academic_year_code < $activeAcademicYear - 4 || $student->academic_year_code > AcademicYear::ACADEMIC_YEAR_2024){
+        if($student->academic_year_code < $activeAcademicYear - 4 || $student->academic_year_code >= AcademicYear::ACADEMIC_YEAR_2024){
             throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed for this year'));
         }
         //OBE Result Entry Only Opened For Stream-5 Students
