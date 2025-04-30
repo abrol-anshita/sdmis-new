@@ -679,7 +679,7 @@ class StudentSearch extends \common\models\Student
             $query->select($selectParams);
             $query->innerJoin('student_subject', 'student_subject.student_id = student.id');
             $query->innerJoin('subject', 'subject.code = student_subject.subject_code');
-            $query->andWhere(['IN', 'student.is_special_category', [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY]]);
+            $query->andWhere(['IN', 'student.is_special_category', [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY]]);
             $query->andWhere('student.application_status = :applicationStatus', [':applicationStatus' => Student::APPLICATION_STATUS_APPROVED]);
             $query->andWhere(['student.pay_status' => Student::PAY_STATUS_PAID]);
             $query->andWhere('subject.is_iti_toc !=:isItiToc', [':isItiToc' => Subject::IS_ITI_TOC]);

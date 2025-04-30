@@ -1,4 +1,6 @@
 <?php
+use common\models\Student;
+
 $searchParams = Yii::$app->request->queryParams;
 // $showSearchCls = (isset($searchParams['AgniveerSearch']) && array_filter($searchParams['AgniveerSearch'])) ? "" : "hide";
 $this->registerJs('CommonStudentController.createUpdate();');
@@ -161,6 +163,10 @@ $form = yii\bootstrap\ActiveForm::begin([
                         ->dropDownList(
                             common\models\Subject::getSubjectDropdown(null,[
                                 'isAgniveerSecAndSrSec'=> true,
+                                'joinWithCourseGroupSubject' => 'innerJoin',
+                                'joinWithCourseGroup' => 'innerJoin',
+                                'isSpecialCategory' => [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY],
+                                
                             ]), ['class' => 'chzn-select js-agniveer-subjectCode', 'prompt' => 'Select Subject']
                        )->label(FALSE);
                   ?>
