@@ -714,12 +714,17 @@ class EserviceController extends AppController
 
     public function actionOtherDetailsChange($guid)
     {
+        //                \common\models\StudentEservice::processAfterEServicePayment([
+//                    'studentId' => 265102,
+//                    'studentFeeId' => 8849422
+//                ]);exit;
         $eserviceModel = $this->_validateEservice($guid, [
             Eservice::PREV_QUALIFICATION_CHANGE,
             Eservice::SOCIAL_CATEGORY_CHANGE,
             Eservice::DISABILITY_CHANGE,
             Eservice::GENDER_CHANGE,
-            Eservice::X_PASSING_YEAR_CHANGE
+            Eservice::X_PASSING_YEAR_CHANGE,
+            Eservice::X_PASSING_MONTH_CHANGE
         ]);
 
         // X Passing Year Eservice only one time allowed
@@ -729,6 +734,12 @@ class EserviceController extends AppController
                 throw new \components\exceptions\AppException('You have already availed this eservice ', 403);
             }
         }
+
+        if(($eserviceModel['id'] == Eservice::X_PASSING_MONTH_CHANGE) 
+                 && (Yii::$app->student->identity->stream_code == \common\models\Stream::STREAM_5CODE)){
+             throw new \components\exceptions\AppException('You are not eligible for this eservice ', 403);
+         }
+
         //Fetching Previous Details
         $previous_detail = $this->fetchPreviousOtherDetails($eserviceModel['id']);
         $previous_qualification_status = Yii::$app->student->identity->previous_qualification_status;
@@ -818,6 +829,9 @@ class EserviceController extends AppController
         }
         if ($eserviceModel['id'] == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
             $type = Eservice::X_PASSING_YEAR_CHANGE;
+        }
+        if($eserviceModel['id'] == \common\models\Eservice::X_PASSING_MONTH_CHANGE){
+            $type = Eservice::X_PASSING_MONTH_CHANGE;
         }
 
         return $this->render('other_details_correction', [
@@ -966,8 +980,8 @@ class EserviceController extends AppController
         if ($eserviceId == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
             $previous_detail = Yii::$app->student->identity->x_passing_year;
         }
-        if ($eserviceId == \common\models\Eservice::X_PASSING_YEAR_CHANGE) {
-            $previous_detail = Yii::$app->student->identity->x_passing_year;
+        if ($eserviceId == \common\models\Eservice::X_PASSING_MONTH_CHANGE) {
+            $previous_detail = Yii::$app->student->identity->x_passing_month;
         }
         if ($eserviceId == \common\models\Eservice::CHANGE_BOARD) {
             $previous_detail = Yii::$app->student->identity->previous_board;
