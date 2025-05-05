@@ -91,6 +91,14 @@ class State extends BaseState
             }
         }
 
+        if (isset($params['nilpStateCode'])) {
+            if(is_array($params['nilpStateCode'])){
+                $modelAQ->andWhere(['IN','state.nilp_state_code',$params['nilpStateCode']]);
+            } else {
+                $modelAQ->andWhere('state.nilp_state_code = :nilpStateCode', [':nilpStateCode' => $params['nilpStateCode']]);
+            }
+        }
+
         if (isset($params['isDeleted'])) {
             $modelAQ->andWhere('state.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
@@ -127,6 +135,11 @@ class State extends BaseState
      public static function findByCode($code, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
+    }
+
+    public static function findByNilpCode($code, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['nilpStateCode' => $code], $params));
     }
     
     public static function getStateDropdown($params = [])
@@ -178,6 +191,18 @@ class State extends BaseState
             return $data['code'];
         }
         return '';
+    }
+
+    public static function getNameByNilpCode($code, $params = [])
+    {
+        if($code == NULL){
+            return '';
+        }
+        $data = self::findByNilpCode($code, $params);
+        if(!empty($data)){
+            return $data['name'];
+        }
+        return 'Invalid Value';
     }
 
 }

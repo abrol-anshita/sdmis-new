@@ -97,6 +97,14 @@ class District extends BaseDistrict
             }
         }
 
+        if (isset($params['nilpDistrictCode'])) {
+            if(is_array($params['nilpDistrictCode'])){
+                $modelAQ->andWhere(['IN','district.nilp_district_code',$params['nilpDistrictCode']]);
+            } else {
+                $modelAQ->andWhere('district.nilp_district_code = :nilpDistrictCode', [':nilpDistrictCode' => $params['nilpDistrictCode']]);
+            }
+        }
+
         if (isset($params['isDeleted'])) {
             $modelAQ->andWhere('district.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
@@ -143,6 +151,11 @@ class District extends BaseDistrict
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
     }
+
+    public static function findByNilpCode($code, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['nilpDistrictCode' => $code], $params));
+    }
     
     public static function getDitsrictList($params = [])
     {
@@ -187,6 +200,18 @@ class District extends BaseDistrict
             return $data['code'];
         }
         return '';
+    }
+
+    public static function getNameByNilpCode($code, $params = [])
+    {
+        if($code == NULL){
+            return '';
+        }
+        $data = self::findByNilpCode($code, $params);
+        if(!empty($data)){
+            return $data['name'];
+        }
+        return 'Invalid Value';
     }
 
 }
