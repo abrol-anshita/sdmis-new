@@ -62,7 +62,6 @@ class TmaReAllocationSearch extends Student
             'student_subject.tma_medium_code',
             'medium.name mediumName',
             new \yii\db\Expression('COUNT(student.enrollment_no) AS TotStudents'),
-            // new \yii\db\Expression('COUNT( student_subject.subject_code ) AS TotSubjects'),
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 1 Then student_subject.student_id End) TotAllocatedSubjects'),
             new \yii\db\Expression('COUNT(Case When student_subject.tma_allocation_status = 0 OR student_subject.tma_allocation_status IS NULL Then student_subject.student_id End) TotUnAllocatedSubjects'),
             new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 0 OR student_subject.tma_evaluation_status IS NULL THEN student_subject.student_id END) TotAllocated_UnEvaluatedSubjects"),
@@ -73,7 +72,7 @@ class TmaReAllocationSearch extends Student
                 $query->where(['IN', 'student_subject.tma_received', [StudentSubject::TMA_UPLOADED_ONLINE, StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE]]);
                 // $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => StudentSubject::IS_TMA_ALLOCATED_NO]);
                 $query->andWhere(['IN', 'student_subject.tma_evaluation_status', [StudentSubject::TMA_EVALUATION_STATUS_PENDING, NULL]]);
-                $query->andWhere('student_subject_tma_log.student_id = student.id');
+                //$query->andWhere('student_subject_tma_log.student_id = student.id');
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -85,7 +84,7 @@ class TmaReAllocationSearch extends Student
         $query->innerJoin('subject', 'subject.code = student_subject.subject_code');
         $query->innerJoin('medium', 'medium.code = student_subject.tma_medium_code');
         $query->innerJoin('regional', 'regional.code = student.regional_code');
-        $query->innerJoin('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code and student_subject.student_id = student_subject_tma_log.student_id');
+        //$query->innerJoin('student_subject_tma_log', 'student_subject.subject_code = student_subject_tma_log.subject_code and student_subject.student_id = student_subject_tma_log.student_id');
         if(!empty($this->rc_level) && ($this->rc_level == self::SUBJECT_MEDIUM_LEVEL || $this->rc_level == self::MEDIUM_LEVEL)){
             // subject and medium wise level
             $query->groupBy(['student_subject.subject_code','student_subject.tma_medium_code']);
@@ -118,24 +117,27 @@ class TmaReAllocationSearch extends Student
         if(isset($this->tma_medium_code) && !empty($this->tma_medium_code)){
             $query->andWhere('student_subject.tma_medium_code =:mediumCode', [':mediumCode' => $this->tma_medium_code]);
         } 
+
+        $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+        $query->andWhere('student_subject.tma_upload_date >= :tmaUploadDate', [':tmaUploadDate' => $blockData['tmaStartDate']]);
         
         // if(isset($this->tma_allocation_status) && in_array($this->tma_allocation_status, ['0', '1']) ){
         //     $query->andWhere('student_subject.tma_allocation_status = :isTmaAllocated', [':isTmaAllocated' => $this->tma_allocation_status]);
         // }
 
-        if(isset($this->academicYearCode) && !empty($this->academicYearCode)){
-            $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $this->academicYearCode]);
-        }else{
-            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
-            $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $blockData['academicYearCode']]);
-        }
+        // if(isset($this->academicYearCode) && !empty($this->academicYearCode)){
+        //     $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $this->academicYearCode]);
+        // }else{
+        //     $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+        //     $query->andWhere('student_subject_tma_log.academic_year_code =:academicYearCode', [':academicYearCode' => $blockData['academicYearCode']]);
+        // }
 
-        if(isset($this->blockCode) && !empty($this->blockCode)){
-            $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $this->blockCode]);
-        }else{
-            $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
-            $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $blockData['blockCode']]);
-        }
+        // if(isset($this->blockCode) && !empty($this->blockCode)){
+        //     $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $this->blockCode]);
+        // }else{
+        //     $blockData = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+        //     $query->andWhere('student_subject_tma_log.block_code =:blockCode', [':blockCode' => $blockData['blockCode']]);
+        // }
         
         //echo $query->createCommand()->rawSql;exit;
         return $dataProvider;

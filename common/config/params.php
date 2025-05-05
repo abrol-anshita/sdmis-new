@@ -40,7 +40,7 @@ return [
     
     'applicationEnv' => 'PROD',
 
-    'cacheBustingTimestamp' => '2024043036', 
+    'cacheBustingTimestamp' => '2024043037', 
 
     'master.password' => 'ispl@nios!@12',
     
@@ -246,7 +246,7 @@ return [
     'awardEntryAgniveer' => [
         'entry' => [
             'startDate' => '2024-07-25',
-            'endDate' => '2025-04-30',
+            'endDate' => '2025-05-30',
         ],
     ],
 ];
