@@ -670,6 +670,7 @@ class RegistrationForm extends \yii\base\Model
 
     public static function getIdentityType()
     {
+        $specialIdentity = self::getIdentityTypesByCategory(isset($_GET['special_category']) ? $_GET['special_category'] : null);
         if(isset($_GET['special_category']) && ($_GET['special_category'] == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY)){
             return [
                'aadhar' => 'Aadhaar',
@@ -684,6 +685,12 @@ class RegistrationForm extends \yii\base\Model
             return [
                 Student::AGNIVEER_ID_AIRFORCE => 'Agniveer Id - Airforce',
             ];
+        } 
+        elseif(!empty($_GET['special_category']) && !empty($specialIdentity)){
+            $list = self::getIdentityTypesByCategory();
+            $specialCategoryId = $_GET['special_category'];
+            $list = array_filter($list, function($key) use($specialCategoryId) { return $key == $specialCategoryId;},ARRAY_FILTER_USE_KEY);
+            return $list;
         }  
         else{
         return [
@@ -711,6 +718,17 @@ class RegistrationForm extends \yii\base\Model
         return [
             Student::IDENTITY_TYPE_TEJASVANI => 'Tejaswini Enrollment No'
         ];
+    }
+
+    public static function getIdentityTypesByCategory($specialCategoryId = null)
+    {
+        $list = [
+            Student::IDENTITY_TYPE_PM_VIKAS => 'PM Vikas Candidate No'
+        ];
+        if(!empty($specialCategoryId) && array_key_exists($specialCategoryId,$list)){
+            return $list[ $specialCategoryId ];
+        }
+        return $list;
     }
 
     public static function getCCIIdentityType()
@@ -902,6 +920,10 @@ class RegistrationForm extends \yii\base\Model
         if (isset($list['is_api'])) {
             $this->is_api = $list['is_api'];
         }
+        if (isset($list['study_center_id'])) {
+            $this->study_center_id = $list['study_center_id'];
+        }
+
         $this->academic_year = \common\models\AcademicYear::getActiveAcademicYearCode($this->stream_code);
 
         $stateModel = State::findByCode($list['state_code']);
@@ -1282,7 +1304,7 @@ class RegistrationForm extends \yii\base\Model
             // clearing double spaces
             $this->name = preg_replace('/[ ]{2,}/',' ',$this->name);
             $this->father_name = preg_replace('/[ ]{2,}/',' ',$this->father_name);
-            $this->mother_name = preg_replace('/[ ]{2,}/',' ',$this->mother_name);
+           $this->mother_name = preg_replace('/[ ]{2,}/',' ',$this->mother_name);
 
             $student->stream_code = $this->stream_code;
             $student->block_code = $this->block_code;
@@ -2750,6 +2772,15 @@ class RegistrationForm extends \yii\base\Model
 
     public function UploadFiles()
     {
+        //Check for document last upload date
+        $isBeforeLastDate = \common\models\BlockDate::isBeforeLastDocumentUploadDate(
+            Yii::$app->student->identity->stream_code,
+            Yii::$app->student->identity->academic_year_code,
+            Yii::$app->student->identity->block_code
+        );
+        if(!$isBeforeLastDate){
+            throw new \components\exceptions\AppException('Document Last Uploaded date Ended !!');
+        }
         $studentId = Yii::$app->student->identity->id;
         $response = [];
         if (\Yii::$app->request->isPost) {
@@ -2923,6 +2954,16 @@ class RegistrationForm extends \yii\base\Model
 
     public function validateUploads()
     {
+        //Check for document last upload date
+        $isBeforeLastDate = \common\models\BlockDate::isBeforeLastDocumentUploadDate(
+            Yii::$app->student->identity->stream_code,
+            Yii::$app->student->identity->academic_year_code,
+            Yii::$app->student->identity->block_code
+        );
+        if(!$isBeforeLastDate){
+            throw new \components\exceptions\AppException('Document Last Uploaded date Ended !!');
+        }
+
         if (!in_array(Yii::$app->student->identity->application_status , [Student::APPLICATION_STATUS_DOC_REQUIRED, Student::APPLICATION_STATUS_PENDING])) {
             return true;
         }

@@ -66,23 +66,23 @@ $showSearchCls = (isset($searchParams['PcpBatchSearch']) && array_filter($search
         </div>
             </div>
         </div>  
-        <div class="form-grider cop-form design1">
+        <!-- <div class="form-grider cop-form design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?=
-                            $form->field($model, 'medium_code', [
-                                'template' => "{label}\n{input}\n{hint}\n{error}",
-                            ])
-                            ->dropDownList(
-                            common\models\Medium::getStudyMediumDropdown(NULL, [
-                               'forceCache' => TRUE,
-                                'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY 
-                            ]), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
-                            )->label(FALSE);
+                    </?= ''
+                            // $form->field($model, 'medium_code', [
+                            //     'template' => "{label}\n{input}\n{hint}\n{error}",
+                            // ])
+                            // ->dropDownList(
+                            // common\models\Medium::getStudyMediumDropdown(NULL, [
+                            //    'forceCache' => TRUE,
+                            //     'cacheTime' => common\components\caching\base\Cache::CACHE_FOR_1DAY 
+                            // ]), ['class' => 'chzn-select', 'prompt' => 'Select Medium']
+                            // )->label(FALSE);
                     ?>
-        </div>
+                </div>
             </div>
-        </div>  
+        </div>   -->
         <div class="form-grider cop-form design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">

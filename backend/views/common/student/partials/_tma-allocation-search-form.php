@@ -10,12 +10,16 @@ if(!empty($regionalCenterCode)){
 }
 $studyCenterList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
 $tmaAllocatedList = \common\models\StudentSubject::getTmaAllocatedUnAllocated();
-$academicList = common\models\AcademicYear::getAcademicYearsForFilter();
-$blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => common\models\Stream::STREAM_1CODE]);
+// $academicList = common\models\AcademicYear::getAcademicYearsForFilter();
+// $blockCodeList = common\models\Block::getBlockStreamDropdown(['streamCode' => common\models\Stream::STREAM_1CODE]);
 $this->registerJs('CommonStudentController.listing();');
 $this->registerJs('TmaAllocationController.createUpdate();');
 
+if(Yii::$app->user->hasStudyCenterRole()){
+    $route = ['modules/study-center/tma-student-subject-list'];
+}else{
 $route = ['/student/tma-student-subject-list'];
+}
 $form = \yii\bootstrap\ActiveForm::begin([
             'id' => 'BlockDateForm',
             'action' => \yii\helpers\Url::toRoute(['tma-student-subject-list']),
@@ -24,7 +28,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
 ?>
 <div class="filters-wrapper hide adm-u-pad7_10 " <?= $showSearchCls ?>>
      <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">
-                <?php if (Yii::$app->user->hasAdminRole()): ?>
+                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
          <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -40,7 +44,7 @@ $form = \yii\bootstrap\ActiveForm::begin([
             </div>
         </div>
         <?php endif; ?>
-        <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) : ?>
+        <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) : ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -97,33 +101,33 @@ $form = \yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
-        <div class="form-grider design1">
+        <!-- <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">        
-            <?=
-                    $form->field($model, 'academicYearCode', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList($academicList, ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
-                    )->label(FALSE);
+            <?= ''
+                    // $form->field($model, 'academicYearCode', [
+                    //     'template' => "{label}\n{input}\n{hint}\n{error}",
+                    // ])
+                    // ->dropDownList($academicList, ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
+                    // )->label(FALSE);
             ?>
                 </div>
             </div>
-        </div>
-        <div class="form-grider design1">
+        </div> -->
+        <!-- <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
             
-            <?=
-                    $form->field($model, 'blockCode', [
-                        'template' => "{label}\n{input}\n{hint}\n{error}",
-                    ])
-                    ->dropDownList($blockCodeList, ['class' => 'chzn-select', 'prompt' => 'Select Block']
-                    )->label(FALSE);
+            <?= ''
+                    // $form->field($model, 'blockCode', [
+                    //     'template' => "{label}\n{input}\n{hint}\n{error}",
+                    // ])
+                    // ->dropDownList($blockCodeList, ['class' => 'chzn-select', 'prompt' => 'Select Block']
+                    // )->label(FALSE);
             ?>
                 </div>
             </div>
-        </div>
+        </div> -->
          <div class="filters-wrapper__action">
             <div class="adm-c-button cml-10">
                 <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>

@@ -335,7 +335,7 @@ class OtherTransaction extends BaseOtherTransaction
             \common\models\StudentFee::PAYMENT_MODE_UBI => 'UBI',
             \common\models\StudentFee::PAYMENT_MODE_IDBI => 'IDBI',
             \common\models\StudentFee::PAYMENT_MODE_HDFC => 'HDFC',
-            \common\models\StudentFee::PAYMENT_MODE_ICICI => 'ICICI',
+            // \common\models\StudentFee::PAYMENT_MODE_ICICI => 'ICICI',
             \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET => 'CSC WALLET'
         ];
     }

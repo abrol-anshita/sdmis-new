@@ -14,14 +14,16 @@ $this->title = 'Admission Status';
 $eserviceList = \common\models\Eservice::getList();
 $studentExamFee = StudentFee::getStudentExamFee($studentModel['id']);
 $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
-$examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
-    'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
-    'resultCount' => ModelCache::RETURN_ALL,
-    'joinWithSubject' => 'innerJoin',
-    'orderBy' => ['subject.code' => SORT_ASC],
-    'academicYearCode' => $activeExamBlock['academicYearCode'],
-    'blockCode' => $activeExamBlock['blockCode']
-]);
+if(isset($activeExamBlock) && !empty($activeExamBlock)){
+    $examSubjects = StudentExamSubject::findByStudentId($studentModel['id'], [
+        'selectCols' => ['student_exam_subject.*', 'subject.name as subjectName'],
+        'resultCount' => ModelCache::RETURN_ALL,
+        'joinWithSubject' => 'innerJoin',
+        'orderBy' => ['subject.code' => SORT_ASC],
+        'academicYearCode' => $activeExamBlock['academicYearCode'],
+        'blockCode' => $activeExamBlock['blockCode']
+    ]);
+}
 
 $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId($studentModel['id'], [
     'selectCols' => ['student_exam_subject_archieve.*', 'subject.name as subjectName'],
@@ -241,7 +243,7 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                             </li> 
                             <li class="single">
                                 <span class="is__review-section__list--field">Board</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\Board::getName($studentModel['previous_board']); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentModel['previous_board']) ? \common\models\Board::getName($studentModel['previous_board']) : NULL; ?></span>
                             </li>
 
                         </ul>    
@@ -295,7 +297,8 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                 <th>Tma Submission Status</th>
                                                 <th>Allocation Status</th>
                                                 <th>Evaluation Status</th>
-                                                <th>Marks</th>
+                                                <th>TMA Marks</th>
+                                                <!-- <th>Weightage Marks</th> -->
                                                 <th>View Tma</th>
                                                 <th>TMA Upload Date</th>
                                                   <?php endif; ?>
@@ -340,6 +343,11 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                         
                                                         echo !empty($subject['tma_marks']) ? $subject['tma_marks'] :'-';  ?>
                                                     </td>
+                                                    <!-- <td>
+                                                        </?php 
+                                                        
+                                                        echo !empty($subject['tma_weightage_marks']) ? round($subject['tma_weightage_marks'], 1) :'-';  ?>
+                                                    </td> -->
                                                     <td>
                                                     <?php
                                                         $urlTma = Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['/home/tma-marks', 'studentId' => $studentModel['id'], 'subjectCode' => $subject['subject_code']]),['class' => 'media',
@@ -425,6 +433,7 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                             </div>   
                         </div>
                     <?php } ?>
+                    
                     <?php if (!empty($examSubjects)) { ?>    
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Public Exam Subjects</span></div>
@@ -480,9 +489,9 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                     <?php if(!empty($studentTransaction)): ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Transaction Details</span></div>
-                            <div class="table__structure">
-                                <div class="table-responsive">
-                                    <table class="table">
+                           
+                            <div class="table-responsive-sm table-scroll">          
+                            <table class="table table-bordered">
                                         <thead>
                                             <tr>
                                                 <th>#</th>
@@ -495,6 +504,9 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                 <th>Status</th>
                                                 <th>Consumed</th>
                                                 <th>Transaction Date</th>
+                                                <th>Is Chargeback</th>
+                                                <th>Chargeback Remark</th>
+                                                
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -503,18 +515,20 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                                                     <td><?= ++$key; ?></td>
                                                     <td><?= $value['transaction_id']; ?></td>
                                                     <td><?= $value['gateway_id']; ?></td>
-                                                    <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
+                                                    <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?> <?= $value['module'] == \common\models\StudentFee::MODULE_EXAM_FEE && !empty($value['isFaExam']) && $value['isFaExam'] == 1 ? ' ( FA )' : '' ?></td>
                                                     <td><?= $value['type'] ?></td>
                                                     <td><?= $value['amount'] ?></td>
                                                     <td><?= $value['payment_mode'] ?></td>
                                                     <td><?= $value['status'] ?></td>
                                                     <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
                                                     <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+                                                    <td><?= ($value['is_chargeback'] == 1)? 'Yes':'No' ; ?></td>
+                                                    <td><?= $value['chargeback_remark']; ?></td>
                                                 </tr>
                                             <?php endforeach; ?>
                                         </tbody>
                                     </table>
-                                </div>
+                                
                             </div>   
                         </div>
                     <?php endif; ?>

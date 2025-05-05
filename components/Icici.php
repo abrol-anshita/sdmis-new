@@ -8,6 +8,8 @@
 
 namespace components;
 
+use common\models\LogTransaction;
+
 /**
  * Description of Icici
  *
@@ -72,8 +74,9 @@ class Icici extends \yii\base\Component
         curl_setopt($ch, CURLOPT_HEADER, FALSE);
         $response = curl_exec($ch);
         curl_close($ch);
+        LogTransaction::savePgResponse(null, null, $transactionId, $response);
+        $data = [];
         if(!empty($response)){
-            $data = [];
             $response = explode('&', $response);
             foreach ($response as $key => $value) {
                 $arr = explode('=', $value);

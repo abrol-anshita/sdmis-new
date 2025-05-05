@@ -10,8 +10,13 @@ $this->registerJs('ExamFeeController.selectSubject();');
 $title = '';
 $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
 if(!empty($activeExamBlock)){
-    $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
+    $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May Examination ". $activeExamBlock['academicYearCode'] : "Oct-Nov Examination ". $activeExamBlock['academicYearCode'];
     //$title = Yii::$app->params['public.exam.label'];
+}
+if($isFaExam){
+    $fa = 'FA';
+}else{
+    $fa = '';
 }
 ?>
 <?php
@@ -32,7 +37,7 @@ $form = ActiveForm::begin([
                         <div class="inner__wrapper static__inner">
                             <div class="row">
                                 <div class="col-12">
-                                    <div class="inner__wrapper__head text-center">Exam Fee Submission <?= $title;?> Examination</div>
+                                    <div class="inner__wrapper__head text-center"><?= $fa ?> Exam Fee Submission <?= $title;?></div>
                                     <div class="inner__wrapper__main">
                                         <div class="page__head m-0 mb-4">
                                             <div class="page__head-detail">
@@ -70,12 +75,12 @@ $form = ActiveForm::begin([
                                                     <?php if(!empty($studentModel->x_passing_month)): ?>
                                                         <tr>
                                                             <td><strong>Xth Passing Month</strong></td>  
-                                                            <td><?= $studentModel->x_passing_month == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></td>  
+                                                            <td><?= $studentModel->x_passing_month == \common\models\Student::X_PASSING_MONTH_APRIL ? 'April' : 'October'; ?></td>  
                                                         </tr>
                                                     <?php endif;?>
                                                     <?php if(!empty($paidSubjects)): ?>
                                                         <tr>
-                                                            <td><strong>Exam Fees Paid Subjects</strong></td>  
+                                                            <td><strong><?= $fa ?> Exam Fees Paid Subjects</strong></td>  
                                                             <td>
                                                                 <?php foreach ($paidSubjects as $paidSubject): ?>
                                                                     <?= $paidSubject. "<br>" ?>
@@ -138,7 +143,7 @@ $form = ActiveForm::begin([
 
                                                                                                                 <div class="page__head-detail">
                                                     <span>Dear Learners of Senior Secondary Course (Class 12th),</span></br></br>                                                            
-                                                    <span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th after October 2022(April 2023, Oct 2023 or April 2024) and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in Oct-Nov 2024 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
+                                                    <span>Kindly note that there should be minimum two year gap between passing 10th and passing 12th class hence, it is the responsibility of the learners (who have passed class 10th after April 2023(Oct 2023, April 2024 or Oct 2024) and are registered to appear in class 12th) to submit the exam fee for not more than 4 subjects for the public exams for Senior Secondary courses to be held in April-May 2025 session. Result of the learners who submit the fee for more then 4 subjects will not be declared if the mandatory gap of two years as mentioned above is not completed. For details, you may refer the Prospectus available on the website.</span> 
                                                 </div> 
                                             </div> 
                                                                 <div class="row">

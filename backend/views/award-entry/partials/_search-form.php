@@ -61,7 +61,7 @@ $showSearchCls = (isset($searchParams['OndemandSearch']) && array_filter($search
                 </div>
             </div>
         </div>
-        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()): ?>
+        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">

@@ -47,7 +47,7 @@ $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
                                 [
                                         'attribute' => 'regional_code',
                                         'header' => 'Regional Code',
-                                        'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                        'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()),
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model){
                                             return PublicExamCenter::getRegionalCenter($model->publicExamCenterCode);

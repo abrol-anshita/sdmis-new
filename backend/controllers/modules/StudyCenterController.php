@@ -35,6 +35,7 @@ class StudyCenterController extends StudentController
         }
 
         $this->studyCenterId = $userConnectionModel['study_center_id'];
+        $this->regionalCode = $userConnectionModel['regional_code'];
         
     
         return parent::beforeAction($action);
@@ -53,6 +54,7 @@ class StudyCenterController extends StudentController
         }
         
         $this->approved = TRUE;
+        $this->isObeStudyCentre = $studyCenterModel['category'] == StudyCenter::CATEGORY_OBE ? TRUE : FALSE;
         return parent::actionIndex();
     }
     
@@ -761,7 +763,7 @@ class StudyCenterController extends StudentController
             'regionalCode' => $studyCenterModel['regional_center_code'],
             'blockCode' => $pcpBatchModel->block_code,
             'courseCode' => $pcpBatchModel->course_code,
-            'mediumCode' => $pcpBatchModel->medium_code,
+            //'mediumCode' => $pcpBatchModel->medium_code,
             'subjectCode' => $pcpBatchModel->subject_code,
             'academicYearCode' => $pcpBatchModel->academic_year_code
         ];
@@ -873,6 +875,8 @@ class StudyCenterController extends StudentController
         if (!Yii::$app->user->can(AuthItem::STUDY_CENTER_RENEWAL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        
         
         $scParams['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
         $studyCenterModel = StudyCenter::findById($this->studyCenterId, $scParams);
@@ -880,6 +884,8 @@ class StudyCenterController extends StudentController
         if(!$isRequired){
             // throw new \components\exceptions\AppException("You are not eligible for this action");
         }
+
+        return $this->redirect(['/study-center/other-login?guid='.$studyCenterModel->guid.'&link=1']);
         
    // \common\models\OtherFee::processAfterSuccessfullPayment();exit;
         $model = new \backend\models\RenewalForm;

@@ -43,6 +43,11 @@ class AuthItemSearch extends AuthItem
     public function search($params)
     {
         $query = AuthItem::find();
+        $query->select([
+            'auth_item.*',
+            new \yii\db\Expression('COUNT(auth_assignment.user_id) as userCount'),
+        ]);
+        $query->leftJoin('auth_assignment','auth_assignment.item_name=auth_item.name');
 
         // add conditions that should always apply here
 
@@ -61,6 +66,7 @@ class AuthItemSearch extends AuthItem
         ]);
       
         $query->andFilterWhere(['like', 'name', $this->name]);
+        $query->groupBy('auth_item.name');
 
         return $dataProvider;
     }

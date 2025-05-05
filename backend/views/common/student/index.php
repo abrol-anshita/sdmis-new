@@ -4,16 +4,31 @@
    use \yii\helpers\Url;
    use common\models\Student;
    use yii\bootstrap\ActiveForm;
-   
+   use common\models\search\StudentSearch;
+   use common\models\StudentDocument;
+
    $studyCenterIsNodal = (isset($isNodal)) ? true : false;
    Yii::$app->session->set('backUrl', Url::current([], TRUE));
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
    $identityTypes = \frontend\models\RegistrationForm::getIdentityType();
    $queryString = '';
    $role = '';
+
+   $coursesData = components\Helper::buildModelData(\common\models\Course::getAll(['selectCols' => ['code','name']]),'code');
+   $streamData = components\Helper::buildModelData(\common\models\Stream::getAll(['selectCols' => ['code','name']]),'code');
+   $blockData = components\Helper::buildModelData(\common\models\Block::getAll(['selectCols' => ['code','name']]),'code');
+   $stateData = components\Helper::buildModelData(\common\models\location\State::getAll(['selectCols' => ['code','name']]),'code');
+   $religionData = components\Helper::buildModelData(\common\models\ListType::getAll(['selectCols' => ['id','name'],'type' => \common\models\ListType::RELIGION]),'id');
+   $mediumData = components\Helper::buildModelData(\common\models\Medium::getAll(['selectCols' => ['code','name']]),'code');
+   $tradeData = components\Helper::buildModelData(\common\models\Trade::getAll(['selectCols' => ['id','name']]),'id');
+
+   $activeBlockDataByStreamCode = [];
+
     if(!empty(\Yii::$app->request->queryParams)) {
        $queryString = '?'.http_build_query(\Yii::$app->request->queryParams);
     }
+    $isObeStudyCentre = isset($isObeStudyCentre) ? $isObeStudyCentre : false;
+    $showBulkExamReg = ( $searchModel->stream_code == \common\models\Stream::STREAM_5CODE) ? true : false;
    
     $actionDropdown = '';
     if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() ) {
@@ -77,6 +92,7 @@
         . "<option value=''>Select Action</option>"
         . "<option value='sendMessage'>Send Message</option>"
         . "<option value='sendEmail'>Send Email</option>"
+        . ( ( $isObeStudyCentre && Yii::$app->user->can(\common\models\AuthItem::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM) ) ? "<option value='bulkExamReg'>Bulk Register For Exam</option>" : "")
         . "<option value='buldIdCard'>Bulk Id-Card</option>";
         
         // && Yii::$app->user->isForeignStudyCenter() - This conditon removed on Sep 28,2022
@@ -186,19 +202,22 @@
                                 elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_REJECTED) {
                                     return ['class' => 'bg__red'];
                                 }
-                                elseif ($model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
+                                elseif ( $model->application_status == common\models\Student::APPLICATION_PERMANENTLY_REJECTED) {
                                     return ['class' => 'bg__red'];
                                 }
                                 elseif ($model->application_status == common\models\Student::APPLICATION_STATUS_DOC_REQUIRED) {
+                                    // if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_RE_UPLOADED,explode(',', $model->studentDocumentStatus))) {
                                     if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
                                         return ['class' => 'bg__orange'];
                                     }
                                     return ['class' => 'bg__yellow'];
                                 }
-                                else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
+                                // else if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_REJECTED_YES,explode(',', $model->studentDocumentStatus))) {
+                                    else if (common\models\StudentDocument::isRejectedDocument($model->id)) {
                                     return ['class' => 'bg__yellow'];
                                 }
-                                else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
+                                // else if (!empty($model->studentDocumentStatus) && in_array(StudentDocument::IS_RE_UPLOADED,explode(',', $model->studentDocumentStatus))) {
+                                    else if (common\models\StudentDocument::isReUploadedDocument($model->id)) {
                                     return ['class' => 'bg__orange'];
                                 }  
                             },
@@ -214,7 +233,16 @@
                                 [
                                     'class' => 'yii\grid\CheckboxColumn',
                                     'name' => 'id',
-                                    'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                    // 'checkboxOptions' => ['class' => 'checkboxMessages', 'label' => '<span></span>', 'labelOptions' => ['class' => 'custom-checkbox']],
+                                    'checkboxOptions' => function ($model, $key, $index, $column) {
+                                        return [
+                                            'class' => 'checkboxMessages',
+                                            'label' => '<span></span>', 
+                                            'labelOptions' => ['class' => 'custom-checkbox'],
+                                            'data-year-code' => $model->academic_year_code,
+                                            'data-status' => $model->application_status,
+                                        ];
+                                    },
                                     'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasNodalCenterRole() || 
                                     Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasProjectManagerJEURole() ||
                                     Yii::$app->user->hasStudyCenterRole()),
@@ -280,14 +308,36 @@
                                     }
                                 ],
                                 [
-                                    'attribute' => 'is_special_category',
+                                    'attribute' => 'is_exam_fee',
+                                    'label' => 'Registered For Exam',
+                                    'filter' => false,
+                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'contentOptions' => [
+                                        'class' => 'text-center'
+                                    ],
+                                    'visible' => ( $isObeStudyCentre ? true : false ),
+                                    'value' => function ($model) {
+                                        return $model->stream_code == \common\models\Stream::STREAM_5CODE ? ($model->is_exam_fee == Student::EXAM_FEE_ELIGIBLE ? 'Yes' :  'No') : '';
+                                    }
+                                ],
+                                [
+                                    'attribute' => 'admission_type',
                                     'label' => 'Admission Type',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
-                                        return Student::getSpecialCategory($model);
+                                        return Student::getAdmissionType($model->admission_type);
                                     }
                                 ],
+                                // [
+                                //     'attribute' => 'is_special_category',
+                                //     'label' => 'Special Category',
+                                //     'filter' => false,
+                                //     'sortLinkOptions' => ['class' => 'sort'],
+                                //     'value' => function ($model) {
+                                //         return Student::getSpecialCategory($model);
+                                //     }
+                                // ],
                                 
                                 [
                                     'attribute' => 'reference_no',
@@ -318,8 +368,8 @@
                                     'label' => 'Stream',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return (isset($model->streamCode->name)) ? $model->streamCode->name. ' ' . $model->blockCode->name : '';
+                                    'value' => function ($model) use($streamData, $blockData) {
+                                        return isset( $streamData[$model->stream_code]['name'] ) ? ( $streamData[$model->stream_code]['name'] . ( isset($blockData[ $model->block_code ]['name']) ? ' ' . $blockData[ $model->block_code ]['name']  : '' ) ) : '';
                                     }
                                 ],
                                 [
@@ -327,8 +377,8 @@
                                     'label' => 'Course',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->courseCode->name) ? $model->courseCode->name : '';
+                                    'value' => function ($model) use($coursesData) {
+                                        return isset( $coursesData[$model->course_code]['name'] ) ? $coursesData[$model->course_code]['name'] : '';
                                     }
                                 ],
                                 
@@ -337,28 +387,27 @@
                                     'label' => 'State',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return  isset($model->stateCode->name) ? $model->stateCode->name : '';
+                                    'value' => function ($model) use($stateData) {
+                                        return isset( $stateData[$model->state_code]['name'] ) ? $stateData[$model->state_code]['name'] : '';
                                     }
                                 ],
-
                                 [
                                     'attribute' => 'religion_id',
                                     'label' => 'Religion',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->religion->name) ? $model->religion->name: '';
+                                    'value' => function ($model) use ($religionData) {
+                                        return isset( $religionData[$model->religion_id]['name'] ) ? $religionData[$model->religion_id]['name'] : '';
                                     }
                                 ],
-
+                                
                                 [
                                     'attribute' => 'medium_code',
                                     'label' => 'Medium',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->mediumCode->name) ? $model->mediumCode->name: '';
+                                    'value' => function ($model) use($mediumData) {
+                                        return isset( $mediumData[$model->medium_code]['name'] ) ? $mediumData[$model->medium_code]['name'] : '';
                                     }
                                 ],
                                 [
@@ -370,7 +419,7 @@
                                 [
                                     'attribute' => 'email',
                                     'filter' => false,
-                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return \components\Helper::emailMasking($model->email);
@@ -379,7 +428,7 @@
                                 [
                                     'attribute' => 'mobile_no',
                                     'filter' => false,
-                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return \components\Helper::mask($model->mobile_no, 0, 7);
@@ -390,8 +439,8 @@
                                     'label' => 'Trade',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
-                                    'value' => function ($model) {
-                                        return isset($model->trade->name) ? $model->trade->name: '';
+                                    'value' => function ($model) use($tradeData) {
+                                        return isset( $tradeData[$model->trade_id]['name'] ) ? $tradeData[$model->trade_id]['name'] : '';
                                     }
                                 ],
                                 [
@@ -418,7 +467,7 @@
                                     'label' => 'Book Status',
                                     'format' => 'raw',
                                     'filter' => false,
-                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole() || Yii::$app->user->hasAdminViewRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         if ($model->is_books_sent) {
@@ -432,7 +481,7 @@
                                     'label' => 'Is Book Received',
                                     'format' => 'raw',
                                     'filter' => false,
-                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole() || Yii::$app->user->hasAdminViewRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         if ($model->is_books_received == common\models\Student::IS_BOOKS_RECEIVED_YES) {
@@ -446,7 +495,7 @@
                                     'label' => 'Books Received Date',
                                     'format' => 'raw',
                                     'filter' => false,
-                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole() || Yii::$app->user->hasAdminViewRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return !empty($model->books_received_response_date) ? $model->books_received_response_date : '';
@@ -457,7 +506,7 @@
                                     'label' => 'Book Tracking No',
                                     'format' => 'raw',
                                     'filter' => false,
-                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole()),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMPDDRole() || Yii::$app->user->hasAdminViewRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return !empty($model->tracking_no) ? $model->tracking_no : '';
@@ -467,7 +516,7 @@
                                     'attribute' => 'admin_action',
                                     'filter' => false,
                                     'format' => 'raw',
-                                    'visible' => (Yii::$app->user->hasAdminRole()),
+                                    'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) {
                                         return Html::a("<span class='badge badge-info'><span class='title'>logs</span></span>", [yii\helpers\Url::toRoute(['activity', 'guid' => $model->guid])], ['class' => 'FeeDetail', 'title' => 'View Detail', 'target' => '_blank']);
@@ -479,8 +528,8 @@
                                     'visibleButtons'=>[
                                         //'view' => !Yii::$app->user->hasAccountantRole(),
                                         'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
-                                        'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole()),
-                                        'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
+                                        'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasAdminViewRole()),
+                                        'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasAdminViewRole(),
                                         'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() ||
                                                     Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasNepiaMakerRole() || Yii::$app->user->hasOnDemandCheckerRole(),
                                         'transaction' => Yii::$app->user->hasAccountantRole(),
@@ -488,12 +537,13 @@
                                         'processPayment' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasStudyCenterRole()),
                                         'processReference' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() ||  Yii::$app->user->hasOnDemandMakerRole()),
                                             'result_entry' => (Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasStudyCenterRole()) ,
+                                        'bulkExamRegSingle' => (Yii::$app->user->can(\common\models\AuthItem::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM) && $isObeStudyCentre)
                                         //'call' =>  Yii::$app->user->hasAdminRole() ||Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole(),
                                     ],
                                     'template' => '<div class="action-bars dropdown show">'
                                     . '<a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a>'
                                     . '<ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">'
-                                    . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}{re-register}{user-activity}'
+                                    . '{view}{bookStatus}{pcp-hall-ticket}{hall-ticket}{id-card}{transaction}{print}{login}{call}{processPayment}{processReference}{delete}{result_entry}{re-register}{user-activity}{bulkExamRegSingle}'
                                     . '</ul>'
                                     . '</div>',
                                     'buttons' => [
@@ -546,6 +596,18 @@
                                             }
                                             return '';
                                         },
+                                        'bulkExamRegSingle' => function ($url, $model, $key) use ($showBulkExamReg) {
+                                            if(!empty($showBulkExamReg) && $model->application_status == Student::APPLICATION_STATUS_APPROVED) {
+                                                $class = ''; 
+                                                $text = 'Register For Exam';
+                                                if($model->is_exam_fee == Student::EXAM_FEE_ELIGIBLE){
+                                                    $class = 'deRegister';
+                                                    $text = 'De-Register From Exam';
+                                                }
+                                                return '<li><a  class="dropdown-item js-bulkExamRegSingle '.$class.'" href="javascript:;" data-id="'.$model->id.'"><i class="icon fa fa-check-square"></i>'.$text.'</a></li>';
+                                            }
+                                            return '';
+                                        },
                                         'delete' => function ($url, $model, $key) {
                                             return '<li class="red"><a  class="dropdown-item deleteConfirmation" href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '"><i class="icon fa fa-trash"></i> Delete</a></li>';
                                         },
@@ -560,13 +622,20 @@
                                         'user-activity' => function ($url, $model, $key) {
                                             return '<li><a  class="dropdown-item" href="' . yii\helpers\Url::toRoute(['comment', 'guid' => $model->guid]) . '" target ="_blank"><i class="icon fa fa-key"></i> User Activity</a></li>';
                                         },
-                                        're-register' => function ($url, $model, $key) {
-
-                                            $activeAcademicYear = \common\models\AcademicYear::getActiveAcademicYearCode($model->stream_code);
-                                            $activeBlock = \common\models\Block::getActiveBlock($model->stream_code);
-                                            $yearDiff = $activeAcademicYear - $model->academic_year_code;
-                                            if ($yearDiff >= 5 && $activeBlock == $model->block_code) {
-                                                return '<li class="red"><a  class="dropdown-item js-re-register" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-registered"></i> Re-Register Student</a></li>';
+                                        're-register' => function ($url, $model, $key) use(&$activeBlockDataByStreamCode) {
+                                            $activeAcademicYear = $activeBlockCode = null; 
+                                            if(!isset($activeBlockDataByStreamCode[ $model->stream_code ])){
+                                                $data = \common\models\Block::getActiveBlockDate($model->stream_code);
+                                                $data['academic_year_code'] = !empty($data['academic_year_code']) ? $data['academic_year_code'] : date('Y');
+                                                $activeBlockDataByStreamCode[ $model->stream_code ] = $data;
+                                            }
+                                            if(!empty($activeBlockDataByStreamCode[ $model->stream_code ]['academic_year_code']) && !empty($activeBlockDataByStreamCode[ $model->stream_code ]['block_code'])){
+                                                $activeAcademicYear = $activeBlockDataByStreamCode[ $model->stream_code ]['academic_year_code'];
+                                                $activeBlockCode = $activeBlockDataByStreamCode[ $model->stream_code ]['block_code'];
+                                                $yearDiff = $activeAcademicYear - $model->academic_year_code;
+                                                if ($yearDiff >= Student::STUDENT_RE_REGISTER_YEARS_DIFF && $activeBlockCode == $model->block_code) {
+                                                    return '<li class="red"><a  class="dropdown-item js-re-register" href="javascript:;" data-guid="'.$model->guid.'"><i class="icon fa fa-registered"></i> Re-Register Student</a></li>';
+                                                }
                                             }
                                         },
                             ],

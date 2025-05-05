@@ -25,6 +25,13 @@ class StudentEservice extends BaseStudentEservice
     const DELIVERY_BY_HAND = 1;
     const DELIVERY_BY_POST = 2;
 
+    public $academicYearCode;
+    public $studentCourseCode;
+    public $studentName;
+    public $referenceNo;
+    public $enrollmentNo;
+    public $studentGuid;
+
     /**
      * @inheritdoc
      */
@@ -90,7 +97,11 @@ class StudentEservice extends BaseStudentEservice
         }
 
         if (isset($params['studentId'])) {
-            $modelAQ->andWhere($tableName . '.student_id =:studentId', [':studentId' => $params['studentId']]);
+            if(is_array($params['studentId'])){
+                $modelAQ->andWhere(['IN', $tableName . '.student_id', $params['studentId']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.student_id=:studentId', [':studentId' => $params['studentId']]);
+            }
         }
 
         if (isset($params['eserviceId'])) {
@@ -334,12 +345,15 @@ class StudentEservice extends BaseStudentEservice
 
     public static function addSubjects($subjectCode, $studentId)
     {
-        self::isEligibleForAddSubjectOrToc($studentId, Eservice::ADD_SUBJECT);
+        $elegibilityCheck = self::isEligibleForAddSubjectOrToc($studentId, Eservice::ADD_SUBJECT);
+        if(!$elegibilityCheck){
+            throw new \components\exceptions\AppException("You are not Elegible!!", 403);
+        }
         $data = array();
         $data['studentId'] = $studentId;
         $data['subjectCode'] = $subjectCode;
         if (empty($data['subjectCode'])) {
-            return;
+            throw new \components\exceptions\AppException("Subject not found!!", 403);
         }
         $studentSubjectModel = new StudentSubject();
         $studentSubjectModel->saveRecord($data);
@@ -502,13 +516,15 @@ class StudentEservice extends BaseStudentEservice
                     Eservice::RELIGION_CHANGE,
                     Eservice::PREV_QUALIFICATION_CHANGE,
                     Eservice::GUARDIAN_NAME_CHANGE,
-                    Eservice::GUARDIAN_NAME_CORRECTION .
+                    Eservice::GUARDIAN_NAME_CORRECTION,
                     Eservice::STUDY_MEDIUM_CHANGE,
                     Eservice::PHOTOGRAPH_CHANGE,
                     Eservice::DOB_CORRECTION,
                     Eservice::DOB_CHANGE,
                     Eservice::SOCIAL_CATEGORY_CHANGE,
-                    Eservice::DISABILITY_CHANGE))) {
+                    Eservice::DISABILITY_CHANGE,
+                    Eservice::REMOVE_SUBJECT,
+                    Eservice::REMOVE_TOC))) {
             if (\Yii::$app->id == "app-frontend") {
                 Yii::$app->email->sendCorrectionChangeSuccessEmail($studentEserviceId);
             }
@@ -897,7 +913,14 @@ class StudentEservice extends BaseStudentEservice
         $address->pincode = $newDetails->pincode;
         $address->telephone = $newDetails->telephone;
         $address->std_code = $newDetails->std_code;
-        $address->save();
+        if($address->save()){
+            $studentModal = Student::findById($studentId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+            
+            $studentModal->same_as_permanent_address = Student::NOT_SAME_AS_PERMANENT_ADDRESS;
+            $studentModal->save();
+        }
     }
 
     public static function getRequestYears()
@@ -920,7 +943,7 @@ class StudentEservice extends BaseStudentEservice
         if (($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_X && $studentModel->course_code == \common\models\Course::SECONDARY && $studentModel->previous_qualification_status == Student::PREVIOS_QUAL_STATUS_PASS) || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_XII && $studentModel->course_code == \common\models\Course::SENIOR_SECONDARY && $studentModel->previous_qualification_status == Student::PREVIOS_QUAL_STATUS_PASS) || ($studentModel->previous_qualification_id == \common\models\ListType::PREV_QUAL_MORE_XII)) {
             $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($studentModel->course_code);
         }
-        else if ($studentModel->part_admission == \common\models\ListType::PART_ADMISSION_YES) {
+        else if ($studentModel->part_admission == \common\models\ListType::IS_PART_ADMISSION_YES) {
             $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($studentModel->course_code);
         }
         else {
@@ -941,6 +964,7 @@ class StudentEservice extends BaseStudentEservice
                 }
             }
         }
+        return true;
     }
 
     public static function checkPendingRequests($studentId, $eserviceId)

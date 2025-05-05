@@ -48,13 +48,13 @@ class Medium extends BaseMedium
             \components\behaviors\GuidBehavior::className()
         ];
     }
-    
+
     public function afterSave($insert, $changedAttributes)
     {
         (new caching\ModelCache(self::className(), ['forceCache' => true]))->removeModelCache();
         return parent::afterSave($insert, $changedAttributes);
     }
-    
+
     private static function findByParams($params = [])
     {
         $modelAQ = self::find();
@@ -62,26 +62,40 @@ class Medium extends BaseMedium
 
         if (isset($params['selectCols']) && !empty($params['selectCols'])) {
             $modelAQ->select($params['selectCols']);
-        }
-        else {
-            $modelAQ->select($tableName.'.*');
+        } else {
+            $modelAQ->select($tableName . '.*');
         }
 
         if (isset($params['code'])) {
-            $modelAQ->andWhere($tableName.'.code =:code', [':code' => $params['code']]);
+            if(is_array($params['code'])){
+                $modelAQ->andWhere(['IN', $tableName . '.code', $params['code']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.code =:code', [':code' => $params['code']]);
+            }
         }
 
         if (isset($params['guid'])) {
-            $modelAQ->andWhere($tableName.'.guid =:guid', [':guid' => $params['guid']]);
+            $modelAQ->andWhere($tableName . '.guid =:guid', [':guid' => $params['guid']]);
         }
         
-//        if (isset($params['courseCode'])) {
-//            $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
-//        }
+        // if (isset($params['courseCode'])) {
+        //     $modelAQ->andWhere($tableName.'.course_code =:courseCode', [':courseCode' => $params['courseCode']]);
+        // }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
-    
+
+    /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
+    }
+
     public static function findByCode($code, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['code' => $code], $params));
@@ -91,25 +105,26 @@ class Medium extends BaseMedium
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
-    
+
     public static function getMediumList($params = [])
     {
         return self::findByParams($params);
     }
-    
-    public static function getStudyMediumDropdown($courseCode = NULL, $params =[])
+
+    public static function getStudyMediumDropdown($courseCode = NULL, $params = [])
     {
         $queryParams = [
             'selectCols' => [
-                'medium.code', 'medium.name'
+                'medium.code',
+                'medium.name'
             ],
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => 'all',
             'forceCache' => true
         ];
-        if(!empty($courseCode)) {
-          $queryParams['courseCode'] = $courseCode;
+        if (!empty($courseCode)) {
+            $queryParams['courseCode'] = $courseCode;
         }
         $mediumModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         $list = [];
@@ -118,24 +133,24 @@ class Medium extends BaseMedium
                 $list[$value['code']] = $value['name'];
             }
         }
-       
+
         return $list;
     }
-    
+
     public static function getName($code, $params = [])
     {
         $data = self::findByCode($code, $params);
-        if(!empty($data)){
+        if (!empty($data)) {
             return $data['name'];
         }
         return 'Invalid Value';
     }
-    
+
     public static function getMediumCodeByName($mediumName)
     {
         $data = self::find()->where('name LIKE :query')
-                ->addParams([':query'=> '%'.$mediumName.'%'])->one();
-        if(!empty($data)){
+            ->addParams([':query' => '%' . $mediumName . '%'])->one();
+        if (!empty($data)) {
             return $data['code'];
         }
         return '';

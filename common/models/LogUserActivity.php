@@ -27,6 +27,9 @@ class LogUserActivity extends BaseLogUserActivity
     const MAX_ATTEMPTS = 4;
     const ACCOUNT_LOCKING_MINUTES = '5';
 
+    public $studentName;
+    public $userUsername;
+
     public function behaviors()
     {
         return [

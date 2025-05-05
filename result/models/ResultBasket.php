@@ -5,6 +5,7 @@ namespace result\models;
 use Yii;
 use yii\helpers\ArrayHelper;
 use common\models\base\ResultBasket as BaseResultBasket;
+use common\models\ListType;
 use common\models\Student;
 use Exception;
 
@@ -217,6 +218,7 @@ class ResultBasket extends BaseResultBasket
             try {
 
                 $resultBasket = ResultBasket::findById($resultId);
+                // print_r($resultBasket);die;
                 if (empty($resultBasket)) {
                     throw new \components\exceptions\AppException('Record not found.');
                 }
@@ -347,7 +349,8 @@ class ResultBasket extends BaseResultBasket
                     // 'exam_month' => $resultExamMonth,
                     'exam_month' => $resultStats['exam_block'],
                     'penalty_tag' => $resultBasket['OLTAG'],
-                    'is_improvement' => $resultBasket['OLIND']
+                    'is_improvement' => $resultBasket['OLIND'],
+                    'result_date' => $resultStats['result_date']
                 ];
                 
                 //Check Enrollment number is exist or not
@@ -449,16 +452,24 @@ class ResultBasket extends BaseResultBasket
 
                 $flag = strtoupper(trim($resultBasket["OLRES$i"]));
                 $result_category = null;
+                $result_type = null;
                 if (ArrayHelper::isIn($flag, $passResultFlag)) {
                     $result_category = ResultSubject::PASS;
+                    $result_type = ListType::RESULT_SUBJECT_PASS;
                 }
                 else if (ArrayHelper::isIn($flag, $absentResultFlag)) {
                     $result_category = ResultSubject::ABSENT;
+                    $result_type = ListType::RESULT_SUBJECT_ABSENT;
                 }
                 else if (ArrayHelper::isIn($flag, $failResultFlag)) {
                     $result_category = ResultSubject::FAIL;
+                    $result_type = ListType::RESULT_SUBJECT_FAIL;
                 }
-                $model->is_result = $flag;
+
+                $listTypeId = ListType::getListTypeIdByName($flag, ['type' => $result_type]);
+
+                $model->is_result = $listTypeId;
+                $model->result_val = $flag;
 
                 $isSubExamAttempt = 1;
                 // if (isset($resultBasket["olach$i"]) && !empty($resultBasket["olach$i"]) && ArrayHelper::isIn($resultBasket["olach$i"], $prevAttempt)) {

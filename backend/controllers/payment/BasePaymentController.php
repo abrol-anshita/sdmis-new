@@ -34,7 +34,7 @@ class BasePaymentController extends \backend\controllers\HomeController
     protected $studyCentreId = null;
     protected $logTransactionId = null;
     private $obj;
-    private $sessionKey = '_payment';
+    public $sessionKey = '_payment';
 
     const GATEWAY_PAYU = 'payu';
     const GATEWAY_CSC = 'csc';
@@ -314,6 +314,11 @@ class BasePaymentController extends \backend\controllers\HomeController
             if(!$hasStudyCenter){
                 throw new AppException("Please select study centres for ". $studentModel->name);
             }
+
+            // check last payment date
+            if(!\common\models\BlockDate::isEligibleForPayment($studentId)){
+                throw new AppException('Payment for Stream-'.$studentModel->stream_code. ', Block-'. substr($studentModel->block_code, -1) . ' and Academic Year-'. $studentModel->academic_year_code .' has been closed !!');
+            }
         }
     }
 
@@ -323,9 +328,10 @@ class BasePaymentController extends \backend\controllers\HomeController
             $this->_setPayuConfig($paymentMethod);
         } else if ($this->integration === self::GATEWAY_CSC) {
             $this->_setCscConfig($paymentMethod);
-        } else if ($this->integration === self::GATEWAY_ICICI) {
-            $this->_setIciciConfig($paymentMethod);
-        }
+        } 
+        // else if ($this->integration === self::GATEWAY_ICICI) {
+        //     $this->_setIciciConfig($paymentMethod);
+        // }
     }
     
     /**

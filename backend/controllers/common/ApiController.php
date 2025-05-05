@@ -46,6 +46,25 @@ class ApiController extends \backend\controllers\AdminController
         $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $studyCenters, 'prompt' => 'Select Study Center']);
         return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
     }
+
+    public function actionGetObeStudyCenter()
+    {
+        $params = [];
+        $regionalCode = Yii::$app->request->post('regionalCenterCode');
+       
+
+        $sendByCode = false;
+        
+
+        if (!empty($regionalCode)) {
+            $params['regionalCenterCode'] = $regionalCode;
+        }
+        $params['studyCenterCategory'] = \common\models\StudyCenter::CATEGORY_OBE;
+
+        $studyCenters = \common\models\StudyCenter::getStudyCenterDropdown($params, $sendByCode);
+        $template = $this->renderPartial('/common/api/_dropdown.php', ['dropdownArr' => $studyCenters, 'prompt' => 'Select Study Center']);
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
     
     public function actionGetSubject()
     {

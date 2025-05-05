@@ -5,6 +5,7 @@ namespace common\models;
 use common\models\base\Subject as BaseSubject;
 use Yii;
 use yii\helpers\ArrayHelper;
+use common\models\Course;
 
 /**
  * Description of Subject
@@ -27,9 +28,13 @@ class Subject extends BaseSubject
     const ITI_TOC_LIMIT = 4;
     const IS_ITI_TOC = 1;
     const IS_AGNIVEER_SUBJECT = 1;
+    const IS_AGNIVEER_SUBJECT_NO = 0;
 
     const SUBJECT_INDIAN_SIGN_LANGUAGE = 230;
     const SUBJECT_FABRICATION_MODULING_AND_WELDING = 900;
+
+    // for SubjectSearch
+    public $courseName;
 
     public function rules()
     {
@@ -206,9 +211,43 @@ class Subject extends BaseSubject
             $modelAQ->{$params['joinWithCourse']}('course', 'course.code = subject.course_code');
         }
 
+        if (isset($params['isAgniveerSecAndSrSec'])) {
+            $modelAQ->andWhere(['OR', 
+                ['OR',
+                    ['IN', $tableName .'.course_code', [Course::SECONDARY, Course::SENIOR_SECONDARY]],
+                    ['=', $tableName .'.is_agneevir', self::IS_AGNIVEER_SUBJECT]
+                ],
+                
+            ]);
+            if (isset($params['joinWithCourseGroupSubject'])) {
+                $modelAQ->{$params['joinWithCourseGroupSubject']}('course_group_subject', 'course_group_subject.subject_code = subject.code');
+                
+                if (isset($params['joinWithCourseGroup'])) {
+                    $modelAQ->{$params['joinWithCourseGroup']}('course_group', 'course_group.id = course_group_subject.course_group_id');
+
+                    if ($params['isSpecialCategory']) {
+                        $modelAQ->andWhere(['IN', 'course_group.special_category_id', $params['isSpecialCategory']]);
+                    }
+                }
+            }
+        }
+
+        
+
         // echo $modelAQ->createCommand()->getRawSql();die;
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+     /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
     }
 
     public static function findByCode($code, $params = [])
@@ -291,6 +330,19 @@ class Subject extends BaseSubject
 
         if (isset($options['isAgniveerOnly'])) {
             $params['isAgniveerOnly'] = $options['isAgniveerOnly'];
+        }
+
+        if (isset($options['isAgniveerSecAndSrSec'])) {
+            $params['isAgniveerSecAndSrSec'] = $options['isAgniveerSecAndSrSec'];
+        }
+        if (isset($options['joinWithCourseGroupSubject'])) {
+            $params['joinWithCourseGroupSubject'] = $options['joinWithCourseGroupSubject'];
+        }
+        if (isset($options['joinWithCourseGroup'])) {
+            $params['joinWithCourseGroup'] = $options['joinWithCourseGroup'];
+        }
+        if (isset($options['isSpecialCategory'])) {
+            $params['isSpecialCategory'] = $options['isSpecialCategory'];
         }
 
         $subjects = self::findByParams($params);

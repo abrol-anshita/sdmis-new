@@ -16,6 +16,7 @@ class StudentController extends \api\controllers\cron\CronController
     public function actionIndex()
     {
         (new Student)->createStudentRefGeneratorJob();
+        // (new \common\models\LogStudentProfile)->syncPmVikasData(); // uncomment if need to check & process hourly 
 
         return "SUCCESS";
     }

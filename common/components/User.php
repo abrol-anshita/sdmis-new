@@ -21,6 +21,7 @@ class User extends \yii\web\User
     private $_studyCentre;
     private $_userRoles;
 
+    private $_currentUserRole = null;
     
     public function beforeLogin( $identity, $cookieBased, $duration )
     {
@@ -296,10 +297,20 @@ class User extends \yii\web\User
     {
         return $this->hasRole(AuthItem::ROLE_DEV);
     }
+
+    public function hasAdminViewRole()
+    {
+        return $this->hasRole(AuthItem::ROLE_ADMIN_VIEW);
+    }
     
     public function hasStudyCenterProjectRole()
     {
         return $this->hasRole(AuthItem::ROLE_STUDY_CENTER_PROJECT);
+    }
+
+    public function hasAgniveerVerifierRole()
+    {
+        return $this->hasRole(AuthItem::ROLE_AGNIVEER_VERIFIER);
     }
 
     public function hasOoscManagerRole()
@@ -425,6 +436,7 @@ class User extends \yii\web\User
         if ($this->_userRoles === null) {
             $roles = Yii::$app->authManager->getRolesByUser(Yii::$app->user->id);
             if ($roles !== null) {
+                $this->_currentUserRole = $roles;
                 $this->_userRoles = array_keys($roles);
             }
         }
@@ -442,7 +454,11 @@ class User extends \yii\web\User
             return false;
         }
 
-        $currentUserRole = Yii::$app->authManager->getRolesByUser(Yii::$app->user->id);
+        if($this->_currentUserRole === null){
+            $this->_currentUserRole = Yii::$app->authManager->getRolesByUser(Yii::$app->user->id);
+            $this->_userRoles = array_keys($this->_currentUserRole);
+        }
+        $currentUserRole = $this->_currentUserRole; 
         if (empty($currentUserRole)) {
             return false;
         }

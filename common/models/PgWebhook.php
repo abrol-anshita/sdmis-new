@@ -168,14 +168,14 @@ class PgWebhook extends BasePgWebhook
 
     public static function processWebhook()
     {
-
+        set_time_limit(0);
         $webhookResponses = self::findByParams([
                 'isProcessed' => self::IS_PROCESSED_NO,
                 'resultCount' => ModelCache::RETURN_ALL,
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'joinTransaction' => 'innerJoin',
                 'notPayStatus' => Transaction::TYPE_STATUS_PAID,
-                'limit' => 50
+                'limit' => 50,
             ]
         );
 
@@ -190,7 +190,7 @@ class PgWebhook extends BasePgWebhook
             }
             $pgResponse = json_decode($webhookResponse->response, true);
             // print_r($webhookResponse);
-            // print_r($pgResponse);
+            // print_r($pgResponse);die;
             $status = '';
             $responseTransactionId = '';
             if (in_array($webhookResponse->pg_type, [Transaction::TYPE_PAYU, Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC])) {
@@ -200,6 +200,9 @@ class PgWebhook extends BasePgWebhook
                 $responseTransactionId = isset($pgResponse["merchant_txn"]) ? $pgResponse["merchant_txn"] : null;
                 $status = $pgResponse['txn_status_message'];
             } elseif ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_ICICI) {
+                $pgResponse = $pgResponse['XML'];
+                $MandatoryFields = explode("|", $pgResponse['MandatoryFields']);
+                $pgResponse['ReferenceNo'] = $MandatoryFields[0];
                 $responseTransactionId = isset($pgResponse["ReferenceNo"]) ? $pgResponse["ReferenceNo"] : null;
                 $status = $pgResponse['status'];
             } elseif ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_BOI) {
@@ -218,7 +221,7 @@ class PgWebhook extends BasePgWebhook
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
                 'notPayStatus' => Transaction::TYPE_STATUS_PAID
             ]);
-            // print_r($transactionModel);die;
+            // echo '<Pre>'; print_r($transactionModel);die;
 
             $bulkTransactionModel = BulkTransaction::findByTransactionId($responseTransactionId, [
                 'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
@@ -258,8 +261,7 @@ class PgWebhook extends BasePgWebhook
                 $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
             }
             
-            $transactionModel->status = $transStatus;
-            if (in_array($webhookResponse->pg_type,[Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC])) {
+            if (in_array($webhookResponse->pg_type,[Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC, Transaction::TYPE_PAYU])) {
                 $transactionModel->response_amount = !empty($pgResponse['amount']) ? $pgResponse['amount'] : NULL;
                 $transactionModel->gateway_id = !empty($pgResponse['mihpayid']) ? $pgResponse['mihpayid'] : NULL;
                 $transactionModel->failed_msg = !empty($pgResponse['error_Message']) ? $pgResponse['error_Message'] : NULL;
@@ -278,9 +280,9 @@ class PgWebhook extends BasePgWebhook
                 $transactionModel->failed_msg = !empty($pgResponse['status_message']) ? $pgResponse['status_message'] : NULL;
             }
             if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_ICICI) {
-                $transactionModel->response_amount = !empty($pgResponse['Total_Amount']) ? $pgResponse['Total_Amount'] : NULL;
-                $transactionModel->gateway_id = !empty($pgResponse['Unique_Ref_Number']) ? $pgResponse['Unique_Ref_Number'] : NULL;
-                $transactionModel->failed_msg = !empty($pgResponse['status']) ? $pgResponse['status'] : NULL;
+                $transactionModel->response_amount = !empty($pgResponse['TranAmt']) ? $pgResponse['TranAmt'] : NULL;
+                $transactionModel->gateway_id = !empty($pgResponse['TrnId']) ? $pgResponse['TrnId'] : NULL;
+                $transactionModel->failed_msg = !empty($pgResponse['Status']) ? $pgResponse['Status'] : NULL;
             }
 
             if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_BOI) {
@@ -288,22 +290,25 @@ class PgWebhook extends BasePgWebhook
                 $transactionModel->gateway_id = !empty($pgResponse['sabpaisaTxnId']) ? $pgResponse['sabpaisaTxnId'] : NULL;
                 $transactionModel->failed_msg = !empty($pgResponse['status']) ? $pgResponse['status'] : NULL;
                 if (isset($pgResponse['statusCode']) && isset($pgResponse['status']) && in_array($pgResponse['statusCode'], [Transaction::BOI_STATUS_FAILED_CODE, Transaction::BOI_STATUS_SUCCESS_CODE]) && in_array($pgResponse['status'], [Transaction::BOI_STATUS_FAILED, Transaction::BOI_STATUS_SUCCESS])) {
+                    
                     $appModule = $pgResponse['udf6'] ?? StudentFee::MODULE_REGISTRATION;
                     $paymentMethod = $pgResponse['udf7'] ?? StudentFee::PAYMENT_MODE_BOI;
                     $dataParams = ['paymentMethod' => $paymentMethod];
                     $dataParams['appModule'] = $appModule;
                     $obj = new \components\SabPaisa($dataParams);
                     $obj->acknowledgePayment($transactionModel->transaction_id);
+                    $transStatus = $pgResponse['status'];
 
                 }
                 if ($pgResponse['status'] == Transaction::BOI_STATUS_CHALLAN_GENERATED || $pgResponse['status'] == Transaction::BOI_STATUS_CHALLAN_INITIATED) {
                     $transStatus = Transaction::TYPE_STATUS_PENDING;
                 }
             }
-            $responseData = \yii\helpers\Json::encode($pgResponse);
+            $responseData = json_encode($pgResponse);
             if (empty($responseData)) {
                 $responseData = serialize($pgResponse);
             }
+            $transactionModel->status = $transStatus;
             $transactionModel->responseData = $responseData;
             $transactionModel->response = $responseData;
             if ($transactionModel->save()) {
@@ -354,11 +359,10 @@ class PgWebhook extends BasePgWebhook
                 $transactionModel->is_consumed = BulkTransaction::IS_CONSUMED_YES;
             }
             
-            $transactionModel->status = $transStatus;
             if (in_array($webhookResponse->pg_type,[Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC])) {
-                $transactionModel->response_amount = !empty($responseParams['amount']) ? $responseParams['amount'] : NULL;
-                $transactionModel->gateway_id = !empty($responseParams['mihpayid']) ? $responseParams['mihpayid'] : NULL;
-                $transactionModel->failed_msg = !empty($responseParams['error_Message']) ? $responseParams['error_Message'] : NULL;
+                $transactionModel->response_amount = !empty($pgResponse['amount']) ? $pgResponse['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($pgResponse['mihpayid']) ? $pgResponse['mihpayid'] : NULL;
+                $transactionModel->failed_msg = !empty($pgResponse['error_Message']) ? $pgResponse['error_Message'] : NULL;
             }
 
             if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_BOI) {
@@ -372,13 +376,20 @@ class PgWebhook extends BasePgWebhook
                     $dataParams['appModule'] = $appModule;
                     $obj = new \components\SabPaisa($dataParams);
                     $obj->acknowledgePayment($transactionModel->transaction_id);
+                    $transStatus = $pgResponse['status'];
 
                 }
                 if ($pgResponse['status'] == Transaction::BOI_STATUS_CHALLAN_GENERATED || $pgResponse['status'] == Transaction::BOI_STATUS_CHALLAN_INITIATED) {
                     $transStatus = Transaction::TYPE_STATUS_PENDING;
                 }
             }
-            
+
+            $responseData = json_encode($pgResponse);
+            if (empty($responseData)) {
+                $responseData = serialize($pgResponse);
+            }
+            $transactionModel->status = $transStatus;
+            $transactionModel->responseData = $responseData;
             if ($transactionModel->save()) {
                 $logTransaction = LogTransaction::findByTransactionId($transactionModel->id, [
                     'type' => LogTransaction::TYPE_BULK_TRANSACTION,

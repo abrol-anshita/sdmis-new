@@ -48,6 +48,10 @@ class CourseGroup extends BaseCourseGroup
 
     const SR_SECONDARY_ARMY_GROUP1 = 30;
     const SR_SECONDARY_ARMY_GROUP2 = 31;
+
+    // for CourseGroupSearch
+    public $courseName;
+    public $parentName;
     
     public function rules()
     {

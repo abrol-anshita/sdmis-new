@@ -23,6 +23,9 @@ class LogStudentProfileSearch extends LogStudentProfile
     public $studyCenterId;
     public $medium_code;
     public $status;
+    public $source_type;
+
+    public $forStudentApiData = true;
 
     /**
      * @inheritdoc
@@ -30,7 +33,7 @@ class LogStudentProfileSearch extends LogStudentProfile
     public function rules()
     {
         return [
-            [['enrollment', 'name', 'email'], 'string'],
+            [['enrollment', 'name', 'email','source_type'], 'string'],
             [['studyCenterId', 'mobile', 'medium_code', 'status'], 'integer'],
         ];
     }
@@ -65,6 +68,14 @@ class LogStudentProfileSearch extends LogStudentProfile
         ]);
 
         $this->load($params);
+
+        if($this->forStudentApiData && empty($this->source_type)){
+            return $dataProvider;
+        }
+
+        if (!empty($this->source_type)) {
+            $query->andFilterWhere(['like', 'source_type', $this->source_type]);
+        }
 
         if (!empty($this->name)) {
             $query->andFilterWhere(['like', 'student_name', $this->name]);

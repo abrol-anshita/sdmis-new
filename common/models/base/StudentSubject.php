@@ -48,6 +48,10 @@ use Yii;
  * @property int|null $modified_on
  * @property int|null $created_by
  * @property int|null $modified_by
+ * @property int|null $awd_status
+ * @property string|null $awd_comments
+ * @property int|null $awd_status_on
+ * @property int|null $awd_status_by
  *
  * @property CourseGroup $courseGroup
  * @property Student $student
@@ -74,10 +78,11 @@ class StudentSubject extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'subject_code', 'course_group_id'], 'required'],
-            [['student_id', 'subject_code', 'result', 'is_appear', 'course_group_id', 'is_tma', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_media_id', 'theory_marks', 'practical_marks', 'tma_marks', 'tma_revised_marks', 'is_tma_checked', 'tma_status', 'tma_received', 'tma_medium_code', 'tma_q1_mark', 'tma_q2_mark', 'tma_q3_mark', 'tma_q4_mark', 'tma_q5_mark', 'tma_q6_mark', 'tma_allocation_status', 'tma_evaluation_status', 'subject_expert_id', 'subject_expert_detail_id', 'is_tma_draft', 'created_on', 'modified_on', 'created_by', 'modified_by'], 'integer'],
+            [['student_id', 'subject_code', 'result', 'is_appear', 'course_group_id', 'is_tma', 'is_transfer_of_credit', 'transfer_of_credit_status', 'tma_media_id', 'theory_marks', 'practical_marks', 'tma_marks', 'tma_revised_marks', 'is_tma_checked', 'tma_status', 'tma_received', 'tma_medium_code', 'tma_q1_mark', 'tma_q2_mark', 'tma_q3_mark', 'tma_q4_mark', 'tma_q5_mark', 'tma_q6_mark', 'tma_allocation_status', 'tma_evaluation_status', 'subject_expert_id', 'subject_expert_detail_id', 'is_tma_draft', 'created_on', 'modified_on', 'created_by', 'modified_by', 'awd_status', 'awd_status_on', 'awd_status_by'], 'integer'],
             [['transfer_of_credit_theory_mark', 'transfer_of_credit_practical_mark', 'tma_weightage_marks'], 'number'],
             [['tma_upload_date', 'tma_reupload_date', 'tma_allocated_date', 'tma_evaluation_date'], 'safe'],
             [['tma_comments'], 'string', 'max' => 500],
+            [['awd_comments'], 'string', 'max' => 255],
             [['student_id', 'subject_code'], 'unique', 'targetAttribute' => ['student_id', 'subject_code']],
             [['course_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => CourseGroup::class, 'targetAttribute' => ['course_group_id' => 'id']],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::class, 'targetAttribute' => ['student_id' => 'id']],
@@ -136,6 +141,10 @@ class StudentSubject extends \yii\db\ActiveRecord
             'modified_on' => 'Modified On',
             'created_by' => 'Created By',
             'modified_by' => 'Modified By',
+            'awd_status' => 'Awd Status',
+            'awd_comments' => 'Awd Comments',
+            'awd_status_on' => 'Awd Status On',
+            'awd_status_by' => 'Awd Status By',
         ];
     }
 

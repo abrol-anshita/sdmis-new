@@ -44,6 +44,12 @@ class BlockDateSearch extends BlockDate
         $query = BlockDate::find()
                 ->where('block_date.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
+        $query->select([
+            'block_date.*',
+            'academic_year.code as academicYearCodeText'
+        ]);
+        $query->leftJoin('academic_year','academic_year.code=block_date.academic_year_code');
+
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
@@ -54,9 +60,9 @@ class BlockDateSearch extends BlockDate
         $this->load($params);
         
         $query->andFilterWhere([
-            'stream_code' => $this->stream_code,
-            'academic_year_code' => $this->academic_year_code,
-            'block_code' => $this->block_code
+            'block_date.stream_code' => $this->stream_code,
+            'block_date.academic_year_code' => $this->academic_year_code,
+            'block_date.block_code' => $this->block_code
         ]);
 
         return $dataProvider;

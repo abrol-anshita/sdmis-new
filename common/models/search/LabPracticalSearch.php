@@ -64,6 +64,12 @@ class LabPracticalSearch extends Model
     public function search($params)
     {
         $query = LabPractical::find();
+        $query->select([
+            'lab_practical.*',
+            'media.cdn_path as cdnPath',
+            'media.filename as mediaFileName'
+        ]);
+        $query->leftJoin('media','media.id=lab_practical.media_id');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

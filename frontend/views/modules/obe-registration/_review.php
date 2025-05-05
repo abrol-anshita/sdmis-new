@@ -319,7 +319,7 @@ $form = ActiveForm::begin([
                                 </li> 
                                 <li class="single">
                                     <span class="is__review-section__list--field">Board</span>
-                                    <span class="is__review-section__list--detail"><?= \common\models\Board::getName($studentModel->previous_board); ?></span>
+                                    <span class="is__review-section__list--detail"><?= isset($studentModel->previous_board) ? \common\models\Board::getName($studentModel->previous_board) : NULL; ?></span>
                                 </li>
 
                             </ul>    
@@ -485,8 +485,7 @@ $form = ActiveForm::begin([
                             </div>
                             <ul class="is__review-section__payment-mode">
                                <?php 
-                                    $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_HDFC,\common\models\StudentFee::PAYMENT_MODE_IDBI,\common\models\StudentFee::PAYMENT_MODE_CSC_WALLET];
-                                    shuffle($shuffledPGArr);
+                                    $shuffledPGArr = \common\models\StudentFee::registrationReviewOBEPaymentMethods();
                                 ?>
                                 <?php foreach($shuffledPGArr as $sk=>$shuffledPG): ?>                               
                                 <li class="is__form is__form__check-inc">
@@ -526,7 +525,7 @@ $form = ActiveForm::begin([
 <!--                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
+                                            <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?='' // \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
                                             <span for="exampleRadios4">ICICI</span>
                                         </label>
                                     </div>

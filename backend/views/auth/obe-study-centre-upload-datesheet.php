@@ -3,6 +3,7 @@ use yii\helpers\Html;
 use yii\widgets\LinkPager;
 use yii\helpers\Url;
 use common\models\Course;
+use common\models\StudyCenter;
 
 $queryParams = Yii::$app->request->queryParams;
 $queryString = "";
@@ -21,7 +22,11 @@ if(!empty($regionalCenterCode)){
         'regionalCenterCode' => $regionalCenterCode
     ];
 }
-$scList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams, true);
+$studyCenterDropdownParams = [
+    'studyCenterCategory' => StudyCenter::CATEGORY_OBE
+];
+$scList = StudyCenter::getStudyCenterDropdown($studyCenterDropdownParams);
+$this->registerJs('CommonStudentController.listing();');
 
 ?>
 <div class="adm-c-mainContainer">
@@ -35,7 +40,7 @@ $scList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdow
                                     <div class="form-grider design1">
                                         <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
                                             <div class="form-group">
-                                                <select name="regionalCenterCode" class="chzn-select regionalCenter1">
+                                                <select name="regionalCenterCode" class="chzn-select js-regionalCenter">
                                                     <option value="" >Select Regional Centre</option>
                                                     <?php foreach ($rcList as $code => $rcName): ?>
                                                         <option value="<?= $code ?>" <?= (isset($queryParams['regionalCenterCode']) && $queryParams['regionalCenterCode'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$rcName ?></option>
@@ -47,10 +52,10 @@ $scList = \common\models\StudyCenter::getStudyCenterDropdown($studyCenterDropdow
                                     <div class="form-grider design1">
                                         <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
                                             <div class="form-group">
-                                                <select name="code" class="chzn-select regionalCenter1">
+                                                <select name="id" class="chzn-select js-dropdownStudyCenterObe">
                                                     <option value="" >Select Study Centre</option>
                                                     <?php foreach ($scList as $code => $scName): ?>
-                                                        <option value="<?= $code ?>" <?= (isset($queryParams['code']) && $queryParams['code'] == $code) ? 'selected' : '' ?>><?= $code.'-'.$scName ?></option>
+                                                        <option value="<?= $code ?>" <?= (isset($queryParams['id']) && $queryParams['id'] == $code) ? 'selected' : '' ?>><?= $scName ?></option>
                                                     <?php endforeach; ?>
                                                 </select>                
                                             </div>

@@ -103,6 +103,17 @@ class Stream extends BaseStream
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['guid' => $guid], $params));
     }
+
+    /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
+    }
     
     public static function getStreamDropdown($params = [])
     {

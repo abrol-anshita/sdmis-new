@@ -160,7 +160,7 @@ $actionDropdown = "<div class='cog-select'>"
                                                 'header' => 'Action',
                                                 'class' => 'yii\grid\ActionColumn',
                                                 'visibleButtons'=>[
-                                                    'view' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
+                                                    'view' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()),
                                                     'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole()),
                                                     'print' => (Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole()),
                                                     'login' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole())

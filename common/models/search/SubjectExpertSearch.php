@@ -72,7 +72,7 @@ class SubjectExpertSearch extends SubjectExpert
         $this->load($params);
 
         $query->innerJoin('user', 'user.id = subject_expert.user_id')
-                ->innerJoin('role', 'role.id = user.role_id')
+                //->innerJoin('role', 'role.id = user.role_id')
                 ->leftJoin('regional', 'regional.code = subject_expert.regional_code')
                 ->leftJoin('study_center', 'study_center.id = subject_expert.study_center_id')
                 ->leftJoin('subject_expert_detail', 'subject_expert_detail.subject_expert_id = subject_expert.id')

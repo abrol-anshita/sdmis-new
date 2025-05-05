@@ -22,7 +22,12 @@ class Tma extends BaseTma
     const IS_ACTIVE_NO = 0;
     
 
-    
+    // for tma search
+    public $academicYearName;
+    public $subjectCodeAndName;
+    public $mediumCodeAndName;
+    public $mediaFilename;
+    public $mediaCdnPath;
     
     public function behaviors()
     {
@@ -208,7 +213,13 @@ class Tma extends BaseTma
     public static function getTmaMarks($subjectCode)
     {
         $activeTmaBlock = \common\models\BlockDate::getActiveTmaBlock();
-
+        // Check if there is no active TMA block
+        if (empty($activeTmaBlock)) {
+            $activeTmaBlock = \common\models\BlockDate::getActiveTmaBlockForLateFee();
+        }
+        if (empty($activeTmaBlock)) {
+            throw new \yii\base\UserException('No Active TMA Block found');
+        }
         $tmaModel = self::findBySubjectCode($subjectCode, [
             'isActive' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'academicYearCode' => $activeTmaBlock['academicYearCode'],

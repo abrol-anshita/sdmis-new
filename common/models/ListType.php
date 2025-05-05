@@ -39,6 +39,8 @@ class ListType extends BaseListType
     const AI_STATUS_DISACCREDIT_REASON = 'AI_STATUS_DISACCREDIT_REASON';
     const IS_DELETED_YES = 1;
     const IS_DELETED_NO = 0;
+    const IS_PART_ADMISSION_YES = 1;
+    const IS_PART_ADMISSION_NO = 0;
     
     const PART_ADMISSION_YES = 131;
     const PART_ADMISSION_NO = 130;
@@ -166,6 +168,17 @@ class ListType extends BaseListType
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
     }
     
     public static function findById($id, $params = [])
@@ -444,6 +457,20 @@ class ListType extends BaseListType
         }
        
         return $list;
+    }
+
+    public static function getListTypeIdByName($name, $params = [])
+    {
+        if(empty($name)){
+            return '';
+        }
+        $params['name'] = $name;
+        $data = self::findByParams($params);
+        if(!empty($data)){
+            return $data['id'];
+        }
+        
+        return null;
     }
 }
 

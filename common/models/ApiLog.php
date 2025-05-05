@@ -18,6 +18,7 @@ use common\models\base\ApiLog as BaseApiLog;
 class ApiLog extends BaseApiLog
 {
     const TYPE_ABC = 'ABC';
+    const TYPE_ULLAS = 'ULLAS';
      /**
      * @inheritdoc
      */

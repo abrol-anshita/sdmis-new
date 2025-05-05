@@ -28,9 +28,9 @@ class BulkTransactionController extends AdminController
         if (!Yii::$app->user->hasModulePermission(AuthItem::BULK_TRANSACTION)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasProjectManagerRole() && !Yii::$app->user->hasOoscManagerRole() && !Yii::$app->user->hasStudyCenterRole() &&!Yii::$app->user->hasProjectManagerJEURole()){
-                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if(!Yii::$app->user->hasAdminRole() && !Yii::$app->user->hasSubAdminRole() && !Yii::$app->user->hasProjectManagerRole() && !Yii::$app->user->hasOoscManagerRole() && !Yii::$app->user->hasStudyCenterRole() &&!Yii::$app->user->hasProjectManagerJEURole()){
+        //         throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         if(Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasOoscManagerRole() || Yii::$app->user->hasStudyCenterRole() ||Yii::$app->user->hasProjectManagerJEURole()) {
             $this->createdBy = Yii::$app->user->id;
         }

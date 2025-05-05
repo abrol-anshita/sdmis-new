@@ -1,7 +1,9 @@
 <?php
-$searchParams = Yii::$app->request->queryParams;
-$showSearchCls = (isset($searchParams['AgniveerSearch']) && array_filter($searchParams['AgniveerSearch'])) ? "" : "hide";
+use common\models\Student;
 
+$searchParams = Yii::$app->request->queryParams;
+// $showSearchCls = (isset($searchParams['AgniveerSearch']) && array_filter($searchParams['AgniveerSearch'])) ? "" : "hide";
+$this->registerJs('CommonStudentController.createUpdate();');
 $form = yii\bootstrap\ActiveForm::begin([
     'action' => \yii\helpers\Url::toRoute(['student/agniveer-students']),
     'method' => 'GET',
@@ -11,7 +13,7 @@ $form = yii\bootstrap\ActiveForm::begin([
     ]
 ]);
 ?>
-<div class="filters-wrapper adm-u-pad7_10 <?= $showSearchCls ?>">
+<div class="filters-wrapper adm-u-pad7_10">
     
     <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton studentSummaryFilters">
         <div class="form-grider design1">
@@ -23,7 +25,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                         $form->field($model, 'academic_year_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(\common\models\AcademicYear::getAcademicYearDropdown([
+                        ->dropDownList(\common\models\AcademicYear::getAcademicYearsForFilter([
                             'disallowStatus' => true,
                             'isAllowFilter' => 1]), ['class' => 'chzn-select', 'prompt' => 'Select Academic Year']
                         )->label(FALSE);
@@ -64,14 +66,14 @@ $form = yii\bootstrap\ActiveForm::begin([
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                            common\models\Course::getCourseDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Course']
+                            common\models\Course::getCourseDropdown(), ['class' => 'chzn-select js-agniveer-courseCode', 'prompt' => 'Select Course']
                         )->label(FALSE);
                         ?>
                     </div>
                 </div>
             </div>
         </div>
-        <?php if (\Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole() || \Yii::$app->user->hasAdminRole()): ?>
+        <?php if (\Yii::$app->user->hasVerifierRole() || \Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole() || \Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -135,7 +137,7 @@ $form = yii\bootstrap\ActiveForm::begin([
                 </div>
             </div>
         </div>
-        <?php if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasAdminRole()): ?>
+        <?php if (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -159,7 +161,13 @@ $form = yii\bootstrap\ActiveForm::begin([
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                            common\models\Subject::getSubjectDropdown(null,['isAgniveerOnly'=> \common\models\Subject::IS_AGNIVEER_SUBJECT]), ['class' => 'chzn-select', 'prompt' => 'Select Subject']
+                            common\models\Subject::getSubjectDropdown(null,[
+                                'isAgniveerSecAndSrSec'=> true,
+                                'joinWithCourseGroupSubject' => 'innerJoin',
+                                'joinWithCourseGroup' => 'innerJoin',
+                                'isSpecialCategory' => [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY],
+                                
+                            ]), ['class' => 'chzn-select js-agniveer-subjectCode', 'prompt' => 'Select Subject']
                        )->label(FALSE);
                   ?>
                   

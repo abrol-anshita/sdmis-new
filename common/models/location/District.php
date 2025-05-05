@@ -90,7 +90,11 @@ class District extends BaseDistrict
             $modelAQ->andWhere('district.state_code = :stateCode', [':stateCode' => $params['stateCode']]);
         }
         if (isset($params['code'])) {
-            $modelAQ->andWhere('district.code = :code', [':code' => $params['code']]);
+            if(is_array($params['code'])){
+                $modelAQ->andWhere(['IN','district.code',$params['code']]);
+            } else {
+                $modelAQ->andWhere('district.code = :code', [':code' => $params['code']]);
+            }
         }
 
         if (isset($params['isDeleted'])) {
@@ -119,7 +123,16 @@ class District extends BaseDistrict
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
-   
+    /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
+    }
 
     public static function findByGuid($guid, $params = [])
     {

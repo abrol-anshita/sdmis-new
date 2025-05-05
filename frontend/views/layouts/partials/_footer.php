@@ -50,7 +50,7 @@ use yii\helpers\Url;
                         <div class="footer__bottom__main--ls">&copy; 2023 The National Institute of Open Schooling. All Rights Reserved.</div>
                         <div class="footer__bottom__main--rs">
 <!--                            <a href="javascript:;">Toll Free : 1800-180-9393</a>-->
-                            <a href="/home/fake-website-lists">Fake Website List</a>  
+                            <a href="https://www.nios.ac.in/fake-website.aspx" target = "_blank">Fake Website List</a>  
                             <a href="mailto:lsc@nios.ac.in"><?= \components\Helper::emailMasking('lsc@nios.ac.in'); ?></a>  
                             <a href="https://nios.ac.in/screen-reader-access.aspx" target = "_blank">Screen Reader Access</a>  
                         </div>

@@ -4,6 +4,8 @@ HTTPD_DIR="/etc/httpd"
 SDMIS_DIR="/var/www/sdmis"
 SDMIS_BACKUP_DIR="/var/www/sdmis"
 DEPLOYMENT_GROUP_NAME_ENV=$(echo "$DEPLOYMENT_GROUP_NAME" | cut -d- -f1)
+currentDir="$(dirname "$0")"
+CONF_DIR="$currentDir/conf"
 
 #############################
 #Application Specifics
@@ -144,3 +146,6 @@ if [ ! -f $MIGRATION_LOCK_FILE ]; then
 fi
 
 echo "END: DB migration"
+
+# php.ini for 8.2 
+cp -f $CONF_DIR/php/php-8.2.ini /etc/php.ini

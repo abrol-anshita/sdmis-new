@@ -48,7 +48,7 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                       <th>TMA Allocation Status</th>
                       <th>TMA Evaluation Status</th>
                       <th>TMA Marks</th>
-                      <th>TMA Weightage Marks</th>
+                      <!-- <th>TMA Weightage Marks</th> -->
                       <th>TMA File</th>
                     
                     <?php endif; ?>
@@ -139,10 +139,10 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
                                 <?= !empty($subject->tma_marks) ? $subject->tma_marks : '-'; ?>
                                 
                             </td>
-                            <td>
-                                <?= !empty($subject->tma_weightage_marks) ? round($subject->tma_weightage_marks, 1) : '-'; ?>
+                            <!-- <td>
+                                </?= !empty($subject->tma_weightage_marks) ? round($subject->tma_weightage_marks, 1) : '-'; ?>
                                 
-                            </td>
+                            </td> -->
                             <td>
                             <?php
                                 $urlTma = Html::a('<i class="fa fa-file-pdf-o"></i>', yii\helpers\Url::toRoute(['/student/tma-marks', 'guid' => $model->guid, 'subjectCode' => $subject->subject_code]),['class' => 'media',

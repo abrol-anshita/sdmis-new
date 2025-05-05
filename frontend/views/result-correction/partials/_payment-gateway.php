@@ -33,8 +33,7 @@ use yii\helpers\Html;
                                             </li>
                                         <?php else: ?>
                                             <?php 
-                                                $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_IDBI,\common\models\StudentFee::PAYMENT_MODE_HDFC,\common\models\StudentFee::PAYMENT_MODE_ICICI];
-                                                shuffle($shuffledPGArr);
+                                                $shuffledPGArr = \common\models\StudentFee::resultCorrectionFeesPaymentMethods();
                                             ?>
                                             <?php foreach($shuffledPGArr as $sk=>$shuffledPG): ?>
                                             <li class="is__form is__form__check-inc">
@@ -65,7 +64,7 @@ use yii\helpers\Html;
                                             <li class="is__form is__form__check-inc">
                                                 <div class="radio pull-left">
                                                     <label>
-                                                        <input name="paymentMethod" id="exampleRadios4" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio">
+                                                        <input name="paymentMethod" id="exampleRadios4" value="<?='' // \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio">
                                                         <span for="exampleRadios2">ICICI</span>
                                                     </label>
                                                 </div>

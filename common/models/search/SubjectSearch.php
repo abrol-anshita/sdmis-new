@@ -40,7 +40,12 @@ class SubjectSearch extends Subject
      */
     public function search($params)
     {
-        $query = Subject::find()
+        $selectCols = [
+            'subject.*',
+            'course.name as courseName'
+        ];
+        $query = Subject::find()->select($selectCols)
+                ->leftJoin('course','course.code=subject.course_code')
                 ->where('subject.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         $dataProvider = new ActiveDataProvider([
@@ -53,7 +58,7 @@ class SubjectSearch extends Subject
         $this->load($params);
         
         $query->andFilterWhere([
-            'code' => $this->code,
+            'subject.code' => $this->code,
             'course_code' => $this->course_code,
             'is_practical' => $this->is_practical,
             'is_vocational' => $this->is_vocational,

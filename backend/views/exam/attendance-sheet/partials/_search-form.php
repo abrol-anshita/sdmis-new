@@ -10,7 +10,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
 ?>
 <div class="filters-wrapper" style="display: block;">
     <ul>
-        <?php if(Yii::$app->user->hasAdminRole()):?>
+        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()):?>
             <li>
                 <?=
                     $form->field($model, 'regional_center_code', [
@@ -22,7 +22,7 @@ $this->registerJs('CommonStudentController.createUpdate();');
             </li>
         <?php endif;?>
             
-        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole()):?>
+        <?php if(Yii::$app->user->hasAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminViewRole()):?>
             <li>
                 <?=
                     $form->field($model, 'study_center_code', [

@@ -83,7 +83,11 @@ class Course extends BaseCourse
         }
 
         if (isset($params['code'])) {
-            $modelAQ->andWhere($tableName.'.code =:code', [':code' => $params['code']]);
+            if(is_array($params['code'])){
+                $modelAQ->andWhere(['IN', $tableName.'.code', $params['code']]);
+            } else {
+                $modelAQ->andWhere($tableName.'.code =:code', [':code' => $params['code']]);
+            }
         }
 
         if (isset($params['guid'])) {
@@ -174,6 +178,17 @@ class Course extends BaseCourse
         }
         
         return $course;
+    }
+
+    /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
     }
     
     public static function getCoursesList($params = [])

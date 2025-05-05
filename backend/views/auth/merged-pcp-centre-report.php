@@ -35,7 +35,7 @@ $this->registerJs('CommonStudentController.listing();');
                         <div class="filters-wrapper  adm-u-pad7_10">
                             <form action="<?= \yii\helpers\Url::toRoute(['/auth/merged-pcp-centre-report']) ?>" method="get" id="subject-wise-report">
                                 <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">   
-                                    <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                    <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                         <div class="form-grider design1">
                                             <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                                 <div class="form-group">
@@ -90,7 +90,7 @@ $this->registerJs('CommonStudentController.listing();');
                                 <thead>
                                     <tr>
                                         <th>SR NO.</th>
-                                        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                         <th>REGIONAL CENTRE</th>
                                         <?php } ?>
                                         <th>AI NAME</th>
@@ -110,7 +110,7 @@ $this->registerJs('CommonStudentController.listing();');
                                             ?>
                                             <tr>
                                                 <td align="right"><?= $count++; ?></td>
-                                                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                                 <td><?=  $record['RCName']; ?></td>
                                                 <?php } ?>
                                                 <td><a target="_blank" style="color:#0000FF" href="/auth/merged-pcp-centre-name-report?<?= empty($queryString) ? '' : $queryString.'&' ?>studyCenterCode=<?= $record['AICode'] ?>&courseCode=<?= $record['CCode'] ?>&aiName=<?= $record['AIName'] ?>"><?=  $record['AIName']; ?></a></td>
@@ -126,7 +126,7 @@ $this->registerJs('CommonStudentController.listing();');
 
                                         <tr>
                                             <td colspan="2" align="center" class="total-highlight"><strong>TOTAL</strong></td>
-                                            <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                            <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                             <td align="right" class="total-highlight"></td>
                                             <?php } ?>
                                             <td align="right" class="total-highlight"></td>

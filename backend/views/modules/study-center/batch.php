@@ -98,15 +98,15 @@ $this->registerJs('PcpController.batchScreen();');
                                              
                                                 }
                                             ],
-                                            [
-                                                'attribute' => 'medium_code',
-                                                'label'=>'Medium',
-                                                'filter' => false,
-                                                'sortLinkOptions' => ['class' => 'sort'],
-                                                'value' => function ($model) {
-                                                    return $model->mediumCode->name;
-                                                },
-                                            ],
+                                            // [
+                                            //     'attribute' => 'medium_code',
+                                            //     'label'=>'Medium',
+                                            //     'filter' => false,
+                                            //     'sortLinkOptions' => ['class' => 'sort'],
+                                            //     'value' => function ($model) {
+                                            //         return $model->mediumCode->name;
+                                            //     },
+                                            // ],
                                             [
                                                 'attribute' => 'subject_code',
                                                 'label'=>'Subject',

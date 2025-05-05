@@ -21,6 +21,7 @@ class AcademicYear extends BaseAcademicYear
     const ACADEMIC_YEAR_2022 = 2022;
     const ACADEMIC_YEAR_2023 = 2023;
     const ACADEMIC_YEAR_2024 = 2024;
+    const ACADEMIC_YEAR_2025 = 2025;
 
     public function rules()
     {
@@ -139,6 +140,17 @@ class AcademicYear extends BaseAcademicYear
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
+    /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
+    }
+
     public static function findById($id, $params = [])
     {
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['id' => $id], $params));
@@ -221,7 +233,8 @@ class AcademicYear extends BaseAcademicYear
         $params['forceCache'] = true;
         $academicYearModel = self::findByParams(\yii\helpers\ArrayHelper::merge([
                             'isDeleted' => caching\ModelCache::IS_DELETED_NO,
-                            'resultCount' => caching\ModelCache::RETURN_ALL
+                            'resultCount' => caching\ModelCache::RETURN_ALL,
+                            'orderBy' => ['name' => SORT_DESC]
                         ], $params));
 
         $academicYearArr = [];

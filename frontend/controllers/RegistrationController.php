@@ -173,9 +173,12 @@ class RegistrationController extends AppController
 
         $model->scenario = RegistrationForm::SCENARIO_FIRST_STEP;
         if (Yii::$app->request->isPost) {
+           
             
             $model->load(Yii::$app->request->post());
-         
+            if($blockCode != $model->block_code){
+                throw new \components\exceptions\AppException('Registration for Stream ' . Yii::$app->request->get('stream_code') . ' Block ' . substr(Yii::$app->request->get('block_code'), -1) . ' is closed now!!');
+            }
             if ($model->validate()) {
                 $stateModel = State::findByCode($model->state_code);
                 if(!empty($token) && $stateModel['country_code'] != $countryCode){
@@ -212,7 +215,7 @@ class RegistrationController extends AppController
         $token = null;
         $aiUserInfo = $this->_validateAiRegistration();
         $model->is_ai_register = Student::IS_AI_REGISTER_NO;
-        $model->is_special_category = $indexList['is_special_category'];
+        $model->is_special_category = $indexList['is_special_category'] ?? '';
         if (!empty($aiUserInfo)) {
             $token = $aiUserInfo['token'];
             $model->is_ai_register = Student::IS_AI_REGISTER_YES;
@@ -653,7 +656,15 @@ class RegistrationController extends AppController
                 $fees = \common\models\StudentFee::calculateInternationalStudentFees($this->studentId);
             }
         }
+        $formativeSubjectData = [];
+        $summativeSubjectData = [];
         $studentFees = \common\models\StudentFee::getStudentFees($this->studentId);
+        
+        if($this->_studentModel->stream_code == Stream::STREAM_1CODE){
+            $formativeSubjectData = \common\models\Student::getFormativeSubjects($this->_studentModel->enrollment_no);
+        }
+        $summativeSubjectData = \common\models\Student::getSummativeSubjects($this->_studentModel->enrollment_no);
+        
         return $this->render('_review', [
                     'subjects' => $subjects,
                     'studentPreviousSubjects' => $studentPreviousSubjects,
@@ -663,7 +674,9 @@ class RegistrationController extends AppController
                     'studentFees' => $studentFees,
                     'studentTransaction' => $studentTransaction,
                     'studentAddress' => $studentAddress,
-                    'token' => $token
+                    'token' => $token,
+                    'formativeSubjectData' => $formativeSubjectData,
+                    'summativeSubjectData' => $summativeSubjectData
         ]);
     }
 
@@ -2314,11 +2327,10 @@ class RegistrationController extends AppController
 
     public function actionExamFa()
     {
-        $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
+        $activeExamBlock = BlockDate::getActiveFAExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
+           throw new \components\exceptions\AppException('Oops!! Exam Fee is closed');
         }
-
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         Yii::$app->session->remove('enrollmentNo');
@@ -2372,19 +2384,22 @@ class RegistrationController extends AppController
         return $this->render('exam/_basic-detail-exam', ['model' => $model, 'courseCode' => Yii::$app->session->get('course_code')]);
     }
 
-   public function actionExamFeeReceipt()
+   public function actionExamFeeReceipt($fa = null)
     {
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
-//         $activeExamBlock = [
-//             'academicYearCode' => 2022,
-//             'blockCode' => 12,
-//             'examStartDate' => '2022-09-15',
-//             'examEndDate' => '2022-10-31',
-//             'examExtensionDate' => '2022-10-31',
-//         ];
+      //  print_r($activeExamBlock);exit;
+        // Added for time being
+         $activeExamBlock = [
+             'academicYearCode' => 2025,
+             'blockCode' => 11,
+             'examStartDate' => '2024-11-21',
+             'examEndDate' => '2025-05-31',
+             'examExtensionDate' => '2025-03-31',
+         ];
         if (empty($activeExamBlock)) {
-            throw new \components\exceptions\AppException('Oops!! No active exam block found');
+             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
+        $isFa = !empty($fa)? "1": "";
         $model = new \frontend\models\RegistrationForm;
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         if (Yii::$app->request->isPost) {
@@ -2402,20 +2417,24 @@ class RegistrationController extends AppController
                         'joinWithSubject' => 'innerJoin',
                         'orderBy' => ['subject.name' => SORT_ASC],
                         'academicYearCode' => $activeExamBlock['academicYearCode'],
-                        'blockCode' => $activeExamBlock['blockCode']
+                        'blockCode' => $activeExamBlock['blockCode'],
+                        'isFa' => isset($fa)? $fa :0
             ]);
             if (empty($examSubjects)) {
                 $this->setErrorMessage('You have not submitted the exam subjects.');
                 return $this->refresh();
             }
-            $isExamFeePaid = StudentFee::checkStudentFeeStatus(['studentId' => $studentModel['id'], 'module' => StudentFee::MODULE_EXAM_FEE]);
+            $isExamFeePaid = StudentFee::checkStudentFeeStatus(['studentId' => $studentModel['id'], 'module' => StudentFee::MODULE_EXAM_FEE, 'isFa' => $isFa]);
             if (empty($isExamFeePaid)) {
                 $this->setErrorMessage('You have not paid the exam fee.');
                 return $this->refresh();
             }
+           // print_r($activeExamBlock);exit;
             $studentExamFee = StudentFee::getStudentExamFeeByStudentId($studentModel['id'], [
-                       'createdOn' => strtotime($activeExamBlock['examStartDate'])
+                       'createdOn' => strtotime($activeExamBlock['examStartDate']),
+                       'isFaExam' => $isFa,
             ]);
+            
             if (empty($studentExamFee)) {
                 $this->setErrorMessage('No exam fee found.');
                 return $this->refresh();
@@ -2432,7 +2451,8 @@ class RegistrationController extends AppController
                         'studentFee' => $studentExamFee,
                         'subjects' => $examSubjects,
                         'transactions' => $transactions,
-                        'type' => Student::EXAM_REGISRTATION
+                        'type' => Student::EXAM_REGISRTATION,
+                        'isFaExam' => $isFa
             ]);
         }
         return $this->render('exam/_registration', [

@@ -37,7 +37,7 @@ $this->registerJs('CommonStudentController.listing();');
                             
                             <div class="adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col4 col4--withButton">                               
                                
-                                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                                         <div class="form-group">
@@ -51,7 +51,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     </div>
                                 </div>
                                 <?php } ?>
-                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                            
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -98,11 +98,11 @@ $this->registerJs('CommonStudentController.listing();');
                             <thead>
                                 <tr>
                                     <th>SR NO.</th>
-                                    <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                    <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                         <th>REGIONAL CENTRE</th>
                                     <?php } ?>
 
-                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                    <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                         <th>AI NAME</th>
                                     <?php } ?>
 
@@ -121,10 +121,10 @@ $this->registerJs('CommonStudentController.listing();');
                                         ?>
                                         <tr>
                                             <td align="right"><?= $count++; ?></td>
-                                            <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                            <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                             <td><?= $record['RCCode']. "-" . $record['RCName']; ?></td>
                                             <?php } ?>
-                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                            <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                             <td><?= $record['AICode']. "-" . $record['AIName']; ?></td>
                                             <?php } ?>
                                             <td><a target="_blank" style="color:#0000FF" href="/auth/student-tma-subject-wise?<?= empty($queryString) ? '' : $queryString.'&' ?>subjectCode=<?= $record['subject_code'] ?>&regionalCode=<?= $record['RCCode'] ?>&studyCenterCode=<?= $record['AICode'] ?>"><?= $record['subject_code'] . "-" . $record['SubName']; ?></a></td>
@@ -136,10 +136,10 @@ $this->registerJs('CommonStudentController.listing();');
 
                                     <tr>
                                         <td colspan="2" align="center" class="total-highlight"><strong>TOTAL</strong></td>
-                                        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                        <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                         <td align="right" class="total-highlight"></td>
                                         <?php } ?>
-                                        <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole()) { ?>
+                                        <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasDevRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                         <td align="right" class="total-highlight"></td>
                                         <?php } ?>
                                         <td align="right" class="total-highlight"><?= $grandTotal['TotStudents'] ?></td>

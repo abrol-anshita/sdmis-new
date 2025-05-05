@@ -32,8 +32,8 @@ class MediumController extends AdminController
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [
-                    'searchModel' => $searchModel,
-                    'dataProvider' => $dataProvider
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider
         ]);
     }
 
@@ -42,15 +42,12 @@ class MediumController extends AdminController
         if (!Yii::$app->user->can(AuthItem::MEDIUM_ADD)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+        $model = new Medium;
+        $model->created_by = Yii::$app->user->id;
         if ($guid !== NULL) {
             $model = $this->findByModel($guid);
-            $model->modified_by = Yii::$app->user->id;
         }
-        else {
-            $model = new Medium;
-            $model->created_by = Yii::$app->user->id;
-            $model->modified_by = Yii::$app->user->id;
-        }
+        $model->modified_by = Yii::$app->user->id;
 
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
@@ -74,12 +71,13 @@ class MediumController extends AdminController
             $model = $this->findByModel($guid);
             $model->is_deleted = ModelCache::IS_DELETED_YES;
             $model->modified_by = Yii::$app->user->id;
-            $model->save(TRUE, ['is_deleted', 'modified_by']);
-
-            $this->setSuccessMessage('Medium deleted successfully.');
+            if($model->save(TRUE, ['is_deleted', 'modified_by'])){
+                $this->setSuccessMessage('Medium deleted successfully.');
+            } else {
+                $this->setErrorMessage('Opps!An Error Occurred. Please Try Again.');
+            }
             return $this->redirect(\yii\helpers\Url::toRoute(['medium/index']));
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
@@ -94,11 +92,12 @@ class MediumController extends AdminController
             $model = $this->findByModel($guid);
             $status = ($model->is_active == ModelCache::IS_ACTIVE_YES) ? ModelCache::IS_ACTIVE_NO : ModelCache::IS_ACTIVE_YES;
             $model->is_active = $status;
-            $model->save(TRUE, ['is_active']);
+            if($model->save(TRUE, ['is_active'])){
+                return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
+            }
 
-            return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
-        }
-        catch (\Exception $ex) {
+            return \components\Helper::outputJsonResponse(['success' => 0, 'status' => $status, 'error' => $model->getErrors()]);
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
@@ -106,7 +105,7 @@ class MediumController extends AdminController
     private function findByModel($guid)
     {
         $model = Medium::findByGuid($guid, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
         ]);
 
         if ($model === NULL) {
@@ -114,5 +113,4 @@ class MediumController extends AdminController
         }
         return $model;
     }
-
 }

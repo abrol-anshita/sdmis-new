@@ -34,6 +34,7 @@ class StudyCenter extends BaseStudyCenter {
     const SCENARIO_LOCATE_AI = 'locate-ai';
     const SCENARIO_ACCREDITATION = 'accreditation';
     
+    const TYPE_IS_NORMAL = 0;
     const TYPE_IS_JAIL = 1;
     const TYPE_IS_ARMY = 2;
     const TYPE_IS_SPQEM = 3;
@@ -49,6 +50,8 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_AGNIVEER_AIRFORCE = 13;
     const TYPE_AGNIVEER_NAVY = 14;
     const TYPE_JAIN_SHWETABER = 18;
+    const TYPE_LSC = 23;
+    const TYPE_PM_VIKAS = 24;
 
     
     const IS_DISABLED_YES = 1;
@@ -105,7 +108,7 @@ class StudyCenter extends BaseStudyCenter {
             [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
             [['course_code','study_medium_code'], 'required','except' => self::SCENARIO_ACCREDITATION],
-            [['accreditation_date','accreditation_media_id'], 'safe'], // 'renewal_date',
+            [['accreditation_date','accreditation_expiry_date','accreditation_media_id'], 'safe'], // 'renewal_date',
             [['accreditation_media_id'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],            
             [['seat'], 'integer'],
             ['email', 'uniqueEmail', 'when' => function($model){
@@ -181,6 +184,7 @@ class StudyCenter extends BaseStudyCenter {
                         'mobile_no' => 'cleanEncodeUTF8',
                         'accreditation_date' => 'cleanEncodeUTF8',
                         'accreditation_media_id' => 'cleanEncodeUTF8',
+                        'accreditation_expiry_date' => 'cleanEncodeUTF8'
                         // 'renewal_date' => 'cleanEncodeUTF8',
                         
                     ],
@@ -208,6 +212,7 @@ class StudyCenter extends BaseStudyCenter {
                         'mobile_no' => 'cleanEncodeUTF8',
                         'accreditation_date' => 'cleanEncodeUTF8',
                         'accreditation_media_id' => 'cleanEncodeUTF8',
+                        'accreditation_expiry_date' => 'cleanEncodeUTF8',
                         // 'renewal_date' => 'cleanEncodeUTF8',
                     ]
                 ]
@@ -226,7 +231,11 @@ class StudyCenter extends BaseStudyCenter {
         }
 
         if (isset($params['id'])) {
-            $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
+            if (is_array($params['id'])) {
+                $modelAQ->andWhere(['IN', self::tableName() . '.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere(self::tableName() . '.id =:id', [':id' => $params['id']]);
+            }
         }
         
         if (isset($params['code'])) {
@@ -238,7 +247,12 @@ class StudyCenter extends BaseStudyCenter {
         }
         
         if (isset($params['regionalCenterCode'])) {
-            $modelAQ->andWhere(self::tableName() . '.regional_center_code =:regionalCenterCode', [':regionalCenterCode' => $params['regionalCenterCode']]);
+            if (is_array($params['regionalCenterCode'])) {
+                $modelAQ->andWhere(['IN', self::tableName() . '.regional_center_code', $params['regionalCenterCode']]);
+            }
+            else {
+                $modelAQ->andWhere(self::tableName() . '.regional_center_code =:regionalCenterCode', [':regionalCenterCode' => $params['regionalCenterCode']]);
+            }
         }
            
         if (isset($params['joinWithStudyCenterSeat']) && in_array($params['joinWithStudyCenterSeat'], ['innerJoin', 'leftJoin', 'rightJoin'])) {
@@ -279,6 +293,10 @@ class StudyCenter extends BaseStudyCenter {
             
             if (isset($params['pcpBlockCode'])) {
                 $modelAQ->andWhere('pcp_batch' . '.block_code =:pcpBlockCode', [':pcpBlockCode' => $params['pcpBlockCode']]);
+            }
+
+            if (isset($params['pcpAcademicYearCode'])) {
+                $modelAQ->andWhere('pcp_batch' . '.academic_year_code =:pcpAcademicYearCode', [':pcpAcademicYearCode' => $params['pcpAcademicYearCode']]);
             }
         }
         
@@ -495,6 +513,17 @@ class StudyCenter extends BaseStudyCenter {
         $modelAQ->andWhere(self::tableName() . '.is_deleted =:isDeleted', [':isDeleted' => ModelCache::IS_DELETED_NO]);
       //var_dump($modelAQ->createCommand()->getRawSql());die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
+    }
+
+    /***
+     * Get all data from table
+     */
+    public static function getAll($params = [])
+    {
+        $queryParams = \yii\helpers\ArrayHelper::merge([
+            'resultCount' => 'all',
+        ],$params);
+        return self::findByParams($queryParams);
     }
 
     public static function findById($id, $params = []) {
@@ -842,7 +871,9 @@ class StudyCenter extends BaseStudyCenter {
     {
         $queryParams = [
             'selectCols' => [
-                'study_center.id', 'study_center.name', 'study_center.code'
+                new \yii\db\Expression("DISTINCT study_center.id "),
+                'study_center.name', 
+                'study_center.code'
             ],
             'orderBy' => [
                 'study_center.code' => SORT_ASC
@@ -994,8 +1025,13 @@ class StudyCenter extends BaseStudyCenter {
             'orderBy' => ['study_center.name' => SORT_ASC],
         ];
 
-        if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE || in_array($studentModel->disadvantage_group_id , ListType::getDisadvantageGroupForSAIED())){
+        if($studentModel->disability_id !== ListType::DISABILITY_NOT_APPLICABLE){
             unset($params['isDisabled']);
+            $params['studyCenterType'] = [self::TYPE_IS_SAIED, 0];
+        }
+
+        if(in_array($studentModel->disadvantage_group_id , ListType::getDisadvantageGroupForSAIED())){
+            $params['studyCenterType'] = self::TYPE_IS_NORMAL;
         }
         
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL){
@@ -1044,6 +1080,14 @@ class StudyCenter extends BaseStudyCenter {
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIN_SHWETAMBER){
             $params['studyCenterType'] = self::TYPE_JAIN_SHWETABER;
             unset($params['districtCode']);
+        }
+
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_LSC){
+            $params['studyCenterType'] = self::TYPE_LSC;
+        }
+
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_PM_VIKAS){
+            $params['studyCenterType'] = self::TYPE_PM_VIKAS;
         }
         
         if($studentModel->stream_code == Stream::STREAM_5CODE){
@@ -1467,7 +1511,7 @@ class StudyCenter extends BaseStudyCenter {
             'joinWithStudyCentreState' => 'innerJoin',
             'joinWithStudyCentreDateSheet' => 'innerJoin',
             'joinWithMedia' => 'innerJoin',
-            'SCDAcademicYear' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
+            // 'SCDAcademicYear' => \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE),
             'SCDStreamCode' => '5',
             'SCDBlockCode' => '51',
             'regionalCenterCode' => $regionalCenterCode,
@@ -1518,6 +1562,18 @@ class StudyCenter extends BaseStudyCenter {
             }
         }
         
+    }
+
+    public static function getCentreIdFromRegionalCode($code)
+    {
+        $studyCentres = [];
+        $studyCentresData = self::findByRegionalCenterCode($code, ['selectCols' => 'id', 'resultCount' => caching\ModelCache::RETURN_ALL]);
+        if ($studyCentresData != NULL) {
+            foreach ($studyCentresData as $key => $data) {
+                $studyCentres[$key] = $data['id'];
+            }
+        }
+        return $studyCentres;
     }
     
 }

@@ -87,6 +87,10 @@ class BulkTransactionDetail extends BaseBulkTransactionDetail
             $modelAQ->andWhere($tableName . '.student_fee_id =:studentFeeId', [':studentFeeId' => $params['studentFeeId']]);
         }
 
+        if (isset($params['greaterCreatedOn'])) {
+            $modelAQ->andWhere(['>=', $tableName . '.created_on', $params['greaterCreatedOn']]);
+        }
+
         // echo $modelAQ->createCommand()->getRawSql();die;
         
         if (isset($params['bulkTransactionId'])) {

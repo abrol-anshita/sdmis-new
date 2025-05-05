@@ -22,6 +22,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
                 'url' => 'modules/study-center',
+                'isObeStudyCentre' => isset($isObeStudyCentre) ? $isObeStudyCentre : false,
                 'actionUrl' => 'modules/study-center/view-details',
                 'searchUrl' => 'modules/study-center/approved',
             ]);

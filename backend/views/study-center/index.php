@@ -402,7 +402,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
             <div class="modal-body">
                 <p class="notyMessage">Choose the Status</p>
                 <div class="form-group">
-                    <select class="chzn-select sc-status">
+                    <select class="chzn-select js_aiStatus">
                         <option value="">Select Status</option>
                         <?php if(!empty($statusList)): ?>
                             <?php foreach ($statusList as $key => $val): ?>
@@ -412,14 +412,22 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                         <?php endif; ?>
                     </select>
                 </div>
-                <p class="notyMessage">Choose a reason to change the Status.</p>
+                <p class="notyReason">Select Reason to Change</p>
                 <div class="form-group">
-                    <textarea class="form-conrol comments" placeholder="Comments..."></textarea>
+                    <select class="chzn-select js_aiReason">
+                        <option value="">Select Reason to Change</option>
+                        <?php if(!empty($aiReasonDropdown)): ?>
+                            <?php foreach ($aiReasonDropdown as $key => $val): ?>
+                               
+                                <option value="<?= $key ?>"><?= $val ?></option>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </select>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="button grey small" data-dismiss="modal">Cancel</button>
-                <button type="button" class="button blue small confirmMessage">Confirm</button>
+                <button type="button" class="button blue small js-confirmMessage">Confirm</button>
             </div>
         </div>
     </div>

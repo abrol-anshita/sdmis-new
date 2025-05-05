@@ -9,6 +9,7 @@ use common\models\Stream;
 use common\models\Student;
 use common\models\StudentSubjectRecheck;
 use common\models\ListType;
+use components\exceptions\AppException;
 use Yii;
 
 class StudentFee extends BaseStudentFee
@@ -36,6 +37,7 @@ class StudentFee extends BaseStudentFee
     const PAYMENT_MODE_SYNDICATE = 'SYNDICATE';
     const PAYMENT_MODE_CSC_WALLET = 'CSC';
     const PAYMENT_MODE_BOI = 'BOI';
+    const PAYMENT_MODE_CCAVENUE = 'CCAVENUE';
 
     public $enrollment_no;
 
@@ -148,6 +150,10 @@ class StudentFee extends BaseStudentFee
             $modelAQ->andWhere(['>=', $tableName . '.created_on', $params['createdOn']]);
         }
 
+        if (isset($params['isFaExam'])) {
+            $modelAQ->andWhere($tableName.'.other_details->"$.isFaExam" =:isFaExam', [':isFaExam' => $params['isFaExam']]);
+        }
+        
         $rawSql = $modelAQ->createCommand()->getRawSql();
         if ($rawSql == 'SELECT `student_fee`.* FROM `student_fee`') {
             throw new \components\exceptions\AppException('Student Fee Model parameter empty case.');
@@ -156,7 +162,7 @@ class StudentFee extends BaseStudentFee
              throw new \components\exceptions\AppException('Student Short Fee Model parameter empty case.');
         }
 
-       // echo $modelAQ->createCommand()->rawSql; die;
+        //echo $modelAQ->createCommand()->rawSql; die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -177,13 +183,17 @@ class StudentFee extends BaseStudentFee
 
     public static function checkStudentFeeStatus($params)
     {
-        $studentFeeModel = self::findByStudentId($params['studentId'], [
+        $queryParams =[
             'module' => $params['module'],
             'payStatus' => self::STATUS_PAID,
             'joinTransactionTable' => true,
             'transactionStatus' => Transaction::TYPE_STATUS_PAID,
             'transactionIsConsumend' => Transaction::IS_CONSUMED_YES,
-        ]);
+        ];
+        if(isset($params['isFa'])){
+            $queryParams['isFaExam'] = $params['isFa'];
+        }
+        $studentFeeModel = self::findByStudentId($params['studentId'],$queryParams );
 
         if (empty($studentFeeModel)) {
             return false;
@@ -247,10 +257,17 @@ class StudentFee extends BaseStudentFee
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
 
+        // check last payment date
+        if(!\common\models\BlockDate::isEligibleForPayment($studentId)){
+            throw new AppException('Payment for Stream-'.$studentModel->stream_code. ', Block-'. substr($studentModel->block_code, -1) . ' and Academic Year-'. $studentModel->academic_year_code .' has been closed !!');
+        }
+
         $feeParams = [
             'academicYearCode' => $studentModel->academic_year_code,
             'streamCode' => $studentModel->stream_code,
             'courseCode' => $studentModel->course_code,
+            'blockCode' => $studentModel->block_code,
+            'categoryId' => 0
         ];
         if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             if ($studentModel->course_code == Course::SECONDARY) {
@@ -263,6 +280,8 @@ class StudentFee extends BaseStudentFee
                 'streamCode' => $streamCode,
                 'courseCode' => $studentModel->course_code,
                 'admissionType' => $studentModel->admission_type,
+                'blockCode' => $studentModel->block_code,
+                'categoryId' => 0
             ];
         }
         if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_OOSC) {
@@ -271,21 +290,23 @@ class StudentFee extends BaseStudentFee
                 'streamCode' => $studentModel->stream_code,
                 'courseCode' => $studentModel->course_code,
                 'admissionType' => $studentModel->admission_type,
-                'categoryId' => $studentModel->is_special_category
+                'categoryId' => $studentModel->is_special_category,
+                'blockCode' => $studentModel->block_code
             ];
         }
-
         $fees = \common\models\Fee::findByKeys($feeParams);
-
+       //print_r($fees);exit;
         if (empty($fees)) {
             throw new \components\exceptions\AppException('Fees data Not found !!');
         }
 
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
             'resultCount' => 'all',
+             'joinFee' => true,
+             'orderBy' =>'id'
         ]);
 
-        // echo '<pre>'; print_r($feeDetail);die;
+       // echo '<pre>'; print_r($feeDetail);die;
 
         if (empty($feeDetail)) {
             throw new \components\exceptions\AppException('Fees Detail data Not found !!');
@@ -588,7 +609,6 @@ class StudentFee extends BaseStudentFee
                         }
                     }
                 }
-
                 $list['totalFees'] = $totalFees;
                 return self::addFees($list, $studentModel);
             }
@@ -657,6 +677,7 @@ class StudentFee extends BaseStudentFee
                 }
             }
             $list['totalFees'] = $totalFees;
+            
             return self::addFees($list, $studentModel);
         }
     }
@@ -1949,7 +1970,7 @@ class StudentFee extends BaseStudentFee
         }
         $list['examFees'] = $total;
         $list['id'] = $data['id'];
-        $list['account_sub_head'] = $data['acccount_sub_head'];
+        $list['account_sub_head'] = $data['account_sub_head'];
         return $list;
     }
 
@@ -2321,11 +2342,18 @@ class StudentFee extends BaseStudentFee
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
 
+        // check last payment date
+        if(!\common\models\BlockDate::isEligibleForPayment($studentId)){
+            throw new AppException('Payment for Stream-'.$studentModel->stream_code. ', Block-'. substr($studentModel->block_code, -1) . ' and Academic Year-'. $studentModel->academic_year_code .' has been closed !!');
+        }
+
         $fees = \common\models\Fee::findByKeys([
             'academicYearCode' => $studentModel->academic_year_code,
             'streamCode' => $studentModel->stream_code,
             'courseCode' => $studentModel->course_code,
             'admissionType' => $studentModel->admission_type,
+            'blockCode' => $studentModel->block_code,
+            'categoryId' => 0
         ]);
 
         if (empty($fees)) {
@@ -2334,6 +2362,7 @@ class StudentFee extends BaseStudentFee
 
         $feeDetail = \common\models\FeeDetail::findByFeeId($fees['id'], [
             'resultCount' => 'all',
+            'joinFee' => true
         ]);
 
         if (empty($feeDetail)) {
@@ -2455,4 +2484,118 @@ class StudentFee extends BaseStudentFee
         return self::addFees($list, $studentModel);
     }
 
+    public static function registrationReviewPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_BOI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            // \common\models\StudentFee::PAYMENT_MODE_ICICI, // icici is not to be used ( eazypay classic removal )
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function registrationInrPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            // \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function registrationReviewOBEPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function publicExamFeePaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_BOI,
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function recheckFeePaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            // \common\models\StudentFee::PAYMENT_MODE_ICICI, // icici is not to be used ( eazypay classic removal )
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function resultCorrectionFeesPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            // \common\models\StudentFee::PAYMENT_MODE_ICICI, // icici is not to be used ( eazypay classic removal )
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function rebookPaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function shortFeePaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
+
+    public static function tmaFeePaymentMethods()
+    {
+        $paymentOptions = [
+            \common\models\StudentFee::PAYMENT_MODE_UBI,
+            \common\models\StudentFee::PAYMENT_MODE_IDBI,
+            \common\models\StudentFee::PAYMENT_MODE_HDFC,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
+        ];
+        shuffle($paymentOptions);
+        return $paymentOptions;
+    }
 }

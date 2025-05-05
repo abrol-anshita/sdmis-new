@@ -30,6 +30,7 @@ return [
     'aiDomain' => $httpProtocol.'://eaccr.nios.ac.in',
     'examDomain' => $httpProtocol.'://examsadmin.nios.ac.in',
     'examPortalDomain' => $httpProtocol.'://exams.nios.ac.in',
+    'apiDomain' => $httpProtocol.'://sdmisapi.nios.ac.in',
     'httpProtocol' => 'https',
     'brand' => 'National Institute of Open Schooling',
     
@@ -39,7 +40,7 @@ return [
     
     'applicationEnv' => 'PROD',
 
-    'cacheBustingTimestamp' => '2024043016', 
+    'cacheBustingTimestamp' => '2024043037', 
 
     'master.password' => 'ispl@nios!@12',
     
@@ -49,7 +50,7 @@ return [
     'enabled.email.api' => 'awsSes', //sendGrid
     'aws.url.validity.minutes' => 10,
     
-    'paper.downloading.time' => '10:00',
+    'paper.downloading.time' => '13:00',
     'hq.paper.downloading.time' => '11:00',
     'other.paper.downloading.time' => '13:00',
     'ondemand.confirm.date.allow' => '10:00',
@@ -179,8 +180,8 @@ return [
     'practical.attendance.url' => "https://examsapi.nios.ac.in/v1/student/get-attendance",
     'update.examai.password' => "https://examsapi.nios.ac.in/v1/user/update-password",
     'exam.centre.details' => "https://examsapi.nios.ac.in/v1/exam-center/get-name",
-    'public.exam.label' => 'Oct/Nov 2024',
-    'public.exam.hallticketlabel' => 'April/May 2024',
+    'public.exam.label' => 'April/May 2025',
+    'public.exam.hallticketlabel' => 'April-May 2025',
     'public.exam.year' => '2023',
     'public.exam.block' => '12',
     'hall.ticket.theory' => true,
@@ -235,10 +236,17 @@ return [
             'transactionFee' => 50,
         ]
     ],
+    "ccavenue" => [
+        'url' => 'https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction',
+        'apiDetailsUrl' => 'https://apitest.ccavenue.com/apis/servlet/DoWebTrans',
+        'merchantId' => 3941811,
+        'workingKey' => '1D4EBFC380B43F5362580CA5D51E03A2',
+        'accessCode' => 'AVIJ31LK95AW64JIWA'
+    ],
     'awardEntryAgniveer' => [
         'entry' => [
             'startDate' => '2024-07-25',
-            'endDate' => '2024-08-30',
+            'endDate' => '2025-05-30',
         ],
     ],
 ];

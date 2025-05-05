@@ -38,6 +38,8 @@ class User extends BaseUser implements IdentityInterface
     public $password;
     public $verifypassword;
 
+    public $authAssignmentsName;
+
     const ADMIN_USER_ID = '1';
 
     const UNMASK_VERIFICATION_CODE_SESSION_KEY = 'unmaskVerificationCode';
@@ -962,7 +964,7 @@ class User extends BaseUser implements IdentityInterface
      * @return boolean
      */
     public static function requireCodeVerification($testing = false){
-        return Yii::$app->user->hasStudyCenterRole() || $testing;
+        return (!Yii::$app->user->can(AuthItem::UN_MASK_DETAILS_WITHOUT_AUTHENTICATION)) || $testing;
     }
     
 }

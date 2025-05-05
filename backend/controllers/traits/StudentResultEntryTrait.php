@@ -8,6 +8,7 @@
 
 namespace backend\controllers\traits;
 
+use common\models\AcademicYear;
 use Yii;
 use common\models\Student;
 use common\models\StudentSubject;
@@ -15,6 +16,7 @@ use common\models\search\StudentActivitySearch;
 use common\models\caching\ModelCache;
 use common\models\StudentResult;
 use common\models\AuthItem;
+use common\models\Stream;
 
 /**
  *
@@ -39,9 +41,18 @@ trait StudentResultEntryTrait
 //        if($student->academic_year_code < $activeAcademicYear - 3 || $student->academic_year_code == $activeAcademicYear){
 //            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed for this year'));
 //        }
-        
-        if($student->academic_year_code == $activeAcademicYear){
-           // throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed for this year'));
+
+        //result entry opened for 2020 to 2024 students only
+        if($student->academic_year_code < $activeAcademicYear - 4 || $student->academic_year_code >= AcademicYear::ACADEMIC_YEAR_2024){
+            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed for this year'));
+        }
+        //OBE Result Entry Only Opened For Stream-5 Students
+        if($student->stream_code != Stream::STREAM_5CODE){
+            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry Only Opened For Stream-5 Students'));
+        }
+        //Eligiblity Check for previous year students allowed
+        if($student->academic_year_code != AcademicYear::ACADEMIC_YEAR_2024 && $student->is_exam_fee != Student::EXAM_FEE_ELIGIBLE){
+            throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed'));
         }
         if($student->application_status != Student::APPLICATION_STATUS_APPROVED ){
               throw new \components\exceptions\AppException(Yii::t('app', 'OBE Result Entry not allowed as Student is not approved'));

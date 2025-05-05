@@ -5,6 +5,8 @@ namespace backend\controllers\traits;
 use common\models\MessageTemplate;
 use Yii;
 use common\models\AuthItem;
+use \common\models\caching\ModelCache;
+
 /**
  * Description of StudentMessageTrait
  *
@@ -22,7 +24,7 @@ trait StudentMessageTrait
         if (empty($postParams['students']) || empty($postParams['message'])) {
             throw new \components\exceptions\AppException("Sorry student(s) or message can not be empty.");
         }
-        
+
         //Logging message on database
         $messageId = (new \common\models\MessageLog)->saveMessage([
             'type' => \common\models\MessageLog::TYPE_MESSAGE,
@@ -31,13 +33,14 @@ trait StudentMessageTrait
         ]);
 
         $mobiles = [];
-        foreach ($postParams['students'] as $studentId) {
-            $model = \common\models\Student::findById($studentId);
-            if ($model === null) {
-                continue;
-            }
+        $studentsData = \common\models\Student::findById($postParams['students'], [
+            'selectCols' => ['id','mobile_no'],
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
 
-            $mobiles[] = $model['mobile_no'];
+        foreach ($studentsData as $student) {
+            $mobiles[] = $student['mobile_no'];
+            $studentId = $student['id'];
 
             (new \common\models\StudentConnection)->saveConnection([
                 'message_log_id' => $messageId,
@@ -46,7 +49,7 @@ trait StudentMessageTrait
         }
 
         $messageTemplate = MessageTemplate::findByType(MessageTemplate::TEMPLATE_SMS, ['service' => MessageTemplate::STUDENT_SUMMARY_BULK]);
-        if($messageTemplate == NULL) {
+        if ($messageTemplate == NULL) {
             throw new \components\exceptions\AppException("Sorry Message template not found.");
         }
 
@@ -56,9 +59,8 @@ trait StudentMessageTrait
         $message = str_replace('{{var}}', $postParams['message'], $template);
 
         try {
-            \Yii::$app->sms->sendMessage($mobiles, $templateId ,['message' => $message]);
-        }
-        catch (\Exception $ex) {
+            \Yii::$app->sms->sendMessage($mobiles, $templateId, ['message' => $message]);
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());
         }
 
@@ -70,7 +72,7 @@ trait StudentMessageTrait
         if (!Yii::$app->user->can(AuthItem::STUDENT_SEND_EMAIL)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
-        
+
         $postParams = Yii::$app->request->post();
         if (empty($postParams['students'])) {
             throw new \components\exceptions\AppException("Sorry student(s) can not be empty.");
@@ -81,35 +83,37 @@ trait StudentMessageTrait
         }
 
         //Logging message on database
-        $messageId = (new \common\models\MessageLog)->saveMessage([
+        $messageLogModel = (new \common\models\MessageLog)->saveMessage([
             'type' => \common\models\MessageLog::TYPE_EMAIL,
             'subject' => $postParams['subject'],
             'message' => $postParams['message'],
             'created_by' => Yii::$app->user->id
         ]);
+        $messageId = $messageLogModel->id;
+        $messageLogModel = yii\helpers\ArrayHelper::toArray($messageLogModel);
+        
+        $studentsData = \common\models\Student::findById($postParams['students'], [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
 
         try {
-
-            foreach ($postParams['students'] as $studentId) {
-                $model = \common\models\Student::findById($studentId);
-                if ($model === null) {
-                    continue;
-                }
-
+            foreach ($studentsData as $studentModel) {
+                $studentId = $studentModel->id;
                 (new \common\models\StudentConnection)->saveConnection([
                     'message_log_id' => $messageId,
                     'student_id' => $studentId
                 ]);
 
                 //Send Email To Students
+                Yii::$app->email->setStudentModel($studentModel); // sending student model object as already fetched 
+                Yii::$app->email->setMessageLogModel($messageLogModel); // sending Message Log Model as already fetched 
                 Yii::$app->email->sendStudentEmail($studentId, $messageId);
             }
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException("Server Raise Error:" . $ex->getMessage());
         }
 
         return \components\Helper::outputJsonResponse(['success' => 1]);
     }
-
 }

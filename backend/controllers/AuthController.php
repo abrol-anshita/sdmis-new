@@ -10,6 +10,7 @@ use components\Security;
 use common\models\User;
 use common\models\Regional;
 use common\models\AuthItem;
+use components\exceptions\AppException;
 
 /**
  * Description of AuthController
@@ -27,16 +28,28 @@ class AuthController extends AdminController
         return [
             'access' => [
                 'class' => \yii\filters\AccessControl::className(),
-                'only' => ['logout'],
+                'only' => ['logout','test-info'],
                 'rules' => [
                     [
-                        'actions' => ['logout'],
+                        'actions' => ['logout','test-info'],
                         'allow' => true,
                         'roles' => ['@'],
+                        /*'matchCallback' => function($rule, $action) {
+                            // check session hijacking prevention
+                            if (!\common\models\User::checkSessionHijackingPreventions(User::BACKEND_LOGIN_KEY, User::BACKEND_FIXATION_COOKIE, User::BACKEND_SESSION_VALUE)) {
+                                Yii::$app->user->logout();
+                                return false;
+                            }
+                            return true;
+                        }*/
                     ],
                 ],
             ],
         ];
+    }
+
+    public function actionTestInfo(){
+        phpinfo();exit;
     }
 
     // /**
@@ -293,7 +306,7 @@ class AuthController extends AdminController
 
     public function actionScWiseDrilDownReport($regionalCode)
     {
-        if ((!Yii::$app->user->isGuest) && (!Yii::$app->user->can(AuthItem::SC_WISE_DRIL_DOWN_REPORT))) {
+        if ((!Yii::$app->user->isGuest) &&  (!Yii::$app->user->can(AuthItem::SC_WISE_DRIL_DOWN_REPORT))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
@@ -438,7 +451,9 @@ class AuthController extends AdminController
         $records = $activeExamBlock = [];
         if (empty($queryParams)) {
             $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+            if(isset($activeExamBlock) && !empty($activeExamBlock)){
             $records = $this->__commonRcWiseActiveReport($activeExamBlock);
+            }
         } else {
             $records = $this->__commonRcWiseReport($queryParams);
         }
@@ -514,6 +529,7 @@ class AuthController extends AdminController
 
     private function __commonRcWiseActiveReport($activeExamBlock)
     {
+       // echo "<pre>";print_r($activeExamBlock);exit;
         $currentAccountHead = \common\models\AccountHead::getPublicExamAccountHeadData([]);
 
         $params = [];
@@ -636,6 +652,7 @@ class AuthController extends AdminController
      */
     public function actionPcpBatch()
     {
+        ini_set('memory_limit', '1024M');
         //        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = 'public-report';
 
@@ -996,17 +1013,20 @@ class AuthController extends AdminController
         set_time_limit(0);
         $students = Student::find()
             ->select('id')
-            ->where(['pay_status' => 1, 'existing_learner' => 0])
+            ->where(['pay_status' => 0, 'existing_learner' => 0])
             ->andWhere('reference_no IS NULL')
             ->andWhere('regional_code is NOT NULL')
+            ->andWhere(['mobile_no' => 7291964474])
+               // ->andWhere(['is_special_category' => 15])
             ->andWhere(['academic_year_code' => 2024])
+           // ->andWhere(['id' => 4461001])
               //  ->limit(50)
             //                        ->andWhere('regional_code = 105')
             //                ->andWhere(['>', 'id', 436482])
             //                ->orderBy(['stream_code' => SORT_ASC])
-            ->asArray()->all();
-              //  var_dump($students->createCommand()->getRawSql());die;
-               // var_dump(count($students));die;
+           ->asArray()->all();
+              // var_dump($students->createCommand()->getRawSql());die;
+               //var_dump(count($students));die;
         foreach ($students as $value) {
             Student::generateReferenceNumberCopy($value['id']);
         }
@@ -2516,15 +2536,18 @@ class AuthController extends AdminController
         $params = [];
 
         if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
-            $params['academicYearCode'] = $queryParams['academicYearCode'];
+            $params['SCDAcademicYear'] = $queryParams['academicYearCode'];
+            
+        } else {
+            $params['SCDAcademicYear'] = \common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE);
         }
 
         if (isset($queryParams['regionalCenterCode']) && !empty($queryParams['regionalCenterCode'])) {
             $regionalCenterCode = $queryParams['regionalCenterCode'];
         }
 
-        if (isset($queryParams['code']) && !empty($queryParams['code'])) {
-            $params['code'] = $queryParams['code'];
+        if (isset($queryParams['id']) && !empty($queryParams['id'])) {
+            $params['id'] = $queryParams['id'];
         }
 
         $records = [];
@@ -2798,5 +2821,430 @@ class AuthController extends AdminController
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
+    }
+
+    public function actionUserActivityReport()
+    {
+
+        if(!Yii::$app->user->can(AuthItem::USER_ACTIVITY_REPORT)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $params = [];
+        $queryParams = Yii::$app->request->queryParams;
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $params['regionalCode'] = $userConnectionModel['regional_code'];
+        }
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
+            $params['streamCode'] = $queryParams['streamCode'];
+        }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['studentActivityCreatedOnFromDate']) && !empty($queryParams['studentActivityCreatedOnFromDate'])) {
+            $params['studentActivityCreatedOnFromDate'] = $queryParams['studentActivityCreatedOnFromDate'];
+        }
+
+        if (isset($queryParams['studentActivityCreatedOnToDate']) && !empty($queryParams['studentActivityCreatedOnToDate'])) {
+            $params['studentActivityCreatedOnToDate'] = $queryParams['studentActivityCreatedOnToDate'];
+        }
+
+        if (isset($queryParams['username']) && !empty($queryParams['username'])) {
+            $params['username'] = $queryParams['username'];
+        }
+
+        if (isset($queryParams['applicationType']) && !empty($queryParams['applicationType'])) {
+            $params['applicationType'] = $queryParams['applicationType'];
+        }
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $pages = null;
+        if ((isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) && (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) && (isset($queryParams['blockCode']) && !empty($queryParams['blockCode']))) {
+            
+            $recordCountAll = \common\models\Student::getUserActivityData($recordCountParams);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
+
+            $records = \common\models\Student::getUserActivityData($params);
+        }
+
+        return $this->render('user-activity-report.php', [
+            'records' =>  $records,
+            'pages' =>  $pages,
+            'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
+            'params' => $params
+        ]);
+    }
+
+    public function actionDrillDownUserActivityReport($dateofActivity, $userName, $applicationType)
+    {
+        if(!Yii::$app->user->can(AuthItem::USER_ACTIVITY_REPORT)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $params = [];
+        $queryParams = Yii::$app->request->queryParams;
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $params['regionalCode'] = $userConnectionModel['regional_code'];
+        }
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) {
+            $params['streamCode'] = $queryParams['streamCode'];
+        }
+
+        if (isset($queryParams['blockCode']) && !empty($queryParams['blockCode'])) {
+            $params['blockCode'] = $queryParams['blockCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $pages = null;
+        if ((isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) && (isset($queryParams['streamCode']) && !empty($queryParams['streamCode'])) && (isset($queryParams['blockCode']) && !empty($queryParams['blockCode']))) {
+            
+            $recordCountAll = \common\models\Student::getUserActivityDataOfStudent($recordCountParams, $dateofActivity, $userName, $applicationType);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
+
+            $records = \common\models\Student::getUserActivityDataOfStudent($params, $dateofActivity, $userName, $applicationType);
+        }
+
+        return $this->render('drilldown-user-activity-report.php', [
+            'records' =>  $records,
+            'pages' =>  $pages,
+            'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
+            'params' => $params
+        ]);
+    }
+
+    /** 
+     * testing code for ccavenue - comment/remove it after testing 
+     * */ 
+    public function actionTesting()
+    {
+        $accKey = 'ATIJ31LK95AW64JIWA';
+        $encKey = '1D4EBFC380B43F5362580CA5D51E03A2';
+        $testUrl = 'https://test.ccavenue.com/transaction/transaction.do?command=initiateTransaction';
+        $data = [
+            "tid"              =>       strtotime('now'),
+            "merchant_id"      =>       3941811,
+            "order_id"         =>       'ORD_'.strtotime('now'),
+            "amount"           =>       1,
+            "currency"         =>       'INR',
+            "redirect_url"     =>       'https://sdmisadmin.nios.ac.in/auth/testing-response',
+            "cancel_url"       =>       'https://sdmisadmin.nios.ac.in/auth/testing-cancel',
+            "language"         =>       'EN',
+        ];
+
+        $merchant_data = '';
+        foreach ($data as $key => $value){
+            $merchant_data.=$key.'='.$value.'&';
+        }
+
+        $encRequest = $this->encrypt($merchant_data,$encKey);
+
+        // echo '<form method="post" name="redirect" action="https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction">';
+        echo "<form method='post' name='redirect' action='$testUrl'>";
+            echo "<input type='hidden' name='encRequest' value=$encRequest>";
+            echo "<input type='hidden' name='access_code' value=$accKey>";
+        echo '</form>';
+        echo '<script language="javascript">document.redirect.submit();</script>';
+    }
+
+    public function actionTestingResponse(){
+
+        list($dataSize, $decryptValues) = $this->processResponse(Yii::$app->request->post()) ;
+        return $this->render('testing', [
+            'dataSize' => $dataSize,
+            'decryptValues' => $decryptValues,
+        ]);
+    }
+
+    public function actionTestingCancel(){
+        list($dataSize, $decryptValues) = $this->processResponse(Yii::$app->request->post()) ;
+        return $this->render('testing', [
+            'model' => $dataSize,
+            'model' => $decryptValues,
+        ]);
+    }
+
+    private function processResponse($post = null)
+    {
+        if(empty($post['encResp'])){
+            return [[],[]];
+        }
+        $workingKey = '1D4EBFC380B43F5362580CA5D51E03A2';
+        $encResponse=$post["encResp"];			//This is the response sent by the CCAvenue Server
+        $rcvdString=$this->decrypt($encResponse,$workingKey);		//Crypto Decryption used as per the specified working key.
+        $decryptValues=explode('&', $rcvdString);
+
+        echo "<br><br>";
+        echo $rcvdString;
+        echo "<br><br>";
+        echo "<pre>";
+        print_r($decryptValues);
+        echo "</pre>";
+
+        $dataSize=sizeof($decryptValues);
+        return [
+            $dataSize,
+            $decryptValues
+        ];
+    }
+
+    // from integration kit 
+    private function encrypt($plainText,$key)
+    {
+        $key = $this->hextobin(md5($key));
+        $initVector = pack("C*", 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f);
+        $openMode = openssl_encrypt($plainText, 'AES-128-CBC', $key, OPENSSL_RAW_DATA, $initVector);
+        $encryptedText = bin2hex($openMode);
+        return $encryptedText;
+    }
+
+    /*
+    * from integration kit
+    * @param1 : Encrypted String
+    * @param2 : Working key provided by CCAvenue
+    * @return : Plain String
+    */
+    function decrypt($encryptedText,$key)
+    {
+        $key = $this->hextobin(md5($key));
+        $initVector = pack("C*", 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f);
+        $encryptedText = $this->hextobin($encryptedText);
+        $decryptedText = openssl_decrypt($encryptedText, 'AES-128-CBC', $key, OPENSSL_RAW_DATA, $initVector);
+        return $decryptedText;
+    }
+
+    // from integration kit 
+    private function hextobin($hexString) 
+    { 
+       $length = strlen($hexString); 
+       $binString="";   
+       $count=0; 
+       while($count<$length) 
+       {       
+           $subString =substr($hexString,$count,2);           
+           $packedString = pack("H*",$subString); 
+           if ($count==0)
+           {
+               $binString=$packedString;
+           }
+           else 
+           {
+               $binString.=$packedString;
+           } 
+           
+           $count+=2; 
+       } 
+        return $binString; 
+    }
+
+    public function actionLearnersReportForObeExam()
+    {
+
+        if(!Yii::$app->user->can(AuthItem::LEARNER_REPORT_FOR_OBE_EXAM)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
+        
+        $params = [];
+        $queryParams = Yii::$app->request->queryParams;
+        $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+        if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+            $params['regionalCode'] = $userConnectionModel['regional_code'];
+        }
+
+        if (Yii::$app->user->hasStudyCenterRole()) {
+            if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+            }
+
+            $params['studyCenterId'] = $userConnectionModel['study_center_id'];
+            $studyCenterModel = \common\models\StudyCenter::findById($params['studyCenterId']);
+            $params['regionalCode'] = $studyCenterModel['regional_center_code'];
+        }
+
+        if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+            $params['regionalCode'] = $queryParams['regionalCode'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['courseCode']) && !empty($queryParams['courseCode'])) {
+            $params['courseCode'] = $queryParams['courseCode'];
+        }
+
+        if (isset($queryParams['enrolmentNo']) && !empty($queryParams['enrolmentNo'])) {
+            $params['enrolmentNo'] = $queryParams['enrolmentNo'];
+        }
+
+        if (isset($queryParams['studyCenterId']) && !empty($queryParams['studyCenterId'])) {
+            $params['studyCenterId'] = $queryParams['studyCenterId'];
+        }
+
+        $records = [];
+
+        $recordCountParams = $params;
+        $recordCountParams['countOnly'] = true;
+        $pages = null;
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $recordCountAll = \common\models\Student::getResultReportData($recordCountParams);
+            $pages = new \yii\data\Pagination(['totalCount' => $recordCountAll, 'pageSize' => \Yii::$app->params['paginationLimit']]);
+
+            $params['offset'] = $pages->offset; 
+            $params['limit'] = $pages->limit;
+
+            $records = \common\models\Student::getResultReportData($params);
+        }
+        
+        return $this->render('result-report-stream5.php', [
+            'records' =>  $records,
+            'pages' =>  $pages,
+            'srNo' => empty($params['offset']) ? 1 : ($params['offset'] + 1),
+            'params' => $params
+        ]);
+    }
+
+    public function actionExportLearnersReportForObeExam()
+    {
+        if(!Yii::$app->user->can(AuthItem::EXPORT_LEARNER_REPORT_FOR_OBE_EXAM)) {
+            throw new AppException(Yii::t('app', 'forbidden.access'));
+        }
+        try {
+            $queryParams = Yii::$app->request->queryParams;
+            $params = [];
+            $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+
+            if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) {
+                if ($userConnectionModel == NULL || empty($userConnectionModel['regional_code'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+                $params['regionalCode'] = $userConnectionModel['regional_code'];
+            }
+
+            if (Yii::$app->user->hasStudyCenterRole()) {
+                if ($userConnectionModel == NULL || empty($userConnectionModel['study_center_id'])) {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                }
+
+                $params['studyCenterId'] = $userConnectionModel['study_center_id'];
+                $studyCenterModel = \common\models\StudyCenter::findById($params['studyCenterId']);
+                $params['regionalCode'] = $studyCenterModel['regional_center_code'];
+            }
+
+            if (isset($queryParams['regionalCode']) && !empty($queryParams['regionalCode'])) {
+                $params['regionalCode'] = $queryParams['regionalCode'];
+            }
+    
+            if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+                $params['academicYearCode'] = $queryParams['academicYearCode'];
+            }
+    
+            if (isset($queryParams['courseCode']) && !empty($queryParams['courseCode'])) {
+                $params['courseCode'] = $queryParams['courseCode'];
+            }
+    
+            if (isset($queryParams['enrolmentNo']) && !empty($queryParams['enrolmentNo'])) {
+                $params['enrolmentNo'] = $queryParams['enrolmentNo'];
+            }
+    
+            if (isset($queryParams['studyCenterId']) && !empty($queryParams['studyCenterId'])) {
+                $params['studyCenterId'] = $queryParams['studyCenterId'];
+            }
+            
+            $dataReport = \common\models\Student::getResultReportData($params);
+            $filename = "List_For_Learners_Report_For_Obe_Exam_" . time() . ".csv";
+            $headerFields = [
+                0 => 'SR NO.',
+                1 => 'REGIONAL CENTRE',
+                2 => 'AI CODE-NAME',
+                3 => 'ACADEMIC YEAR',
+                4 => 'COURSE',
+                5 => 'ENROLLMENT NO',
+            ];
+           
+            $output = "";
+            for ($f = 0; $f < count($headerFields); $f++) {
+                $output .= '"' . $headerFields[$f] . '",';
+            }
+
+            $output .= "\r\n";
+            if (!empty($dataReport)) {
+                $count = 1;
+                foreach ($dataReport as $data) {
+                    $output .= '"' . $count++ . '",';
+                    $output .= '"' . $data['rcCode'] .'-'.$data['regionalName']. '",';
+                    $output .= '"' . $data['aiCode'] .'-'.$data['aiName']. '",';
+                    $output .= '"' . $data['academic_year_code'] . '",';
+                    $output .= '"' . $data['courseName'] . '",';
+                    $output .= '"' . $data['enrollNo'] . '",';
+                    $output .= "\r\n";
+                }
+            }
+
+            $output .= "\r\n";
+            $response = Yii::$app->getResponse();
+            $response->setDownloadHeaders($filename);
+            $response->content = $output;
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException($ex->getMessage());
+        }
+    }
+
+    public function actionDynamicReport()
+    {
+        $queryParams = Yii::$app->request->queryParams;
+        if (isset($queryParams) && !empty($queryParams['repTitle'])) {
+            $records = \common\models\DynamicReports::getDynamicReportData($queryParams['repTitle']);
+
+            return $this->render('dynamic-report.php', [
+                'records' =>  $records,
+            ]);
+        }
+            
+        return $this->render('enter-details-for-report.php');
     }
 }

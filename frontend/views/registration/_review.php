@@ -274,7 +274,7 @@ $form = ActiveForm::begin([
                                 <?php if(!empty($studentModel->x_passing_month)): ?>
                                     <li>
                                         <span class="is__review-section__list--field">Month of Passing</span>
-                                        <span class="is__review-section__list--detail"><?= $studentModel->x_passing_month == \common\models\Block::STREAM_1BLOCK_1_CODE ? 'April' : 'October'; ?></span>
+                                        <span class="is__review-section__list--detail"><?= $studentModel->x_passing_month == \common\models\Student::X_PASSING_MONTH_APRIL ? 'April' : 'October'; ?></span>
                                     </li>
                                 <?php endif;?>
                                 <li>
@@ -344,7 +344,7 @@ $form = ActiveForm::begin([
                         </ul>    
                     </div>
                     <?php endif; ?>
-                    <?php if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY):?>
+                    <?php if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && is_object($studentProfile)):?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Other Information</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
@@ -370,7 +370,7 @@ $form = ActiveForm::begin([
                                 </li> 
                                 <li class="single">
                                     <span class="is__review-section__list--field">Board</span>
-                                    <span class="is__review-section__list--detail"><?= \common\models\Board::getName($studentModel->previous_board); ?></span>
+                                    <span class="is__review-section__list--detail"><?= isset($studentModel->previous_board) ? \common\models\Board::getName($studentModel->previous_board) : NULL; ?></span>
                                 </li>
 
                             </ul>    
@@ -426,6 +426,60 @@ $form = ActiveForm::begin([
                             </ul>
                         <?php } ?>
                     </div>
+                    <?php if(!empty($formativeSubjectData)): ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Formative Subject Details</span></div>
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Subject Code-Name</th>
+                                                <th>Status</th>
+                                                
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($formativeSubjectData as $subject => $hasMarks): ?>
+                                                <tr>
+                                                    <td style="color: #007bff;"><?= $subject; ?></td>
+                                                    <td style="color: #007bff;"><?= $hasMarks == 1 ? 'Marks Awarded' : 'Marks Not Awarded'; ?></td>
+                                                    
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
+                        </div>
+                    <?php endif; ?>
+                    <?php if(!empty($summativeSubjectData)): ?>
+                        <div class="is__review-section">
+                            <div class="is__review-section--title"><span class="text">Summative Subject Details</span></div>
+                            <div class="table__structure">
+                                <div class="table-responsive">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>Subject Code-Name</th>
+                                                <th>Status</th>
+                                                
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <?php foreach($summativeSubjectData as $subject => $hasMarks): ?>
+                                                <tr>
+                                                    <td style="color: #007bff;"><?= $subject; ?></td>
+                                                    <td style="color: #007bff;"><?= $hasMarks == 1 ? 'Marks Awarded' : 'Marks Not Awarded'; ?></td>
+                                                    
+                                                </tr>
+                                            <?php endforeach; ?>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>   
+                        </div>
+                    <?php endif; ?>
                     <?php if ($studentModel->stream_code <= 2 && !$isExistingLearner) { ?>
                         <div class="is__review-section">
                             <div class="is__review-section--title"><span class="text">Study Centers</span> <a class="icon" href="<?= Url::toRoute(['study-center']) ?>"><span class="fa fa-pencil"></span></a></div>
@@ -577,8 +631,7 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                             <?php 
-                                $shuffledPGArr = [\common\models\StudentFee::PAYMENT_MODE_UBI,\common\models\StudentFee::PAYMENT_MODE_BOI,\common\models\StudentFee::PAYMENT_MODE_HDFC,\common\models\StudentFee::PAYMENT_MODE_ICICI,\common\models\StudentFee::PAYMENT_MODE_IDBI,   \common\models\StudentFee::PAYMENT_MODE_CSC_WALLET];
-                                shuffle($shuffledPGArr);
+                                $shuffledPGArr = \common\models\StudentFee::registrationReviewPaymentMethods();
                             ?>
                             <p id="paymentMethodError" class="help-block help-block-error" style="color:red"></p>
                             <ul class="is__review-section__payment-mode">
@@ -613,7 +666,7 @@ $form = ActiveForm::begin([
                                 <li class="is__form is__form__check-inc">
                                     <div class="radio pull-left">
                                         <label>
-                                            <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?= \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
+                                            <input class="payu" name="paymentMethod" id="exampleRadios5" value="<?='' // \common\models\StudentFee::PAYMENT_MODE_ICICI ?>" type="radio" >
                                             <span for="exampleRadios4">ICICI</span>
                                         </label>
                                     </div>
@@ -694,6 +747,8 @@ $form = ActiveForm::begin([
                                                 <th>Status</th>
                                                 <th>Transaction Date</th>
                                                 <th>Transaction Updated Date</th>
+                                                <th>Is Chargeback</th>
+                                                <th>Chargeback Remark</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -703,13 +758,15 @@ $form = ActiveForm::begin([
                                                         <td><?= ++$key; ?></td>
                                                         <td><?= $value['transaction_id']; ?></td>
                                                         <td><?= $value['gateway_id']; ?></td>
-                                                        <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?></td>
+                                                        <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?> <?= !empty($value['eservice_id']) ? ' ('.common\models\Eservice::getName($value['eservice_id']).')' : ''?> <?= $value['module'] == \common\models\StudentFee::MODULE_EXAM_FEE && !empty($value['isFaExam']) && $value['isFaExam'] == 1 ? ' ( FA )' : '' ?></td>
                                                         <td><?= $value['type'] ?></td>
                                                         <td><?= Student::currencySign($studentModel->admission_type).$value['amount'] ?></td>
                                                         <td><?= $value['status'] ?></td>
                                                        <?php //!empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?>
                                                         <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
                                                         <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+                                                        <td><?= $value['is_chargeback']; ?></td>
+                                                        <td><?= $value['chargeback_remark']; ?></td>
                                                     </tr>
                                                 
                                             <?php endforeach; ?>

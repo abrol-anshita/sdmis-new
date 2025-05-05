@@ -80,6 +80,7 @@ class HomeController extends AppController
     public function actionDashboard()
     {
         $this->sendMessage();
+        Yii::$app->session->set('leaflet_notification', true);
         return $this->render('dashboard');
     }
 
@@ -129,9 +130,16 @@ class HomeController extends AppController
         }
 
         $paymentDetails = \common\models\Transaction::findById($transactionId, [
-            'selectCols' => ['transaction.*', 'student_fee.module'],
+            'selectCols' => ['transaction.*', 'student_fee.module', 'student_fee.other_details'],
             'joinStudentFee' => 'leftJoin',
         ]);
+        if (!empty($paymentDetails['other_details'])) {
+            $otherDetails = json_decode($paymentDetails['other_details'], true);
+            
+            if (!empty($otherDetails['isFaExam'])) {
+                $paymentDetails['isFaExam'] = $otherDetails['isFaExam'];
+            }
+        }
         if (empty($paymentDetails)) {
             throw new \components\exceptions\AppException('No paid data found !!');
         }
@@ -528,12 +536,13 @@ class HomeController extends AppController
     {
         $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
 
-        if (empty($activeExamBlock)) {
+        if($isFaExam == 1){
+           $activeExamBlock = \common\models\BlockDate::getActiveFAExamBlock(\common\models\Stream::STREAM_1CODE);
+        }
+        if(empty($activeExamBlock)){
             throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }
 
-//        $activeExamBlock['academicYearCode'] = 2023;
-//        $activeExamBlock['blockCode'] = 12;
         $studentModel = Student::findByGuid($guid, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
@@ -579,9 +588,13 @@ class HomeController extends AppController
 
         if ($isFaExam) {
             $examSubjectParams['isFa'] = 1;
+        }else{
+            $examSubjectParams['isFa'] = 0;
         }
 
+      //  print_r($examSubjectParams);exit;
         $examSubjects = StudentExamSubject::findByStudentId($studentId, $examSubjectParams);
+       // print_r($examSubjects);exit;
         $existingLearnerSubjects = [];
         if ($studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES) {
             $existingLearnerSubjects = ExistingStudent::getValidSubjects($studentModel->enrollment_no);
@@ -594,7 +607,9 @@ class HomeController extends AppController
             $studentSubjectParams['isPractical'] = 1;
             $studentSubjectParams['notVocational'] = true;
         }
+     //   print_r($studentSubjectParams);exit;
         $studentSubjects = StudentSubject::getStudentSubject($studentId, $studentSubjectParams);
+       // print_r($studentSubjects);exit;
         $alreadyPassed = [];
         $studentSubjectsResult = StudentSubject::getSubjectResult($studentId, [
             'notResultBlocked' => true,
@@ -606,7 +621,7 @@ class HomeController extends AppController
         if(!empty($studentSubjectsResult)){
              $alreadyPassed = array_keys($studentSubjectsResult);
         }
-      
+       //print_r($alreadyPassed);exit;
         $examSubjects = \yii\helpers\ArrayHelper::getColumn($examSubjects, 'subject_code');
         $examFeeStatusPaid = StudentFee::checkStudentFeeStatus([
             'studentId' => $studentId,
@@ -666,7 +681,7 @@ class HomeController extends AppController
                 }
             }
             $selectedCourseGroups = [];
-            $examSubjectGroups = StudentExamSubject::getExamSubjectGroups();
+            $examSubjectGroups = StudentExamSubject::getPublicExamSubjectGroups();
             foreach ($selectedSubjects as $selectedSubject) {
                 foreach ($examSubjectGroups as $key => $examSubjectGroup) {
                     if (in_array($selectedSubject, $examSubjectGroup)) {
@@ -700,6 +715,8 @@ class HomeController extends AppController
 
             return $this->redirect(['view-exam-fee', 'guid' => $guid, 'feeId' => Yii::$app->security->hashData($studentFeeId, Yii::$app->params['hashKey']), 'isFaExam' => $isFaExam]);
         }
+       // print_r($studentSubjects);
+        //print_r($studentSubjectsResult);exit;
         return $this->render('partials/exam/_exam_fee_form', [
             'model' => $model,
             'examSubjects' => $examSubjects,
@@ -896,6 +913,7 @@ class HomeController extends AppController
         }
 
         $accountSubHead = $result['data']['account_sub_head'];
+        //print_r($accountSubHead);exit;
         $isAccountHeadExist = \common\models\AccountHead::findByCode($accountSubHead, [
             'existOnly' => true,
         ]);

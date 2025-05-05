@@ -225,6 +225,11 @@ if(empty($GET['guid'])){
         <?= $this->render('_subject-expert-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_summative-assessment-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_tejasvini-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
+        <?= $this->render('_common-permission.php', [
+            'title' => 'Student Api Data',
+            'Permissions' => \common\models\AuthItem::getStudentApiDataPermissionArr(),
+            'selectedPermission' =>  $selectedPermission
+        ])?>
         <?= $this->render('_template-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_tma-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>
         <?= $this->render('_toc-manager-permission.php', ['selectedPermission' =>  $selectedPermission]) ?>

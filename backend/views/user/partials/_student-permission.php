@@ -1,6 +1,6 @@
 <?php
 $corePermission = \common\models\Permission::extendedPermission();
-$userPermissions = \common\models\UserPermission::findByUserId($model->id, ['resultCount' => common\models\caching\ModelCache::RETURN_ALL]);
+$userPermissions = isset($userPermissions) ? $userPermissions : \common\models\UserPermission::findByUserId($model->id, ['resultCount' => common\models\caching\ModelCache::RETURN_ALL]);
 $assignedPermission =yii\helpers\ArrayHelper::getColumn($userPermissions, 'permission_name');
 ?>
 <div class="permission-section__managers-list--category">

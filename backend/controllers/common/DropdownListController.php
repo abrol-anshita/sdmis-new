@@ -1,6 +1,7 @@
 <?php
 
 namespace backend\controllers\common;
+use common\models\Student;
 
 use Yii;
 
@@ -32,6 +33,27 @@ class DropdownListController extends \backend\controllers\AdminController
         
         $subject = \common\models\Subject::getSubjectDropdown($courseCode, [
             'tradeIsNull' => true
+        ]);
+        if(empty($subject)){
+            return \components\Helper::outputJsonResponse(['success' => 0]);
+        }
+        
+        $template = $this->renderAjax('_dropdown', ['dropdownArr' => $subject, 'prompt' => 'Select Subject']);
+        
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
+    public function actionGetAgniveerSubject()
+    {
+        $courseCode = Yii::$app->request->post('courseCode');
+        if (empty($courseCode)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+        
+        $subject = \common\models\Subject::getSubjectDropdown($courseCode, [
+            'isAgniveerSecAndSrSec'=> true,
+            'joinWithCourseGroupSubject' => 'innerJoin',
+            'joinWithCourseGroup' => 'innerJoin',
+            'isSpecialCategory' => [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY],
         ]);
         if(empty($subject)){
             return \components\Helper::outputJsonResponse(['success' => 0]);

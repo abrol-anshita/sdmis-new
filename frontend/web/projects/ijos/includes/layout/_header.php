@@ -10,7 +10,7 @@
                     <div class="header__main__rs">
                         
                         <a href="index.php" class="header__main--sub-logo">
-                            <img src="../dist/images/ijos-logo-new.jpg" alt="Student portal logo" class="img-fluid" />
+                            <img src="dist/images/logo-updated.jpg" alt="Student portal logo" class="img-fluid" />
                         </a>
                         <span></span>  
                     </div>

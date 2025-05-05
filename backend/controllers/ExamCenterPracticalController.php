@@ -21,9 +21,9 @@ class ExamCenterPracticalController extends AdminController
 
     public function actionIndex()
     {
-        if (!Yii::$app->user->hasAdminRole() ) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->hasAdminRole() ) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
         if (!Yii::$app->user->can(AuthItem::EXAM_CENTER_PRACTICAL_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }

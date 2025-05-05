@@ -96,8 +96,11 @@ class ResultCorrectionController extends AppController
             }
             Yii::$app->session['resultCorrectionParams'] = $params;
             Yii::$app->session->close();
-            if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
-                $this->redirect('/payment/icici/result-correction');
+            // if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_ICICI){
+            //     $this->redirect('/payment/icici/result-correction');
+            // }else
+            if($postParams['paymentMethod'] == \common\models\StudentFee::PAYMENT_MODE_CCAVENUE){
+                $this->redirect('/payment/ccavenue/result-correction');
             }else{
                 $this->redirect('/payment/payu/result-correction');
             }

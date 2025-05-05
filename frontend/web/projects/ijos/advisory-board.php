@@ -46,7 +46,7 @@ include("includes/core/_global-header.php");
             <div class="imgwrap"> <img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Dr. Rajiv Kumar Singh </h3>
-              <h3 class="subhead">Director (Academic) </h3>
+              <h3 class="subhead">Director(Academic) </h3>
               <p class="detail">National Institute of Open Schooling, India </p>
             </div>
           </div>
@@ -158,8 +158,8 @@ include("includes/core/_global-header.php");
             <div class="imgwrap"><img class="u-img" src="../dist/images/advisory.png" class="u-img"/> </div>
             <div class="content">
               <h3 class="head">Prof. Pankaj Arora</h3>
-              <h3 class="subhead">Dean Students Welfare</h3>
-              <p class="detail">University of Delhi, India </p>
+              <h3 class="subhead">Chairperson,NCTE</h3>
+              <p class="detail">New Delhi, India </p>
             </div>
           </div>
           <div class="c-martyrs__listitem-item">

@@ -2,6 +2,7 @@
 
 namespace frontend\controllers\payment;
 
+use common\models\LogTransaction;
 use Yii;
 use components\exceptions\AppException;
 use common\models\StudentFee;
@@ -91,6 +92,13 @@ class SabPaisaController extends BasePaymentController
         parse_str($decrResponse, $respArr);
         // print_r($respArr);
         // die;
+        $transactionId = 1;
+        if (\Yii::$app->session->has($this->sessionKey)) {
+            $sessionTransaction = \Yii::$app->session->get($this->sessionKey);
+            $transactionId = $sessionTransaction['transactionId'];
+        }
+        LogTransaction::savePgResponse(LogTransaction::TYPE_TRANSACTION, $transactionId, '', $respArr);
+
 
         if (isset($respArr['statusCode']) && $respArr['status'] == \common\models\Transaction::BOI_STATUS_SUCCESS && isset($respArr['statusCode']) && $respArr['statusCode'] == \common\models\Transaction::BOI_STATUS_SUCCESS_CODE) {
             return parent::actionSuccess($respArr);    

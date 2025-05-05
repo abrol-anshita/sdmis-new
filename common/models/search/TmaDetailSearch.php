@@ -46,6 +46,11 @@ class TmaDetailSearch extends TmaDetail
     public function search($params)
     {
         $query = TmaDetail::find();
+        $query->select([
+            'tma_detail.*',
+            new \yii\db\Expression('CONCAT(tma_detail.subject_code,"-", subject.name) as subjectName')
+        ]);
+        $query->leftJoin('subject','subject.code=tma_detail.subject_code');
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

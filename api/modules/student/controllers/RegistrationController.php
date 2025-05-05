@@ -6,6 +6,7 @@ use Yii;
 use common\models\caching\ModelCache;
 use common\models\Student;
 use common\models\StudentSubject;
+use common\models\StudyCenter;
 use Exception;
 
 class RegistrationController extends BaseApiController
@@ -60,11 +61,15 @@ class RegistrationController extends BaseApiController
                 $streamCode = \common\models\Stream::STREAM_5CODE;
                 $blockCode = \common\models\Block::STREAM_5BLOCK_1_CODE;
             }
+
+            $academicYearCode = \common\models\AcademicYear::getActiveAcademicYearCode($streamCode);
+            
             $basicParams = [
                 "stream_code" => $streamCode,
                 "block_code" => $blockCode,
                 "regional_code" => $postParams['regional_code'] ?? null,
-                "academic_year" => \common\models\AcademicYear::ACADEMIC_YEAR_2023,
+                // "academic_year" => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+                "academic_year" => $academicYearCode,
                 "course_code" => $postParams['course_code'],
                 'trade_id' => (isset($postParams['trade_id']) ? $postParams['trade_id']: null),
                 "existing_learner" => 0,
@@ -82,6 +87,12 @@ class RegistrationController extends BaseApiController
                 // "permanent_telephone_code" => 011,
                 // "correspondence_telephone_code" => 011,
             ];
+            if (!isset($postParams['study_centre_code']) || !empty($postParams['study_centre_code'])) {
+                $studyCentre = StudyCenter::findByCode($postParams['study_centre_code']);
+                if (is_array($studyCentre) && isset($studyCentre['id'])) {
+                    $basicParams['study_center_id'] = $studyCentre['id'];
+                }
+            }
             if (!isset($postParams['permanent_telephone_code']) ||!is_numeric($postParams['permanent_telephone_code'])) {
                 $postParams['permanent_telephone_code'] = null;
             }
@@ -100,7 +111,9 @@ class RegistrationController extends BaseApiController
             if (!isset($postParams['correspondence_pin_code']) || !is_numeric($postParams['correspondence_pin_code'])) {
                 $postParams['correspondence_pin_code'] = null;
             }
+
             $model->setBasicDetailAttributes($basicParams);
+            
             if (Yii::$app->request->isPost) {
                 $regFormParams = [
                     'RegistrationForm' => $postParams

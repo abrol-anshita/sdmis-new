@@ -1,6 +1,7 @@
 <?php
 namespace frontend\controllers\payment;
 
+use common\models\LogTransaction;
 use Yii;
 use components\exceptions\AppException;
 use common\models\StudentFee;
@@ -27,37 +28,48 @@ class IciciController extends BasePaymentController
     
     public function actionRegistration()
     {
-        $this->appModule = StudentFee::MODULE_REGISTRATION;
-        return parent::actionRequest();
+        throw new AppException("Invalid Payment Gateway.");
+        // $this->appModule = StudentFee::MODULE_REGISTRATION;
+        // return parent::actionRequest();
     }
     
     public function actionEservice()
     {
-        $this->appModule = StudentFee::MODULE_E_SERVICES;
-        return parent::actionRequest();
+        throw new AppException("Invalid Payment Gateway.");
+        // $this->appModule = StudentFee::MODULE_E_SERVICES;
+        // return parent::actionRequest();
     }
     
     public function actionResultCorrection()
     {
-        $this->appModule = StudentFee::MODULE_RESULT_CORRECTION;
-        return parent::actionRequest();
+        throw new AppException("Invalid Payment Gateway.");
+        // $this->appModule = StudentFee::MODULE_RESULT_CORRECTION;
+        // return parent::actionRequest();
     }
     
     public function actionPublicExam()
     {
-        $this->appModule = StudentFee::MODULE_EXAM_FEE;
-        return parent::actionRequest();
+        throw new AppException("Invalid Payment Gateway.");
+        // $this->appModule = StudentFee::MODULE_EXAM_FEE;
+        // return parent::actionRequest();
     }
 
     public function actionRecheck()
     {
-        $this->appModule = StudentFee::MODULE_RECHECK_FEE;
-        return parent::actionRequest();
+        throw new AppException("Invalid Payment Gateway.");
+        // $this->appModule = StudentFee::MODULE_RECHECK_FEE;
+        // return parent::actionRequest();
     }
     
     public function actionResponse()
     {
         $postParams = Yii::$app->request->post();
+        $transactionId = 1;
+        if (\Yii::$app->session->has($this->sessionKey)) {
+            $sessionTransaction = \Yii::$app->session->get($this->sessionKey);
+            $transactionId = $sessionTransaction['transactionId'];
+        }
+        LogTransaction::savePgResponse(LogTransaction::TYPE_TRANSACTION, $transactionId, '', $postParams);
         if (empty($postParams)) {
             throw new AppException("Oops! We are unable to process this payment due to invalid response from payment gateway.");
         }

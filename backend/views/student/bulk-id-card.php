@@ -7,7 +7,6 @@ use components\Security;
 //$academicYearList = common\models\AcademicYear::getAllAcademicYears();
 $blockList = \common\models\Block::getBlockStreamDropdown();
 $mediumList = \common\models\Medium::getStudyMediumDropdown();
-$courseList = \common\models\Course::getCourseDropdown();
 
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -172,7 +171,7 @@ size:portrait;
                               <tr>
                                 <td valign="top" align="left"><div style="width:49px; font-size: 8.5pt; color:#000000;">Course</div></td>
                                 <td valign="top" align="left"><div style="width:10px;">&nbsp;:&nbsp;</div></td>
-                                <td valign="top" align="left"><div style="width:100px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= $courseList[$model['detail']['course_code']] ?></strong></div></td>
+                                <td valign="top" align="left"><div style="width:100px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"><?= $model['detail']['courseName'] ?></strong></div></td>
                                 <td valign="top" align="left"><div style="width:41px; font-size: 8.5pt; color:#000000;"></div></td>
                                 <td valign="top" align="left"><div style="width:10px;"></div></td>
                                 <td valign="top" align="left"><div style="width:80px; font-size: 8.5pt; color:#000000;"><strong style="font-size: 8.5pt; color:#000000;"></strong></div></td>

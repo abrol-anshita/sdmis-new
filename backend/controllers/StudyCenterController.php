@@ -105,6 +105,7 @@ class StudyCenterController extends AdminController
            
         }
         $model->accreditation_date = date('d-m-Y', strtotime($model->accreditation_date));
+        $model->accreditation_expiry_date = date('d-m-Y', strtotime($model->accreditation_expiry_date));
         if (Yii::$app->request->isPost) {
             $model->school = $model->name;
             $postData = Yii::$app->request->post();
@@ -115,6 +116,7 @@ class StudyCenterController extends AdminController
                     $model->is_disabled = empty($model->is_disabled) ? 0 : $model->is_disabled;
                     $model->study_center_type = empty($model->study_center_type) ? 0 : $model->study_center_type;
                     $model->accreditation_date = date('Y-m-d', strtotime($model->accreditation_date));
+                    $model->accreditation_expiry_date = date('Y-m-d', strtotime($model->accreditation_expiry_date));
                     if($model->save()){
                         ($this->__saveUser($model));
                         $this->setSuccessMessage('Study center saved successfully.');
@@ -343,9 +345,9 @@ class StudyCenterController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
         }
         $comments = Yii::$app->request->post('message');
-        if (empty($comments)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
-        }
+        // if (empty($comments)) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        // }
         
         $status = Yii::$app->request->post('sc_status');
         $reason = Yii::$app->request->post('sc_reason');

@@ -14,6 +14,10 @@ use common\models\Media;
 class MstBanner extends BaseMstBanner
 {
     public $file;
+
+    // for BannerSearch 
+    public $cdnPath;
+    public $mediaFileName;
     
     public function rules()
     {
@@ -132,7 +136,7 @@ class MstBanner extends BaseMstBanner
                 
                 $result = $this->saveOnS3($fileName . '.' . $extension, $extension);
                 if (empty($result['media'])) {
-                    throw new AppException('Something went wrong while uploading file');
+                    throw new \components\exceptions\AppException('Something went wrong while uploading file');
                 }
                 return $result['media']['orig'];
             }

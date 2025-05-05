@@ -194,7 +194,7 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown(['parentCo
                                         <div class="form-group">
                                             <select name="academicYearCode" class="form-control" required="required">
                                                 <option value="">Select Column</option>
-                                                <?php foreach (\common\models\StudentExamSubject::getAcademicYearArr(AcademicYear::ACADEMIC_YEAR_2024) as $code => $name): ?>
+                                                <?php foreach (\common\models\StudentExamSubject::getAcademicYearArr(AcademicYear::ACADEMIC_YEAR_2025) as $code => $name): ?>
                                                     <option value="<?= $code ?>" <?= (isset($queryParam['academicYearCode']) && $queryParam['academicYearCode'] == $code) ? 'selected' : '' ?>><?= $name ?></option>
                                                 <?php endforeach; ?>
 
@@ -334,7 +334,11 @@ $accountHead = common\models\AccountHead::getAccountHeadTitleDropdown(['parentCo
                                                 <td align="right"><?= $count++; ?></td>
                                                 <td>
                                                     <?php if (!isset($queryParam['regionalCode'])): ?>
-                                                        <a style="color: #337ab7" href="<?= $queryString . 'regionalCode=' . $record['code'] ?>"><?= $record['regional']; ?></a>
+                                                        <!-- </?php if (Yii::$app->user->isGuest): ?>
+                                                            </?= $record['regional']; ?>
+                                                        </?php else: ?> -->
+                                                            <a style="color: #337ab7" href="<?= $queryString . 'regionalCode=' . $record['code'] ?>"><?= $record['regional']; ?></a>
+                                                        <!-- </?php endif; ?> -->
                                                     <?php else: ?>
                                                         <?= $record['studyCenterName']; ?>
                                                     <?php endif; ?>

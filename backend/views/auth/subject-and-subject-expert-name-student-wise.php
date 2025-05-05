@@ -49,7 +49,7 @@ $this->registerJs('CommonStudentController.listing();');
                                         </div>
                                     </div>
                                 </div>
-                                <?php if (Yii::$app->user->hasAdminRole()) { ?>
+                                <?php if (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
                                         <div class="form-group">
@@ -63,7 +63,7 @@ $this->registerJs('CommonStudentController.listing();');
                                     </div>
                                 </div>
                                 <?php } ?>
-                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole()) { ?>
+                                <?php if (Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasAdminRole() || Yii::$app->user->hasAdminViewRole()) { ?>
                                 <div class="form-grider design1">
                                     <div class="form-group dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">    
                                         <div class="form-group">

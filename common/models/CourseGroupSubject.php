@@ -23,6 +23,9 @@ class CourseGroupSubject extends BaseCourseGroupSubject
     const SENIOR_SECONDARY_CG_E = 8;
     const SENIOR_SECONDARY_CG_F = 9;
 
+    public $courseGroupName;
+    public $subjectName;
+
     /**
      * @inheritdoc
      */

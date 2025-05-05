@@ -66,6 +66,7 @@ class Student extends BaseStudent implements IdentityInterface
     const PE_RECHECK_REGISRTATION = 4;
     const EXAM_REGISRTATION_FA = 5;
     const TMA_END_DATE = '2019-12-31';
+
     const SPECIAL_CATEGORY_GENERAL = 0;
     const SPECIAL_CATEGORY_JAIL = 1;
     const SPECIAL_CATEGORY_NEPIA = 2;
@@ -87,6 +88,8 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE = 19;
     const SPECIAL_CATEGORY_ITI_ODISHA = 21;
     const SPECIAL_CATEGORY_JAIN_SHWETAMBER = 22;
+    const SPECIAL_CATEGORY_PM_VIKAS = 23;
+    const SPECIAL_CATEGORY_LSC= 24;
      
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
@@ -136,6 +139,8 @@ class Student extends BaseStudent implements IdentityInterface
     const IS_APPEAR_NO = 0;
     
     const IDENTITY_TYPE_TEJASVANI = 'tejasvani_no';
+    const IDENTITY_TYPE_PM_VIKAS = 'pm_vikas';
+    const IDENTITY_TYPE_LSC = 'LSC';
     
     const IDENTITY_TYPE_CCI = 'cci_tracking_id';
     const AGNIVEER_ID_ARMY = 'angiveer_id_army';
@@ -150,6 +155,13 @@ class Student extends BaseStudent implements IdentityInterface
     const EXAM_FEE_NOT_ELIGIBLE = 0;
     const EXAM_FEE_STREAM  = 6;
     const EXAM_FEE_RW = 5;
+
+    const NOT_SAME_AS_PERMANENT_ADDRESS = 0;
+
+    const X_PASSING_MONTH_APRIL = 11;
+    const X_PASSING_MONTH_OCTOBER = 12;
+
+    const STUDENT_RE_REGISTER_YEARS_DIFF = 5;
     
     public $jobError;
     public $data = '';
@@ -175,6 +187,13 @@ class Student extends BaseStudent implements IdentityInterface
     public $practMaxMarks;
     public $is_vocational;
     public $is_practical;
+    public $studentSubjectId;
+    public $awd_status;
+    public $awd_comments;
+
+    // for student search model
+    public $state_code;
+    public $studentDocumentStatus;
     
     /**
      * @inheritdoc
@@ -284,7 +303,12 @@ class Student extends BaseStudent implements IdentityInterface
             }
            
         }
-        
+
+        // names to upper
+        $this->name = strtoupper($this->name);
+        $this->father_name = strtoupper($this->father_name);
+        $this->mother_name = strtoupper($this->mother_name);
+        $this->guardian_name = strtoupper($this->guardian_name);
 
         return parent::beforeSave($insert);
     }
@@ -440,12 +464,17 @@ class Student extends BaseStudent implements IdentityInterface
         return FALSE;
     }
 
-    public static function getAdmissionType()
+    public static function getAdmissionType($type = null)
     {
-        return [
+        $types = [
             Student::ADMISSION_TYPE_DOMESTIC => 'Domestic',
             Student::ADMISSION_TYPE_FOREIGN => 'Foriegn',
         ];
+
+        if($type !== null){
+            return isset($types[ $type ]) ? $types[ $type ] : '-';
+        }
+        return $types;
     }
     private static function findByParams($params = [])
     {
@@ -459,8 +488,12 @@ class Student extends BaseStudent implements IdentityInterface
             $modelAQ->select($tableName . '.*');
         }
 
-        if (isset($params['id'])) {
-            $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+        if (!empty($params['id'])) {
+            if(is_array($params['id'])){
+                $modelAQ->andWhere(['IN', $tableName . '.id', $params['id']]);
+            } else {
+                $modelAQ->andWhere($tableName . '.id =:id', [':id' => $params['id']]);
+            }
         }
 
         if (isset($params['guid'])) {
@@ -538,6 +571,10 @@ class Student extends BaseStudent implements IdentityInterface
 
         }
 
+        if (isset($params['isExamFee'])) {
+            $modelAQ->andWhere($tableName . '.is_exam_fee = :isExamFee', [':isExamFee' => $params['isExamFee']]);
+        }
+
         if (!empty($params['parentChildId'])) {
             $modelAQ->andWhere($tableName . '.parent_child_id =:parentChildId', [':parentChildId' => $params['parentChildId']]);
         }
@@ -548,6 +585,10 @@ class Student extends BaseStudent implements IdentityInterface
             if (isset($params['studentStudyCenterPerference'])) {
                 $modelAQ->andWhere("IFNULL(`student`.`study_center_id`, CASE WHEN student_study_center.perference = {$params['studentStudyCenterPerference']} THEN student_study_center.`study_center_id` END)");
             }
+        }
+
+        if (isset($params['academicYearLessThan'])) {
+            $modelAQ->andWhere($tableName . '.academic_year_code < :academicYearLessThan', [':academicYearLessThan' => $params['academicYearLessThan']]);
         }
 
         if (isset($params['joinStudyCenter'])) {
@@ -639,6 +680,48 @@ class Student extends BaseStudent implements IdentityInterface
                 
                 if (isset($params['regionalDistrictName'])) {
                     $modelAQ->andWhere(['like', 'regionalDistrict.name', $params['regionalDistrictName']]);
+                }
+            }
+        }
+
+        if (isset($params['joinStudentActivity'])) {
+            $modelAQ->{$params['joinStudentActivity']}('student_activity', 'student_activity.student_id = student.id');
+
+            if (isset($params['joinUser'])) {
+                $modelAQ->{$params['joinUser']}('user', 'user.id = student_activity.user_by');
+                if (isset($params['userNameNotIn'])) {
+                    if(is_array($params['userNameNotIn'])){
+                        $modelAQ->andWhere(['NOT IN', 'user.username', $params['userNameNotIn']]);
+                    }else{
+                        $modelAQ->andWhere('user.username !=:userNameNotIn', [':userNameNotIn' => $params['userNameNotIn']]);
+                    }
+                }
+
+                if (isset($params['studentActivityCreatedOnFromDate'])) {
+                    $modelAQ->andWhere('student_activity.created_on >= :studentActivityCreatedOnFromDate', [':studentActivityCreatedOnFromDate' => strtotime(date('Y-m-d H:i:s', strtotime($params['studentActivityCreatedOnFromDate'])))]);
+                }
+
+                if (isset($params['studentActivityCreatedOnToDate'])) {
+                    $modelAQ->andWhere('student_activity.created_on <= :studentActivityCreatedOnToDate', [':studentActivityCreatedOnToDate' => strtotime(date('Y-m-d H:i:s', strtotime($params['studentActivityCreatedOnToDate'])))]);
+                }
+
+                if (isset($params['studentActivityDate'])) {
+                    $modelAQ->andWhere('student_activity.created_on >= :studentActivityDateStart AND student_activity.created_on <= :studentActivityDateEnd', [
+                        ':studentActivityDateStart' => strtotime(date('Y-m-d 00:00:00', strtotime($params['studentActivityDate']))),
+                        ':studentActivityDateEnd' => strtotime(date('Y-m-d 23:59:59', strtotime($params['studentActivityDate'])))
+                    ]);
+                }
+
+                if (isset($params['studentActivityApplicationStatus'])) {
+                    $modelAQ->andWhere('student_activity.application_status <>:studentActivityApplicationStatus', [':studentActivityApplicationStatus' => $params['studentActivityApplicationStatus']]);
+                }
+
+                if (isset($params['username'])) {
+                    $modelAQ->andWhere(['like', 'user.username', $params['username']]);
+                }
+
+                if (isset($params['applicationType'])) {
+                    $modelAQ->andWhere('student_activity.application_type =:applicationType', [':applicationType' => $params['applicationType']]);
                 }
             }
         }
@@ -890,6 +973,10 @@ class Student extends BaseStudent implements IdentityInterface
             if (isset($params['studentSubjectTmaRecieved']) && !empty($params['studentSubjectTmaRecieved'])) {
                 $modelAQ->andWhere('student_subject.tma_received=:studentSubjectTmaRecieved', [':studentSubjectTmaRecieved' => $params['studentSubjectTmaRecieved']]);
             }
+
+            if (isset($params['inStudentSubjectTmaRecieved']) && !empty($params['inStudentSubjectTmaRecieved'])) {
+                $modelAQ->andWhere(['IN', 'student_subject.tma_received', $params['inStudentSubjectTmaRecieved']]);
+            }
         }
         if (isset($params['joinMedium'])) {
             $modelAQ->{$params['joinMedium']}('medium', 'medium.code = student.medium_code');
@@ -1049,7 +1136,7 @@ class Student extends BaseStudent implements IdentityInterface
         // if (isset($params['printQ'])) {
         //     print_R($rawSql);die;
         // }
-       
+       // \components\Helper::track(false); // for testing/debugging
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -2161,6 +2248,7 @@ class Student extends BaseStudent implements IdentityInterface
     public static function generateReferenceNumberCopy($studentId)
     {
         $studentModel = Student::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        //print_r($studentModel);exit;
         if ($studentModel == NULL) {
             return FALSE;
         }
@@ -2238,9 +2326,13 @@ class Student extends BaseStudent implements IdentityInterface
                 $number = sprintf("%05s", $number);
                 $newReferenceNo = "$buildStr$number";
             }
-            $studentModel->reference_no = $newReferenceNo;
-            $studentModel->save(true, ['reference_no']);
-            echo $newReferenceNo."<br>";
+               $studentModel->reference_no = $newReferenceNo;
+           if(!$studentModel->save(true, ['reference_no'])){
+               print_r($studentModel->errors);exit;
+           }else{
+               echo $newReferenceNo."<br>";
+           }
+            
 //            $transaction->commit();
         }
         catch (\Exception $ex) {
@@ -2924,12 +3016,21 @@ class Student extends BaseStudent implements IdentityInterface
                 }
             }
         }else{
+            // if($params['courseCode'] == Course::OBE_LEVEL_A){
+            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 7); 
+            // }elseif($params['courseCode'] == Course::OBE_LEVEL_B){
+            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 9);
+            // }elseif($params['courseCode'] == Course::OBE_LEVEL_C){
+            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 12);
+            // }
+
+            //new changes for obe registration
             if($params['courseCode'] == Course::OBE_LEVEL_A){
-                $maxDate = '31-03-'. ($params['academicYearCode'] - 7); 
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 14); 
             }elseif($params['courseCode'] == Course::OBE_LEVEL_B){
-                $maxDate = '31-03-'. ($params['academicYearCode'] - 9);
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 14);
             }elseif($params['courseCode'] == Course::OBE_LEVEL_C){
-                $maxDate = '31-03-'. ($params['academicYearCode'] - 12);
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 14);
             }
         }
         
@@ -3156,24 +3257,36 @@ class Student extends BaseStudent implements IdentityInterface
         return $StudentPaidFees;
     }
 
-    public static function rejectAdmission($studentId)
+    public static function rejectAdmission($studentId, $studentModel = null)
     {
-        $model = self::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if(!empty($studentModel) && $studentModel->id == $studentId){
+            $model = $studentModel;
+        } else {
+            $model = self::findById($studentId, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        }
         $studyCenterId = $model->study_center_id;
 
         try {
 
             $model->enrollment_no = NULL;
             $model->application_status = Student::APPLICATION_PERMANENTLY_REJECTED;
-            if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE && $model->stream_code !== Stream::STREAM_5CODE) {
+            if (
+                $model->stream_code !== Stream::STREAM_1CODE 
+                && $model->stream_code !== Stream::STREAM_2CODE 
+                && $model->stream_code !== Stream::STREAM_5CODE
+            ) {
                 $model->study_center_id = NULL;
             }
+
             if ($model->save(TRUE, ['enrollment_no', 'application_status', ['study_center_id']])) {
 
-                if ($model->stream_code !== Stream::STREAM_1CODE && $model->stream_code !== Stream::STREAM_2CODE && $model->stream_code !== Stream::STREAM_5CODE) {
+                if (
+                    $model->stream_code !== Stream::STREAM_1CODE 
+                    && $model->stream_code !== Stream::STREAM_2CODE 
+                    && $model->stream_code !== Stream::STREAM_5CODE
+                ) {
                     self::rejectOnDemandAdmission($model->id);
-                }
-                else {
+                } else {
 
                     $updateAttr['seats_consumed'] = new \yii\db\Expression('seats_consumed-1');
                     $studentStudyCenter = StudentStudyCenter::findByStudentId($model->id, ['studyCenterId' => $studyCenterId]);
@@ -3416,7 +3529,7 @@ class Student extends BaseStudent implements IdentityInterface
             //'academicYearCode' => AcademicYear::ACADEMIC_YEAR_2018,
             //'streamCode' => Stream::STREAM_1CODE,
             //'inBlockCode' => [Block::BLOCK_1CODE, Block::BLOCK_2CODE],
-            'joinMedium' => 'innerJoin',
+            //'joinMedium' => 'innerJoin',
             'joinStudyCenter' => 'innerJoin',
             'joinStudentSubject' => 'innerJoin',
             'joinSubject' => 'innerJoin',
@@ -3937,9 +4050,9 @@ class Student extends BaseStudent implements IdentityInterface
         }
     }
 
-    public static function getSpecialCategoryDropDown()
+    public static function getSpecialCategoryDropDown($apiCategoriesOnly = false)
     {
-        return [
+        $list = [
             self::SPECIAL_CATEGORY_GENERAL => 'GENERAL',
             self::SPECIAL_CATEGORY_JAIL => 'Jail',
             self::SPECIAL_CATEGORY_NEPIA => 'NEPIA',
@@ -3959,8 +4072,18 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY => 'AGNIVEER - NAVY',
             self::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE => 'AGNIVEER - AIRFORCE',
             self::SPECIAL_CATEGORY_ITI_ODISHA => 'ITI - ODISHA',
-            self::SPECIAL_CATEGORY_JAIN_SHWETAMBER => 'JAIN SHWETAMBER'
+            self::SPECIAL_CATEGORY_JAIN_SHWETAMBER => 'JAIN SHWETAMBER',
+            self::SPECIAL_CATEGORY_PM_VIKAS => 'PM-Vikas',
+            self::SPECIAL_CATEGORY_LSC => 'LSC'
         ];
+        $apiCategories = [
+            self::SPECIAL_CATEGORY_PM_VIKAS,
+            self::SPECIAL_CATEGORY_LSC
+        ];
+        if($apiCategoriesOnly){
+            $list = array_filter($list, function($key) use($apiCategories) { return in_array($key,$apiCategories);},ARRAY_FILTER_USE_KEY);
+        }
+        return $list;
     }
 
     public static function getSelectedSpecialCategoryDropDown()
@@ -4290,8 +4413,8 @@ class Student extends BaseStudent implements IdentityInterface
         
         $blockDateModel = BlockDate::findByStreamCode($studentModel['stream_code'], [
                     // 'blockCode' => (($activeBlockCode == Block::BLOCK_2CODE) ? Block::BLOCK_1CODE : Block::BLOCK_2CODE),
-                    'blockCode' => $activeBlockCode,
-                    'academicYearCode' => $activeYearCode,
+                    'blockCode' => $studentBlockCode,
+                    'academicYearCode' => $studentYearCode,
         ]);
         
         $currentDate = date('Y-m-d');
@@ -4301,11 +4424,10 @@ class Student extends BaseStudent implements IdentityInterface
         
         $activePublicExam = false;
         if(!empty($params) && $params['publicExam'] == true){
-            $activeExamBlock = \common\models\BlockDate::getActiveExamBlock(\common\models\Stream::STREAM_1CODE);
+            $activeExamBlock = \common\models\BlockDate::getActiveFAExamBlock(\common\models\Stream::STREAM_1CODE);
             if(empty($activeExamBlock)){
                 return false;
             }
-            
             $yearfrom = substr($blockDateModel['exam_valid_from'], 0, 4);
             $dateMonthfrom = substr($blockDateModel['exam_valid_from'], -5);
             $yearUpto = substr($blockDateModel['exam_valid_upto'], 0, 4);
@@ -4886,7 +5008,8 @@ class Student extends BaseStudent implements IdentityInterface
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
-            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            //'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
                            'COUNT( student_subject.subject_code )' => SORT_DESC
@@ -4947,7 +5070,8 @@ class Student extends BaseStudent implements IdentityInterface
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
             //'printQ' => 1,
-            'studentSubjectTmaRecieved' => \common\models\StudentSubject::TMA_UPLOADED_ONLINE,
+            'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             
             'groupBy' => ['student.regional_code','regional.name','study_center.code', 'study_center.name'],
             'orderBy' => [
@@ -5465,7 +5589,7 @@ class Student extends BaseStudent implements IdentityInterface
         return $query->all();
     }
     
-    public static function getAllStudentChildData($model = [])
+    public static function getAllStudentChildData($model)
     {
         if (empty($model)) {
             return;
@@ -5734,11 +5858,11 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_PAID){
             // throw new \components\exceptions\AppException($msg . 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result');
-            $msg = 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result';
+            $msg = 'You were registered for Oct 2024 exam. You will be able to pay the exam fee after the declaration of the result';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_ADMISSION){
         //  throw new \components\exceptions\AppException($msg .'Current admission block 1: You are registered for next admission session');
-            $msg = 'Current admission block 1: You are registered for next admission session';
+            $msg = 'Current admission block 2: You are registered for next admission session';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RW){
         //  throw new \components\exceptions\AppException($msg .'RW: Result withheld');
@@ -5828,5 +5952,201 @@ class Student extends BaseStudent implements IdentityInterface
         return $records;
     }
 
+    public static function getUserActivityData($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT user.username'),
+                'student.academic_year_code',
+                'student.stream_code',
+                'student.block_code',
+                'stream.name streamName',
+                'block.name blockName',
+                'student_activity.application_type',
+                new \yii\db\Expression('DATE(FROM_UNIXTIME(student_activity.created_on)) DateofActivity'),
+                'student_activity.ip_address',
+                new \yii\db\Expression("CASE WHEN student_activity.application_status = 0 THEN 'Pending'
+                    WHEN student_activity.application_status = 1 THEN 'Confirmed'
+                    WHEN student_activity.application_status = 2 THEN 'Rejected'
+                    WHEN student_activity.application_status = 3 THEN 'Document Required'
+                    WHEN student_activity.application_status = 4 THEN 'Verified'
+                    WHEN student_activity.application_status = 5 THEN 'Provisional Confirmed' END ApplicationStatus"
+                ),
+                new \yii\db\Expression('COUNT(student.reference_no) TotRecProcessed'),
+            ],
+            'joinStudentActivity' => 'innerJoin',
+            'joinUser' => 'innerJoin',
+            'joinBlock' => 'innerJoin',
+            'joinStream' => 'innerJoin',
+            'payStatus' => Student::PAY_STATUS_PAID,
+            'studentActivityApplicationStatus' => 0,
+            'userNameNotIn' => ['superadmin','superadmin_hq','subadmin'],
+            'groupBy' => [
+                'student_activity.user_by',
+                'student_activity.application_type',
+                new \yii\db\Expression('DATE(FROM_UNIXTIME(student_activity.created_on))'),
+                'student_activity.ip_address',
+            ],
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ];
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+
+    public static function getUserActivityDataOfStudent($params = [], $dateofActivity =null, $userName =null, $applicationType = null)
+    {
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT user.username'),
+                'student.academic_year_code',
+                'stream.name streamName',
+                'block.name blockName',
+                'student_activity.application_type',
+                'student.name stuName',
+                'student.reference_no refNo',
+                new \yii\db\Expression('DATE(FROM_UNIXTIME(student_activity.created_on)) DateofActivity'),
+                
+                new \yii\db\Expression("CASE WHEN student_activity.application_status = 0 THEN 'Pending'
+                    WHEN student_activity.application_status = 1 THEN 'Confirmed'
+                    WHEN student_activity.application_status = 2 THEN 'Rejected'
+                    WHEN student_activity.application_status = 3 THEN 'Document Required'
+                    WHEN student_activity.application_status = 4 THEN 'Verified'
+                    WHEN student_activity.application_status = 5 THEN 'Provisional Confirmed' END ApplicationStatus"
+                ),
+                
+            ],
+            'joinStudentActivity' => 'innerJoin',
+            'joinUser' => 'innerJoin',
+            'joinBlock' => 'innerJoin',
+            'joinStream' => 'innerJoin',
+            'payStatus' => Student::PAY_STATUS_PAID,
+            'studentActivityApplicationStatus' => 0,
+            'studentActivityDate' => $dateofActivity,
+            'username' => $userName,
+            'applicationType' => $applicationType,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+        ];
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+
+    public static function sourceIdentityType($search = null, $returnType = true)
+    {
+        $list = [
+            self::SPECIAL_CATEGORY_PM_VIKAS => self::IDENTITY_TYPE_PM_VIKAS,
+            self::SPECIAL_CATEGORY_LSC => self::IDENTITY_TYPE_LSC
+        ];
+        if(!empty($search)){
+            $list = (!$returnType) ? array_flip($list) : $list;
+            return array_key_exists($search, $list) ? $list[$search] : '';
+        }
+        return $list;
+    }
+
+    public static function getResultReportData($params = [])
+    {
+        //print_r($params);die;
+        $queryParams = [
+            'selectCols' => [
+                new \yii\db\Expression('DISTINCT student.enrollment_no as enrollNo'),
+                'student.academic_year_code',
+                'student.stream_code',
+                'student.block_code',
+                'block.name blockName',
+                'student.course_code',
+                'student.regional_code rcCode',
+                'study_center.code as aiCode',
+                'study_center.name as aiName',
+                'regional.name as regionalName',
+                'course.name as courseName',
+            ],
+            
+            'joinBlock' => 'innerJoin',
+            'joinCourse' => 'innerJoin',
+            'joinRegional' => 'innerJoin',
+            'joinStudyCenter' => 'innerJoin',
+            'payStatus' => self::PAY_STATUS_PAID,
+            'streamCode' => Stream::STREAM_5CODE,
+            'applicationStatus' => self::APPLICATION_STATUS_APPROVED,
+            'isExamFee' => self::EXAM_FEE_ELIGIBLE,
+            'resultCount' => caching\ModelCache::RETURN_ALL,
+            //'printQ' => 1,
+        ];
+
+        $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        
+        return $records;
+    }
+
+    public static function getFormativeSubjects($enrollmentNo){
+        
+        $formativeSubjectDataUrl = "https://examsapi.nios.ac.in/v1/student/get-formative-subjects";
+        $queryData = self::getAwardSubjectData($formativeSubjectDataUrl, [
+            'enrollmentNo' => $enrollmentNo,
+        ]);
+
+        if(empty($queryData)){
+            return false;
+        }
+        $queryData = \yii\helpers\Json::decode($queryData);
+        return $queryData['data'];
+    }
+
+    public static function getSummativeSubjects($enrollmentNo){
+        
+        $formativeSubjectDataUrl = "https://examsapi.nios.ac.in/v1/student/get-summative-subjects";
+        $queryData = self::getAwardSubjectData($formativeSubjectDataUrl, [
+            'enrollmentNo' => $enrollmentNo,
+        ]);
+
+        if(empty($queryData)){
+            return false;
+        }
+        $queryData = \yii\helpers\Json::decode($queryData);
+        return $queryData['data'];
+    }
+
+    public static function getAwardSubjectData($url, $params = [])
+    {
+
+        $curl = curl_init();
+        $data =  array(
+            "enrollmentNo"=> $params['enrollmentNo'],
+        );
+        
+        $data = \yii\helpers\Json::encode($data);
+        
+        curl_setopt_array($curl, array(
+          CURLOPT_URL => $url,
+          CURLOPT_RETURNTRANSFER => true,
+          CURLOPT_SSL_VERIFYHOST => false,
+          CURLOPT_SSL_VERIFYPEER => false,
+          CURLOPT_ENCODING => "",
+          CURLOPT_MAXREDIRS => 10,
+          CURLOPT_TIMEOUT => 30,
+          CURLOPT_HTTPHEADER => array("Content-Type: application/json"),
+          CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+          CURLOPT_CUSTOMREQUEST => "POST",
+          CURLOPT_POSTFIELDS => $data
+        ));
+        
+        $response = curl_exec($curl);
+        $err = curl_error($curl);
+
+        curl_close($curl);
+
+        if ($err) {
+          echo "cURL Error #:" . $err;
+        } else {
+            if(!empty($response)){
+                return $response;
+            }
+            return false;
+        }
+    }
 }
 

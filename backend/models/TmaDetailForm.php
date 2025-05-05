@@ -22,7 +22,7 @@ class TmaDetailForm extends Model
     public $question;
     public $max_marks;
     public $question_no;
-    
+
     public $subjectTmaMaxMark;
 
     public function rules()
@@ -38,14 +38,14 @@ class TmaDetailForm extends Model
     {
         $transaction = Yii::$app->db->beginTransaction();
         try {
-            if($id !== NULL) {
+            if ($id !== NULL) {
                 $tmaDetailmodel = TmaDetail::findById($id, [
                     'selfTableJoin' => 'innerJoin',
                     'selectCols' => ['selfTmaDetail.*'],
                     'resultCount' => ModelCache::RETURN_ALL,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 ]);
-    
+
                 if ($tmaDetailmodel === NULL) {
                     throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
                 }
@@ -63,14 +63,13 @@ class TmaDetailForm extends Model
                         return false;
                     }
                 }
-                
-            }else{
+            } else {
                 if (!empty($this->question)) {
-                    $subjectModel = Subject::findByCode($this->subject_code,[
+                    $subjectModel = Subject::findByCode($this->subject_code, [
                         'selectCols' => ['tma_max_marks'],
                     ]);
                     $this->subjectTmaMaxMark = $subjectModel['tma_max_marks'];
-    
+
                     $question = $this->question;
                     $totalMaxMarks = 0;
                     foreach ($question as $ques) {
@@ -81,13 +80,13 @@ class TmaDetailForm extends Model
                         $tmaDetailModel->max_marks = $ques['max_marks'];
                         $tmaDetailModel->status = $this->status;
                         $tmaDetailModel->created_by = Yii::$app->user->id;
-    
-                        $totalMaxMarks += $tmaDetailModel->max_marks; 
-                        if($this->subjectTmaMaxMark < $totalMaxMarks){
-                            $this->addError('question', 'Sum of all Questions Marks cant be more than max marks('.$this->subjectTmaMaxMark.')');
+
+                        $totalMaxMarks += $tmaDetailModel->max_marks;
+                        if ($this->subjectTmaMaxMark < $totalMaxMarks) {
+                            $this->addError('question', 'Sum of all Questions Marks cant be more than max marks(' . $this->subjectTmaMaxMark . ')');
                             return false;
                         }
-    
+
                         if (!$tmaDetailModel->save()) {
                             $this->addErrors($tmaDetailModel->getErrors());
                             return false;
@@ -95,12 +94,11 @@ class TmaDetailForm extends Model
                     }
                 }
             }
-            
-            $transaction->commit();
 
+            $transaction->commit();
         } catch (\Exception $ex) {
             $transaction->rollBack();
-            
+
             throw new \components\exceptions\AppException($ex->getMessage());
         }
         return true;
@@ -108,7 +106,7 @@ class TmaDetailForm extends Model
 
     public function loadDetails($id)
     {
-        if($id !== NULL) {
+        if ($id !== NULL) {
             $tmaDetailmodel = TmaDetail::findById($id, [
                 'selfTableJoin' => 'innerJoin',
                 'selectCols' => ['selfTmaDetail.*'],
@@ -124,11 +122,7 @@ class TmaDetailForm extends Model
             foreach ($tmaDetailmodel as $val) {
                 $this->question[$val['question_no']]['question_no'] = $val['question_no'];
                 $this->question[$val['question_no']]['max_marks'] = $val['max_marks'];
-                
             }
-            
         }
-
     }
- 
 }

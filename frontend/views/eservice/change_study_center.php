@@ -79,6 +79,7 @@ $form = ActiveForm::begin([
                                 </div>
                             </div>
                         </div>
+                        <div class="scLocation hide">
                         <div class="card-header is__accordion__header" id="headingOne">
                             <h5 class="mb-0">
                                 <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
@@ -180,8 +181,10 @@ $form = ActiveForm::begin([
                         </div>
                         <?= $this->render('partials/_payment-gateway', ['eserviceFees' => isset($eserviceFees) ? $eserviceFees : []]); ?>
                     </div>
-                    <div class="is__accordion__paging white--bg">
-                        <div>
+                    </div>
+                    <div class="row scLocation hide" style='margin:10px'>
+                <div class="col-12">
+                    <div class="is__form white--bg">
                             <?php if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN) : ?>
                                 <a href="javascript:;" class="button button--right-res-full button--small button--radius blue ml-1" data-toggle="modal" data-target="#inrPaymentModal">
                                     Pay in INR
@@ -196,4 +199,4 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <div id="ShowModal" data-email="" data-mobile=""></div>
-<?php ActiveForm::end(); ?>
+<?php \yii\bootstrap\ActiveForm::end(); ?>

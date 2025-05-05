@@ -100,10 +100,10 @@ $ip_address = \components\Helper::GetUserIp();
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td style="width:70%;"  align="left">
-                                    <img align="left" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/nios-hall-ticket-logo-2024-new.png" style="margin-left:0mm; height:90px"/>
+                                    <img align="left" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/NIOSlogo_MoE_without_ISO_2025.png" style="margin-left:0mm; height:90px"/>
                                 </td>
                                 <td style="width:30%;" valign="middle" align="left">
-                                    <img align="" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/ajadi_hall_ticket.JPG" style="margin-left:10mm; height:100px"/>
+                                    <img align="" src="<?= Yii::$app->params['staticHttpPath'] ?>/dist/pdf/images/viksit-bharat-official-logo.jpg" style="margin-left:-2mm; height:100px"/>
                                 </td>
                             </tr>
                         </table>
@@ -114,7 +114,7 @@ $ip_address = \components\Helper::GetUserIp();
                         <table style="width:100%;" cellspacing="0" cellpadding="0">
                             <tr>
                                 <td style="width:35%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--type">Hall Ticket - Formative Assessment (FA)</span></td>
-                                <td style="width:30%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info"> March 2024 Examination</span></td>
+                                <td style="width:30%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--info"> March 2025 Examination</span></td>
                                 <td style="width:35%; padding:12px; text-align:center; color:#fff; font-size:11pt; font-weight:bold; border-top: 1px solid #3e3e3e; border-bottom: 1px solid #3e3e3e; border-left: 1px solid #3e3e3e; border-right: 1px solid #3e3e3e; background:#3e3e3e none repeat scroll 0 0 !important;" valign="middle"><span class="exam--course"><?= $student['course']; ?></span></td>
                             </tr>
                         </table>
@@ -288,6 +288,10 @@ $ip_address = \components\Helper::GetUserIp();
                             <tr> 
                                 <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">2.</td>
                                 <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">Attending five (5) Practical PCPs is mandatory for the learners. Learners must visit the FA Centre (as mentioned above) to know the schedule of five (5) PCPs of Practical Subjects. </td>
+                            </tr>
+                            <tr> 
+                                <td valign="top" align="left" style="width:15px; font-size:9pt; padding:1mm; line-height:150%;">3.</td>
+                                <td valign="top" align="left" style="font-size:9pt; padding:1mm; line-height:150%;">In place of Formative Assessment (FA), Internal Assessment (IA) is applicable for Vocational Subjects integrated with Academic courses. </td>
                             </tr>
                             
                             <tr>

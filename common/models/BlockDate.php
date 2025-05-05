@@ -28,10 +28,13 @@ use common\models\base\BlockDate as BaseBlockDate;
 class BlockDate extends BaseBlockDate
 {
 
-    const ON_DEMAND_END_MONTH = '09';
+    const ON_DEMAND_END_MONTH = '03';
     const MAX_MONTH = 12;
-    const ON_DEMAND_CALENDAR_START_MONTH = '07';
-    const ON_DEMAND_CALENDAR_START_YEAR = 2024;
+    const ON_DEMAND_CALENDAR_START_MONTH = '02';
+    const ON_DEMAND_CALENDAR_START_YEAR = 2025;
+
+    // for BannerSearch 
+    public $academicYearCodeText;
 
     public static function primaryKey()
     {
@@ -219,6 +222,15 @@ class BlockDate extends BaseBlockDate
         if (isset($params['academicYearCode'])) {
             $modelAQ->andWhere($tableName . '.academic_year_code =:academic_year_code', [':academic_year_code' => $params['academicYearCode']]);
         }
+
+        if(!empty($params['currentlyActiveOnly'])){
+            $currentDateTime = strtotime('now');
+            $modelAQ->andWhere([
+                'AND',
+                ['>', $currentDateTime, new \yii\db\Expression("UNIX_TIMESTAMP($tableName.`start_date`)") ],
+                ['<=', $currentDateTime, new \yii\db\Expression("UNIX_TIMESTAMP(CONCAT($tableName.`extension_date`, ' 23:59:59' ))") ],
+            ]);
+        }
         // echo $modelAQ->createCommand()->getRawSql();;die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -243,7 +255,7 @@ class BlockDate extends BaseBlockDate
         return self::findByParams($params);
     }
 
-    public static function checkConfirmDate($params = [])
+    public static function checkConfirmDate($params = [], $blockDateModel = null)
     {
         if (empty($params)) {
             return false;
@@ -251,10 +263,12 @@ class BlockDate extends BaseBlockDate
         if (empty($params['streamCode']) || empty($params['blockCode'])) {
             return false;
         }
-        $blockDateModel = self::findByStreamCode($params['streamCode'], [
-                    'blockCode' => $params['blockCode'],
-                    'academicYearCode' => $params['academicYearCode'],
-        ]);
+        if($blockDateModel == null){
+            $blockDateModel = self::findByStreamCode($params['streamCode'], [
+                        'blockCode' => $params['blockCode'],
+                        'academicYearCode' => $params['academicYearCode'],
+            ]);
+        }
 
         if (empty($blockDateModel) || empty($blockDateModel['last_confirm_date'])) {
             return false;
@@ -269,7 +283,7 @@ class BlockDate extends BaseBlockDate
         return true;
     }
     
-    public static function checkVerificationDate($params = [])
+    public static function checkVerificationDate($params = [], $blockDateModel = null)
     {
         if (empty($params)) {
             return false;
@@ -277,10 +291,12 @@ class BlockDate extends BaseBlockDate
         if (empty($params['streamCode']) || empty($params['blockCode'])) {
             return false;
         }
-        $blockDateModel = self::findByStreamCode($params['streamCode'], [
-                    'blockCode' => $params['blockCode'],
-                    'academicYearCode' => $params['academicYearCode'],
-        ]);
+        if($blockDateModel == null){
+            $blockDateModel = self::findByStreamCode($params['streamCode'], [
+                        'blockCode' => $params['blockCode'],
+                        'academicYearCode' => $params['academicYearCode'],
+            ]);
+        }
 
         if (empty($blockDateModel) || empty($blockDateModel['last_verification_date'])) {
             return false;
@@ -389,6 +405,38 @@ class BlockDate extends BaseBlockDate
         ];
     }
 
+     public static function getActiveFAExamBlock($streamCode, $params = [])
+    {
+        $blockData = BlockDate::findByStreamCode($streamCode, [
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+        ]);
+        if(empty($blockData)){
+            return false;
+        }
+        $currentDateTime = date('Y-m-d H:i:s');
+        $activeBlock = [];
+        foreach ($blockData as $key => $value) {
+            $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['fa_fee_start_date']));
+            $endDateTime = date('Y-m-d 24:00:00', strtotime($value['fa_fee_extended_date']));
+            if($currentDateTime > $startDateTime && $currentDateTime < $endDateTime){
+                $activeBlock = $value;
+                break;
+            }
+        }
+        if(empty($activeBlock)){
+            return false;
+        }
+        return [
+            'academicYearCode' => $activeBlock['exam_year'],
+            'blockCode' => $activeBlock['block_code'],
+            'examStartDate' => $activeBlock['exam_fee_start_date'],
+            'examEndDate' => $activeBlock['tma_fee_end_date'],
+            'examExtensionDate' => $activeBlock['tma_fee_extended_date'],
+            'examEndDate' => $endDateTime,
+            'examExtensionDate' => $endDateTime
+        ];
+    }
+
     public static function isEligibleForPayment($studentId, $params = [])
     {
         $studentModel = Student::findById($studentId);
@@ -409,13 +457,21 @@ class BlockDate extends BaseBlockDate
     public static function isEligibleForDocumentUpload($studentId, $params = [])
     {
         $studentModel = Student::findById($studentId);
+        return self::isBeforeLastDocumentUploadDate(
+            $studentModel['stream_code'],
+            $studentModel['academic_year_code'],
+            $studentModel['block_code']
+        );
+    }
 
-        $blockDateModel = self::findByStreamCode($studentModel['stream_code'], [
-                    'academicYearCode' => $studentModel['academic_year_code'],
-                    'blockCode' => $studentModel['block_code']
+    public static function isBeforeLastDocumentUploadDate($streamCode, $academicYearCode, $blockCode)
+    {
+        $blockDateModel = self::findByStreamCode($streamCode, [
+            'academicYearCode' => $academicYearCode,
+            'blockCode' => $blockCode
         ]);
         $currentDateTime = date('Y-m-d H:i:s');
-        $lastdocUploadDate = date('Y-m-d 24:00:00', strtotime($blockDateModel['last_verification_date'].' -1 day'));
+        $lastdocUploadDate = date('Y-m-d 24:00:00', strtotime($blockDateModel['last_document_upload_date']));
         if($currentDateTime <= $lastdocUploadDate){
             return true;
         }
@@ -434,7 +490,7 @@ class BlockDate extends BaseBlockDate
         $activeBlock = [];
         foreach ($blockData as $key => $value) {
             $startDateTime =  date('Y-m-d 00:00:00', strtotime($value['tma_receiving_start_date']));
-            $endDateTime = date('Y-m-d 23:59:59', strtotime($value['tma_end_date_rc']));
+            $endDateTime = date('Y-m-d 23:59:59', strtotime($value['tma_receiving_end_date']));
             if($currentDateTime >= $startDateTime && $currentDateTime < $endDateTime){
                 $activeBlock = $value;
                 break;
@@ -496,7 +552,8 @@ class BlockDate extends BaseBlockDate
             'academicYearCode' => $activeBlock['academic_year_code'],
             'blockCode' => $activeBlock['block_code'],
             'tmaStartDate' => $activeBlock['tma_receiving_start_date'],
-            'tmaEndDate' => $activeBlock['tma_end_date_rc'],
+            'tmaEndDate' => $activeBlock['tma_receiving_end_date'],
+            'tmaWithLateFeeEndDate' => $activeBlock['tma_end_date_rc'],
             'examYear' => $activeBlock['exam_year']
         ];
     }

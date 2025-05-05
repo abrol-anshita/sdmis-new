@@ -27,7 +27,7 @@ class Eservice extends BaseEservice {
     
     const POSTAL_FEE = 50;
     const TRANSCRIPT_POSTAL_FEE = 1250;
-    const APPLICATION_FEE = 50;
+    const APPLICATION_FEE = 70;
     const INTERNATIONAL_APPLICATION_FEE = 20;
     
     const NAME_CORRECTION = 7;
@@ -72,6 +72,7 @@ class Eservice extends BaseEservice {
     const REMOVE_TOC = 55;
     const CHANGE_COURSE = 54;
     const ORIGINAL_IMPROVEMENT_MARKSHEET = 58;
+    const REMOVE_SUBJECT = 57;
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
     const VALIDATION_TYPE_CORRECTION = 3;
@@ -453,7 +454,8 @@ class Eservice extends BaseEservice {
             self::ADD_SUBJECT , 
             self::ADD_TOC , 
             self::STUDY_CENTER_CHANGE,
-            self::TOC_LATE_FEE
+            self::TOC_LATE_FEE,
+            self::REMOVE_SUBJECT
         ];
     }
     
@@ -472,6 +474,21 @@ class Eservice extends BaseEservice {
             self::REVISED_MIGRATION_CERTIFICATE,
             self::CHANGE_STUDENT_SIGNATURE,
             self::ORIGINAL_IMPROVEMENT_MARKSHEET
+        ];
+    }
+
+    public static function byPostAddressRequiredServicesList()
+    {
+        return [ 
+            self::PASS_CERTIFICATE,
+            self::MIGRATION_CERTIFICATE,
+            self::MARK_SHEET,
+            self::PROVISIONAL_CERTIFICATE,
+            self::ORIGINAL_MARKSHEET_PART_ADMISSION,
+            self::REVISED_MARK_SHEET,
+            self::REVISED_PASSING_CERTIFICATE,
+            self::REVISED_MIGRATION_CERTIFICATE,
+            self::ORIGINAL_IMPROVEMENT_MARKSHEET 
         ];
     }
 
@@ -528,7 +545,8 @@ class Eservice extends BaseEservice {
             self::RE_UPLOAD_TMA => "/eservice/re-upload-tma?guid=",
             self::REMOVE_TOC => "/eservice/remove-toc?guid=",
             self::CHANGE_COURSE => "/eservice/change-course?guid=",
-            self::ORIGINAL_IMPROVEMENT_MARKSHEET => "/eservice/duplicate-document?guid="
+            self::ORIGINAL_IMPROVEMENT_MARKSHEET => "/eservice/duplicate-document?guid=",
+            self::REMOVE_SUBJECT => "/eservice/remove-subject?guid="
         ];
     }
     
@@ -758,7 +776,8 @@ class Eservice extends BaseEservice {
             \common\models\StudentFee::PAYMENT_MODE_UBI,
             \common\models\StudentFee::PAYMENT_MODE_BOI,
             \common\models\StudentFee::PAYMENT_MODE_HDFC,
-            \common\models\StudentFee::PAYMENT_MODE_ICICI
+            // \common\models\StudentFee::PAYMENT_MODE_ICICI,
+            \common\models\StudentFee::PAYMENT_MODE_CCAVENUE
         ];
         shuffle($paymentOptions);
         return $paymentOptions;

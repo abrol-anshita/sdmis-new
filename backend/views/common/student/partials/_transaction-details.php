@@ -35,6 +35,8 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id,[
             <th>Is Consumed</th>
             <th>Transaction Date</th>
             <th>Transaction Updated Date</th>
+            <th>Is Chargeback</th>
+            <th>Chargeback Remark</th>
             <th>Action</th>
           </tr>
         </thead>
@@ -47,13 +49,16 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id,[
             <td><?= $value['transaction_id']; ?></td>
             <td><?= $value['gateway_id']; ?></td>
             <td><?= ($value['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $value['module']; ?>
-              <?= !empty($value['eservice_id']) ? ' (' . common\models\Eservice::getName($value['eservice_id']) . ')' : '' ?></td>
+              <?= !empty($value['eservice_id']) ? ' (' . common\models\Eservice::getName($value['eservice_id']) . ')' : '' ?>
+              <?= $value['module'] == \common\models\StudentFee::MODULE_EXAM_FEE && !empty($value['isFaExam']) && $value['isFaExam'] == 1 ? ' ( FA )' : '' ?></td>
             <td><?= $value['type'] ?></td>
             <td><?= common\models\Student::currencySign($model->admission_type) . $value['amount'] ?></td>
             <td><?= $value['status'] ?></td>
             <td><?= !empty(Transaction::getIsconsumedStatus()[$value['is_consumed']]) ? Transaction::getIsconsumedStatus()[$value['is_consumed']] : ''; ?></td>
             <td><?= !empty($value['created_on']) ? date('d-m-Y H:i:s', $value['created_on']) : '' ?></td>
             <td><?= !empty($value['modified_on']) ? date('d-m-Y H:i:s', $value['modified_on']) : '' ?></td>
+            <td><?= ($value['is_chargeback'] == 1)?'Yes':'No'; ?></td>
+            <td><?= $value['chargeback_remark']; ?></td>
             <td><?=
                                     $value['status'] == Transaction::TYPE_STATUS_FAILED || $value['status'] == Transaction::TYPE_STATUS_PENDING || $value['status'] == Transaction::TYPE_STATUS_FOR_CREATED  ?
                                             Html::a('<i class="fa fa-reply"></i>', ['student/schedule', 
@@ -61,7 +66,8 @@ $studentTransaction = Transaction::getAllSuccessfulTransaction($model->id,[
                                                 'title' => Yii::t('yii', 'Update Transaction'),
                                                 'class' => 'update',
                                             ]) : '';
-                                    ?></td>
+                                    ?></td>                     
+            
           </tr>
           <?php endforeach; ?>
           <?php endif; ?>

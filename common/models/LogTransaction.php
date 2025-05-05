@@ -71,6 +71,37 @@ class LogTransaction extends BaseLogTransaction
         $logTransation->response = $params['response'];
         $logTransation->save();
     }
+
+    public static function savePgResponse($type = null, $transId = null, $pgTransId = '', $pgResponse = '')
+    {
+        $transactionId = 1;
+        if (!empty($transId)) {
+            $transactionId = $transId;
+        } elseif(!empty($pgTransId)) {
+            $transactionModel = Transaction::findByTransactionId($pgTransId); 
+            if (!empty($transactionModel) && is_array($transactionModel) && isset($transactionModel['id'])) {
+                $type = self::TYPE_TRANSACTION;
+                $transactionId = $transactionModel['id'];
+            } else {
+                $transactionModel = BulkTransaction::findByTransactionId($pgTransId);
+                if (!empty($transactionModel) && is_array($transactionModel) && isset($transactionModel['id'])) {
+                    $type = self::TYPE_BULK_TRANSACTION;
+                    $transactionId = $transactionModel['id'];
+                } else {
+                    $transactionModel = OtherTransaction::findByTransactionId($pgTransId);
+                    if (!empty($transactionModel) && is_array($transactionModel) && isset($transactionModel['id'])) {
+                        $type = self::TYPE_OTHER_TRANSACTION;
+                        $transactionId = $transactionModel['id'];
+                    }
+                }
+            }
+        }
+        $logTransation = new \common\models\LogTransaction();
+        $logTransation->type = $type;
+        $logTransation->transaction_id = $transactionId;
+        $logTransation->response = is_array($pgResponse) ? json_encode($pgResponse) : $pgResponse;
+        $logTransation->save();
+    }
     
      public function createLogTransaction($data)
     {

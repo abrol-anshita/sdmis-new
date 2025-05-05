@@ -65,6 +65,8 @@ class AuthItem extends BaseAuthItem
     const ROLE_DEV = 'DEV';
     const ROLE_STUDY_CENTER_PROJECT = 'STUDY_CENTER_PROJECT';
     const ROLE_RESULT_MANAGER = 'ROLE_RESULT_MANAGER';
+    const ROLE_ADMIN_VIEW = 'ADMIN_VIEW';
+    const ROLE_AGNIVEER_VERIFIER = 'ROLE_AGNIVEER_VERIFIER';
 
     const IS_SYSTEM_NO = 0;
     const IS_SYSTEM_YES = 1;
@@ -199,6 +201,9 @@ class AuthItem extends BaseAuthItem
     const STUDENT_TMA_SUBJECT_WISE = 'STUDENT_TMA_SUBJECT_WISE';
     const SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT = 'SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT';
     const TMA_STATUS_REPORT = 'TMA_STATUS_REPORT';
+    const USER_ACTIVITY_REPORT = 'USER_ACTIVITY_REPORT';
+    const LEARNER_REPORT_FOR_OBE_EXAM = 'LEARNER_REPORT_FOR_OBE_EXAM';
+    const EXPORT_LEARNER_REPORT_FOR_OBE_EXAM = 'EXPORT_LEARNER_REPORT_FOR_OBE_EXAM';
         
     const FEES = 'FEES';
     const FEES_VIEW = 'FEES_VIEW';
@@ -262,6 +267,10 @@ class AuthItem extends BaseAuthItem
     const UPDATE_THEORY_MARKS_AGNIVEER = 'UPDATE_THEORY_MARKS_AGNIVEER';
     const UPDATE_PRACTICAL_MARKS_AGNIVEER = 'UPDATE_PRACTICAL_MARKS_AGNIVEER';
     const MARK_AGNIVEER_ATTENDANCE = 'MARK_AGNIVEER_ATTENDANCE';
+    const BULK_VERIFY_AGNIVEER_AWARD_ENTRY = 'BULK_VERIFY_AGNIVEER_AWARD_ENTRY';
+    const BULK_REJECT_AGNIVEER_AWARD_ENTRY = 'BULK_REJECT_AGNIVEER_AWARD_ENTRY';
+    const REJECT_AGNIVEER_AWARD_ENTRY = 'REJECT_AGNIVEER_AWARD_ENTRY';
+    const AGNIVEER_VIEW_STUDENT_DETAILS = 'AGNIVEER_VIEW_STUDENT_DETAILS';
 
     const STUDENT_CONNECTION = 'STUDENT_CONNECTION';
     const STUDENT_CONNECTION_VIEW = 'STUDENT_CONNECTION_VIEW';
@@ -319,6 +328,7 @@ class AuthItem extends BaseAuthItem
     const MODULE_STUDY_CENTER = 'MODULE_STUDY_CENTER';
     const IMPORT_STUDY_CENTER = 'IMPORT_STUDY_CENTER';
     const STUDY_CENTER_APPROVED = 'STUDY_CENTER_APPROVED';
+    const STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM = 'STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM'; // permission for study center to bulk/single register student for exam 
     const STUDY_MATERIAL_DISPATCH = 'STUDY_MATERIAL_DISPATCH';
     const STUDY_CENTER_LIST = 'STUDY_CENTER_LIST';
     const STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT = 'STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT';
@@ -584,6 +594,11 @@ class AuthItem extends BaseAuthItem
     const TEJAVINI_EXPORT = 'TEJAVINI_EXPORT';
     const TEJASVINI_SYNC_DATA = 'TEJASVINI_SYNC_DATA';
 
+    const STUDENT_API_DATA = 'STUDENT_API_DATA';
+    const STUDENT_API_DATA_VIEW = 'STUDENT_API_DATA_VIEW';
+    const STUDENT_API_DATA_EXPORT = 'STUDENT_API_DATA_EXPORT';
+    const STUDENT_API_DATA_SYNC_DATA = 'STUDENT_API_DATA_SYNC_DATA';
+
     const TEMPLATE = 'TEMPLATE';
     const TEMPLATE_VIEW = 'TEMPLATE_VIEW';
     const TEMPLATE_ADD = 'TEMPLATE_ADD';
@@ -790,6 +805,14 @@ class AuthItem extends BaseAuthItem
 
     const UN_MASK_DETAILS = 'UN_MASK_DETAILS';
     const UN_MASK_DETAILS_WITHOUT_AUTHENTICATION = 'UN_MASK_DETAILS_WITHOUT_AUTHENTICATION';
+
+    const LOG_PLA_RESULT = 'LOG_PLA_RESULT';
+    const LOG_PLA_RESULT_VIEW = 'LOG_PLA_RESULT_VIEW';
+    const LOG_PLA_RESULT_ADD = 'LOG_PLA_RESULT_ADD';
+    const LOG_PLA_RESULT_EDIT = 'LOG_PLA_RESULT_EDIT';
+    const LOG_PLA_RESULT_DELETE = 'LOG_PLA_RESULT_DELETE';
+
+    public $userCount;
  
     public function behaviors()
     {
@@ -1014,6 +1037,7 @@ class AuthItem extends BaseAuthItem
                 self::ESERVICE_CREATE_UPDATE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_CREATE_UPDATE))),
                 self::ESERVICE_DELETE => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DELETE))),
                 self::ESERVICE_DETAIL => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_DETAIL))),
+                self::ESERVICE_VIEW => ucwords(strtolower(str_replace('_', ' ', self::ESERVICE_VIEW))),
             ],
             self::EVENT => [
                 self::EVENT => ucwords(strtolower(str_replace('_', ' ', self::EVENT))),
@@ -1110,7 +1134,10 @@ class AuthItem extends BaseAuthItem
                 self::TMA_REPORT_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::TMA_REPORT_SUBJECT_WISE))),
                 self::STUDENT_TMA_SUBJECT_WISE => ucwords(strtolower(str_replace('_', ' ', self::STUDENT_TMA_SUBJECT_WISE))),
                 self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))),
-                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),               
+                self::TMA_STATUS_REPORT => ucwords(strtolower(str_replace('_', ' ', self::TMA_STATUS_REPORT))),  
+                self::USER_ACTIVITY_REPORT => ucwords(strtolower(str_replace('_', ' ', self::USER_ACTIVITY_REPORT))),  
+                self::LEARNER_REPORT_FOR_OBE_EXAM => ucwords(strtolower(str_replace('_', ' ', self::LEARNER_REPORT_FOR_OBE_EXAM))),
+                self::EXPORT_LEARNER_REPORT_FOR_OBE_EXAM => ucwords(strtolower(str_replace('_', ' ', self::EXPORT_LEARNER_REPORT_FOR_OBE_EXAM))),            
                 ],
             self::ROLE => [
                 self::ROLE => ucwords(strtolower(str_replace('_', ' ', self::ROLE))),
@@ -1197,6 +1224,7 @@ class AuthItem extends BaseAuthItem
     {
         $permission = [
             self::REGIONAL_CENTER => 'REGIONAL CENTER',
+            self::REGIONAL_CENTER_VIEW => 'REGIONAL CENTRE VIEW',
             self::ADD_EDIT_REGIONAL_CENTER => 'ADD EDIT REGIONAL CENTER',
             self::DELETE_REGIONAL_CENTER => 'Delete REGIONAL CENTER',
         ];
@@ -1385,6 +1413,10 @@ class AuthItem extends BaseAuthItem
             self::MARK_AGNIVEER_ATTENDANCE => 'Mark Agniveer Attendance',
             self::UN_MASK_DETAILS => 'Un-Mask Details',
             self::UN_MASK_DETAILS_WITHOUT_AUTHENTICATION => 'Un-Mask Details Without Authentication',
+            self::BULK_VERIFY_AGNIVEER_AWARD_ENTRY => 'Bulk Verify Agniveer Award Entry',
+            self::BULK_REJECT_AGNIVEER_AWARD_ENTRY => 'Bulk Reject Agniveer Award Entry',
+            self::REJECT_AGNIVEER_AWARD_ENTRY => 'Reject Agniveer Award Entry',
+            self::AGNIVEER_VIEW_STUDENT_DETAILS => 'Agniveer View Details',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1597,6 +1629,11 @@ class AuthItem extends BaseAuthItem
             self::STUDENT_RESULT => 'STUDENT RESULT',
             self::STUDENT_RESULT_VIEW => 'STUDENT RESULT VIEW',
             self::STUDENT_RESULT_EXPORT => 'STUDENT RESULT EXPORT',
+            self::LOG_PLA_RESULT => 'LOG PLA RESULT',
+            self::LOG_PLA_RESULT_ADD => 'LOG PLA RESULT ADD',
+            self::LOG_PLA_RESULT_EDIT => 'LOG PLA RESULT EDIT',
+            self::LOG_PLA_RESULT_DELETE => 'LOG PLA RESULT DELETE',
+            self::LOG_PLA_RESULT_VIEW => 'LOG PLA RESULT VIEW',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1722,6 +1759,18 @@ class AuthItem extends BaseAuthItem
             self::TEJASVINI_VIEW => 'TEJASVINI VIEW',
             self::TEJAVINI_EXPORT => 'TEJAVINI EXPORT',
             self::TEJASVINI_SYNC_DATA => 'TEJASVINI SYNC DATA',
+        ];
+
+        return !empty($key) ? $permission[$key] : $permission;
+    }
+
+    public static function getStudentApiDataPermissionArr($key = null)
+    {
+        $permission = [
+            self::STUDENT_API_DATA => 'STUDENT API DATA',
+            self::STUDENT_API_DATA_VIEW => 'STUDENT API DATA VIEW',
+            self::STUDENT_API_DATA_EXPORT => 'STUDENT API_DATA EXPORT',
+            self::STUDENT_API_DATA_SYNC_DATA => 'STUDENT API DATA SYNC DATA',
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -1933,6 +1982,7 @@ class AuthItem extends BaseAuthItem
             self::MODULE_STUDY_CENTER => [
                 self::MODULE_STUDY_CENTER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_STUDY_CENTER))),
                 self::STUDY_CENTER_APPROVED => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_APPROVED))),
+                self::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_APPROVED_STUDENT_REGISTER_FOR_EXAM))),
                 self::STUDY_MATERIAL_DISPATCH => ucwords(strtolower(str_replace('_', ' ', self::STUDY_MATERIAL_DISPATCH))),
                 self::STUDY_CENTER_LIST => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_LIST))),
                 self::STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_SCHEDULE_STUDENT_COUNT))),
@@ -1944,6 +1994,7 @@ class AuthItem extends BaseAuthItem
                 self::STUDY_CENTER_PAYMENT_HISTORY => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PAYMENT_HISTORY))),
                 self::STUDY_CENTER_PAYMENT_RECEIPT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PAYMENT_RECEIPT))),
                 self::STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_VIEW_PAYMENT_HISTORY_DETAILS))),
+                self::STUDY_CENTER_PCP_BATCH_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_BATCH_DELETE))),
                 self::STUDY_CENTER_PCP_CALENDAR_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_CALENDAR_DELETE))),
                 self::STUDY_CENTER_ADD_PCP_CALANDER => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ADD_PCP_CALANDER))),
                 self::STUDY_CENTER_ADD_PCP_STUDENT => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ADD_PCP_STUDENT))),
@@ -1951,6 +2002,7 @@ class AuthItem extends BaseAuthItem
                 self::STUDY_CENTER_SHORT_FEE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_SHORT_FEE))),
                 self::STUDY_CENTER_ACCREDITATION_SAVE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_ACCREDITATION_SAVE))),
                 self::RESET_STUDY_CENTER_PASSWORD => ucwords(strtolower(str_replace('_', ' ', self::RESET_STUDY_CENTER_PASSWORD))),
+                self::STUDY_CENTER_PCP_BATCH_DELETE => ucwords(strtolower(str_replace('_', ' ', self::STUDY_CENTER_PCP_BATCH_DELETE))),
                 
             ],
             self::MODULE_SUBJECT_EXPERT => [
@@ -2023,7 +2075,9 @@ class AuthItem extends BaseAuthItem
             Role::ROLE_DD_EVALUATION => AuthItem::ROLE_DD_EVALUATION, 
             Role::ROLE_RCELL_STAFF => AuthItem::ROLE_RCELL_STAFF, 
             Role::ROLE_SPOT_EVALUATION_CENTRE => AuthItem::ROLE_SPOT_EVALUATION_CENTRE, 
-            Role::ROLE_DEV => AuthItem::ROLE_DEV
+            Role::ROLE_DEV => AuthItem::ROLE_DEV,
+            Role::ROLE_ADMIN_VIEW => AuthItem::ROLE_ADMIN_VIEW,
+            Role::ROLE_AGNIVEER_VERIFIER => AuthItem::ROLE_AGNIVEER_VERIFIER,
         ];
 
         if (!empty($roleId)) {
@@ -2083,10 +2137,10 @@ class AuthItem extends BaseAuthItem
             self::ROLE_DD_EVALUATION => "DD Evaluation",
             self::ROLE_RCELL_STAFF => "RCell Staff",
             self::ROLE_SPOT_EVALUATION_CENTRE => "Spot Evaluation Centre",
-
             self::ROLE_DEV => "Dev",
-
-            self::ROLE_RESULT_MANAGER => 'Result Manager'
+            self::ROLE_RESULT_MANAGER => 'Result Manager',
+            self::ROLE_ADMIN_VIEW => "Admin View",
+            self::ROLE_AGNIVEER_VERIFIER => "Agniveer Verifier",
 
         ];
     }

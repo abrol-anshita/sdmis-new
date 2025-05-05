@@ -19,7 +19,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
         <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
             <div class="adm-c-tableGrid__wrapper">
                 <div class="adm-c-tableGrid__wrapper__head">
-                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
+                    <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()): ?>
                                 <?= $this->render('partials/_search-form-public-exam-center.php', ['model' => $searchModel]) ?>
                                 <?php endif;?>
                 </div>
@@ -49,7 +49,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'attribute' => 'regional_code',
                                         'label' => 'Regional Code',
                                         'filter' => false,
-                                        'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()),
+                                        'visible' => (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()),
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function ($model) {
                                             return $model->regionalCode->name.'('.$model->regional_code.')';

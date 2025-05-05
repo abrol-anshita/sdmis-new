@@ -6,8 +6,10 @@ use yii\helpers\Url;
 
 
 $this->title = 'Award Entry (Agniveer)';
-
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$noDataClass = ' no-data';
+if(!empty($dataProvider)){
+    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+}
 $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
@@ -29,6 +31,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                 'dataProvider' => $dataProvider,
                 'title' => $this->title,
                 'url' => 'agniveer',
+                'actionUrl' => 'student/agniveer-view-details',
             ]);
             ?>
         </div>

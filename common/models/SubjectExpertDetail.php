@@ -87,7 +87,12 @@ class SubjectExpertDetail extends BaseSubjectExpertDetail
                 }
             }
             if (isset($params['regionalCode'])) {
-                $modelAQ->andWhere('subject_expert' . '.regional_code=:regionalCode', [':regionalCode' => $params['regionalCode']]);
+                if (is_array($params['regionalCode'])) {
+                    $modelAQ->andWhere(['IN', 'subject_expert.regional_code', $params['regionalCode']]);
+                }
+                else {
+                    $modelAQ->andWhere('subject_expert' . '.regional_code=:regionalCode', [':regionalCode' => $params['regionalCode']]); 
+                }
             }
         }
 

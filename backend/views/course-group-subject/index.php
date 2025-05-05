@@ -6,7 +6,7 @@ use yii\helpers\Url;
 
 $this->title = 'Course Group Subject';
 $url =  Url::toRoute(['/course-group-subject/save']);
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
 
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Masters', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
@@ -20,16 +20,16 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
     </div>
 
     <div class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
-        <section class="adm-c-tableGrid__wrapper" >
+        <section class="adm-c-tableGrid__wrapper">
             <div class="adm-c-tableGrid__wrapper__head">
                 <?= $this->render('partials/_search-form.php', ['model' => $searchModel]) ?>
             </div>
             <div class="adm-c-tableGrid__container">
                 <div class="table__structure table__structure-scrollable">
-                
+
                     <div class="table__structure__head"></div>
                     <?php
-                      $gridView = GridView::begin([
+                    $gridView = GridView::begin([
                         'tableOptions' => [
                             'class' => 'table'
                         ],
@@ -52,7 +52,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($data) {
-                                    return (isset($data->courseGroup->name)) ? $data->courseGroup->name : NULL;
+                                    return (isset($data->courseGroupName)) ? $data->courseGroupName : NULL;
                                 },
                                 'filter' => false,
                             ],
@@ -62,7 +62,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                                 'filter' => false,
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'value' => function ($data) {
-                                    return (isset($data->subjectCode->name)) ? $data->subjectCode->name : NULL;
+                                    return (isset($data->subjectName)) ? $data->subjectName : NULL;
                                 }
                             ],
                             [
@@ -92,6 +92,6 @@ $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', '
                     ?>
                 </div>
             </div>
-        </section> 
+        </section>
     </div>
 </div>

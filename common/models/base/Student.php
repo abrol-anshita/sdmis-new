@@ -151,16 +151,17 @@ use Yii;
  * @property ListType $disadvantageGroup
  * @property ListType $economicallyBackwardClass
  * @property ListType $employment
- * @property Country $examCenterCountry
  * @property District $examCenterDistrict
  * @property State $examCenterState
  * @property ExamOnDemand[] $examOnDemands
  * @property ListType $extraCurricular
  * @property ListType $fatherEducationalQualification
  * @property ListType $geographicalArea
+ * @property LogAwdStudentSubject[] $logAwdStudentSubjects
  * @property LogStudentApi[] $logStudentApis
  * @property LogStudentProfile[] $logStudentProfiles
  * @property LogSubjectExpertAssignment[] $logSubjectExpertAssignments
+ * @property LogUnmask[] $logUnmasks
  * @property LogUserActivity[] $logUserActivities
  * @property Medium $mediumCode
  * @property ListType $motherEducationalQualification
@@ -202,6 +203,7 @@ use Yii;
  * @property StudentParentChild[] $studentParentChildren0
  * @property StudentParentChild[] $studentParentChildren1
  * @property StudentPreviousSubject[] $studentPreviousSubjects
+ * @property StudentProfile[] $studentProfiles
  * @property StudentRecheckSubject[] $studentRecheckSubjects
  * @property StudentResultCorrection[] $studentResultCorrections
  * @property StudentResultCorrection[] $studentResultCorrections0
@@ -273,7 +275,6 @@ class Student extends \yii\db\ActiveRecord
             [['disability_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disability_id' => 'id']],
             [['disadvantage_group_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['disadvantage_group_id' => 'id']],
             [['economically_backward_class_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['economically_backward_class_id' => 'id']],
-            [['exam_center_country'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['exam_center_country' => 'code']],
             [['exam_center_district'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['exam_center_district' => 'code']],
             [['exam_center_state'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['exam_center_state' => 'code']],
             [['extra_curricular_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::className(), 'targetAttribute' => ['extra_curricular_id' => 'id']],
@@ -591,16 +592,6 @@ class Student extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[ExamCenterCountry]].
-     *
-     * @return \yii\db\ActiveQuery
-     */
-    public function getExamCenterCountry()
-    {
-        return $this->hasOne(Country::className(), ['code' => 'exam_center_country']);
-    }
-
-    /**
      * Gets query for [[ExamCenterDistrict]].
      *
      * @return \yii\db\ActiveQuery
@@ -661,6 +652,16 @@ class Student extends \yii\db\ActiveRecord
     }
 
     /**
+     * Gets query for [[LogAwdStudentSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLogAwdStudentSubjects()
+    {
+        return $this->hasMany(LogAwdStudentSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
      * Gets query for [[LogStudentApis]].
      *
      * @return \yii\db\ActiveQuery
@@ -688,6 +689,16 @@ class Student extends \yii\db\ActiveRecord
     public function getLogSubjectExpertAssignments()
     {
         return $this->hasMany(LogSubjectExpertAssignment::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[LogUnmasks]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLogUnmasks()
+    {
+        return $this->hasMany(LogUnmask::className(), ['student_id' => 'id']);
     }
 
     /**
@@ -1098,6 +1109,16 @@ class Student extends \yii\db\ActiveRecord
     public function getStudentPreviousSubjects()
     {
         return $this->hasMany(StudentPreviousSubject::className(), ['student_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudentProfiles]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudentProfiles()
+    {
+        return $this->hasMany(StudentProfile::className(), ['student_id' => 'id']);
     }
 
     /**

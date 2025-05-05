@@ -132,7 +132,17 @@ if(empty($studentModel->abc_apar_id)){
     }
 }
 // Dashboard APAAR/ABC Popup shown to all students end
-
+//Dashboard Leaflet Popup shown to all students start
+if( Yii::$app->session->has('leaflet_notification') && (Yii::$app->session['leaflet_notification'])){
+    $js =<<<JS
+        $(document).ready(function(){
+            $('#LeafletModalForAll').modal('show');
+    });
+    JS;
+    $this->registerJs($js, $this::POS_END);
+    Yii::$app->session->remove('leaflet_notification');
+ }
+ //Dashboard Leaflet Popup shown to all students end
 $this->title = 'Dashboard';
 ?>
 <div class="student-dashboard">
@@ -284,7 +294,7 @@ $this->title = 'Dashboard';
                                         </div>
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul> 
-                                                <li><span class="pending--document"><?= !in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE]) && !empty($blockDateModel) && !empty($blockDateModel['last_verification_date']) ? 'Last Date: '.date('d-m-Y', strtotime($blockDateModel['last_verification_date'].' -1 day')) : '';?></li>
+                                                <li><span class="pending--document"><?= !in_array(Yii::$app->student->identity->stream_code, [Stream::STREAM_3CODE, Stream::STREAM_4CODE]) && !empty($blockDateModel) && !empty($blockDateModel['last_verification_date']) ? 'Last Date: '.date('d-m-Y', strtotime($blockDateModel['last_document_upload_date'])) : '';?></li>
                                                 <li><span class="pending--document"><?= \common\models\StudentDocument::getDocumentCount($studentModel->id);?></span>Documents Uploaded</li>
                                                 <li><span class="pending--document"><a class="counters__wrapper__main--tile__action--item" href="<?= \yii\helpers\Url::toRoute(['/registration/document-upload']) ?>"><span class="fa fa-eye"></span>View Documents</a></li>
                                             </ul>
@@ -375,12 +385,16 @@ $this->title = 'Dashboard';
                                                             && StudentExamSubject::checkExamSubjects($studentModel->id)):  ?>
                                                         <li><a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid])?>"><strong>Pay Public Exam Fee <?= Yii::$app->params['public.exam.label'] ?> <span class="new--highlighterV2">New</span></strong></a></li>
                                                     <?php endif; ?>
-                                                    <?php if(common\models\StudentSubjectRecheck::checkResult($studentModel->enrollment_no, true, false)): ?>
+                                                    <?php if(StudentExamSubject::hasPaymentAccess($studentModel->id) 
+                                                            && StudentExamSubject::checkExamSubjects($studentModel->id, 1)):  ?>
+                                                        <li><a href="<?= Url::toRoute(['/home/pay-exam-fee', 'guid' => $studentModel->guid, 'isFaExam' => 1])?>"><strong>Pay FA Exam Fee <?= Yii::$app->params['public.exam.label'] ?> <span class="new--highlighterV2">New</span></strong></a></li>
+                                                    <?php endif; ?>
+                                                    <?php //if(common\models\StudentSubjectRecheck::checkResult($studentModel->enrollment_no, true, false)): ?>
                                                         <!--<li><a href="<?= Url::toRoute(['/home/view-public-exam-recheck', 'guid' => $studentModel->guid])?>"><strong>Recheck/Revaluation Oct-Nov 2019<span class="new--highlighterV2">New</span></strong></a></li>-->
-                                                    <?php endif; ?>
-                                                    <?php if(common\models\StudentSubjectRecheck::checkResult($studentModel->enrollment_no) && Student::isTmaEligible($studentModel->id)): ?>
-                                                        <li><a href="<?php echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>
-                                                    <?php endif; ?>
+                                                    <?php //endif; ?>
+                                                    <?php //if(common\models\StudentSubjectRecheck::checkResult($studentModel->enrollment_no) && Student::isTmaEligible($studentModel->id)): ?>
+                                                        <!--<li><a href="<?php echo Url::toRoute(['/home/pay-tma-fee', 'guid' => $studentModel->guid])?>"><strong>Apply for TMA<span class="new--highlighterV2">New</span></strong></a></li>-->
+                                                    <?php //endif; ?>
                                                 </ul>
                                             </div>
                                         </div>
@@ -924,7 +938,7 @@ $this->title = 'Dashboard';
                                 <th scope="col">Evaluation Status</th>
                                 <th scope="col">TMA Status</th>
                                 <th scope="col">Marks</th>
-                                <th scope="col">Weightage Marks</th>
+                                <!-- <th scope="col">Weightage Marks</th> -->
                                 <th scope="col">View Tma</th>
                                 <th scope="col">Evaluator's feedback about TMA</th>
                               </tr>
@@ -989,11 +1003,11 @@ $this->title = 'Dashboard';
                                             
                                             echo !empty($subject['tma_marks']) ? $subject['tma_marks'] :'-';  ?>
                                         </td>
-                                        <td>
-                                            <?php 
+                                        <!-- <td>
+                                            </?php 
                                             
                                             echo !empty($subject['tma_weightage_marks']) ? round($subject['tma_weightage_marks'], 1) :'-';  ?>
-                                        </td>
+                                        </td> -->
                                         <?php
                                             $urlTma = Html::a('<i class="fa fa-eye"></i>', yii\helpers\Url::toRoute(['/home/tma-marks', 'studentId' => Yii::$app->student->identity->id, 'subjectCode' => $subject['subject_code']]),['class' => 'media',
                                         ]);
