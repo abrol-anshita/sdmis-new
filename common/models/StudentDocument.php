@@ -61,16 +61,6 @@ class StudentDocument extends BaseStudentDocument
                     ]
                 ]
             ],
-            \components\behaviors\GuidBehavior::className()
-        ];
-    }
-    
-    /**
-     * @inheritdoc
-     */
-    public function behaviors()
-    {
-        return [
             [
                 'class' => \yii\behaviors\TimestampBehavior::className(),
                 'attributes' => [
@@ -78,8 +68,14 @@ class StudentDocument extends BaseStudentDocument
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
             ],
+            \components\behaviors\GuidBehavior::className()
         ];
     }
+    
+    /**
+     * @inheritdoc
+     */
+    
 
     private static function findByParams($params = [])
     {
