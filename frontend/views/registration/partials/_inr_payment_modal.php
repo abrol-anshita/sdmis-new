@@ -9,7 +9,12 @@ use components\Helper;
 $studentModel = Yii::$app->student->identity;
 $currencyRate= Yii::$app->params['exchangeRate'];
 //$currencyRate = Helper::getCurrencyRate();
-$inrFee = !empty($studentFees['totalFees']) && $currencyRate ? $currencyRate * $studentFees['totalFees'] : 0;
+if(isset($studentFees) && !empty($studentFees)){
+    $inrFee = !empty($studentFees['totalFees']) && $currencyRate ? $currencyRate * $studentFees['totalFees'] : 0;
+}else if(isset($shortFee) && !empty($shortFee)){
+    $inrFee = !empty($shortFee['total_fee']) && $currencyRate ? $currencyRate * $shortFee['total_fee'] : 0;
+}
+
 ?>
 
 <div class="modal fade" id="inrPaymentModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
