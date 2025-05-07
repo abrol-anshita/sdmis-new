@@ -2,6 +2,7 @@
 use common\models\Student;
 use common\models\Stream;
 use common\models\Course;
+use common\models\StudentParentChild;
 use common\models\caching\ModelCache;
 
 $controller  = Yii::$app->controller->id;
@@ -57,6 +58,7 @@ $studentData = Yii::$app->student->identity;
         <?php 
             $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id,[
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'type' => StudentParentChild::TYPE_UPGRADE_STUDENT,
             ]);
             if (!empty($studentParentChild['parent_id'])): 
             ?>
