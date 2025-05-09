@@ -32,7 +32,7 @@ class AuthItem extends BaseAuthItem
     const ROLE_ONDEMAND_CHECKER = 'ONDEMAND_CHECKER';
     const ROLE_NEPIA_MAKER = 'NEPIA_MAKER';
     const ROLE_NEPIA_CHECKER = 'NEPIA_CHECKER';
-    const ROLE_PUBLIC_EXAM_CENTER = 'PUBLIC_EXAM_CENTER';
+    //const ROLE_PUBLIC_EXAM_CENTER = 'PUBLIC_EXAM_CENTER';
     const ROLE_STUDY_CENTER_ACCREDIATION = 'STUDY_CENTER_ACCREDIATION';
     const ROLE_RC_EXAM_CENTER = 'RC_EXAM_CENTER';
     const ROLE_EDP_VIEW = 'EDP_VIEW';
@@ -2045,7 +2045,7 @@ class AuthItem extends BaseAuthItem
             Role::ROLE_ONDEMAND_CHECKER => AuthItem::ROLE_ONDEMAND_CHECKER, 
             Role::ROLE_NEPIA_MAKER => AuthItem::ROLE_NEPIA_MAKER, 
             Role::ROLE_NEPIA_CHECKER => AuthItem::ROLE_NEPIA_CHECKER, 
-            Role::ROLE_PUBLIC_EXAM_CENTER => AuthItem::ROLE_PUBLIC_EXAM_CENTER, 
+            //Role::ROLE_PUBLIC_EXAM_CENTER => AuthItem::ROLE_PUBLIC_EXAM_CENTER, 
             Role::ROLE_STUDY_CENTER_ACCREDIATION => AuthItem::ROLE_STUDY_CENTER_ACCREDIATION, 
             Role::ROLE_RC_EXAM_CENTER => AuthItem::ROLE_RC_EXAM_CENTER, 
             Role::ROLE_EDP_VIEW => AuthItem::ROLE_EDP_VIEW, 
@@ -2108,7 +2108,7 @@ class AuthItem extends BaseAuthItem
             self::ROLE_STUDYCENTER => 'Study Center',
             self::ROLE_NEPIA_MAKER => 'Nepia Maker',
             self::ROLE_NEPIA_CHECKER => 'Nepia Checker',
-            self::ROLE_PUBLIC_EXAM_CENTER => 'Public Exam Center',
+            //self::ROLE_PUBLIC_EXAM_CENTER => 'Public Exam Center',
             self::ROLE_RC_EXAM_CENTER => 'RC Exam Center',
             self::ROLE_EDP_VIEW => 'EDP View',
             self::ROLE_STUDY_CENTER_ACCREDIATION => 'Study Center Accrediation',

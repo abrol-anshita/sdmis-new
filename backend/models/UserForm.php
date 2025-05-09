@@ -29,7 +29,7 @@ class UserForm extends \yii\base\Model
     public $role_id;
     
     public $exam_center_code;
-    public $public_exam_center_code;
+    //public $public_exam_center_code;
     public $regional_code;
     public $study_center_id;
     public $student_capacity;
@@ -50,7 +50,7 @@ class UserForm extends \yii\base\Model
             ['role_id', 'each', 'rule' => ['string']],
             [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
             [['password', 'verifypassword'], 'required', 'on' => self::SCENARIO_CHANGE_PASSWORD],
-            [['id', 'exam_center_code','regional_code', 'study_center_id', 'public_exam_center_code', 'student_capacity', 'is_overflow'], 'integer'],
+            [['id', 'exam_center_code','regional_code', 'study_center_id', 'student_capacity', 'is_overflow'], 'integer'],
             ['regional_code', 'required', 'when' => function ($model) {
                     return (count(array_intersect($model->role_id, [AuthItem::ROLE_REGIONALCENTER, AuthItem::ROLE_VERIFIER, AuthItem::ROLE_MAKER]))>0) ? TRUE : FALSE;
             },
@@ -76,12 +76,12 @@ class UserForm extends \yii\base\Model
                 return ($('#userform-role_id').val().indexOf('EXAMCENTER') != -1);
             }",'except' => self::SCENARIO_USER_UPDATE],
                     
-            ['public_exam_center_code', 'required', 'when' => function ($model) {
-                return (in_array(AuthItem::ROLE_PUBLIC_EXAM_CENTER, $model->role_id)) ? TRUE : FALSE;
-            }, 
-            'whenClient' => "function (attribute, value) {
-                return ($('#userform-role_id').val().indexOf('PUBLIC_EXAM_CENTER') != -1);
-            }",'except' => self::SCENARIO_USER_UPDATE],
+            // ['public_exam_center_code', 'required', 'when' => function ($model) {
+            //     return (in_array(AuthItem::ROLE_PUBLIC_EXAM_CENTER, $model->role_id)) ? TRUE : FALSE;
+            // }, 
+            // 'whenClient' => "function (attribute, value) {
+            //     return ($('#userform-role_id').val().indexOf('PUBLIC_EXAM_CENTER') != -1);
+            // }",'except' => self::SCENARIO_USER_UPDATE],
                     
             ['study_center_id', 'required', 'when' => function ($model) {
                 return (in_array(AuthItem::ROLE_STUDYCENTER, $model->role_id)) ? TRUE : FALSE;
@@ -125,7 +125,7 @@ class UserForm extends \yii\base\Model
             'regional_code' => 'Regional Center',
             'exam_center_code' => 'Exam Center',
             'study_center_id' => 'Study Center',
-            'public_exam_center_code' => 'Public Exam Center' 
+            //'public_exam_center_code' => 'Public Exam Center' 
         ];
     }
 
@@ -170,11 +170,11 @@ class UserForm extends \yii\base\Model
                 (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'exam_center_code' => $this->exam_center_code]);
             }
             
-            if (in_array(AuthItem::ROLE_PUBLIC_EXAM_CENTER, $this->role_id) && !empty($this->public_exam_center_code)) {
-                //Delete Attach Role Before adding new Role
-                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
-                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'public_exam_center_code' => $this->public_exam_center_code]);
-            }
+            // if (in_array(AuthItem::ROLE_PUBLIC_EXAM_CENTER, $this->role_id) && !empty($this->public_exam_center_code)) {
+            //     //Delete Attach Role Before adding new Role
+            //     \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+            //     (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'public_exam_center_code' => $this->public_exam_center_code]);
+            // }
 
             if (count(array_intersect($this->role_id, [AuthItem::ROLE_VERIFIER, AuthItem::ROLE_MAKER,AuthItem::ROLE_RC_EXAMINATION, AuthItem::ROLE_STUDENT_ESERVICE_MAKER, AuthItem::ROLE_STUDENT_ESERVICE_VERIFIER, AuthItem::ROLE_TOC_MANAGER, AuthItem::ROLE_STUDENT_ESERVICE_VIEWER, AuthItem::ROLE_STUDENT_ESERVICE_APPROVER, AuthItem::ROLE_RESULT_CORRECTION_VE, AuthItem::ROLE_SPOT_EVALUATION_CENTRE])) > 0 && !empty($this->regional_code)) {
                 //Delete Attach Role Before adding new Role
