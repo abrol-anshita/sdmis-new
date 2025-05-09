@@ -3016,22 +3016,22 @@ class Student extends BaseStudent implements IdentityInterface
                 }
             }
         }else{
-            // if($params['courseCode'] == Course::OBE_LEVEL_A){
-            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 7); 
-            // }elseif($params['courseCode'] == Course::OBE_LEVEL_B){
-            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 9);
-            // }elseif($params['courseCode'] == Course::OBE_LEVEL_C){
-            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 12);
-            // }
+            if($params['courseCode'] == Course::OBE_LEVEL_A){
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 7); 
+            }elseif($params['courseCode'] == Course::OBE_LEVEL_B){
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 9);
+            }elseif($params['courseCode'] == Course::OBE_LEVEL_C){
+                $maxDate = '31-03-'. ($params['academicYearCode'] - 12);
+            }
 
             //new changes for obe registration
-            if($params['courseCode'] == Course::OBE_LEVEL_A){
-                $maxDate = '31-03-'. ($params['academicYearCode'] - 14); 
-            }elseif($params['courseCode'] == Course::OBE_LEVEL_B){
-                $maxDate = '31-03-'. ($params['academicYearCode'] - 14);
-            }elseif($params['courseCode'] == Course::OBE_LEVEL_C){
-                $maxDate = '31-03-'. ($params['academicYearCode'] - 14);
-            }
+            // if($params['courseCode'] == Course::OBE_LEVEL_A){
+            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 14); 
+            // }elseif($params['courseCode'] == Course::OBE_LEVEL_B){
+            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 14);
+            // }elseif($params['courseCode'] == Course::OBE_LEVEL_C){
+            //     $maxDate = '31-03-'. ($params['academicYearCode'] - 14);
+            // }
         }
         
         $maxDate = date('Y-m-d', strtotime($maxDate));
