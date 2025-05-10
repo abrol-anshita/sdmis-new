@@ -205,4 +205,21 @@ class State extends BaseState
         return 'Invalid Value';
     }
 
+    public static function getNilpStateDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'state.nilp_state_code', 'state.name'
+            ],
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+            'orderBy' => ['state.name' => SORT_ASC],
+        ];
+        $stateModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = \yii\helpers\ArrayHelper::map($stateModel, 'nilp_state_code', 'name');
+
+        return $list;
+    }
+
 }

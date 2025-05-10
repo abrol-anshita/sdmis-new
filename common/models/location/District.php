@@ -214,4 +214,22 @@ class District extends BaseDistrict
         return 'Invalid Value';
     }
 
+    public static function getNilpDistrictDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'district.nilp_district_code', 'district.name'
+            ],
+            'forceCache' => TRUE,
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'orderBy' => ['district.name' => SORT_ASC]
+        ];
+        
+        $districtModel = self::findByParams( \yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = \yii\helpers\ArrayHelper::map($districtModel, 'nilp_district_code', 'name');
+        return $list;
+    }
+
 }

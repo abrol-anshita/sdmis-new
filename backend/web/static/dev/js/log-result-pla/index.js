@@ -12,19 +12,19 @@ var LogResultPlaController = (function ($) {
                 var action = elem.data('action');
                 var color = 'blue';
                 
-                if (action == '1') {
+                if (action == '5') {
                     color = 'blue';
                     $('#modalTitleMsg').html('Approve');
                 } else if(action == '2') {
                     color = 'red';
                     $('#modalTitleMsg').html('Reject');
                 } else {
-                    alert('Not a valid action');
+                    bootbox.alert('Not a valid action');
                     return;
                 }
-                // $('#scStatusNew').html(elem.data('newstatus'));
-                // $('#scReasonNew').html(elem.data('statusreason'));
-                // $('#scReasonNew, #scStatusNew, #modalTitleMsg').css('color', color);
+                $('#scStatusNew').html(elem.data('newstatus'));
+                $('#scReasonNew').html(elem.data('statusreason'));
+                $('#scReasonNew, #scStatusNew, #modalTitleMsg').css('color', color);
                
                 if(typeof id === "undefined" || id === "") {
                     return;
@@ -33,63 +33,219 @@ var LogResultPlaController = (function ($) {
                 var init = 0;
                // $('.comments').val('Student E-Service approved');
                 $('#statusUpdateResultPlaActionModal').find('.confirmStatusUpdateRequest').off().on('click', function () {
-                    var rejectReason, message;
+                    var rejectReason, rejectReasonTxt, message;
                     if (action == 2) {
                         rejectReason = $('#rejectReason').val();
+                        rejectReasonTxt = $('#rejectReason option:selected').text();
                         if (typeof rejectReason === undefined || rejectReason == '') {
-                            alert('Please select valid reject reason');
+                            bootbox.alert('Please select valid reject reason');
                             return;
                         }
                         message = $('#statusUpdateResultPlaActionModal').find('.comments').val();
                         if (rejectReason == 4 && (message === undefined || message == '')) {
-                            alert('Please select enter valid comments for rejection');
+                            bootbox.alert('Please select enter valid comments for rejection');
                             return;
                         }
-                        message = rejectReason + message;
+                        if (message != '') {
+                            message = rejectReasonTxt + ': ' + message;
+                        } else {
+                            message = rejectReasonTxt;
+                        }
                     }
+
+                    idEncrypted = CryptoJS.AES.encrypt(id.toString(), encriptionKey).toString();
+                    actionEncrypted = CryptoJS.AES.encrypt(action, encriptionKey).toString();
+                    messageEncrtypted = CryptoJS.AES.encrypt(message, encriptionKey).toString();
                     
                     var url = baseHttpPath + '/log-pla-result/update-status';
                     $.ajax({
                         type: 'POST',
                         url: url,
                         dataType: 'json',
-                        data: {id: id, message : message, status: action, _csrf: yii.getCsrfToken()},
+                        data: {id: idEncrypted, message : messageEncrtypted, status: actionEncrypted, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
-                                if (data.success == "1") {
-                                    window.location.reload();
-                                    $.fn.ShowFlashMessages({
-                                        type: 'success',
-                                        message: 'Study Center Status changed successfully'
-                                    });
-                                } else {
-                                    // bootbox.dialog({
-                                    //     title: "Confirm",
-                                    //     message: 'Study Center cannot be made inactive, need to shift students. Do you want to shift the students right now?',
-                                    //     className: "modal__wrapper",
-                                    //     buttons: {
-                                    //         ok: {
-                                    //             label: 'No',
-                                    //             className: 'button red small',
-                                    //             callback: function(){
-                                    //                 var url = baseHttpPath + '/study-center/active-inactive-study-center?guid='+guid
-                                    //                 window.location.href = url;
-                                    //             }
-                                    //         },
-                                    //         confirm: {
-                                    //             label: 'Yes',
-                                    //             className: 'button blue small',
-                                    //             callback: function (result) {
-                                    //                 var url = baseHttpPath + '/study-center/shift-students?studyCenter='+guid
-                                    //                 window.location.href = url;
-                                    //             }
-                                    //         },
-                                    //         cancel: {
-                                    //             label: 'Cancel',
-                                    //             className: 'button grey small'
-                                    //         } 
-                                    //     },
-                                    // });
-                                }
+                            if (data.success == "1") {
+                                // window.location.reload();
+                                bootbox.alert('Result PLA Status changed successfully');
+                            } else {
+                                bootbox.alert('Error:' . data.error);
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
+        bulkUpdateLogResultPlaStatus: function () {
+            $('.triggerAction').on('click', function (e) {
+                e.preventDefault();
+                var elem = $(this);
+                var elem = $(this);
+                var action = $('.selectAction').val();
+                var color = 'blue';
+
+                var resultIds = [];
+                $('.checkboxMessages:checked').each(function () {
+                    resultIds.push(this.value);
+                });
+
+                if (resultIds.length <= 0) {
+                    $().General_ShowErrorMessage({message: "Oops! no students selected for perform this action."});
+                    return;
+                }
+                
+                if (action == '5') {
+                    color = 'blue';
+                    $('#modalTitleMsg').html('Approve');
+                } else if(action == '2') {
+                    color = 'red';
+                    $('#modalTitleMsg').html('Reject');
+                } else {
+                    bootbox.alert('Not a valid action');
+                    return;
+                }
+                $('#scStatusNew').html(elem.data('newstatus'));
+                $('#scReasonNew').html(elem.data('statusreason'));
+                $('#scReasonNew, #scStatusNew, #modalTitleMsg').css('color', color);
+               
+                $('#statusUpdateResultPlaActionModal').modal('show');
+                var init = 0;
+               // $('.comments').val('Student E-Service approved');
+                $('#statusUpdateResultPlaActionModal').find('.confirmStatusUpdateRequest').off().on('click', function () {
+                    var rejectReason, rejectReasonTxt, message;
+                    if (action == 2) {
+                        rejectReason = $('#rejectReason').val();
+                        rejectReasonTxt = $('#rejectReason option:selected').text();
+                        if (typeof rejectReason === undefined || rejectReason == '') {
+                            bootbox.alert('Please select valid reject reason');
+                            return;
+                        }
+                        message = $('#statusUpdateResultPlaActionModal').find('.comments').val();
+                        if (rejectReason == 4 && (message === undefined || message == '')) {
+                            bootbox.alert('Please select enter valid comments for rejection');
+                            return;
+                        }
+                        if (message != '') {
+                            message = rejectReasonTxt + ': ' + message;
+                        } else {
+                            message = rejectReasonTxt;
+                        }
+                    }
+                    resultIdsEncrypted = CryptoJS.AES.encrypt(resultIds.toString(), encriptionKey).toString();
+                    actionEncrypted = CryptoJS.AES.encrypt(action, encriptionKey).toString();
+                    messageEncrtypted = CryptoJS.AES.encrypt(message, encriptionKey).toString();
+                    
+                    var url = baseHttpPath + '/log-pla-result/update-status';
+                    $.ajax({
+                        type: 'POST',
+                        url: url,
+                        dataType: 'json',
+                        data: {id: resultIdsEncrypted, message : messageEncrtypted, status: actionEncrypted, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                bootbox.alert('Result PLA Status changed successfully');
+                            } else {
+                                bootbox.alert('Error:' . data.error);
+                            }
+                        },
+                        error: function (jqXHR, textStatus, errorThrown) {
+                            $().General_ShowErrorMessage({message: jqXHR.responseText});
+                        },
+                        beforeSend: function (jqXHR, settings) {
+                            $().showScreenLoader();
+                        },
+                        complete: function (jqXHR, textStatus) {
+                            $().hideScreenLoader();
+                        }
+                    });
+                });
+            });
+        },
+        updateLogResultPlaStatusAll: function () {
+            $('.updateLogResultPlaAllAction').on('click', function (e) {
+                alert('hi');
+                e.preventDefault();
+                var elem = $(this);
+                var elem = $(this);
+                var id = elem.data('id');
+                var examYear = elem.data('examyear');
+                var examMonth = elem.data('exammonth');
+                var examDate = elem.data('examdate');
+                var state = elem.data('state');
+                var district = elem.data('district');
+                var action = elem.data('action');
+                var color = 'blue';
+                
+                if (action == '5') {
+                    color = 'blue';
+                    $('#modalTitleMsg').html('Approve');
+                } else if(action == '2') {
+                    color = 'red';
+                    $('#modalTitleMsg').html('Reject');
+                } else {
+                    bootbox.alert('Not a valid action');
+                    return;
+                }
+                $('#scStatusNew').html(elem.data('newstatus'));
+                $('#scReasonNew').html(elem.data('statusreason'));
+                $('#scReasonNew, #scStatusNew, #modalTitleMsg').css('color', color);
+               
+                if(typeof id === "undefined" || id === "") {
+                    // return;
+                }
+                $('#statusUpdateResultPlaActionModal').modal('show');
+                var init = 0;
+               // $('.comments').val('Student E-Service approved');
+                $('#statusUpdateResultPlaActionModal').find('.confirmStatusUpdateRequest').off().on('click', function () {
+                    var rejectReason, rejectReasonTxt, message;
+                    if (action == 2) {
+                        rejectReason = $('#rejectReason').val();
+                        rejectReasonTxt = $('#rejectReason option:selected').text();
+                        if (typeof rejectReason === undefined || rejectReason == '') {
+                            bootbox.alert('Please select valid reject reason');
+                            return;
+                        }
+                        message = $('#statusUpdateResultPlaActionModal').find('.comments').val();
+                        if (rejectReason == 4 && (message === undefined || message == '')) {
+                            bootbox.alert('Please select enter valid comments for rejection');
+                            return;
+                        }
+                        if (message != '') {
+                            message = rejectReasonTxt + ': ' + message;
+                        } else {
+                            message = rejectReasonTxt;
+                        }
+                    }
+
+                    examYearEncrypted = CryptoJS.AES.encrypt(examYear.toString(), encriptionKey).toString();
+                    examMonthEncrypted = CryptoJS.AES.encrypt(examMonth.toString(), encriptionKey).toString();
+                    examDateEncrypted = CryptoJS.AES.encrypt(examDate.toString(), encriptionKey).toString();
+                    stateEncrypted = CryptoJS.AES.encrypt(state.toString(), encriptionKey).toString();
+                    districtEncrypted = CryptoJS.AES.encrypt(district.toString(), encriptionKey).toString();
+                    actionEncrypted = CryptoJS.AES.encrypt(action.toString(), encriptionKey).toString();
+                    messageEncrtypted = CryptoJS.AES.encrypt(message, encriptionKey).toString();
+                    
+                    var url = baseHttpPath + '/log-pla-result/update-status-all';
+                    $.ajax({
+                        type: 'POST',
+                        url: url,
+                        dataType: 'json',
+                        data: {examYear: examYearEncrypted, examMonth: examMonthEncrypted, examDate: examDateEncrypted, state: stateEncrypted, district: districtEncrypted, message : messageEncrtypted, status: actionEncrypted, _csrf: yii.getCsrfToken()},
+                        success: function (data, textStatus, jqXHR) {
+                            if (data.success == "1") {
+                                // window.location.reload();
+                                bootbox.alert('Result PLA Status changed successfully');
+                            } else {
+                                bootbox.alert('Error:' . data.error);
+                            }
                         },
                         error: function (jqXHR, textStatus, errorThrown) {
                             $().General_ShowErrorMessage({message: jqXHR.responseText});
@@ -110,6 +266,8 @@ var LogResultPlaController = (function ($) {
 LogResultPlaController.CreateUpdate = (function ($) {
     var attachEvents = function () {
         LogResultPlaController.updateLogResultPlaStatus();
+        LogResultPlaController.bulkUpdateLogResultPlaStatus();
+        LogResultPlaController.updateLogResultPlaStatusAll();
     };
     return {
         init: function () {

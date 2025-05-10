@@ -3,9 +3,12 @@
 
 namespace result\models\search;
 
+use DateTime;
+use DateTimeZone;
 use Yii;
 use result\models\LogPlaResultApi;
 use yii\data\ActiveDataProvider;
+use yii\data\ArrayDataProvider;
 
 /**
  * Description of LogPlaResultApiSearch
@@ -15,6 +18,12 @@ use yii\data\ActiveDataProvider;
 class LogPlaResultApiSearch extends LogPlaResultApi
 {
     public $search;
+    public $status;
+    public $exam_year;
+    public $exam_month;
+    public $exam_date;
+    public $state;
+    public $district;
 
     /**
      * @inheritdoc
@@ -22,7 +31,8 @@ class LogPlaResultApiSearch extends LogPlaResultApi
     public function rules()
     {
         return [
-            [['search'], 'string']
+            [['search', 'state', 'district', 'exam_month', 'exam_date'], 'string'],
+            [['status', 'exam_year'], 'number']
         ];
     }
 
@@ -35,29 +45,118 @@ class LogPlaResultApiSearch extends LogPlaResultApi
      */
     public function search($params)
     {
+        // print_r($params);die;
+
         $query = LogPlaResultApi::find();
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
                 'pageSize' => Yii::$app->params['paginationLimit']
+                // 'pageSize' => 5
             ]
         ]);
 
         $this->load($params);
-        
+
         $query->andFilterWhere([
             'enrollment_no' => $this->enrollment_no
         ]);
 
-        $query->andFilterWhere(['or',
+        $query->andFilterWhere([
+            'or',
             ['like', 'log_pla_result_api.student_name', $this->search],
             ['like', 'log_pla_result_api.father_name', $this->search],
             ['like', 'log_pla_result_api.mother_name', $this->search],
             ['like', 'log_pla_result_api.guardian_name', $this->search]
         ]);
 
+        if (!empty($this->exam_year)) {
+            $query->andWhere('log_pla_result_api.exam_year = :exam_year', [':exam_year' => $this->exam_year]);
+        }
+
+        if (!empty($this->exam_month)) {
+            $query->andWhere('log_pla_result_api.exam_month = :exam_month', [':exam_month' => $this->exam_month]);
+        }
+
+        if (!empty($this->exam_date)) {
+            $timestamp = strtotime($this->exam_date);
+            // Create a DateTime object in UTC
+            $date = new DateTime("@$timestamp");
+            $date->setTimezone(new DateTimeZone("UTC"));
+            // Format to ISO 8601 with milliseconds and Z
+            $examDate = $date->format("Y-m-d\TH:i:s.000\Z");
+            $query->andWhere('log_pla_result_api.exam_date = :examDate', [':examDate' => $examDate]);
+        }
+
+        if (!empty($this->status)) {
+            $query->andWhere('log_pla_result_api.status = :status', [':status' => $this->status]);
+        }
+
+        if (!empty($this->state)) {
+            $query->andWhere('log_pla_result_api.state = :state', [':state' => $this->state]);
+        }
+
+        if (!empty($this->district)) {
+            $query->andWhere('log_pla_result_api.district = :district', [':district' => $this->district]);
+        }
+
         return $dataProvider;
     }
 
+    /**
+     * Creates data provider instance with search query applied
+     *
+     * @param array $params
+     *
+     * @return SqlDataProvider
+     */
+    public function searchSummary($params)
+    {
+
+        // print_r($params);die;
+        $query = LogPlaResultApi::find()
+            ->select(['exam_year', 'exam_month', 'exam_date', 'state', 'district', 'COUNT(*) AS student_count', 'SUM(status_key="P") as total_passed', 'SUM(status_key="I") as total_passed_with_improvement', 'SUM(status_key="F") as total_failed']);
+        
+        $this->load($params);
+      
+        if (!empty($this->exam_year)) {
+            $query->andWhere('log_pla_result_api.exam_year = :exam_year', [':exam_year' => $this->exam_year]);
+        }
+
+        if (!empty($this->exam_month)) {
+            $query->andWhere('log_pla_result_api.exam_month = :exam_month', [':exam_month' => $this->exam_month]);
+        }
+
+        if (!empty($this->exam_date)) {
+            $timestamp = strtotime($this->exam_date);
+            // Create a DateTime object in UTC
+            $date = new DateTime("@$timestamp");
+            $date->setTimezone(new DateTimeZone("UTC"));
+            // Format to ISO 8601 with milliseconds and Z
+            $examDate = $date->format("Y-m-d\TH:i:s.000\Z");
+            $query->andWhere('log_pla_result_api.exam_date = :examDate', [':examDate' => $examDate]);
+        }
+
+        if (!empty($this->state)) {
+            $query->andWhere('log_pla_result_api.state = :state', [':state' => $this->state]);
+        }
+
+        if (!empty($this->district)) {
+            $query->andWhere('log_pla_result_api.district = :district', [':district' => $this->district]);
+        }
+
+        $models = $query->groupBy(['exam_year', 'exam_month', 'exam_date', 'state', 'district'])
+            ->asArray()
+            ->all();
+
+        $dataProvider = new ArrayDataProvider([
+            'allModels' => $models,
+            'pagination' => [
+                'pageSize' => 20,
+            ],
+        ]);
+
+        return $dataProvider;
+    }
 }
