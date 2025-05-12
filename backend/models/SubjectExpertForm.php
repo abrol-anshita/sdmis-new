@@ -235,12 +235,15 @@ class SubjectExpertForm extends Model
                     if (!empty($prevSubjectModel)) {
                         foreach ($prevSubjectModel as $prevSubject) {
                             $makeInactive = true;
+                            // Porcess for adding single subject with medium code
                             foreach ($this->subjects as $subject) {
                                 foreach($subject['subject_code'] as $subjectCode) {
-                                    foreach($subject['medium_code'] as $mediumCode) {
-                                        if ($prevSubject->subject_code == $subjectCode && $prevSubject->medium_code == $mediumCode) {
-                                            $makeInactive = false;
-                                            break;
+                                    if(!empty($subject['medium_code'])){
+                                        foreach($subject['medium_code'] as $mediumCode) {
+                                            if ($prevSubject->subject_code == $subjectCode && $prevSubject->medium_code == $mediumCode) {
+                                                $makeInactive = false;
+                                                break;
+                                            }
                                         }
                                     }
                                 }
@@ -253,6 +256,7 @@ class SubjectExpertForm extends Model
                     }
                     $subjects = $this->subjects;
                     $subjectAdded = [];
+                    // Porcess for adding multiple subject with medium code
                     foreach ($subjects as $subject) {
                         if (in_array($subject['subject_name'], $subjectAdded)) {
                             $this->addError('name', 'Same subject can not be added at the same time');
@@ -262,28 +266,51 @@ class SubjectExpertForm extends Model
                         $subjectAdded[] = $subject['subject_name'];
                         foreach($subject['subject_code'] as $subjectCode) {
                             if (is_numeric($subjectCode)) {
-                                foreach($subject['medium_code'] as $mediumCode) {
-                                    if (is_numeric($mediumCode)) {
-                                        $subjectsModel = null;
-                                        foreach ($prevSubjectModel as $prevSubject) {
-                                            if ($prevSubject->subject_code == $subjectCode && $prevSubject->medium_code == $mediumCode) {
-                                                $subjectsModel = $prevSubject;
+                                if(!empty($subject['medium_code'])){
+                                    foreach($subject['medium_code'] as $mediumCode) {
+                                        if (is_numeric($mediumCode)) {
+                                            $subjectsModel = null;
+                                            foreach ($prevSubjectModel as $prevSubject) {
+                                                if ($prevSubject->subject_code == $subjectCode && $prevSubject->medium_code == $mediumCode) {
+                                                    $subjectsModel = $prevSubject;
+                                                }
                                             }
+                                            if (!$subjectsModel) {
+                                                $subjectsModel = new SubjectExpertDetail;
+                                            }
+                                                
+                                            $subjectsModel->subject_expert_id = $subjectExpertModel->id;
+                                            $subjectsModel->subject_code = $subjectCode;
+                                            $subjectsModel->medium_code = $mediumCode;
+                                            $subjectsModel->status = SubjectExpertDetail::STATUS_ACTIVE;
+                                            if (!$subjectsModel->save(false)) {
+                                                $this->addError('name', \components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
+                                                return false;
+                                                // throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
+                                            }
+                                        }                                    
+                                    }
+                                } else {
+                                    //process for adding subject when medium code is null/not selected
+                                    $subjectsModel = null;
+                                    foreach ($prevSubjectModel as $prevSubject) {
+                                        if ($prevSubject->subject_code == $subjectCode) {
+                                            $subjectsModel = $prevSubject;
                                         }
-                                        if (!$subjectsModel) {
-                                            $subjectsModel = new SubjectExpertDetail;
-                                        }
-                                            
-                                        $subjectsModel->subject_expert_id = $subjectExpertModel->id;
-                                        $subjectsModel->subject_code = $subjectCode;
-                                        $subjectsModel->medium_code = $mediumCode;
-                                        $subjectsModel->status = SubjectExpertDetail::STATUS_ACTIVE;
-                                        if (!$subjectsModel->save(false)) {
-                                            $this->addError('name', \components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
-                                            return false;
-                                            // throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
-                                        }
-                                    }                                    
+                                    }
+                                    if (!$subjectsModel) {
+                                        $subjectsModel = new SubjectExpertDetail;
+                                    }
+                                        
+                                    $subjectsModel->subject_expert_id = $subjectExpertModel->id;
+                                    $subjectsModel->subject_code = $subjectCode;
+                                    $subjectsModel->medium_code = null;
+                                    $subjectsModel->status = SubjectExpertDetail::STATUS_ACTIVE;
+                                    if (!$subjectsModel->save(false)) {
+                                        $this->addError('name', \components\Helper::convertModelErrorsToString($subjectsModel->getErrors()));
+                                        return false;
+                                    }
+
                                 }
                             }                            
                         }                        
