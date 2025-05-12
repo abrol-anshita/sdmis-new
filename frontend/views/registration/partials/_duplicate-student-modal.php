@@ -39,13 +39,17 @@ use common\models\Student;
                     <span class="is__review-section__list--detail"><?=$studentModel['gender']?></span>
                 </li>
                 <li style="flex: 0 0 100%;">
+                    <span class="is__review-section__list--field">Academic Year</span>
+                    <span class="is__review-section__list--detail"><?= $studentModel['academic_year_code'] ?></span>
+                </li>
+                <li style="flex: 0 0 100%;">
                     <span class="is__review-section__list--field">Course</span>
                     <span class="is__review-section__list--detail"><?= \common\models\Course::getNameByCode($studentModel['course_code']) ?></span>
                 </li>
                 <li style="flex: 0 0 100%;">
                     <span class="is__review-section__list--field">Stream</span>
                     <span class="is__review-section__list--detail">
-                        <?= \common\models\Stream::getStreamName($studentModel['stream_code']) . ' - ' . \common\models\Block::getNameByCode($studentModel['block_code']) . '- ' . $studentModel['academic_year_code']; ?>
+                        <?= \common\models\Stream::getStreamName($studentModel['stream_code']) . ' - ' . \common\models\Block::getNameByCode($studentModel['block_code']); ?>
                     </span>
                 </li>
                 <?php if(!empty($studentModel['reference_no'])) { ?>
@@ -66,18 +70,12 @@ use common\models\Student;
                 <li style="flex: 0 0 100%;">
                     <span class="is__review-section__list--field">Email</span>
                     <span class="is__review-section__list--detail">
-                        <?php
-                            if (!empty($studentModel['email'])) {
-                                $emailArr = explode('@', $studentModel['email']);
-                                $maskData = \components\Helper::mask($emailArr[0], 0, (strlen($emailArr[0]) - 3));
-                                echo $maskData . '@' . $emailArr[1];
-                            }
-                        ?>
+                        <?= $studentModel['email'];?>
                     </span>
                 </li>
                 <li style="flex: 0 0 100%;">
                     <span class="is__review-section__list--field">Mobile</span>
-                    <span class="is__review-section__list--detail"><?=\components\Helper::mask($studentModel['mobile_no'],0,7)?></span>
+                    <span class="is__review-section__list--detail"><?=$studentModel['mobile_no']; ?></span>
                 </li>
             </ul>
         </div>

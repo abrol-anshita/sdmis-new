@@ -1,6 +1,7 @@
 <?php
 
 namespace backend\controllers\common;
+use common\models\Student;
 
 use Yii;
 
@@ -50,6 +51,9 @@ class DropdownListController extends \backend\controllers\AdminController
         
         $subject = \common\models\Subject::getSubjectDropdown($courseCode, [
             'isAgniveerSecAndSrSec'=> true,
+            'joinWithCourseGroupSubject' => 'innerJoin',
+            'joinWithCourseGroup' => 'innerJoin',
+            'isSpecialCategory' => [Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY, Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY],
         ]);
         if(empty($subject)){
             return \components\Helper::outputJsonResponse(['success' => 0]);

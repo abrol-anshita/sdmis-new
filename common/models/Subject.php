@@ -185,7 +185,20 @@ class Subject extends BaseSubject
                 ],
                 
             ]);
+            if (isset($params['joinWithCourseGroupSubject'])) {
+                $modelAQ->{$params['joinWithCourseGroupSubject']}('course_group_subject', 'course_group_subject.subject_code = subject.code');
+                
+                if (isset($params['joinWithCourseGroup'])) {
+                    $modelAQ->{$params['joinWithCourseGroup']}('course_group', 'course_group.id = course_group_subject.course_group_id');
+
+                    if ($params['isSpecialCategory']) {
+                        $modelAQ->andWhere(['IN', 'course_group.special_category_id', $params['isSpecialCategory']]);
+                    }
+                }
+            }
         }
+
+        
 
         // echo $modelAQ->createCommand()->getRawSql();die;
 
@@ -287,6 +300,15 @@ class Subject extends BaseSubject
 
         if (isset($options['isAgniveerSecAndSrSec'])) {
             $params['isAgniveerSecAndSrSec'] = $options['isAgniveerSecAndSrSec'];
+        }
+        if (isset($options['joinWithCourseGroupSubject'])) {
+            $params['joinWithCourseGroupSubject'] = $options['joinWithCourseGroupSubject'];
+        }
+        if (isset($options['joinWithCourseGroup'])) {
+            $params['joinWithCourseGroup'] = $options['joinWithCourseGroup'];
+        }
+        if (isset($options['isSpecialCategory'])) {
+            $params['isSpecialCategory'] = $options['isSpecialCategory'];
         }
 
         $subjects = self::findByParams($params);

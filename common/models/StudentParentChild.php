@@ -16,6 +16,9 @@ use common\models\base\StudentParentChild as BaseStudentParentChild;
  */
 class StudentParentChild extends BaseStudentParentChild
 {
+
+    const TYPE_UPGRADE_STUDENT = 1;
+    const TYPE_RE_REGISTER_STUDENT = 2;
     
     /**
      * @inheritdoc
@@ -54,6 +57,10 @@ class StudentParentChild extends BaseStudentParentChild
         
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student_parent_child.student_id = student.id');
+        }
+
+        if (isset($params['type'])) {
+            $modelAQ->andWhere($tableName.'.type =:type', [':type' => $params['type']]);
         }
 
         //echo $modelAQ->createCommand()->getRawSql();

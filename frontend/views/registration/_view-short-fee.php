@@ -92,7 +92,14 @@ $form = ActiveForm::begin([
                                     </li>-->
                                 <?php endif; ?>
                             </ul>
-                            <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
+                            <?php if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN): ?>
+                                <?= Html::submitButton('Pay in USD', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
+                                <a href="javascript:;" class="button button--right-res-full button--small button--radius blue" data-toggle="modal" data-target="#inrPaymentModal">
+                                    Pay in INR
+                                </a>
+                            <?php else: ?>
+                                <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow']) ?>
+                            <?php endif; ?>
                         </div>
                     <?php } ?>
                 </div>
@@ -101,3 +108,10 @@ $form = ActiveForm::begin([
     </div>
 </div>
 <?php ActiveForm::end(); ?>
+
+<?= $this->render('partials/_inr_payment_modal.php', [
+    'action' => '/payment/payu/short-fee',
+    'shortFee' => $shortFee,
+    
+]);
+?>
