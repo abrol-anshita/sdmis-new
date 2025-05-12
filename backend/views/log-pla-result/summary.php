@@ -107,14 +107,23 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                         'label' => 'Total Students',
                                     ],
                                     [
-                                        'attribute' => 'total_passed',
-                                        'label' => 'Total Passed',
+                                        'attribute' => 'passed',
+                                        'label' => 'Passed',
                                     ],
                                     [
-                                        'attribute' => 'total_passed_with_improvement'
+                                        'attribute' => 'passed_with_improvement'
                                     ],
                                     [
-                                        'attribute' => 'total_failed'
+                                        'attribute' => 'failed'
+                                    ],
+                                    [
+                                        'attribute' => 'approved'
+                                    ],
+                                    [
+                                        'attribute' => 'rejected'
+                                    ],
+                                    [
+                                        'attribute' => 'pending'
                                     ],
                                     [
                                         'header' => 'ACTION',

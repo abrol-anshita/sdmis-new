@@ -116,7 +116,7 @@ class LogPlaResultApiSearch extends LogPlaResultApi
 
         // print_r($params);die;
         $query = LogPlaResultApi::find()
-            ->select(['exam_year', 'exam_month', 'exam_date', 'state', 'district', 'COUNT(*) AS student_count', 'SUM(status_key="P") as total_passed', 'SUM(status_key="I") as total_passed_with_improvement', 'SUM(status_key="F") as total_failed']);
+            ->select(['exam_year', 'exam_month', 'exam_date', 'state', 'district', 'COUNT(*) AS student_count', 'SUM(status_key="P") as passed', 'SUM(status_key="I") as passed_with_improvement', 'SUM(status_key="F") as failed', 'SUM(status='.LogPlaResultApi::STATUS_APPROVED.') as approved', 'SUM(status='.LogPlaResultApi::STATUS_REJECTED.') as rejected', 'SUM(status='.LogPlaResultApi::STATUS_PENDING.') as pending']);
         
         $this->load($params);
       
