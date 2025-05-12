@@ -19,10 +19,17 @@ class PgWebhook extends BasePgWebhook
     const IS_PROCESSED_NO = 0;
     const IS_PROCESSED_FAILED = 2;
 
+    // Order Reconciliation Statuses
     const CCAVENUE_WEBHOOK_ORDER_STATUS_SUCCESSFUL = 'Successful';
     const CCAVENUE_WEBHOOK_ORDER_STATUS_SHIPPED = 'Shipped';
     const CCAVENUE_WEBHOOK_ORDER_STATUS_UNSUCCESSFUL  = 'Unsuccessful';
     const CCAVENUE_WEBHOOK_ORDER_STATUS_AUTO_REVERSED  = 'Auto-Reversed'; 
+
+    // Order Status Echo URL Statuses
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_SUCCESS      = 'Success';
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_FAILURE      = 'Failure';
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_ABORTED      = 'Aborted';
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_INVALID      = 'Invalid';
 
     /**
      * @inheritdoc
@@ -437,6 +444,7 @@ class PgWebhook extends BasePgWebhook
     private static function ccavenueSuccessStatuses()
     {
         return [
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_SUCCESS),
             strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_SUCCESSFUL),
             strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_SHIPPED)
         ];
@@ -445,6 +453,9 @@ class PgWebhook extends BasePgWebhook
     private static function ccavenueFailureStatuses()
     {
         return [
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_FAILURE),
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_ABORTED),
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_INVALID),
             strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_UNSUCCESSFUL),
             strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_AUTO_REVERSED)
         ];
@@ -452,7 +463,7 @@ class PgWebhook extends BasePgWebhook
     
     private static function getTransactionStatusValue($status)
     {
-        $status = strtolower($status);
+        $status = trim(strtolower($status));
         if (in_array($status, self::ccavenueSuccessStatuses())) {
             return Transaction::TYPE_STATUS_PAID;
         } elseif (in_array($status, self::ccavenueFailureStatuses())) {
