@@ -159,6 +159,7 @@ class District extends BaseDistrict
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'isStudyCenterDistrict' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'orderBy' => ['district.name' => SORT_ASC]
         ];
         
