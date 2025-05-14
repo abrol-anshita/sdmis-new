@@ -90,4 +90,13 @@ class Trade extends BaseTrade
         ];
     }
 
+    public static function getNameById($id)
+    {
+        $data = self::findById($id, []);
+        if(!empty($data)){
+            return $data['name'];
+        }
+        return '';
+    }
+
 }

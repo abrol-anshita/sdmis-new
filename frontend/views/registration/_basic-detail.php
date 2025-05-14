@@ -685,12 +685,12 @@ $form = ActiveForm::begin([
                                         <div class="row">
                                         <?php if ($model->course_code == Course::SENIOR_SECONDARY) { ?>
                                             <div class="col-12 col-md-6">
-                                                <?php if($model->is_special_category == Student::AGNIVEER_ID_AIRFORCE || Student::AGNIVEER_ID_ARMY || Student::AGNIVEER_ID_NAVY) { 
-                                                        $prompt = 'Select Stream';
-                                                        $title = 'Stream';
-                                                    }else{
+                                                <?php if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE || Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY || Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY) { 
                                                         $prompt = 'Select Trade';
                                                         $title = 'Trade';
+                                                    }else{
+                                                        $prompt = 'Select Stream';
+                                                        $title = 'Stream';
                                                     }
                                                 ?>
                                                 <?=                                    
