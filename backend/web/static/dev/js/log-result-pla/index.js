@@ -260,6 +260,32 @@ var LogResultPlaController = (function ($) {
                 });
             });
         },
+        getDropdownData: function(params, ele) {
+            $.ajax({
+                type: 'POST',
+                url: baseHttpPath + '/log-pla-result/get-dropdown-data',
+                dataType: 'json',
+                data: params,
+                // data: {examYear: examYearEncrypted, examMonth: examMonthEncrypted, examDate: examDateEncrypted, state: stateEncrypted, district: districtEncrypted, message : messageEncrtypted, status: actionEncrypted, _csrf: yii.getCsrfToken()},
+                success: function (data, textStatus, jqXHR) {
+                    if (data.success == "1") {
+                        ele.html(data.template);
+                        ele.trigger("chosen:updated");
+                    } else {
+                        bootbox.alert('Error:' . data.error);
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    $().General_ShowErrorMessage({message: jqXHR.responseText});
+                },
+                beforeSend: function (jqXHR, settings) {
+                    $().showScreenLoader();
+                },
+                complete: function (jqXHR, textStatus) {
+                    $().hideScreenLoader();
+                }
+            });
+        },
     };
 }(jQuery));
 
@@ -268,6 +294,36 @@ LogResultPlaController.CreateUpdate = (function ($) {
         LogResultPlaController.updateLogResultPlaStatus();
         LogResultPlaController.bulkUpdateLogResultPlaStatus();
         LogResultPlaController.updateLogResultPlaStatusAll();
+        $('#logplaresultapisearch-exam_year').change(function(){
+            var examYear = $(this).val();
+            if (examYear != '') {
+                LogResultPlaController.getDropdownData({'type':'examMonth', 'examYear': examYear, _csrf: yii.getCsrfToken()}, $('#logplaresultapisearch-exam_month'));
+            }
+        });
+        $('#logplaresultapisearch-exam_month').change(function(){
+            var examYear = $('#logplaresultapisearch-exam_year').val();
+            var examMonth = $(this).val();
+            if (examYear != '' && examMonth != '') {
+                LogResultPlaController.getDropdownData({'type':'examDate', 'examYear': examYear, 'examMonth': examMonth, _csrf: yii.getCsrfToken()}, $('#logplaresultapisearch-exam_date'));
+            }
+        });
+        $('#logplaresultapisearch-exam_date').change(function(){
+            var examYear = $('#logplaresultapisearch-exam_year').val();
+            var examMonth = $('#logplaresultapisearch-exam_month').val();
+            var examDate = $(this).val();
+            if (examYear != '' && examMonth != '' && examDate != '') {
+                LogResultPlaController.getDropdownData({'type':'state', 'examYear': examYear, 'examMonth': examMonth, 'examDate': examDate, _csrf: yii.getCsrfToken()}, $('#logplaresultapisearch-state'));
+            }
+        });
+        $('#logplaresultapisearch-state').change(function(){
+            var examYear = $('#logplaresultapisearch-exam_year').val();
+            var examMonth = $('#logplaresultapisearch-exam_month').val();
+            var examDate = $('#logplaresultapisearch-exam_date').val();
+            var state = $(this).val();
+            if (examYear != '' && examMonth != '' && examDate != '' && state != '') {
+                LogResultPlaController.getDropdownData({'type':'district', 'examYear': examYear, 'examMonth': examMonth, 'examDate': examDate, 'state': state, _csrf: yii.getCsrfToken()}, $('#logplaresultapisearch-district'));
+            }
+        });
     };
     return {
         init: function () {

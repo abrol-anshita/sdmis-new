@@ -33,7 +33,33 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
 ?>
 <!-- Main container -->
 <?= \backend\widgets\breadcrumb\BreadcrumbWidget::widget() ?>
-
+<style>
+    .table-container {
+        overflow-x: auto;
+        position: relative;
+    }
+    .table thead th:first-child, .table tbody td:first-child {
+        position: sticky;
+        left: 0;
+        background: white; /* Needed to hide overlap */
+        z-index: 2;
+        box-shadow: 2px 0 2px rgba(0, 0, 0, 0.1);
+    }
+    .table thead th:nth-child(2), .table tbody td:nth-child(2) {
+        position: sticky;
+        left: 3%;
+        background: white; /* Needed to hide overlap */
+        z-index: 2;
+        box-shadow: 2px 0 2px rgba(0, 0, 0, 0.1);
+    }
+    .table thead th:nth-child(3), .table tbody td:nth-child(3) {
+        position: sticky;
+        left: 6%;
+        background: white; /* Needed to hide overlap */
+        z-index: 2;
+        box-shadow: 2px 0 2px rgba(0, 0, 0, 0.1);
+    }
+</style>
 <div class="adm-c-mainContainer">
     <div class="adm-c-alert__customized" >
         <?= $this->render('/layouts/partials/flash-message.php') ?>
@@ -66,13 +92,8 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                 ],
                                 'columns' => [
                                     [
-                                        'class' => 'yii\grid\SerialColumn',
-                                        // 'contentOptions' => function($model) {
-                                        //     return [
-                                        //         'class' => $model->status == common\models\Course::SECONDARY ? '' : '',
-                                        //     ];
-                                        //     }
-                                        ],
+                                        'class' => 'yii\grid\SerialColumn'
+                                    ],
                                     [
                                         'class' => 'yii\grid\CheckboxColumn',
                                         'name' => 'id',
@@ -108,6 +129,18 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                                 return Html::a("<span class='badge badge-info'><span class='title'>Pending</span> <i class='fa fa-spin fa-spinner spinner'></i></span>", 'javascript:;', ['class' => 'updateStatus', 'title' => 'Pending']);
                                             }
                                         },
+                                    ],
+                                    [
+                                        'attribute' => 'exam_year',
+                                    ],
+                                    [
+                                        'attribute' => 'exam_month',
+                                    ],
+                                    [
+                                        'attribute' => 'exam_date',
+                                        'value' => function($model) {
+                                            return date('d-M-Y', strtotime($model->exam_date));
+                                        }
                                     ],
                                     [
                                         'attribute' => 'enrollment_no',
@@ -162,6 +195,55 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                         }
                                     ],
                                     [
+                                        'attribute' => 'marks_status',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model) {
+                                            return strtoupper($model->marks_status);
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'reading',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model) {
+                                            $marks = $model->reading;
+                                            if ($model->reading_grace_mark > 0) {
+                                                $marks .= ' (Grace - ' . $model->reading_grace_mark . ')';
+                                            }
+                                            return $marks;
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'writing',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model) {
+                                            $marks = $model->writing;
+                                            if ($model->writing_grace_mark > 0) {
+                                                $marks .= ' (Grace - ' . $model->writing_grace_mark . ')';
+                                            }
+                                            return $marks;
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'numeracy',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model) {
+                                            $marks = $model->numeracy;
+                                            if ($model->numeracy_grace_mark > 0) {
+                                                $marks .= ' (Grace - ' . $model->numeracy_grace_mark . ')';
+                                            }
+                                            return $marks;
+                                        }
+                                    ],
+                                    [
+                                        'attribute' => 'total_marks',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                    ],
+                                    [
                                         'attribute' => 'discrepancy_details',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -171,7 +253,6 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
-                                    
                                     [
                                         'header' => 'ACTION',
                                         'class' => 'yii\grid\ActionColumn',

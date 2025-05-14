@@ -7,6 +7,8 @@ use result\models\LogPlaResultApi;
 use common\models\caching\ModelCache;
 use common\models\AuthItem;
 use common\models\BeanstalkJob;
+use common\models\location\District;
+use common\models\location\State;
 use components\Security;
 use components\UllasApi;
 use Exception;
@@ -24,7 +26,7 @@ class LogPlaResultController extends AdminController
      */
     public function beforeAction($action)
     {
-        if (!Yii::$app->user->hasModulePermission(AuthItem::STREAM)) {
+        if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -36,12 +38,17 @@ class LogPlaResultController extends AdminController
      */
     public function actionSummary()
     {
-        if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT)) {
+        if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_VIEW_BULK)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
         $searchModel = new \result\models\search\LogPlaResultApiSearch();
-        $dataProvider = $searchModel->searchSummary(\Yii::$app->request->queryParams);
+        $queryParams = \Yii::$app->request->queryParams;
+        $dataProvider = null;
+        if (is_array($queryParams) && isset($queryParams['LogPlaResultApiSearch']) && !empty($queryParams['LogPlaResultApiSearch']['exam_year'])  && !empty($queryParams['LogPlaResultApiSearch']['exam_month']) && !empty($queryParams['LogPlaResultApiSearch']['exam_date']) && !empty($queryParams['LogPlaResultApiSearch']['state'])) {
+            $dataProvider = $searchModel->searchSummary($queryParams);
+        }
+
 
         return $this->render('summary', [
             'searchModel' => $searchModel,
@@ -54,7 +61,7 @@ class LogPlaResultController extends AdminController
      */
     public function actionIndex()
     {
-        if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT)) {
+        if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
@@ -88,9 +95,9 @@ class LogPlaResultController extends AdminController
             return $this->render('view', [
                 'model' => $model
             ]);
-        }
-        catch (\Exception $ex) {
-            echo $ex->getMessage(); die;
+        } catch (\Exception $ex) {
+            echo $ex->getMessage();
+            die;
             throw new \yii\web\HttpException("Invalid request.");
         }
     }
@@ -138,12 +145,12 @@ class LogPlaResultController extends AdminController
 
             // Prepare data to send to Ullas API
             $apiData = ["ackRecords" => []];
-            foreach($models as $model) {
+            foreach ($models as $model) {
                 if ($status == LogPlaResultApi::STATUS_APPROVED) {
                     $apiData["ackRecords"][] = [
                         "nic_result_id" => (int) $model->nic_result_id,
                         "nios_status" => LogPlaResultApi::STATUS_APPROVED,
-                        "mhtno" => LogPlaResultApi::generateMhtNo($model)
+                        "mhtno" => !empty($model->mhtno) ? $model->mhtno : LogPlaResultApi::generateMhtNo($model)
                     ];
                 } else {
                     $apiData["ackRecords"][] = [
@@ -160,8 +167,7 @@ class LogPlaResultController extends AdminController
 
             $this->setSuccessMessage('Log PLA Result updated successfully.');
             return \components\Helper::outputJsonResponse(['success' => 1, 'message' => 'Log PLA Result updated successfully.']);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
@@ -201,7 +207,7 @@ class LogPlaResultController extends AdminController
             // Dispatch job to background queue
             $beanstalkJobId = BeanstalkJob::createBulkResultPlaSchedulerJob([
                 'resultData' => [
-                    'examYear' => $examYear, 
+                    'examYear' => $examYear,
                     'examMonth' => $examMonth,
                     'examDate' => $examDate,
                     'state' => $state,
@@ -213,8 +219,7 @@ class LogPlaResultController extends AdminController
 
             $this->setSuccessMessage('Log PLA Result updated successfully.');
             return \components\Helper::outputJsonResponse(['success' => 1, 'message' => 'Log PLA Result updated successfully.']);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
     }
@@ -243,9 +248,76 @@ class LogPlaResultController extends AdminController
             $model->save(TRUE, ['is_active']);
 
             return \components\Helper::outputJsonResponse(['success' => 1, 'status' => $status]);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new \components\exceptions\AppException("Invalid request.");
+        }
+    }
+
+    public function actionGetDropdownData()
+    {
+
+        try {
+            $postParams = Yii::$app->request->post();
+            if (!isset($postParams['type']) || !in_array($postParams['type'], ['examMonth', 'examDate', 'state', 'district'])) {
+                throw new \components\exceptions\AppException("Not a valid type!");
+            }
+            
+            if (!isset($postParams['examYear']) && !isset($postParams['examMonth']) && !isset($postParams['examDate']) && !isset($postParams['state'])) {
+                throw new \components\exceptions\AppException("Not a valid type id!");
+            }
+            if (empty($postParams['examYear']) && empty($postParams['examMonth']) && empty($postParams['examDate']) && empty($postParams['state'])) {
+                throw new \components\exceptions\AppException("Type id is empty!");
+            }
+            $params = [
+                'resultCount' => ModelCache::RETURN_ALL
+            ];
+            $prompt = '';
+            if ($postParams['type'] == 'examMonth') {
+                $params['selectCols'] = ['distinct(exam_month) as unique_val'];
+                $prompt = 'Exam Month';
+            } elseif ($postParams['type'] == 'examDate') {
+                $params['selectCols'] = ['distinct(exam_date) as unique_val'];
+                $params['examMonth'] = $postParams['examMonth'] ?? null;
+                $prompt = 'Exam Date';
+            } elseif ($postParams['type'] == 'state') {
+                $params['selectCols'] = ['distinct(state) as unique_val'];
+                $params['examMonth'] = $postParams['examMonth'] ?? null;
+                $params['examDate'] = $postParams['examDate'] ?? null;
+                $prompt = 'Select State';
+            } elseif ($postParams['type'] == 'district') {
+                $params['selectCols'] = ['distinct(district) as unique_val'];
+                $params['examMonth'] = $postParams['examMonth'] ?? null;
+                $params['examDate'] = $postParams['examDate'] ?? null;
+                $params['state'] = $postParams['state'] ?? null;
+                $prompt = 'Select District';
+            } else {
+                throw new \components\exceptions\AppException("Not a valid type data!");
+            }
+
+            $models = LogPlaResultApi::findByExamYear($postParams['examYear'], $params);
+            // print_r($models);die;
+
+            if ($models === NULL) {
+                throw new \components\exceptions\AppException("No Data Found!");
+            }
+
+            $dropDownArr = [];
+            foreach ($models as $model) {
+                $dropDownArr[$model['unique_val']] = $model['unique_val'];
+                if ($postParams['type'] == 'examDate') {
+                    $dropDownArr[$model['unique_val']] = date('d-M-Y', strtotime($model['unique_val']));
+                } elseif ($postParams['type'] == 'state') {
+                    $dropDownArr[$model['unique_val']] = State::getNameByNilpCode($model['unique_val']);
+                } elseif ($postParams['type'] == 'district') {
+                    $dropDownArr[$model['unique_val']] = District::getNameByNilpCode($model['unique_val']);
+                }
+            }
+
+            $template = $this->renderPartial('/common/location/_dropdown.php', ['dropdownArr' => $dropDownArr, 'prompt' => $prompt]);
+
+            return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+        } catch (\Exception $ex) {
+            throw new \components\exceptions\AppException("Invalid request: " . $ex->getMessage());
         }
     }
 

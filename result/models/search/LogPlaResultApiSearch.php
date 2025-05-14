@@ -19,6 +19,7 @@ class LogPlaResultApiSearch extends LogPlaResultApi
 {
     public $search;
     public $status;
+    public $status_key;
     public $exam_year;
     public $exam_month;
     public $exam_date;
@@ -31,7 +32,8 @@ class LogPlaResultApiSearch extends LogPlaResultApi
     public function rules()
     {
         return [
-            [['search', 'state', 'district', 'exam_month', 'exam_date'], 'string'],
+            [['search', 'state', 'district', 'exam_month', 'exam_date', 'status_key'], 'string'],
+            [['search', 'exam_year', 'exam_month', 'exam_date', 'state'], 'required'],
             [['status', 'exam_year'], 'number']
         ];
     }
@@ -93,6 +95,10 @@ class LogPlaResultApiSearch extends LogPlaResultApi
             $query->andWhere('log_pla_result_api.status = :status', [':status' => $this->status]);
         }
 
+        if (!empty($this->status_key)) {
+            $query->andWhere('log_pla_result_api.status_key = :statusKey', [':statusKey' => $this->status_key]);
+        }
+
         if (!empty($this->state)) {
             $query->andWhere('log_pla_result_api.state = :state', [':state' => $this->state]);
         }
@@ -149,6 +155,8 @@ class LogPlaResultApiSearch extends LogPlaResultApi
         $models = $query->groupBy(['exam_year', 'exam_month', 'exam_date', 'state', 'district'])
             ->asArray()
             ->all();
+
+        // echo '<pre>'; print_r($models); die;
 
         $dataProvider = new ArrayDataProvider([
             'allModels' => $models,

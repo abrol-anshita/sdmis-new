@@ -9,7 +9,7 @@ use yii\grid\GridView;
 use \yii\helpers\Url;
 $this->title = 'Log PLA Result Manager';
 $url =  Url::toRoute(['stream/save']);
-$noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
+$noDataClass = ($dataProvider && $dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard / Setup', 'url' => Url::toRoute(['location/add-country'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
@@ -43,6 +43,7 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                 <div class="adm-c-tableGrid__wrapper__head">
                    <?= $this->render('partials/_search-form-summary.php', ['model' => $searchModel]) ?>
                 </div>
+                <?php if ($dataProvider): ?>
                     <section class="adm-c-tableGrid__container">
                         <div class="table__structure table__structure-scrollable">
                             <div class="table__structure__head">
@@ -105,25 +106,53 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                     [
                                         'attribute' => 'student_count',
                                         'label' => 'Total Students',
+                                        'format' => 'raw',
+                                        'value' => function ($model) {
+                                            return '<a class="link-primary" href="' . yii\helpers\Url::toRoute(['log-pla-result/index', 'LogPlaResultApiSearch[exam_year]' => $model['exam_year'],'LogPlaResultApiSearch[exam_month]' => $model['exam_month'],'LogPlaResultApiSearch[exam_date]' => date('Y-m-d',strtotime($model['exam_date'])),'LogPlaResultApiSearch[state]' => $model['state']]) . '" target="_blank">'.$model['student_count'].'</a>';
+                                        }
                                     ],
                                     [
                                         'attribute' => 'passed',
                                         'label' => 'Passed',
+                                        'format' => 'raw',
+                                        'value' => function ($model) {
+                                            return '<a class="link-primary" href="' . yii\helpers\Url::toRoute(['log-pla-result/index', 'LogPlaResultApiSearch[exam_year]' => $model['exam_year'],'LogPlaResultApiSearch[exam_month]' => $model['exam_month'],'LogPlaResultApiSearch[exam_date]' => date('Y-m-d',strtotime($model['exam_date'])),'LogPlaResultApiSearch[state]' => $model['state'],'LogPlaResultApiSearch[status_key]' => LogPlaResultApi::STATUS_RESULT_PASSED]) . '" target="_blank">'.$model['passed'].'</a>';
+                                        }
                                     ],
                                     [
-                                        'attribute' => 'passed_with_improvement'
+                                        'attribute' => 'passed_with_improvement',
+                                        'format' => 'raw',
+                                        'value' => function ($model) {
+                                            return '<a class="link-primary" href="' . yii\helpers\Url::toRoute(['log-pla-result/index', 'LogPlaResultApiSearch[exam_year]' => $model['exam_year'],'LogPlaResultApiSearch[exam_month]' => $model['exam_month'],'LogPlaResultApiSearch[exam_date]' => date('Y-m-d',strtotime($model['exam_date'])),'LogPlaResultApiSearch[state]' => $model['state'],'LogPlaResultApiSearch[status_key]' => LogPlaResultApi::STATUS_RESULT_IMPROMVEMENT]) . '" target="_blank">'.$model['passed_with_improvement'].'</a>';
+                                        }
                                     ],
                                     [
-                                        'attribute' => 'failed'
+                                        'attribute' => 'failed',
+                                        'format' => 'raw',
+                                        'value' => function ($model) {
+                                            return '<a class="link-primary" href="' . yii\helpers\Url::toRoute(['log-pla-result/index', 'LogPlaResultApiSearch[exam_year]' => $model['exam_year'],'LogPlaResultApiSearch[exam_month]' => $model['exam_month'],'LogPlaResultApiSearch[exam_date]' => date('Y-m-d',strtotime($model['exam_date'])),'LogPlaResultApiSearch[state]' => $model['state'],'LogPlaResultApiSearch[status_key]' => LogPlaResultApi::STATUS_RESULT_FAILED]) . '" target="_blank">'.$model['failed'].'</a>';
+                                        }
                                     ],
                                     [
-                                        'attribute' => 'approved'
+                                        'attribute' => 'approved',
+                                        'format' => 'raw',
+                                        'value' => function ($model) {
+                                            return '<a class="link-primary" href="' . yii\helpers\Url::toRoute(['log-pla-result/index', 'LogPlaResultApiSearch[exam_year]' => $model['exam_year'],'LogPlaResultApiSearch[exam_month]' => $model['exam_month'],'LogPlaResultApiSearch[exam_date]' => date('Y-m-d',strtotime($model['exam_date'])),'LogPlaResultApiSearch[state]' => $model['state'],'LogPlaResultApiSearch[status]' => LogPlaResultApi::STATUS_APPROVED]) . '" target="_blank">'.$model['approved'].'</a>';
+                                        }
                                     ],
                                     [
-                                        'attribute' => 'rejected'
+                                        'attribute' => 'rejected',
+                                        'format' => 'raw',
+                                        'value' => function ($model) {
+                                            return '<a class="link-primary" href="' . yii\helpers\Url::toRoute(['log-pla-result/index', 'LogPlaResultApiSearch[exam_year]' => $model['exam_year'],'LogPlaResultApiSearch[exam_month]' => $model['exam_month'],'LogPlaResultApiSearch[exam_date]' => date('Y-m-d',strtotime($model['exam_date'])),'LogPlaResultApiSearch[state]' => $model['state'],'LogPlaResultApiSearch[status]' => LogPlaResultApi::STATUS_REJECTED]) . '" target="_blank">'.$model['rejected'].'</a>';
+                                        }
                                     ],
                                     [
-                                        'attribute' => 'pending'
+                                        'attribute' => 'pending',
+                                        'format' => 'raw',
+                                        'value' => function ($model) {
+                                            return '<a class="link-primary" href="' . yii\helpers\Url::toRoute(['log-pla-result/index', 'LogPlaResultApiSearch[exam_year]' => $model['exam_year'],'LogPlaResultApiSearch[exam_month]' => $model['exam_month'],'LogPlaResultApiSearch[exam_date]' => date('Y-m-d',strtotime($model['exam_date'])),'LogPlaResultApiSearch[state]' => $model['state'],'LogPlaResultApiSearch[status]' => LogPlaResultApi::STATUS_PENDING]) . '" target="_blank">'.$model['pending'].'</a>';
+                                        }
                                     ],
                                     [
                                         'header' => 'ACTION',
@@ -157,8 +186,10 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                             ?>
                         </div>
                     </section>
+                    <?php endif; ?>
                 </div> 
             </div>
         </div>
 </div>
+
 <?= $this->render('partials/_result-pla-update-action-modal.php')?>

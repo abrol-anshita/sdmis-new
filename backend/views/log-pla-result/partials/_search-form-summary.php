@@ -1,7 +1,11 @@
 <?php
+
+use common\models\location\State;
+use result\models\LogPlaResultApi;
+
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
-    'id' => 'LogPlaResultApiSearch',
+    'id' => 'LogPlaResultApiSearchForm',
     'action' => \yii\helpers\Url::toRoute(['log-pla-result/summary']),
     'method' => 'GET',
 ]);
@@ -41,10 +45,23 @@ $showSearchCls = "";
              <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                      <?=
+                        $form->field($model, 'exam_date', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(LogPlaResultApi::getExamDateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Date']
+                        )->label(FALSE)
+                     ?>
+                  </div>
+             </div>
+        </div>
+        <div class="form-grider cop-form design1">
+             <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                     <?=
                         $form->field($model, 'state', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(common\models\location\State::getNilpStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
+                        ->dropDownList(State::getNilpStateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select State']
                         )->label(FALSE)
                      ?>
                   </div>
@@ -57,24 +74,25 @@ $showSearchCls = "";
                         $form->field($model, 'district', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(common\models\location\District::getNilpDistrictDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select District']
+                        ->dropDownList([], ['class' => 'chzn-select', 'prompt' => 'Select District']
                         )->label(FALSE)
                      ?>
                   </div>
              </div>
         </div>
-        <div class="form-grider design1">
+        
+        <!-- <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                <?=
-                $form->field($model, 'exam_date')->input('date',[
-                    'placeholder' => 'Exam Date',
-                    'class'    => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
-                ])->label(FALSE)
+                <?php
+                // $form->field($model, 'exam_date')->input('date',[
+                //     'placeholder' => 'Exam Date',
+                //     'class'    => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
+                // ])->label(FALSE)
             ?>
                 </div>
             </div>
-        </div>
+        </div> -->
         
         <div class="action-button">
             <div class="adm-c-button cml-10">

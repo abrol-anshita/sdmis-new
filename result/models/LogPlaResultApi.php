@@ -29,6 +29,11 @@ class LogPlaResultApi extends BaseLogPlaResultApi
     const REJECT_DISCREPENCY_EXAM_DATE_NOT_MATCH = 3;
     const REJECT_DISCREPENCY_OTHER = 4;
 
+    // Result Status Constants
+    const STATUS_RESULT_PASSED = 'P';
+    const STATUS_RESULT_FAILED = 'F';
+    const STATUS_RESULT_IMPROMVEMENT = 'I';
+
     /** @var string|null Error message for failed scheduler job execution. */
     public $schedulerJobError;
 
@@ -88,8 +93,8 @@ class LogPlaResultApi extends BaseLogPlaResultApi
             $modelAQ->andWhere($tableName.'.state =:state', [':state' => $params['state']]);
         }
 
-        if (isset($params['status'])) {
-            $modelAQ->andWhere($tableName.'.status =:status', [':status' => $params['status']]);
+        if (isset($params['statusValue'])) {
+            $modelAQ->andWhere($tableName.'.status =:statusValue', [':statusValue' => $params['statusValue']]);
         }
 
         if (isset($params['district'])) {
@@ -105,7 +110,7 @@ class LogPlaResultApi extends BaseLogPlaResultApi
         }
 
         // Debug: print the final SQL query
-        echo $modelAQ->createCommand()->getRawSql();
+        // echo $modelAQ->createCommand()->getRawSql();
 
         // Use ModelCache for performance
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
@@ -223,11 +228,11 @@ class LogPlaResultApi extends BaseLogPlaResultApi
             throw new Exception('Not able generate MHTNO');
         }
 
-        echo $resultData['newMhtNo'] . '<br>';
+        // echo $resultData['newMhtNo'] . '<br>';
 
         $resultModel->mhtno = $resultData['newMhtNo'];
         $resultModel->save(true, ['mhtno']);
-        echo 'updated ' . $resultModel->mhtno. '<br>';
+        // echo 'updated ' . $resultModel->mhtno. '<br>';
 
         return $resultData['newMhtNo'];
     }
@@ -266,7 +271,7 @@ class LogPlaResultApi extends BaseLogPlaResultApi
         ini_set('memory_limit', '-1');
         set_time_limit(0);
         try {
-            if (!is_array($resultData) || !isset($resultData['examYear'], $resultData['examMonth'], $resultData['examDate'], $resultData['state'], $resultData['district'], $resultData['status'], $resultData['message'])) {
+            if (!is_array($resultData) || !isset($resultData['examYear']) ||  !isset($resultData['examMonth']) || !isset($resultData['examDate']) || !isset($resultData['state']) || !isset($resultData['district']) || !isset($resultData['status']) || !isset($resultData['message'])) {
                 throw new Exception('Invalid data for result api update');
             }
 
@@ -279,11 +284,11 @@ class LogPlaResultApi extends BaseLogPlaResultApi
                 // Fetch a batch of pending records
                 $models = self::findByParams([
                     'examYear' => $resultData['examYear'],
-                    'examMonth' => $resultData['examMonth'],
+                    'examMonth' => str_pad($resultData['examMonth'], 2, '0', STR_PAD_LEFT),
                     'examDate' => $resultData['examDate'],
-                    'state' => $resultData['state'],
+                    'state' => str_pad($resultData['state'], 2, '0', STR_PAD_LEFT),
                     'district' => $resultData['district'],
-                    'status' => self::STATUS_PENDING,
+                    'statusValue' => self::STATUS_PENDING,
                     'resultCount' => ModelCache::RETURN_ALL,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'limit' => $limit,
@@ -321,7 +326,21 @@ class LogPlaResultApi extends BaseLogPlaResultApi
             } while($count == $limit);
             return true;
         } catch (Exception $e) {
+            // echo $e->getMessage();die;
             return false;
         }
+    }
+
+    public static function getExamDateDropdown() 
+    {
+        $examDates = self::findByParams([
+            'selectCols' => ['distinct(exam_date) as unique_exam_date'],
+            'resultCount' => ModelCache::RETURN_ALL
+        ]);
+        $dropDownArr = [];
+        foreach($examDates as $examDate) {
+            $dropDownArr[$examDate['unique_exam_date']] = date('d-M-Y', strtotime($examDate['unique_exam_date']));
+        }
+        return $dropDownArr;
     }
 }

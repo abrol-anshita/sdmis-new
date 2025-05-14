@@ -198,6 +198,7 @@ class State extends BaseState
         if($code == NULL){
             return '';
         }
+        $code = (int) $code;
         $data = self::findByNilpCode($code, $params);
         if(!empty($data)){
             return $data['name'];

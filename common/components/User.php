@@ -313,6 +313,11 @@ class User extends \yii\web\User
         return $this->hasRole(AuthItem::ROLE_AGNIVEER_VERIFIER);
     }
 
+    public function hasResultPlaAdminRole()
+    {
+        return $this->hasRole(AuthItem::ROLE_RESULT_PLA_ADMIN);
+    }
+
     public function hasOoscManagerRole()
     {
         // $studyCenterRole = (!empty($this->getIdentity()) &&($this->getIdentity()->role_id == Role::ROLE_STUDYCENTER) ? TRUE : FALSE);
