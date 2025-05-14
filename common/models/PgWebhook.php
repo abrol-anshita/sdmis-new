@@ -19,6 +19,18 @@ class PgWebhook extends BasePgWebhook
     const IS_PROCESSED_NO = 0;
     const IS_PROCESSED_FAILED = 2;
 
+    // Order Reconciliation Statuses
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_SUCCESSFUL = 'Successful';
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_SHIPPED = 'Shipped';
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_UNSUCCESSFUL  = 'Unsuccessful';
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_AUTO_REVERSED  = 'Auto-Reversed'; 
+
+    // Order Status Echo URL Statuses
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_SUCCESS      = 'Success';
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_FAILURE      = 'Failure';
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_ABORTED      = 'Aborted';
+    const CCAVENUE_WEBHOOK_ORDER_STATUS_INVALID      = 'Invalid';
+
     /**
      * @inheritdoc
      */
@@ -208,6 +220,9 @@ class PgWebhook extends BasePgWebhook
             } elseif ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_BOI) {
                 $responseTransactionId = isset($pgResponse["clientTxnId"]) ? $pgResponse["clientTxnId"] : null;
                 $status = $pgResponse['status'];
+            } elseif ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_CCAVENUE) {
+                $responseTransactionId = isset($pgResponse["order_id"]) ? $pgResponse["order_id"] : null;
+                $status = $pgResponse['status'];
             }
             // echo $responseTransactionId.$status;die;
             if (empty($responseTransactionId)) {
@@ -304,6 +319,15 @@ class PgWebhook extends BasePgWebhook
                     $transStatus = Transaction::TYPE_STATUS_PENDING;
                 }
             }
+
+            if ($webhookResponse->pg_type === Transaction::PAYMENT_TYPE_CCAVENUE) {
+                $transStatus = self::getTransactionStatusValue($pgResponse['order_status']);
+                $transactionModel->response_amount = !empty($pgResponse['amount']) ? $pgResponse['amount'] : NULL;
+                $transactionModel->gateway_id = !empty($pgResponse['tracking_id']) ? $pgResponse['tracking_id'] : NULL;
+                $transactionModel->failed_msg = !empty($pgResponse['failure_message']) ? $pgResponse['failure_message'] : NULL;
+            }
+
+
             $responseData = json_encode($pgResponse);
             if (empty($responseData)) {
                 $responseData = serialize($pgResponse);
@@ -415,6 +439,37 @@ class PgWebhook extends BasePgWebhook
         catch (\Exception $ex) {
             \Yii::error("Oops! During payment gateway raise error. Please find below error : " . $ex->getMessage());
         }
+    }
+
+    private static function ccavenueSuccessStatuses()
+    {
+        return [
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_SUCCESS),
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_SUCCESSFUL),
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_SHIPPED)
+        ];
+    }
+
+    private static function ccavenueFailureStatuses()
+    {
+        return [
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_FAILURE),
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_ABORTED),
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_INVALID),
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_UNSUCCESSFUL),
+            strtolower(self::CCAVENUE_WEBHOOK_ORDER_STATUS_AUTO_REVERSED)
+        ];
+    }
+    
+    private static function getTransactionStatusValue($status)
+    {
+        $status = trim(strtolower($status));
+        if (in_array($status, self::ccavenueSuccessStatuses())) {
+            return Transaction::TYPE_STATUS_PAID;
+        } elseif (in_array($status, self::ccavenueFailureStatuses())) {
+            return Transaction::TYPE_STATUS_FAILED;
+        }
+        return Transaction::TYPE_STATUS_PENDING;
     }
   
 }
