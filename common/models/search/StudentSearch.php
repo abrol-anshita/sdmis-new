@@ -149,6 +149,7 @@ class StudentSearch extends \common\models\Student
     {
 
         $query = Student::find()
+            ->innerJoin('student_profile', 'student_profile.student_id = student.id')
             ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         if (isset($params['selectCols'])) {
@@ -168,20 +169,20 @@ class StudentSearch extends \common\models\Student
             ],
             'sort' => [
                 'attributes' => [
-                    'application_status',
-                    'religion_id',
-                    'created_on',
-                    'reference_no',
-                    'name',
-                    'father_name',
-                    'mother_name',
-                    'stream_code',
-                    'course_code',
-                    'medium_code',
-                    'enrollment_no',
-                    'email',
-                    'mobile_no',
-                    'state_code' => [
+                    'student.application_status',
+                    'student_profile.religion_id',
+                    'student.created_on',
+                    'student.reference_no',
+                    'student.name',
+                    'student.father_name',
+                    'student.mother_name',
+                    'student.stream_code',
+                    'student.course_code',
+                    'student.medium_code',
+                    'student.enrollment_no',
+                    'student.email',
+                    'student.mobile_no',
+                    'student.state_code' => [
                         'asc' => ['state.name' => SORT_ASC],
                         'desc' => ['state.name' => SORT_DESC],
                     ],
@@ -202,7 +203,7 @@ class StudentSearch extends \common\models\Student
             //            'student.state_code' => $this->state_code,
             'student.medium_code' => $this->medium_code,
             'student.existing_learner' => $this->is_existing_learner,
-            'student.is_books_sent' => $this->is_books_sent,
+            'student_profile.is_books_sent' => $this->is_books_sent,
             'student.pay_status' => $this->pay_status,
             'student.application_status' => $this->application_status,
             'student.mobile_no' => $this->mobile_no,
@@ -322,7 +323,7 @@ class StudentSearch extends \common\models\Student
             $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_TEJASVINI]);
         }
         if (!empty($this->religion_id)) {
-            $query->andWhere('student.religion_id = :isreligionId', [':isreligionId' => $this->religion_id]);
+            $query->andWhere('student_profile.religion_id = :isreligionId', [':isreligionId' => $this->religion_id]);
         }
         if (isset($this->is_toc) && $this->is_toc != null) {
             $query->andWhere('student.is_toc = :isToc', [':isToc' => $this->is_toc]);

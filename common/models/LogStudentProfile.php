@@ -335,6 +335,8 @@ class LogStudentProfile extends BaseLogStudentProfile
                     $errorMessage = 'Email: ' . $email . ' already exist';
                 } else {
                     $studentModel = new Student();                    
+                    $studentProfile = new \common\models\StudentProfile;
+
                     $studentModel->setPassword($password);
                     $studentModel->name = $logStudentModel->student_name;
                     $studentModel->father_name = $logStudentModel->father_name;
@@ -371,7 +373,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             $nationality_id = $listModel['id'];
                         }
                     }
-                    $studentModel->nationality_id = $nationality_id;
+                    $studentProfile->nationality_id = $nationality_id;
                     $religious = $logStudentModel->religious;
                     $religion_id = null;
                     if ($religious) {
@@ -385,7 +387,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                         }
                     }
                     
-                    $studentModel->religion_id = $religion_id;
+                    $studentProfile->religion_id = $religion_id;
                     $mother_tongue = $logStudentModel->mother_tongue;
                     $mother_tongue_id = null;
                     if ($mother_tongue) {
@@ -398,7 +400,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                         }
                     }
                     
-                    $studentModel->mother_tongue_id = $mother_tongue_id;
+                    $studentProfile->mother_tongue_id = $mother_tongue_id;
                     $geographical_area = $logStudentModel->geographical_area;
                     $geographical_area_id = null;
                     if ($geographical_area) {
@@ -410,7 +412,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             $geographical_area_id = $geoAreaModel['id'];
                         }
                     }
-                    $studentModel->geographical_area_id = $geographical_area_id;
+                    $studentProfile->geographical_area_id = $geographical_area_id;
                     $extra_curricular = $logStudentModel->extra_curricular;
                     $extra_curricular_id = null;
                     if ($extra_curricular) {
@@ -422,7 +424,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             $extra_curricular_id = $extraCarricularModel['id'];
                         }
                     }
-                    $studentModel->extra_curricular_id = $extra_curricular_id;
+                    $studentProfile->extra_curricular_id = $extra_curricular_id;
                     $economical_backward_class = $logStudentModel->economical_backward_class;
                     $economically_backward_class_id = null;
                     if ($extra_curricular) {
@@ -434,7 +436,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             $economically_backward_class_id = $ecoClassModel['id'];
                         }
                     }
-                    $studentModel->economically_backward_class_id = $economically_backward_class_id;
+                    $studentProfile->economically_backward_class_id = $economically_backward_class_id;
                     $previous_qualification = $logStudentModel->previous_qualification;
                     $previous_qualification_id = null;
                     if ($previous_qualification) {
@@ -477,7 +479,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             $father_educational_qualification_id = $qualModel['id'];
                         }
                     }
-                    $studentModel->father_educational_qualification_id = $father_educational_qualification_id;
+                    $studentProfile->father_edu_qualification_id = $father_educational_qualification_id;
                     $mother_educational_qualification = $logStudentModel->mother_educational_qualification;
                     $mother_educational_qualification_id = null;
                     if ($part_admission) {
@@ -490,7 +492,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             $mother_educational_qualification_id = $qualModel['id'];
                         }
                     }
-                    $studentModel->mother_educational_qualification_id = $mother_educational_qualification_id;
+                    $studentProfile->mother_edu_qualification_id = $mother_educational_qualification_id;
                     $family_income_per_year = $logStudentModel->family_income_per_year;
                     $family_income_per_year_id = null;
                     if ($family_income_per_year) {
@@ -502,7 +504,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                             $family_income_per_year_id = $incomeModel['id'];
                         }
                     }
-                    $studentModel->annual_family_income_id = $family_income_per_year_id;
+                    $studentProfile->annual_family_income_id = $family_income_per_year_id;
                     $category = $logStudentModel->category;
                     $category_id = null;
                     if ($category) {

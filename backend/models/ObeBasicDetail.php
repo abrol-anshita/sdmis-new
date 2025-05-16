@@ -22,6 +22,8 @@ class ObeBasicDetail extends \yii\base\Model
     public $social_class_id;
     public $religion_id;
     public $previous_qualification;
+
+    private $studentProfileModelAttributes = [];
     
     /**
      * @inheritdoc
@@ -37,6 +39,16 @@ class ObeBasicDetail extends \yii\base\Model
             [['name'], 'compare', 'compareAttribute' => 'guardian_name', 'operator' => '!=', 'message' => 'Name should not exactly match with Guardian\'s Name.'],
             [['father_name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Father\'s name should not exactly match with Mother\'s Name.'],
         ];
+    }
+
+    public function studentProfileAttributes($studentModelAttributes = [])
+    {
+        $this->studentProfileModelAttributes = [
+            'guardian_name',
+            'religion_id'
+        ];
+        $this->studentProfileModelAttributes =  array_unique(\yii\helpers\ArrayHelper::merge($this->studentProfileModelAttributes, $studentModelAttributes));
+        return $this->studentProfileModelAttributes;
     }
 
     public function save()
@@ -59,6 +71,18 @@ class ObeBasicDetail extends \yii\base\Model
             $updateAttrs = array_keys($attributes);
             if (!$model->save(TRUE, $updateAttrs)) {
                 return FALSE;
+            }
+
+            $studentProfileModel = \common\models\StudentProfile::findByStudentId($model->id, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+            if ($studentProfileModel === null) {
+                throw new \components\exceptions\AppException("Oops! You are trying to access data of this student doesn't exist or deleted.");
+            }
+
+            if (!$studentProfileModel->save(true, $this->studentProfileAttributes())) {
+                $this->addErrors($studentProfileModel->getErrors());
+                return false;
             }
 
             $transaction->commit();

@@ -174,12 +174,13 @@ trait StudentTrait
         $params = [
             'selectCols' => [
                 'student.academic_year_code', 'student.enrollment_no', 'student.reference_no', 'student.course_code','student.regional_code',
-                'student.name', 'student.father_name', 'student.mother_name', 'student.guardian_name', 'student.gender',
+                'student.name', 'student.father_name', 'student.mother_name', 'student_profile.guardian_name', 'student.gender',
                 'medium.name AS mediumName', 'x_passing_year',
                 'student_subject.subject_code', 'study_center.code AS studyCenterCode'
             ],
             'joinMedium' => 'innerJoin',
             'joinStudentSubject' => 'innerJoin',
+            'joinStudentProfile' => 'innerJoin',
             'joinStudyCenter' => 'leftJoin',
             'streamCode' => $streamCode,
             'academicYearCode' => $academicYearCode,

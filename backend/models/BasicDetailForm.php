@@ -37,6 +37,8 @@ class BasicDetailForm extends \yii\base\Model
     const SCENARIO_UPDATE_UNPAID = 'updateUnPaid';
     const SCENARIO_UPDATE_PAID = 'updatePaid';
 
+    private $studentProfileModelAttributes = [];
+
     /**
      * @inheritdoc
      */
@@ -63,6 +65,16 @@ class BasicDetailForm extends \yii\base\Model
         return $scenarios;
     }
 
+    public function studentProfileAttributes($studentModelAttributes = [])
+    {
+        $this->studentProfileModelAttributes = [
+            'disadvantage_group_id',
+            'guardian_name'
+        ];
+        $this->studentProfileModelAttributes =  array_unique(\yii\helpers\ArrayHelper::merge($this->studentProfileModelAttributes, $studentModelAttributes));
+        return $this->studentProfileModelAttributes;
+    }
+
     public function save()
     {
         $transaction = \Yii::$app->db->beginTransaction();
@@ -83,6 +95,18 @@ class BasicDetailForm extends \yii\base\Model
             unset($attributes['guid']);
             $updateAttrs = array_keys($attributes);
             if (!$model->save(true, $updateAttrs)) {
+                return false;
+            }
+
+            $studentProfileModel = \common\models\StudentProfile::findByStudentId($model->id, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+            if ($studentProfileModel === null) {
+                throw new \components\exceptions\AppException("Oops! You are trying to access data of this student doesn't exist or deleted.");
+            }
+
+            if (!$studentProfileModel->save(true, $this->studentProfileAttributes())) {
+                $this->addErrors($studentProfileModel->getErrors());
                 return false;
             }
 

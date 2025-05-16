@@ -8,6 +8,10 @@ use Yii;
 
 class StudentProfile extends BaseStudentProfile
 {
+
+    const IS_BOOKS_RECEIVED_YES = \common\models\Student::IS_BOOKS_RECEIVED_YES;
+    const IS_BOOKS_RECEIVED_NO = \common\models\Student::IS_BOOKS_RECEIVED_NO;
+
     /**
      * @inheritdoc
      */
@@ -20,8 +24,44 @@ class StudentProfile extends BaseStudentProfile
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
+                [
+                    'class' => \components\behaviors\PurifyStringBehavior::className(),
+                    'attributes' => [
+                        'guardian_name', 'publishers_comments', 'dispatch_date', 'post_office', 'tracking_no'
+                    ]
+                ],
+                [
+                    'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                    'attributes' => [
+                        \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                            'guardian_name' => 'cleanEncodeUTF8',
+                            'publishers_comments' => 'cleanEncodeUTF8',
+                            'dispatch_date' => 'cleanEncodeUTF8',
+                            'post_office' => 'cleanEncodeUTF8',
+                            'tracking_no' => 'cleanEncodeUTF8',
+                        ],
+                        \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                            'guardian_name' => 'cleanEncodeUTF8',
+                            'publishers_comments' => 'cleanEncodeUTF8',
+                            'dispatch_date' => 'cleanEncodeUTF8',
+                            'post_office' => 'cleanEncodeUTF8',
+                            'tracking_no' => 'cleanEncodeUTF8',
+                        ]
+                    ]
+                ]
             ]
         ];
+    }
+
+    public function beforeSave($insert)
+    {
+        if($insert && empty($this->last_login)) {
+            // if last_login is not set, set it to current time as to avoid null value error
+            // last_login null value is not allowed in DB
+            $this->last_login = time();
+        }
+        $this->guardian_name = strtoupper($this->guardian_name);
+        return parent::beforeSave($insert);
     }
 
     private static function findByParams($params = [])
@@ -57,6 +97,10 @@ class StudentProfile extends BaseStudentProfile
 
         if (isset($params['isNotNullAgniveerBatchId'])) {
             $modelAQ->andWhere($tableName . '.agniveer_batch_id IS NOT NULL');
+        }
+
+        if (isset($params['religionId'])) {
+            $modelAQ->andWhere($tableName . '.religion_id =:religionId', [':religionId' => $params['religionId']]);
         }
 
         $rawSql = $modelAQ->createCommand()->getRawSql();

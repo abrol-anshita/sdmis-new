@@ -126,6 +126,37 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             $model->regional_code = $this->regionalCode;
             $model->study_center_id = $this->studyCenterId;
             $searchParams = \Yii::$app->request->queryParams;
+
+            $profileParams = [
+                'selectCols' => [
+                    'student.*',
+                    'student_profile.guardian_name',
+                    'student_profile.disadvantage_group_id',
+                    'student_profile.mother_tongue_id',
+                    'student_profile.nationality_id',
+                    'student_profile.religion_id',
+                    'student_profile.father_edu_qualification_id',
+                    'student_profile.mother_edu_qualification_id',
+                    'student_profile.residence_place_id',
+                    'student_profile.geographical_area_id',
+                    'student_profile.employment_id',
+                    'student_profile.extra_curricular_id',
+                    'student_profile.annual_family_income_id',
+                    'student_profile.economically_backward_class_id',
+                    'student_profile.is_books_sent',
+                    'student_profile.is_books_received',
+                    'student_profile.books_received_response_date',
+                    'student_profile.publisher_download_date',
+                    'student_profile.publishers_comments',
+                    'student_profile.dispatch_date',
+                    'student_profile.book_status',
+                    'student_profile.post_office',
+                    'student_profile.tracking_no',
+                    'student_profile.is_nta',
+                    'student_profile.nta_application_no',
+                ]
+            ];
+            $searchParams = \yii\helpers\ArrayHelper::merge($searchParams, $profileParams);
             $records = $model->search($searchParams, TRUE);
             
             $output = "";
@@ -835,6 +866,18 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         if ($model === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        $studentProfile = \common\models\StudentProfile::findByStudentId($model->id);
+        // Remove unwanted data - one's that are not to be replaced with student profile data in the student data 
+        unset($studentProfile['id']);
+        unset($studentProfile['created_on']);
+        unset($studentProfile['modified_on']);
+
+        $model = \yii\helpers\ArrayHelper::merge($model, $studentProfile);
+        // updating the student profile data in the student data - that has different column names
+        $model['father_educational_qualification_id'] = $studentProfile['father_edu_qualification_id'];
+        $model['mother_educational_qualification_id'] = $studentProfile['mother_edu_qualification_id'];
+
         return $model;
     }
 

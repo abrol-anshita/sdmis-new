@@ -43,11 +43,12 @@ class StudentDetailController extends BaseApiController
                             'id',
                             'reference_no AS referenceNumber',
                             'name',
-                            'is_books_sent AS isBookSent',
+                            'student_profile.is_books_sent AS isBookSent',
                             'course_code AS courseCode',
                             'medium_code AS MediumCode'
             ],
             'referenceNo' => $referenceNos,
+            'joinStudentProfile' => 'innerJoin',
             'resultCount' => ModelCache::RETURN_ALL
 
         ];
