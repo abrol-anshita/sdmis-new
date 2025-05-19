@@ -1159,9 +1159,9 @@ class RegistrationForm extends \yii\base\Model
     public function loadExistingStudentData($studentData)
     {
         $bdate = date('d-m-Y', strtotime($studentData['BDATE']));
-        $this->name = $studentData['NAME'];
+        $this->name = $studentData['name'];
         $this->father_name = $studentData['FNAME'];
-        $this->mother_name = $studentData['MNAME'];
+        $this->mother_name = $studentData['mNAME'];
         $this->date_of_birth = $bdate;
         $this->enrolment_no = $studentData['ENROL_N'];
         if ($studentData['SEX'] == 1) {
