@@ -5,6 +5,7 @@ namespace backend\models;
 use Yii;
 use common\models\Student;
 use common\models\caching\ModelCache;
+use common\models\StudentProfile;
 
 /**
  * Description of StudentBooksForm
@@ -51,18 +52,23 @@ class StudentBooksForm extends \yii\base\Model
         try {
 
             if ($id > 0) {
-                $model = Student::find()
-                    ->where('id=:id', [':id' => $id])
-                    ->andWhere('guid=:guid', [':guid' => $guid])
+                // $model = Student::find()
+                //     ->where('id=:id', [':id' => $id])
+                //     ->andWhere('guid=:guid', [':guid' => $guid])
+                //     ->one();
+                
+                $profileModel = StudentProfile::find()
+                    ->where('student_id=:id', [':id' => $id])
                     ->one();
             }
 
-            $model->attributes = $this->attributes;
-            //echo '<pre>'; print_r($this->attributes);die;
-            $model->dispatch_date = date('Y-m-d', strtotime($model->dispatch_date));
 
-            if (!$model->save()) {
-                $this->addErrors($model->getErrors());
+            $profileModel->attributes = $this->attributes;
+            //echo '<pre>'; print_r($this->attributes);die;
+            $profileModel->dispatch_date = date('Y-m-d', strtotime($profileModel->dispatch_date));
+
+            if (!$profileModel->save()) {
+                $this->addErrors($profileModel->getErrors());
                 $transaction->rollBack();
                 return false;
             }
@@ -77,13 +83,14 @@ class StudentBooksForm extends \yii\base\Model
         return false;
     }
 
-    public static function getStudent($guid)
+    public static function getStudentProfile($guid)
     {
         $model = new StudentBooksForm();
 
         $params = [];
         $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-        $studentData = Student::findByGuid($guid, $params);;
+        $student = Student::findByGuid(['guid' => $guid]);
+        $studentData = StudentProfile::findById($student['id'], $params);
 
         $model->id = $studentData->id;
         $model->guid = $studentData->guid;
@@ -112,6 +119,12 @@ class StudentBooksForm extends \yii\base\Model
             $this->schedulerJobError = 'Not a valid student reference no: ' . $bookStatusData['reference_no'];
             return false;
         }
+        
+        $studentProfileModel = StudentProfile::findById($studentModel->id, ['resultFormat' => ModelCache::RETURN_TYPE_OBJECT]);
+        if (!$studentProfileModel) {
+            $this->schedulerJobError = 'Not a valid student';
+            return false;
+        }
 
         if (!isset($bookStatusData['post_office']) || empty($bookStatusData['post_office'])) {
             $this->schedulerJobError = 'Student post office not provided';
@@ -122,16 +135,16 @@ class StudentBooksForm extends \yii\base\Model
             return false;
         }
 
-        $studentModel->dispatch_date = $bookStatusData['dispatch_date'] ?? date('Y-m-d');
-        $studentModel->post_office = $bookStatusData['post_office'];
-        $studentModel->book_status = $bookStatusData['book_status'] ?? 1;
-        $studentModel->book_status = (string) $studentModel->book_status;
-        $studentModel->is_books_sent = $bookStatusData['is_books_sent'] ?? 1;
-        $studentModel->tracking_no = $bookStatusData['tracking_no'];
+        $studentProfileModel->dispatch_date = $bookStatusData['dispatch_date'] ?? date('Y-m-d');
+        $studentProfileModel->post_office = $bookStatusData['post_office'];
+        $studentProfileModel->book_status = $bookStatusData['book_status'] ?? 1;
+        $studentProfileModel->book_status = (string) $studentProfileModel->book_status;
+        $studentProfileModel->is_books_sent = $bookStatusData['is_books_sent'] ?? 1;
+        $studentProfileModel->tracking_no = $bookStatusData['tracking_no'];
         // print_r($studentModel);
 
-        if (!$studentModel->save()) {
-            $this->addErrors($studentModel->getErrors());
+        if (!$studentProfileModel->save()) {
+            $this->addErrors($studentProfileModel->getErrors());
             return false;
         }
         return true;

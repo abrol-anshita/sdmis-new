@@ -1966,19 +1966,19 @@ class StudentController extends \backend\controllers\AdminController
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
 
-        $studentModel = \backend\models\StudentBooksForm::getStudent($guid);
+        $studentProfileModel = \backend\models\StudentBooksForm::getStudentProfile($guid);
 
         $success = 1;
         if (\Yii::$app->request->isPost) {
-            $studentModel->load(\Yii::$app->request->post());
+            $studentProfileModel->load(\Yii::$app->request->post());
 
-            if ($studentModel->validate() && $studentModel->save()) {
+            if ($studentProfileModel->validate() && $studentProfileModel->save()) {
                 return \components\Helper::outputJsonResponse(['success' => 1]);
             }
-            $errors = $studentModel->errors;
+            $errors = $studentProfileModel->errors;
             return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
         }
-        $htmlTemplate = $this->renderAjax('partials/_book_modal.php', ['model' => $studentModel]);
+        $htmlTemplate = $this->renderAjax('partials/_book_modal.php', ['model' => $studentProfileModel]);
 
         return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
     }
