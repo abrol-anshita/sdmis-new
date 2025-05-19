@@ -1671,6 +1671,7 @@ class RegistrationController extends AppController
             $studentData['applicationRcComment'] = $studentModel['application_status'] == 0 ? 'Verification is in process' : '';
             $studentData['documentComments'] = \common\models\StudentDocument::getStudentDocumentComment($studentModel['id']);
             $studentData['comments'] = \common\models\Notification::getStudentOtherComments($studentModel['id']);
+            $studentProfileModel = \common\models\StudentProfile::findByStudentId($studentModel['id']);
             $subjects = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
                 'selectCols' => ['student_subject.*', 'subject.name', 'subject.is_vocational'],
                 'notToc' => 1,
@@ -1688,6 +1689,7 @@ class RegistrationController extends AppController
             return $this->render('partials/_application-status', [
                         'studentData' => $studentData,
                         'studentModel' => $studentModel,
+                        'studentProfileModel' => $studentProfileModel,
                         'subjects' => $subjects,
                         'studentStudyCentes' => $studentStudyCentes,
                         'studentExamCentes' => $studentExamCentes,

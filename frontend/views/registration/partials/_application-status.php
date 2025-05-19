@@ -31,6 +31,10 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
     'joinWithSubject' => 'innerJoin',
     'orderBy' => ['subject.code' => SORT_ASC]
 ]);
+
+if(!isset($studentProfileModel)){
+    $studentProfileModel = \common\models\StudentProfile::findByStudentId($studentModel['id']);
+}
 ?>
 <div class="container">
     <div class="row">
@@ -195,11 +199,11 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                             </li> 
                             <li>
                                 <span class="is__review-section__list--field">Book Status</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentModel['is_books_sent']) ? 'Sent' : 'Not Sent'; ?> </span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentProfileModel['is_books_sent']) ? 'Sent' : 'Not Sent'; ?> </span>
                             </li> 
                             <li>
                                 <span class="is__review-section__list--field">Book Tracking No.</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentModel['tracking_no']) ? $studentModel['tracking_no'] : ''; ?> </span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentProfileModel['tracking_no']) ? $studentProfileModel['tracking_no'] : ''; ?> </span>
                             </li> 
                         </ul>  
                     </div>

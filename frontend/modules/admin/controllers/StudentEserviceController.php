@@ -207,12 +207,18 @@ class StudentEserviceController extends AdminController
         if(in_array($model->eservice_id , array(\common\models\Eservice::GUARDIAN_NAME_CORRECTION,
                                                \common\models\Eservice::GUARDIAN_NAME_CHANGE,
                                                ))){
-            $studentModel->guardian_name = strtoupper(trim($model->updated_details));
-            $studentModel->save();
+            $studentProfile = \common\models\StudentProfile::findByStudentId($studentModel->id, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $studentProfile->guardian_name = strtoupper(trim($model->updated_details));
+            $studentProfile->save();
         }
         if($model->eservice_id == \common\models\Eservice::RELIGION_CHANGE ){
-            $studentModel->religion_id = $model->updated_details;
-            $studentModel->save();
+            $studentProfile = \common\models\StudentProfile::findByStudentId($studentModel->id, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $studentProfile->religion_id = $model->updated_details;
+            $studentProfile->save();
         }
         if($model->eservice_id == \common\models\Eservice::PREV_QUALIFICATION_CHANGE ){
             $studentModel->previous_qualification_id = $model->updated_details;

@@ -1624,6 +1624,7 @@ class RegistrationForm extends \yii\base\Model
         $student->is_exserviceman = $this->ex_serviceman;
         $student->disability_id = $this->disability;
         $studentProfile->disadvantage_group_id = $this->disadvanteged_group;
+        $studentProfile->guardian_name = $this->guardian_name;
         if (empty($student->other_docname)) {
             $student->other_docname = NULL;
         }

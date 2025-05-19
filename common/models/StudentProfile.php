@@ -24,29 +24,29 @@ class StudentProfile extends BaseStudentProfile
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => ['modified_on', 'created_on'],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => ['modified_on'],
                 ],
-                [
-                    'class' => \components\behaviors\PurifyStringBehavior::className(),
-                    'attributes' => [
-                        'guardian_name', 'publishers_comments', 'dispatch_date', 'post_office', 'tracking_no'
-                    ]
-                ],
-                [
-                    'class' => \components\behaviors\PurifyValidateBehavior::className(),
-                    'attributes' => [
-                        \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
-                            'guardian_name' => 'cleanEncodeUTF8',
-                            'publishers_comments' => 'cleanEncodeUTF8',
-                            'dispatch_date' => 'cleanEncodeUTF8',
-                            'post_office' => 'cleanEncodeUTF8',
-                            'tracking_no' => 'cleanEncodeUTF8',
-                        ],
-                        \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
-                            'guardian_name' => 'cleanEncodeUTF8',
-                            'publishers_comments' => 'cleanEncodeUTF8',
-                            'dispatch_date' => 'cleanEncodeUTF8',
-                            'post_office' => 'cleanEncodeUTF8',
-                            'tracking_no' => 'cleanEncodeUTF8',
-                        ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyStringBehavior::className(),
+                'attributes' => [
+                    'guardian_name', 'publishers_comments', 'dispatch_date', 'post_office', 'tracking_no'
+                ]
+            ],
+            [
+                'class' => \components\behaviors\PurifyValidateBehavior::className(),
+                'attributes' => [
+                    \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
+                        'guardian_name' => 'cleanEncodeUTF8',
+                        'publishers_comments' => 'cleanEncodeUTF8',
+                        'dispatch_date' => 'cleanEncodeUTF8',
+                        'post_office' => 'cleanEncodeUTF8',
+                        'tracking_no' => 'cleanEncodeUTF8',
+                    ],
+                    \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
+                        'guardian_name' => 'cleanEncodeUTF8',
+                        'publishers_comments' => 'cleanEncodeUTF8',
+                        'dispatch_date' => 'cleanEncodeUTF8',
+                        'post_office' => 'cleanEncodeUTF8',
+                        'tracking_no' => 'cleanEncodeUTF8',
                     ]
                 ]
             ]

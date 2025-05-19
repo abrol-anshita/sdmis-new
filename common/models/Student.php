@@ -221,8 +221,6 @@ class Student extends BaseStudent implements IdentityInterface
     public $tracking_no;
     public $is_nta;
     public $nta_application_no;
-    public $father_educational_qualification_id;
-    public $mother_educational_qualification_id;
     
     /**
      * @inheritdoc

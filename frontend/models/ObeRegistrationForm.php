@@ -1402,8 +1402,8 @@ class ObeRegistrationForm extends \yii\base\Model
         $studentProfile->mother_tongue_id = $this->mother_tongue;
         $studentProfile->nationality_id = $this->nationality;
         $studentProfile->religion_id = $this->religion;
-        $studentProfile->father_educational_qualification_id = $this->father_qualification;
-        $studentProfile->mother_educational_qualification_id = $this->father_qualification;
+        $studentProfile->father_edu_qualification_id = $this->father_qualification;
+        $studentProfile->mother_edu_qualification_id = $this->father_qualification;
         $studentProfile->residence_place_id = $this->residence_place;
         $studentProfile->geographical_area_id = $this->geographical_area;
         $studentProfile->employment_id = $this->employment;
@@ -1431,8 +1431,8 @@ class ObeRegistrationForm extends \yii\base\Model
         $this->mother_tongue = isset($studentProfile['mother_tongue_id']) ? $studentProfile['mother_tongue_id'] : null;
         $this->nationality = isset($studentProfile['nationality_id']) ? $studentProfile['nationality_id'] : null;
         $this->religion = isset($studentProfile['religion_id']) ? $studentProfile['religion_id'] : null;
-        $this->father_qualification = isset($studentProfile['father_educational_qualification_id']) ? $studentProfile['father_educational_qualification_id'] : null;
-        $this->mother_qualification = isset($studentProfile['mother_educational_qualification_id']) ? $studentProfile['mother_educational_qualification_id'] : null;
+        $this->father_qualification = isset($studentProfile['father_edu_qualification_id']) ? $studentProfile['father_edu_qualification_id'] : null;
+        $this->mother_qualification = isset($studentProfile['mother_edu_qualification_id']) ? $studentProfile['mother_edu_qualification_id'] : null;
         $this->residence_place = isset($studentProfile['residence_place_id']) ? $studentProfile['residence_place_id'] : null;
         $this->geographical_area = isset($studentProfile['geographical_area_id']) ? $studentProfile['geographical_area_id'] : null;
         $this->employment = isset($studentProfile['employment_id']) ? $studentProfile['employment_id'] : null;

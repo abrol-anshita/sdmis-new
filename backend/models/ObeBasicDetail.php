@@ -41,13 +41,12 @@ class ObeBasicDetail extends \yii\base\Model
         ];
     }
 
-    public function studentProfileAttributes($studentModelAttributes = [])
+    public function studentProfileAttributes()
     {
         $this->studentProfileModelAttributes = [
             'guardian_name',
             'religion_id'
         ];
-        $this->studentProfileModelAttributes =  array_unique(\yii\helpers\ArrayHelper::merge($this->studentProfileModelAttributes, $studentModelAttributes));
         return $this->studentProfileModelAttributes;
     }
 
@@ -78,6 +77,10 @@ class ObeBasicDetail extends \yii\base\Model
             ]);
             if ($studentProfileModel === null) {
                 throw new \components\exceptions\AppException("Oops! You are trying to access data of this student doesn't exist or deleted.");
+            }
+
+            foreach ($this->studentProfileAttributes() as $attr) {
+                $studentProfileModel->{$attr} = $this->{$attr};
             }
 
             if (!$studentProfileModel->save(true, $this->studentProfileAttributes())) {

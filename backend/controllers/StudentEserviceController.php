@@ -893,14 +893,26 @@ class StudentEserviceController extends AdminController
             \common\models\Eservice::GUARDIAN_NAME_CORRECTION,
             \common\models\Eservice::GUARDIAN_NAME_CHANGE,
         ))) {
-            $studentModel->guardian_name = strtoupper(trim($model->updated_details));
+            $studentProfile = \common\models\StudentProfile::findById($studentId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $studentProfile->guardian_name = strtoupper(trim($model->updated_details));
+            if (!$studentProfile->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save' . json_encode($studentProfile->errors));
+            }
             $studentModel->modified_by = Yii::$app->user->id;
             if (!$studentModel->save()) {
                 throw new \components\exceptions\AppException('Oops! Unable to save' . json_encode($studentModel->errors));
             }
         }
         if ($model->eservice_id == \common\models\Eservice::RELIGION_CHANGE) {
-            $studentModel->religion_id = $model->updated_details;
+            $studentProfile = \common\models\StudentProfile::findById($studentId, [
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+            $studentProfile->religion_id = strtoupper(trim($model->updated_details));
+            if (!$studentProfile->save()) {
+                throw new \components\exceptions\AppException('Oops! Unable to save' . json_encode($studentProfile->errors));
+            }
             $studentModel->modified_by = Yii::$app->user->id;
             if (!$studentModel->save()) {
                 throw new \components\exceptions\AppException('Oops! Unable to save ' . json_encode($studentModel->errors));
