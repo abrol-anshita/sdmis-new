@@ -125,7 +125,9 @@ class CorrectionForm extends Model
         $name = strtoupper(Yii::$app->student->identity->name);
         $fname = strtoupper(Yii::$app->student->identity->father_name);
         $mname = strtoupper(Yii::$app->student->identity->mother_name);
-        $gname = strtoupper(Yii::$app->student->identity->guardian_name);
+        // NOTE: guardian name value is shifted to student_profile table
+        // seems $gname is not used anywhere, so commenting it out
+        // $gname = strtoupper(Yii::$app->student->identity->guardian_name); 
         
         $newName = explode(" ", trim($this->new_details));
         $prevName = explode(" ", trim($this->previous_details));

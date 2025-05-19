@@ -690,7 +690,10 @@ class EserviceController extends AppController
             $previous_detail = Yii::$app->student->identity->mother_name;
         }
         if (in_array($eserviceId, [Eservice::GUARDIAN_NAME_CHANGE, Eservice::GUARDIAN_NAME_CORRECTION])) {
-            $previous_detail = Yii::$app->student->identity->guardian_name;
+            $studentProfile = \common\models\StudentProfile::findByStudentId(Yii::$app->student->identity->id, [
+                'selectCols' => ['guardian_name']
+            ]);
+            $previous_detail = $studentProfile['guardian_name'];
         }
 
         if (in_array($eserviceId, [Eservice::DOB_CORRECTION, Eservice::DOB_CHANGE])) {
@@ -960,7 +963,10 @@ class EserviceController extends AppController
 
         $previous_detail = '';
         if ($eserviceId == \common\models\Eservice::RELIGION_CHANGE) {
-            $previous_detail = Yii::$app->student->identity->religion_id;
+            $studentProfile = \common\models\StudentProfile::findByStudentId(Yii::$app->student->identity->id, [
+                'selectCols' => ['religion_id']
+            ]);
+            $previous_detail = $studentProfile['religion_id'];
         }
         if ($eserviceId == \common\models\Eservice::PREV_QUALIFICATION_CHANGE) {
             $previous_detail = Yii::$app->student->identity->previous_qualification_id;
