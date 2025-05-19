@@ -20,6 +20,7 @@ use yii\web\UploadedFile;
 use frontend\models\ChangeExamCenterModel;
 use common\models\Course;
 use common\models\StudentParentChild;
+use common\models\StudentProfile;
 
 /**
  * Trait contains all the functions to migrate student from 10th to 12th.
@@ -63,17 +64,25 @@ trait MigrateStudentTrait
             return $this->render('/registration/partials/_duplicate-student-modal', ['studentModel' => $existStudentModel, 'showBackBtn' => true]);
         }
 
+        $existingStudentProfileModel = \common\models\StudentProfile::findByStudentId($this->_studentModel->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+        ]);
+
         $transaction = Yii::$app->db->beginTransaction();
         try {
             $studentModel = new Student;
+            $studentProfileModel = new StudentProfile;
             $this->_copyBasicDetails($studentModel, $this->_studentModel);
             $this->_copyOtherDetails($studentModel, $this->_studentModel);
+            $this->_copyProfileDetails($studentProfileModel, $existingStudentProfileModel);
             
             if (!$studentModel->validate()) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($studentModel->getErrors()));
                 $transaction->rollBack();
             }
             $studentModel->save();
+            $studentProfileModel->student_id = $studentModel->id;
+            $studentProfileModel->save();
             
             $this->_copyAddressDetails($studentModel->id);
             $this->_copyDocument($studentModel->id);
@@ -166,28 +175,15 @@ trait MigrateStudentTrait
         return true;
     }
 
-    private function _copyOtherDetails($studentModel, $studentExistingData)
+    private function _copyOtherDetails(&$studentModel, $studentExistingData)
     {
         $studentModel->medium_code = $studentExistingData->medium_code;
         $studentModel->social_class_id = $studentExistingData->social_class_id;
         $studentModel->is_exserviceman = $studentExistingData->is_exserviceman;
         $studentModel->disability_id = $studentExistingData->disability_id;
-        $studentModel->disadvantage_group_id = $studentExistingData->disadvantage_group_id;
         $studentModel->orphan_id = $studentExistingData->orphan_id;
-        $studentModel->guardian_name = $studentExistingData->guardian_name;
-        $studentModel->mother_tongue_id = $studentExistingData->mother_tongue_id;
-        $studentModel->nationality_id = $studentExistingData->nationality_id;
-        $studentModel->religion_id = $studentExistingData->religion_id;
         $studentModel->previous_qualification_id = $studentExistingData->previous_qualification_id;
         $studentModel->part_admission = Student::IS_PART_ADMISSION_NO;
-        $studentModel->father_educational_qualification_id = $studentExistingData->father_educational_qualification_id;
-        $studentModel->mother_educational_qualification_id = $studentExistingData->mother_educational_qualification_id;
-        $studentModel->residence_place_id = $studentExistingData->residence_place_id;
-        $studentModel->geographical_area_id = $studentExistingData->geographical_area_id;
-        $studentModel->employment_id = $studentExistingData->employment_id;
-        $studentModel->extra_curricular_id = $studentExistingData->extra_curricular_id;
-        $studentModel->annual_family_income_id = $studentExistingData->annual_family_income_id;
-        $studentModel->economically_backward_class_id = $studentExistingData->economically_backward_class_id;
         $studentModel->persuing_pilot_licence = $studentExistingData->persuing_pilot_licence;
         $studentModel->application_for = $studentExistingData->application_for;
         $studentModel->is_toc = Student::IS_TOC_NO;
@@ -203,7 +199,6 @@ trait MigrateStudentTrait
         $studentModel->is_enrolled_in_science = $studentExistingData->is_enrolled_in_science;
         $studentModel->is_email_verified = $studentExistingData->is_email_verified;
         $studentModel->is_mobile_verified = $studentExistingData->is_mobile_verified;
-        $studentModel->is_books_sent = 0;
         $studentModel->form_step = 1;
         $studentModel->application_status = Student::APPLICATION_STATUS_PENDING;
         $studentModel->pay_status = Student::PAY_STATUS_UNPAID;
@@ -220,6 +215,24 @@ trait MigrateStudentTrait
         $studentModel->other_docname = $studentExistingData->other_docname;
         $studentModel->ip_address = \components\Helper::GetUserIp();
         $studentModel->device_type = \common\models\StudentActivity::getDeviceType();
+    }
+
+    private function _copyProfileDetails(&$studentProfileModel, $studentProfileExistingData)
+    {
+        $studentProfileModel->is_books_sent = 0;
+        $studentProfileModel->disadvantage_group_id                   = $studentProfileExistingData->disadvantage_group_id;
+        $studentProfileModel->guardian_name                           = $studentProfileExistingData->guardian_name;
+        $studentProfileModel->mother_tongue_id                        = $studentProfileExistingData->mother_tongue_id;
+        $studentProfileModel->nationality_id                          = $studentProfileExistingData->nationality_id;
+        $studentProfileModel->religion_id                             = $studentProfileExistingData->religion_id;
+        $studentProfileModel->father_educational_qualification_id     = $studentProfileExistingData->father_educational_qualification_id;
+        $studentProfileModel->mother_educational_qualification_id     = $studentProfileExistingData->mother_educational_qualification_id;
+        $studentProfileModel->residence_place_id                      = $studentProfileExistingData->residence_place_id;
+        $studentProfileModel->geographical_area_id                    = $studentProfileExistingData->geographical_area_id;
+        $studentProfileModel->employment_id                           = $studentProfileExistingData->employment_id;
+        $studentProfileModel->extra_curricular_id                     = $studentProfileExistingData->extra_curricular_id;
+        $studentProfileModel->annual_family_income_id                 = $studentProfileExistingData->annual_family_income_id;
+        $studentProfileModel->economically_backward_class_id          = $studentProfileExistingData->economically_backward_class_id;
     }
 
     private function _copyDocument($studentId)
@@ -601,10 +614,15 @@ trait MigrateStudentTrait
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
                 ]);
 
+                $oldStudentProfileModel = StudentProfile::findByStudentId($this->studentId, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+
                 $oldStudentModel->master_name = $this->_studentModel->master_name . 'R';
                 $oldStudentModel->save(true, ['master_name']);
 
                 $studentModel = new Student;
+                $studentProfileModel = new StudentProfile;
                 $this->_copyBasicDetails($studentModel, $this->_studentModel, [
                     'streamCode' => $model->stream_code,
                     'blockCode' => $blockCode,
@@ -612,6 +630,7 @@ trait MigrateStudentTrait
                     'courseCode' => $this->_studentModel->course_code
                 ]);
                 $this->_copyOtherDetails($studentModel, $this->_studentModel);
+                $this->_copyProfileDetails($studentProfileModel, $oldStudentProfileModel);
 
                 //Check for master name already exist or not
                 $masterNameCheck = Student::findByMasterName($studentModel->master_name);
