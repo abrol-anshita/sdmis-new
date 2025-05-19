@@ -35,6 +35,7 @@ class RegistrationController extends AppController
 
     private $studentId = 0;
     private $_studentModel = NULL;
+    private $_studentProfile = NULL;
     public $attempts = 5; // allowed 5 attempts
     public $counter;
 
@@ -83,6 +84,9 @@ class RegistrationController extends AppController
             if (Student::isStudentTransactionPending($this->studentId) && in_array($action->id, ['basic-detail', 'optional-detail', 'subject', 'study-center', 'document-upload'])) {
                 throw new \components\exceptions\AppException('You are not allowed to perform this action  due to pending payment', 403);
             }
+            $this->_studentProfile = \common\models\StudentProfile::findByStudentId($this->studentId,[
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
         }
         if (!Yii::$app->student->isGuest && Yii::$app->student->identity->pay_status == Student::PAY_STATUS_PAID && $this->_studentModel->existing_learner == Student::IS_EXISTING_LEARNER_YES && in_array($action->id, ['basic-detail'])) {
             return $this->redirect(['/registration/exam-dates']);
@@ -2708,7 +2712,7 @@ class RegistrationController extends AppController
         $model->scenario = RegistrationForm::SCENARIO_EXAM_REGISTRATION;
         if (Yii::$app->request->isPost) {
             $model->load(Yii::$app->request->post());
-            if($model->enrolment_no == $this->_studentModel->nta_application_no){
+            if($model->enrolment_no == $this->_studentProfile->nta_application_no){
                 return $this->redirect(['exam-dates']);
             }
             
