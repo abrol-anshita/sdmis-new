@@ -867,16 +867,25 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
-        $studentProfile = \common\models\StudentProfile::findByStudentId($model->id);
+        $studentProfile = \common\models\StudentProfile::findByStudentId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
         // Remove unwanted data - one's that are not to be replaced with student profile data in the student data 
-        unset($studentProfile['id']);
-        unset($studentProfile['created_on']);
-        unset($studentProfile['modified_on']);
+        $unwanted = [
+            'id',
+            'created_on',
+            'modified_on' 
+        ];
+        foreach ($studentProfile->attributes as $key => $value) {
+            if(in_array($key, $unwanted)){
+                continue;
+            }
+            $model->{$key} = $value;
+        }
 
-        $model = \yii\helpers\ArrayHelper::merge($model, $studentProfile);
         // updating the student profile data in the student data - that has different column names
-        $model['father_educational_qualification_id'] = $studentProfile['father_edu_qualification_id'];
-        $model['mother_educational_qualification_id'] = $studentProfile['mother_edu_qualification_id'];
+        $model->father_educational_qualification_id = $studentProfile->father_edu_qualification_id;
+        $model->mother_educational_qualification_id = $studentProfile->mother_edu_qualification_id;
 
         return $model;
     }

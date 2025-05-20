@@ -39,6 +39,10 @@ if (
     $allowApproveDocument = FALSE;
 }
 
+$studentProfile = \common\models\StudentProfile::findByStudentId($model->id,[
+    'selectCols' => ['guardian_name']
+]);
+
 $this->registerJs('CommonStudentController.docRequiredAdmission();');
 $this->registerJs('CommonStudentController.rejectAdmission();');
 ?>
@@ -189,7 +193,7 @@ $this->registerJs('CommonStudentController.rejectAdmission();');
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Guardian's/Institution's Name</span>
-                    <span class="is__review-section__list--detail"><?= $model->guardian_name ?></span>
+                    <span class="is__review-section__list--detail"><?= isset($studentProfile['guardian_name']) ? $studentProfile['guardian_name'] : '' ?></span>
                 </li>
                 <li>
                     <span class="is__review-section__list--field">Medium of Study</span>
