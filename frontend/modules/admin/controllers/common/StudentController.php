@@ -873,14 +873,17 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         // Remove unwanted data - one's that are not to be replaced with student profile data in the student data 
         $unwanted = [
             'id',
+            'guid',
             'created_on',
             'modified_on' 
         ];
-        foreach ($studentProfile->attributes as $key => $value) {
-            if(in_array($key, $unwanted)){
+        foreach ($model->attributes as $key => $value) {
+            if(in_array($key, $unwanted) ){
                 continue;
             }
-            $model->{$key} = $value;
+            if(isset($studentProfile->{$key}) ){
+                $model->{$key} = $studentProfile->{$key};
+            }
         }
 
         // updating the student profile data in the student data - that has different column names
