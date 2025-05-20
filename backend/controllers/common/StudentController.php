@@ -477,7 +477,7 @@ class StudentController extends \backend\controllers\AdminController
 
                 $ids = rtrim($ids, ", ");
                 if (!empty($ids)) {
-                    \common\models\Student::updateAll(['publisher_download_date' => date('Y-m-d')], "id IN ({$ids})");
+                    \common\models\StudentProfile::updateAll(['publisher_download_date' => date('Y-m-d')], "student_id IN ({$ids})");
                 }
 
                 $filename = 'publisher_' . time() . '.csv';
