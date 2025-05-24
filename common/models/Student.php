@@ -5859,7 +5859,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_PAID){
             // throw new \components\exceptions\AppException($msg . 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result');
-            $msg = 'You were registered for Oct 2024 exam. You will be able to pay the exam fee after the declaration of the result';
+            $msg = 'You were registered for April 2025 exam. You will be able to pay the exam fee after the declaration of the result';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_ADMISSION){
         //  throw new \components\exceptions\AppException($msg .'Current admission block 1: You are registered for next admission session');
@@ -5871,6 +5871,16 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if($studentModel->is_exam_fee != Student::EXAM_FEE_ELIGIBLE && $studentModel->is_exam_fee != Student::EXAM_FEE_MCASE ){
         //  throw new \components\exceptions\AppException('You are not allowed to pay Exam Fee');
+            $msg = 'You are not allowed to pay Exam Fee';
+        }
+
+        //students for academic year 2024 12 block or greater are not allowed to pay exam fee
+        if($studentModel->academic_year_code > AcademicYear::ACADEMIC_YEAR_2024 || ($studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2024 && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) ){
+            $msg = 'You are not allowed to pay Exam Fee';
+        }
+
+        //students for academic year less then 2020 or 2020 and block 11 are not eligible to pay exam fee
+        if($studentModel->academic_year_code < AcademicYear::ACADEMIC_YEAR_2020 || ($studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2020 && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE) ){
             $msg = 'You are not allowed to pay Exam Fee';
         }
 
