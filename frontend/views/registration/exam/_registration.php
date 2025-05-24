@@ -8,10 +8,11 @@ use yii\helpers\Html;
 
 $title = '';
 if ($type == Student::EXAM_REGISRTATION) {
+    $title = Yii::$app->params['public.exam.label'];
     if(!empty($activeExamBlock)){
         $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
     }
-    $title = Yii::$app->params['public.exam.label'];
+    
    // print_r($title);exit;
   $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee Registration for {$title}  Examination ";
    // $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Exam Fee Oct/Nov 2023 (RL Cases)";
@@ -119,8 +120,8 @@ conducted during October-November 2025. The schedule for registration and paymen
 for Secondary and Senior Secondary courses of this examination is as under:</span> 
                                                 </div> 
                                             </div>
-                                            <div class="data--table" style="padding-left: 20%;">
-                                           <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/exam-fee-image.png" class="img-fluid">
+                                            <div class="data--table" style="padding-left: 4%;">
+                                           <img src="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/exam_fee_instructions_english_oct_nov_2025.jpeg" class="img-fluid">
                                             </div>
                                             <div class="page__head m-0 mb-4"> 
                                                 <div class="page__head-detail">
