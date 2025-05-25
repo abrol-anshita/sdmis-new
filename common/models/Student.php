@@ -5875,7 +5875,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         //students for academic year 2024 12 block or greater are not allowed to pay exam fee
-        if($studentModel->academic_year_code > AcademicYear::ACADEMIC_YEAR_2024 || ($studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2024 && $studentModel->block_code == Block::STREAM_1BLOCK_2_CODE) ){
+        if($studentModel->academic_year_code > AcademicYear::ACADEMIC_YEAR_2025 || ($studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2025 && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE) ){
             $msg = 'You are not allowed to pay Exam Fee';
         }
 
