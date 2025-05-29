@@ -60,7 +60,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'NAME',
+                                        'attribute' => 'name',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
@@ -70,7 +70,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                         [
-                                        'attribute' => 'MNAME',
+                                        'attribute' => 'mNAME',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
