@@ -68,7 +68,7 @@ $form = ActiveForm::begin([
         ])->label('AINO_N');
     ?>
     <?=
-        $form->field($model, 'NAME', [
+        $form->field($model, 'name', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
@@ -77,7 +77,7 @@ $form = ActiveForm::begin([
             'autofocus' => true,
             'class' => 'cop-form--container-field fs14__regular adm-u-fieldHeight48',
             'autocomplete' => 'off',
-            'placeholder' => 'NAME'
+            'placeholder' => 'Name'
         ])->label('NAME');
     ?>
 
@@ -96,7 +96,7 @@ $form = ActiveForm::begin([
     ?>
     
    <?=
-        $form->field($model, 'MNAME', [
+        $form->field($model, 'mNAME', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
@@ -109,7 +109,7 @@ $form = ActiveForm::begin([
         ])->label('MNAME');
     ?>
     <?=
-        $form->field($model, 'MNAME', [
+        $form->field($model, 'mNAME', [
             'options' => ['class' => 'form-grider cop-form design1'],
             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
             'errorOptions' => ['class' => ' cop-form--help-block'],
