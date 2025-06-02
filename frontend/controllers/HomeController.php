@@ -609,6 +609,9 @@ class HomeController extends AppController
         if ($isFaExam) {
             $studentSubjectParams['isPractical'] = 1;
             $studentSubjectParams['notVocational'] = true;
+            $studentSubjectParams['isFormativeFee'] = ModelCache::IS_ACTIVE_YES;
+            $studentSubjectParams['isFormativeMarksNull'] = true;
+            
         }
      //   print_r($studentSubjectParams);exit;
         $studentSubjects = StudentSubject::getStudentSubject($studentId, $studentSubjectParams);

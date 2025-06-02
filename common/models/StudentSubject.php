@@ -418,6 +418,14 @@ class StudentSubject extends BaseStudentSubject
         if(!empty($params) && isset($params['notVocational'])){
             $query->andWhere('subject.is_vocational=:notVocational', [':notVocational' => Subject::IS_VOCATIONAL_NO]);
         }
+
+        if(!empty($params) && isset($params['isFormativeFee'])){
+            $query->andWhere('student_subject.is_formative_fee=:isFormativeFee', [':isFormativeFee' => $params['isFormativeFee']]);
+        }
+
+        if(!empty($params) && isset($params['isFormativeMarksNull'])){
+            $query->andWhere('student_subject.formative_mark IS NULL');
+        }
         if (isset($params['courseCode'])) {
             if (is_array($params['courseCode'])) {
                 $query->andWhere(['in', 'subject.course_code', $params['courseCode']]);
