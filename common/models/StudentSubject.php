@@ -328,6 +328,14 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->{$params['joinRegional']}('regional', 'regional.code = student.regional_code');
 
         }
+
+        if(isset($params['isFormativeFee'])){
+            $modelAQ->andWhere($tableName . '.is_formative_fee =:isFormativeFee', [':isFormativeFee' => $params['isFormativeFee']]);
+        }
+
+        if(isset($params['isFormativeMarksNull'])){
+            $modelAQ->andWhere($tableName . '.formative_mark IS NULL');
+        }
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
        //echo $rawSql;exit;

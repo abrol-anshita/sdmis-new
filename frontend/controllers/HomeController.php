@@ -588,6 +588,9 @@ class HomeController extends AppController
 
         if ($isFaExam) {
             $examSubjectParams['isFa'] = 1;
+            $examSubjectParams['isFormativeFee'] = ModelCache::IS_ACTIVE_YES;
+            $examSubjectParams['isFormativeMarksNull'] = true;
+            $examSubjectParams['joinWithStudentSubject'] = 'innerJoin';
         }else{
             $examSubjectParams['isFa'] = 0;
         }
