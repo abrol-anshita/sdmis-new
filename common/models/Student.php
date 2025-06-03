@@ -4393,6 +4393,13 @@ class Student extends BaseStudent implements IdentityInterface
         $studentYearCode = $studentModel['academic_year_code'];
         $studentBlockCode = $studentModel['block_code'];
 
+        //check applied to pay FA fee only if fa marks are not awarded for that subject
+        $faElegibleSubjects = self::getFaFeeEligibleSubjects($studentId);
+
+        if(empty($faElegibleSubjects)){
+            return false;
+        }
+
         if ($studentYearCode == ($activeYearCode - 1)) {
             if ($activeBlockCode == Block::BLOCK_2CODE || $studentBlockCode == Block::BLOCK_1CODE) {
                 $studentYearBlockStatus = true;
@@ -4480,6 +4487,15 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         return false;
+    }
+
+    public static function getFaFeeEligibleSubjects($studentId){
+        $studentSubjectModel = StudentSubject::findByStudentId($studentId,[
+            'resultFormat' => ModelCache::RETURN_ALL,
+            'isFormativeFee' => ModelCache::IS_ACTIVE_YES,
+            'isFormativeMarksNull' => true,
+        ]);
+        return $studentSubjectModel;
     }
 
     public static function isEligibleForTma($studentId, $params = [])
