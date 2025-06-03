@@ -1019,12 +1019,12 @@ class AuthController extends AdminController
             ->andWhere(['mobile_no' => 9717087856])
                // ->andWhere(['is_special_category' => 15])
             ->andWhere(['academic_year_code' => 2025])
-            ->andWhere(['id' => 4749951]);
+            ->andWhere(['id' => 4749951])
               //  ->limit(50)
             //                        ->andWhere('regional_code = 105')
             //                ->andWhere(['>', 'id', 436482])
             //                ->orderBy(['stream_code' => SORT_ASC])
-          // ->asArray()->all();
+           ->asArray()->all();
              //  var_dump($students->createCommand()->getRawSql());die;
                //var_dump(count($students));die;
         foreach ($students as $value) {
