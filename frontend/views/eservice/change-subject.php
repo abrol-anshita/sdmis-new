@@ -273,11 +273,6 @@ foreach ($subjects as $key => $val) {
                 <div class="row scLocation hide" style='margin:10px'>
                     <div class="col-12">
                         <div class="is__form white--bg">
-                            <?php if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN) : ?>
-                                <a href="javascript:;" class="button button--right-res-full button--small button--radius blue ml-1" data-toggle="modal" data-target="#inrPaymentModal">
-                                    Pay in INR
-                                </a>
-                            <?php endif; ?>
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--right-res-full button--small button--radius blue', 'id' => 'payNow', 'confirm' => 'Are you Sure']) ?>
                         </div>
                     </div>

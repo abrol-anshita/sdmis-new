@@ -159,11 +159,7 @@ $form = ActiveForm::begin([
                     <div class="is__accordion__paging white--bg">
                         <div>
                             <?= Html::submitButton('Pay Now', ['class' => 'button  button--small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm' => 'Are you Sure']) ?>
-                            <?php if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN) : ?>
-                                <a href="javascript:;" class="button button--left-res-full button--small button--radius blue ml-" data-toggle="modal" data-target="#inrPaymentModal">
-                                    Pay in INR
-                                </a>
-                            <?php endif; ?>
+                           
                         </div>
                     </div>
                 </div>
