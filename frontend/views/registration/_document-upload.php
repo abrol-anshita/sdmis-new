@@ -482,7 +482,7 @@ $form = ActiveForm::begin([
                                                 <?php
                                             }
                                             else {
-                                                echo '<span class="is__form__label--title">Category/Caste Certificate</span>';
+                                                echo '<span">Category/Caste Certificate</span>';
                                             }
                                             ?>
 
