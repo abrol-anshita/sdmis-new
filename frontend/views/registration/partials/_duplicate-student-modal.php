@@ -1,5 +1,6 @@
 <?php
 use common\models\Student;
+$this->registerJs('RegistrationController.createUpdate();');
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +11,7 @@ use common\models\Student;
     <div class="is__review-container">
         <?php if (isset($showBackBtn) && $showBackBtn): ?>
         <div class="fullwidth">
+            <a href="javascript:;" data-url='/home/delete-unpaid-student' data-id="<?= $studentModel['id'] ?>" class="button grey pull-right small js-deleteStudent" style="margin-left: 10px;">Delete Your Record</a>
             <a class="button blue pull-right small" href="<?= \yii\helpers\Url::toRoute(['home/dashboard']) ?>"> <i class="fa fa-arrow-left" aria-hidden="true"></i> Back </a>
         </div> 
         <?php endif; ?>
