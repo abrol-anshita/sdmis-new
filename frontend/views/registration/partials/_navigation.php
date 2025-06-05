@@ -510,7 +510,7 @@ $this->registerJs('RegistrationController.createUpdate();');
                                                     </a>
                                                 </li>
                                                 <li class="">
-                                                    <a href="<?= Url::toRoute(['/registration/exam-fa']); ?>"> Submit Exam Fee for Formative Assessment (FA)</a>
+                                                    <a href="<?= Url::toRoute(['/registration/exam-fa']); ?>"> Submit Formative Assessment (FA) Fee</a>
                                                 </li>
                                                 <li>
                                                     <a href="<?= Url::toRoute(['/search/fa-hall-ticket']) ?>" target="_blank">

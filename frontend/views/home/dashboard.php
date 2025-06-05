@@ -14,6 +14,8 @@ use common\models\AcademicYear;
 use common\models\Course;
 use \common\models\StudentSubject;
 use yii\helpers\Html;
+use common\models\StudentParentChild;
+use common\models\caching\ModelCache;
 
 $icardFlag = true;
 $studentModel = Yii::$app->student->identity;
@@ -190,7 +192,14 @@ $this->title = 'Dashboard';
                                         <?php if (($result['status'] === true && empty($result['message'])) || (($resultChangeStream['status'] === true && empty($resultChangeStream['message'])))): ?>
                                             <a class="btn btn-info white--color btn-sm changeDetails" href="<?= \yii\helpers\Url::toRoute(['/home/change-details']) ?>">Change Details</a>
                                         <?php endif; ?>
-                                        <?php if (($reRegister['status'] === true && empty($reRegister['message']) && empty($studentModel->parent_child_id))): ?>
+                                        <?php
+                                            //Check for already re-registerd or not
+                                            $studentParentChild = StudentParentChild::findByStudentId($studentModel->id,[
+                                                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                                                'type' => StudentParentChild::TYPE_RE_REGISTER_STUDENT,
+                                            ]);
+                                        ?>
+                                        <?php if (($reRegister['status'] === true && empty($reRegister['message']) && empty($studentParentChild))): ?>
                                             <a class="btn btn-info white--color btn-sm" href="<?= \yii\helpers\Url::toRoute(['/home/re-register']) ?>">Re-Register</a>
                                         <?php endif; ?>
                                         

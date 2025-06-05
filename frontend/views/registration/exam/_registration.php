@@ -23,7 +23,7 @@ if ($type == Student::EXAM_REGISRTATION_FA) {
         $title = $activeExamBlock['blockCode'] == \common\models\Block::STREAM_1BLOCK_1_CODE ? "April-May ". $activeExamBlock['academicYearCode'] : "Oct-Nov ". $activeExamBlock['academicYearCode'];
     }
     
-  $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Formative Assessment Exam Fee Registration for {$title}  Examination ";
+  $this->title = !empty($receipt) ? 'Download Fee Receipt' : "Formative Assessment Fee Registration for {$title}  Examination ";
 }
 
 if ($type == Student::PE_RECHECK_REGISRTATION) {

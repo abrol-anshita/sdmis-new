@@ -508,6 +508,7 @@ RegistrationController.CreateUpdate = (function ($) {
         examFeeInstructions();
         changeInstructionsLanguage();
         instructionsCheckBox();
+        deleteStudent();
 
         var studentData;
         
@@ -2811,6 +2812,81 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#ExamCenterForm').attr('action', '/payment/payu/ondemand'+querystring);
                 $('.info-csc-wallet').addClass('hide');
             }
+        });
+    };
+    function deleteStudent() {
+        $('.js-deleteStudent').on('click', function (e) {
+            e.preventDefault();
+            var elem = $(this);
+            var url = elem.data('url');
+            var id = elem.data('id');
+            if (typeof url === 'undefined' || url === "") {
+                return;
+            }
+            if (typeof id === 'undefined' || id === "") {
+                return;
+            }
+            var postData = {
+                id: id,
+                _csrf: yii.getCsrfToken()
+            };
+            bootbox.confirm({
+                title: "Delete Student",
+                message: 'Are You Sure You Want To Delete This Record?',
+                className: "modal__wrapper",
+                buttons: {
+                    confirm: {
+                        label: 'Proceed',
+                        className: 'button blue small'
+                    },
+                    cancel: {
+                        label: 'Cancel',
+                        className: 'button grey small'
+                    }
+                },
+                callback: function (result) {
+                    if (result == true) {
+                        $.ajax({
+                            type: 'POST',
+                            url: url,
+                            dataType: 'json',
+                            data: postData,
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.success == "1") {
+                                    
+                                        $.fn.General_ShowErrorMessage({
+                                            title: 'Message',
+                                            message: 'Your Record has been deleted Successfully.',
+                                            eventCallback: function () {
+                                                window.location = window.location;
+                                            }
+                                        });  
+                                        
+                                } else {
+                                    
+                                    $.fn.General_ShowErrorMessage({
+                                        title: 'Alert',
+                                        message: 'Failed To Delete Your Record',
+                                        eventCallback: function () {
+                                            window.location = window.location;
+                                        }
+                                    });
+                                }
+                                
+                            },
+                            error: function (jqXHR, textStatus, errorThrown) {
+                                $().General_ShowErrorMessage({message: jqXHR.responseText});
+                            },
+                            beforeSend: function (jqXHR, settings) {
+                                $().showScreenLoader();
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                $().hideScreenLoader();
+                            }
+                        });
+                    }
+                }
+            });
         });
     };
     return {
