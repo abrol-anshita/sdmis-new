@@ -5028,7 +5028,7 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerjoin',
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             'tmaUploadDateGreaterThanEqualTo' => '2024-11-10',
-            'tmaUploadDateLessThanEqualTo' => '2025-04-30',
+            'tmaUploadDateLessThanEqualTo' => '2025-08-30',
             'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
@@ -5090,7 +5090,7 @@ class Student extends BaseStudent implements IdentityInterface
             'regionalCode' => $regionalCode,
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             'tmaUploadDateGreaterThanEqualTo' => '2024-11-10',
-            'tmaUploadDateLessThanEqualTo' => '2025-04-30',
+            'tmaUploadDateLessThanEqualTo' => '2025-08-30',
             'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             
             'groupBy' => ['student.regional_code','regional.name','study_center.code', 'study_center.name'],
@@ -5788,6 +5788,35 @@ class Student extends BaseStudent implements IdentityInterface
              $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
              
             \common\models\StudentFee::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        // Deleting Transaction & Transaction Details
+        $transactions = \common\models\Transaction::findByStudentId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => 'all'
+        ]);
+        $data['transaction'] = [];
+        $data['transaction_details'] = [];
+        if (!empty($transactions)) {
+            $data['transaction'] = \yii\helpers\ArrayHelper::toArray($transactions);
+            foreach ($transactions as $transaction) {
+                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transaction->id, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'resultCount' => 'all'
+                ]);
+                if (!empty($transactionDetails)) {
+                    foreach ($transactionDetails as $transactionDetail) {
+                        $data['transaction_details'][] = \yii\helpers\ArrayHelper::toArray($transactionDetail);
+                        \common\models\TransactionDetail::deleteAll('transaction_id =:transactionId', [':transactionId' => $transactionDetail->transaction_id]);
+                    }
+                }
+            }
+            
+            // Transaction Modified Date
+            $tempModified = array_column($data['transaction'] , 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            
+            \common\models\Transaction::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
         // Deleting Exam On Demand
