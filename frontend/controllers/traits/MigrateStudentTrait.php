@@ -99,19 +99,13 @@ trait MigrateStudentTrait
             throw new \components\exceptions\AppException('Missing Required Parameters.');
         }
 
-        try{
-            $deleteRecord = Student::deleteSingle($postData['id']);
-        }
-        catch (\Exception $ex) {
-            throw new  \components\exceptions\AppException("Some issue occured while deleting record.");
-        }
-        if($deleteRecord){
-            return \components\Helper::outputJsonResponse(
-            [
-                'success' => 1,
-                'message' => 'Record Deleted Successfully'
-            ]);
-        }
+        Student::deleteSingle($postData['id']);
+        return \components\Helper::outputJsonResponse(
+        [
+            'success' => 1,
+            'message' => 'Record Deleted Successfully'
+        ]);
+        
     }
 
     private function _copyBasicDetails($studentModel, $studentExistingData, $params = [])
