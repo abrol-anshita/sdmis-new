@@ -240,7 +240,7 @@ class EserviceController extends AppController
             || (in_array(Yii::$app->student->identity->previous_qualification_id, array(\common\models\ListType::PREV_QUAL_XII, \common\models\ListType::PREV_QUAL_MORE_XII)) && $courseCode == \common\models\Course::SENIOR_SECONDARY && $previous_qualification_status == \common\models\Student::PREVIOS_QUAL_STATUS_PASS)
         ) {
             $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode);
-        } else if (Yii::$app->student->identity->part_admission == \common\models\ListType::PART_ADMISSION_YES) {
+        } else if (Yii::$app->student->identity->part_admission == 1) {
             $courseMaxSubjects = \common\models\Course::getCoursePartAdmissionMaxSubjects($courseCode);
         } else {
             $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($courseCode);
