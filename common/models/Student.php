@@ -5774,6 +5774,35 @@ class Student extends BaseStudent implements IdentityInterface
             \common\models\StudentFee::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
+        // Deleting Transaction & Transaction Details
+        $transactions = \common\models\Transaction::findByStudentId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => 'all'
+        ]);
+        $data['transaction'] = [];
+        $data['transaction_details'] = [];
+        if (!empty($transactions)) {
+            $data['transaction'] = \yii\helpers\ArrayHelper::toArray($transactions);
+            foreach ($transactions as $transaction) {
+                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transaction->id, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'resultCount' => 'all'
+                ]);
+                if (!empty($transactionDetails)) {
+                    foreach ($transactionDetails as $transactionDetail) {
+                        $data['transaction_details'][] = \yii\helpers\ArrayHelper::toArray($transactionDetail);
+                        \common\models\TransactionDetail::deleteAll('transaction_id =:transactionId', [':transactionId' => $transactionDetail->transaction_id]);
+                    }
+                }
+            }
+            
+            // Transaction Modified Date
+            $tempModified = array_column($data['transaction'] , 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            
+            \common\models\Transaction::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
         // Deleting Exam On Demand
         $examsOnDemand = \common\models\ExamOnDemand::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
