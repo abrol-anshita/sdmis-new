@@ -5012,7 +5012,7 @@ class Student extends BaseStudent implements IdentityInterface
             'joinRegional' => 'innerjoin',
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             'tmaUploadDateGreaterThanEqualTo' => '2024-11-10',
-            'tmaUploadDateLessThanEqualTo' => '2025-04-30',
+            'tmaUploadDateLessThanEqualTo' => '2025-08-30',
             'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
@@ -5074,7 +5074,7 @@ class Student extends BaseStudent implements IdentityInterface
             'regionalCode' => $regionalCode,
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
             'tmaUploadDateGreaterThanEqualTo' => '2024-11-10',
-            'tmaUploadDateLessThanEqualTo' => '2025-04-30',
+            'tmaUploadDateLessThanEqualTo' => '2025-08-30',
             'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             
             'groupBy' => ['student.regional_code','regional.name','study_center.code', 'study_center.name'],
