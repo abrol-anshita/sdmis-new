@@ -61,7 +61,7 @@ else {
                                 <li class="adm-c-readOnly__screen__container__list">
                                     <div class="field-label">Name</div>
                                     <div class="field-value">
-                                    <?= $student['NAME'] ?>
+                                    <?= $student['name'] ?>
                                     </div>
                                 </li>
                                 <li class="adm-c-readOnly__screen__container__list">
@@ -73,7 +73,7 @@ else {
                                 <li class="adm-c-readOnly__screen__container__list">
                                     <div class="field-label">Mother Name</div>
                                     <div class="field-value">
-                                    <?= $student['MNAME'] ?>
+                                    <?= $student['mNAME'] ?>
                                     </div>
                                 </li>
                                 <li class="adm-c-readOnly__screen__container__list">

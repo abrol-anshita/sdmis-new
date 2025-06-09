@@ -88,6 +88,26 @@ trait MigrateStudentTrait
         }
     }
 
+    public function actionDeleteUnpaidStudent()
+    {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request !!');
+        }
+        $postData = Yii::$app->request->post();
+
+        if (empty($postData['id'])) {
+            throw new \components\exceptions\AppException('Missing Required Parameters.');
+        }
+
+        Student::deleteSingle($postData['id']);
+        return \components\Helper::outputJsonResponse(
+        [
+            'success' => 1,
+            'message' => 'Record Deleted Successfully'
+        ]);
+        
+    }
+
     private function _copyBasicDetails($studentModel, $studentExistingData, $params = [])
     {
         if ($studentExistingData->stream_code == Stream::STREAM_5CODE) {
@@ -617,8 +637,9 @@ trait MigrateStudentTrait
                 $masterNameCheck = Student::findByMasterName($studentModel->master_name);
                 if(!empty($masterNameCheck) && count($masterNameCheck) > 0){
                     
-                    $exception = 'Student Name:-'.$studentModel->name. "\n Father Name:-".$studentModel->father_name. "\n Mother Name:- ".$studentModel->mother_name . "\n Academic Year:-".$this->_studentModel->academic_year_code. "\n Course:-". Course::getNameByCode($this->_studentModel->course_code). "\n Stream:-".$this->_studentModel->stream_code. " \n Block:-". Block::getNameByCode($this->_studentModel->block_code). "\n Student Id:-".$this->_studentModel->id. "\n Referance Number:-".$this->_studentModel->reference_no. "\n Enrollment No:-".$this->_studentModel->enrollment_no. "\n Application Status:-".$this->_studentModel->application_status ;
-                    throw new \components\exceptions\AppException("".$exception ,0,0,null,false,"Warning: Duplicate Master Name Exist \n Details: \n");
+                    // $exception = 'Student Name:-'.$studentModel->name. "\n Father Name:-".$studentModel->father_name. "\n Mother Name:- ".$studentModel->mother_name . "\n Academic Year:-".$this->_studentModel->academic_year_code. "\n Course:-". Course::getNameByCode($this->_studentModel->course_code). "\n Stream:-".$this->_studentModel->stream_code. " \n Block:-". Block::getNameByCode($this->_studentModel->block_code). "\n Student Id:-".$this->_studentModel->id. "\n Referance Number:-".$this->_studentModel->reference_no. "\n Enrollment No:-".$this->_studentModel->enrollment_no. "\n Application Status:-".$this->_studentModel->application_status ;
+                    // throw new \components\exceptions\AppException("".$exception ,0,0,null,false,"Warning: Duplicate Master Name Exist \n Details: \n");
+                    return $this->render('/registration/partials/_duplicate-student-modal', ['studentModel' => $studentModel, 'showBackBtn' => true]);
                 }
                 if (!$studentModel->validate()) {
                     
