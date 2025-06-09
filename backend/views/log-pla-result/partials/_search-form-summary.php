@@ -71,6 +71,19 @@ $showSearchCls = "";
              <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                      <?=
+                        $form->field($model, 'status', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(result\models\LogPlaResultApi::getLogResultPlaStatusArr(), ['class' => 'chzn-select', 'prompt' => 'Select Status']
+                        )->label(FALSE)
+                     ?>
+                  </div>
+             </div>
+        </div>
+        <div class="form-grider cop-form design1">
+             <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                     <?=
                         $form->field($model, 'district', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
@@ -96,7 +109,8 @@ $showSearchCls = "";
         
         <div class="action-button">
             <div class="adm-c-button cml-10">
-            <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+                <a href="/log-pla-result/summary" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
             </div>
         </diV>
      

@@ -10,7 +10,7 @@ use \yii\helpers\Url;
 $this->title = 'Log PLA Result Manager';
 $url =  Url::toRoute(['stream/save']);
 $noDataClass = ($dataProvider && $dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Setup', 'url' => Url::toRoute(['location/add-country'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
@@ -158,7 +158,7 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                         'header' => 'ACTION',
                                         'class' => 'yii\grid\ActionColumn',
                                         'template' => $actions,
-                                        'visible' => Yii::$app->user->can(AuthItem::RESULT_CORRECTION_EDIT)  ,
+                                        'visible' => Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)  ,
                                         'template' => '<div class="action-bars dropdown show"><a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a><ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">{approve}{reject}{view}</ul></div>',
                                         'buttons' => [
                                             'approve' => function ($url, $model, $key) {

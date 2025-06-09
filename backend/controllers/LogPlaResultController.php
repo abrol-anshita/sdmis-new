@@ -43,6 +43,7 @@ class LogPlaResultController extends AdminController
         }
 
         $searchModel = new \result\models\search\LogPlaResultApiSearch();
+        $searchModel->scenario = \result\models\search\LogPlaResultApiSearch::SCENARIO_SUMMARY;
         $queryParams = \Yii::$app->request->queryParams;
         $dataProvider = null;
         if (is_array($queryParams) && isset($queryParams['LogPlaResultApiSearch']) && !empty($queryParams['LogPlaResultApiSearch']['exam_year'])  && !empty($queryParams['LogPlaResultApiSearch']['exam_month']) && !empty($queryParams['LogPlaResultApiSearch']['exam_date']) && !empty($queryParams['LogPlaResultApiSearch']['state'])) {
@@ -66,6 +67,7 @@ class LogPlaResultController extends AdminController
         }
 
         $searchModel = new \result\models\search\LogPlaResultApiSearch();
+        $searchModel->scenario = \result\models\search\LogPlaResultApiSearch::SCENARIO_LIST;
         $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
 
         return $this->render('index', [

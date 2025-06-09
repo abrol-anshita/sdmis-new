@@ -26,6 +26,9 @@ class LogPlaResultApiSearch extends LogPlaResultApi
     public $state;
     public $district;
 
+    const SCENARIO_SUMMARY = 'summary';
+    const SCENARIO_LIST = 'list';
+
     /**
      * @inheritdoc
      */
@@ -33,9 +36,21 @@ class LogPlaResultApiSearch extends LogPlaResultApi
     {
         return [
             [['search', 'state', 'district', 'exam_month', 'exam_date', 'status_key'], 'string'],
-            [['search', 'exam_year', 'exam_month', 'exam_date', 'state'], 'required'],
-            [['status', 'exam_year'], 'number']
+            [['search', 'exam_year', 'exam_month', 'exam_date', 'state'], 'required', 'on' => self::SCENARIO_SUMMARY],
+            [['exam_year'], 'number'],
+            [['status'], 'integer', 'skipOnEmpty' => false],
+
+            // [['status'], 'in', 'range' => LogPlaResultApi::getLogResultPlaStatusArr(), 'strict' => true]
+
         ];
+    }
+
+    public function scenarios()
+    {
+        $scenarios = parent::scenarios();
+        $scenarios[self::SCENARIO_SUMMARY] = ['exam_year', 'exam_month', 'exam_date', 'state', 'status', 'district'];
+        $scenarios[self::SCENARIO_LIST] = ['exam_year', 'exam_month', 'exam_date', 'state', 'status', 'district', 'status_key'];
+        return $scenarios;
     }
 
     /**
@@ -91,7 +106,7 @@ class LogPlaResultApiSearch extends LogPlaResultApi
             $query->andWhere('log_pla_result_api.exam_date = :examDate', [':examDate' => $examDate]);
         }
 
-        if (!empty($this->status)) {
+        if ($this->status !== NULL) {
             $query->andWhere('log_pla_result_api.status = :status', [':status' => $this->status]);
         }
 
@@ -151,10 +166,14 @@ class LogPlaResultApiSearch extends LogPlaResultApi
         if (!empty($this->district)) {
             $query->andWhere('log_pla_result_api.district = :district', [':district' => $this->district]);
         }
+        
+        if ($this->status !== NULL) {
+            $query->andWhere('log_pla_result_api.status = :status', [':status' => $this->status]);
+        }
 
-        $models = $query->groupBy(['exam_year', 'exam_month', 'exam_date', 'state', 'district'])
-            ->asArray()
-            ->all();
+        $query->groupBy(['exam_year', 'exam_month', 'exam_date', 'state', 'district']);
+        
+        $models = $query->asArray()->all();
 
         // echo '<pre>'; print_r($models); die;
 

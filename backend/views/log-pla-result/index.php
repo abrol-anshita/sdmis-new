@@ -3,6 +3,7 @@
 use common\models\AuthItem;
 use common\models\location\District;
 use common\models\location\State;
+use components\Helper;
 use result\models\LogPlaResultApi;
 use yii\helpers\Html;
 use yii\grid\GridView;
@@ -47,14 +48,14 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
     }
     .table thead th:nth-child(2), .table tbody td:nth-child(2) {
         position: sticky;
-        left: 3%;
+        left: 0;
         background: white; /* Needed to hide overlap */
         z-index: 2;
         box-shadow: 2px 0 2px rgba(0, 0, 0, 0.1);
     }
     .table thead th:nth-child(3), .table tbody td:nth-child(3) {
         position: sticky;
-        left: 6%;
+        left: 0;
         background: white; /* Needed to hide overlap */
         z-index: 2;
         box-shadow: 2px 0 2px rgba(0, 0, 0, 0.1);
@@ -177,6 +178,9 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                         'attribute' => 'mobile',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model) {
+                                            return Helper::mobileMasking($model->mobile);
+                                        }
                                     ],
                                     [
                                         'attribute' => 'state',
@@ -196,6 +200,7 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                     ],
                                     [
                                         'attribute' => 'marks_status',
+                                        'label' => 'Result Status',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model) {
@@ -257,7 +262,7 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                         'header' => 'ACTION',
                                         'class' => 'yii\grid\ActionColumn',
                                         'template' => $actions,
-                                        'visible' => Yii::$app->user->can(AuthItem::RESULT_CORRECTION_EDIT)  ,
+                                        'visible' => Yii::$app->user->can(AuthItem::LOG_PLA_RESULT)  ,
                                         'template' => '<div class="action-bars dropdown show"><a data-toggle="dropdown" class="dropdown-toggle" href="javascript:;" aria-expanded="false"><div class="action-bars__label"> <span class="icon fa fa-cog"></span> Action</div></a><ul class="dropdown-menu dropdown-withArrow dropdown-menu-right">{approve}{reject}{view}</ul></div>',
                                         'buttons' => [
                                             'approve' => function ($url, $model, $key) {

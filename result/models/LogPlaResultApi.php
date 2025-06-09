@@ -343,4 +343,11 @@ class LogPlaResultApi extends BaseLogPlaResultApi
         }
         return $dropDownArr;
     }
+
+    public static function getResultPlaDashboardData($params = []) 
+    {
+
+        $params['selectCols'] = ['SUM(status='.LogPlaResultApi::STATUS_APPROVED.') as approved', 'SUM(status='.LogPlaResultApi::STATUS_REJECTED.') as rejected', 'SUM(status='.LogPlaResultApi::STATUS_PENDING.') as pending'];
+        return self::findByParams($params);
+    }
 }

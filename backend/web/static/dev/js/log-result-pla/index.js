@@ -54,7 +54,7 @@ var LogResultPlaController = (function ($) {
                     }
 
                     idEncrypted = CryptoJS.AES.encrypt(id.toString(), encriptionKey).toString();
-                    actionEncrypted = CryptoJS.AES.encrypt(action, encriptionKey).toString();
+                    actionEncrypted = CryptoJS.AES.encrypt(action.toString(), encriptionKey).toString();
                     messageEncrtypted = CryptoJS.AES.encrypt(message, encriptionKey).toString();
                     
                     var url = baseHttpPath + '/log-pla-result/update-status';
