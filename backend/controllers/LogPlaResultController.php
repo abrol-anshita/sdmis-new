@@ -109,13 +109,14 @@ class LogPlaResultController extends AdminController
      */
     public function actionUpdateStatus()
     {
+        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         ini_set("memory_limit", "-1");
         set_time_limit(0);
 
         try {
-            if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
+            // if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-            }
+            // }
 
             $postParams = Yii::$app->request->post();
 
@@ -183,9 +184,9 @@ class LogPlaResultController extends AdminController
         set_time_limit(0);
 
         try {
-            if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
+            // if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-            }
+            // }
 
             $postParams = Yii::$app->request->post();
 
