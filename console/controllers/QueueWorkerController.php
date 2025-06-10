@@ -1,4 +1,5 @@
 <?php
+
 namespace console\controllers;
 
 use Yii;
@@ -14,71 +15,70 @@ class QueueWorkerController extends \yii\console\Controller
     const JOB_ERROR = 0;
     const JOB_SUCCESS = 1;
     const MAX_COUNT_GC = 100; //To avoid memory leaks, the process will exist after MAX_COUNT_GC executions
-    
+
     public function actionIndex()
     {
         $gcCounter = 0;
-        while(TRUE) {
-            
+        while (TRUE) {
+
             //Retrive a message/job from queue. there is a long polling of 15 seconds enabled at queue level.
             $result = Yii::$app->amazonSqs->receiveMessages();
-            
+
             //lets close the db connection after getting the messags
             Yii::$app->db->close();
-            
+
             //increasing the number of times a process has executed.
             $gcCounter++;
-            
-            if(isset($result['Messages']) && !empty($result['Messages'])) {
+
+            if (isset($result['Messages']) && !empty($result['Messages'])) {
                 $messages = $result['Messages'];
                 foreach ($messages as $message) {
-                    if(!isset($message['MessageId']) || empty($message['Body'])) {
+                    if (!isset($message['MessageId']) || empty($message['Body'])) {
                         continue;
                     }
-                    
+
                     $messageId = $message['MessageId'];
                     $receiptHandle = $message['ReceiptHandle']; // Required to delete a message
                     $body = \yii\helpers\Json::decode($message['Body']);
-                    
-                    if(!isset($body['tubeName']) || empty($body['tubeName'])) {
+
+                    if (!isset($body['tubeName']) || empty($body['tubeName'])) {
                         continue;
                     }
-                    
+
                     $tube = $body['tubeName'];
                     $beanstalkJobId = $body['beanstalkJobId'];
 
                     try {
-                        
+
                         //Check job is in waiting condition
                         $checkBeanstalkCount = 0;
-                        while($checkBeanstalkCount < 3) {
+                        while ($checkBeanstalkCount < 3) {
                             $beanstalkJobArr = BeanstalkJob::getJobByBeanstalkID($beanstalkJobId);
-                            if(empty($beanstalkJobArr) && $beanstalkJobId > 0) {
-                                sleep(2);                                
+                            if (empty($beanstalkJobArr) && $beanstalkJobId > 0) {
+                                sleep(2);
                                 $checkBeanstalkCount++;
-                            } 
-                            else {
+                            } else {
                                 break;
                             }
-                        }                        
-                        
+                        }
+
                         //Delete from amazon if db record absent, or job has error, or job is completed
-                        if(empty($beanstalkJobArr) || $beanstalkJobArr['is_completed'] == BeanstalkJob::JOB_ERROR || $beanstalkJobArr['is_completed'] == BeanstalkJob::JOB_COMPLETED) {
-                            if(isset($receiptHandle) && !empty($receiptHandle)) {
+                        if (empty($beanstalkJobArr) || $beanstalkJobArr['is_completed'] == BeanstalkJob::JOB_ERROR || $beanstalkJobArr['is_completed'] == BeanstalkJob::JOB_COMPLETED) {
+                            if (isset($receiptHandle) && !empty($receiptHandle)) {
                                 Yii::$app->amazonSqs->deleteMessage($receiptHandle);
                             }
                             continue;
                         }
                         //Job is in process && created less then 15 mins ago then skip
-                        if($beanstalkJobArr['is_completed'] == BeanstalkJob::JOB_IN_PROCESS &&  time() < ($beanstalkJobArr['created_at'] + 15 * 60) ) {
+                        if ($beanstalkJobArr['is_completed'] == BeanstalkJob::JOB_IN_PROCESS &&  time() < ($beanstalkJobArr['created_at'] + 15 * 60)) {
                             continue;
                         }
-                        
+
                         //Update job to in process
                         BeanstalkJob::setJobInProcess($messageId, $beanstalkJobId);
-                        
+
                         //Execute specific worker based on tube
-                        switch($tube) {
+                        switch ($tube) {
                             case BeanstalkJob::PAYMENT_SCHEDULER:
                                 self::processScheduler($body, $messageId);
                                 break;
@@ -115,35 +115,36 @@ class QueueWorkerController extends \yii\console\Controller
                             case BeanstalkJob::STUDENT_DELETE:
                                 self::processStudentDeleteScheduler($body, $messageId);
                                 break;
+                            case BeanstalkJob::BULK_RESULT_PLA_UPDATE_SCHEDULER:
+                                self::processBulkResultPlaUpdateScheduler($body, $messageId);
+                                break;
                             default:
                                 throw new \components\exceptions\LogException("Invalid SQS Queue Message Tube Name : " . $tube);
                         }
-                    } 
-                    catch (\Exception $ex) {
+                    } catch (\Exception $ex) {
                         BeanstalkJob::appendJobLog($messageId, $beanstalkJobId, $ex->getMessage());
                         BeanstalkJob::setJobAsError($messageId, $beanstalkJobId);
                     }
 
                     //Delete a message, deletion is mandatory else message will be returned again & again
                     //NOTE: message will never be deleted by amazon                    
-                    if(isset($receiptHandle) && !empty($receiptHandle)) {
+                    if (isset($receiptHandle) && !empty($receiptHandle)) {
                         Yii::$app->amazonSqs->deleteMessage($receiptHandle);
                     }
-                    
+
                     //lets close the db connection if any model opened any connection
                     Yii::$app->db->close();
                 }
-            }
-            else if(Yii::$app->amazonSqs->error !== null) {
+            } else if (Yii::$app->amazonSqs->error !== null) {
                 throw new \components\exceptions\LogException("SQS Queue Error : " . Yii::$app->amazonSqs->error);
             }
-            
-            if($gcCounter >= self::MAX_COUNT_GC) {
+
+            if ($gcCounter >= self::MAX_COUNT_GC) {
                 break;
             }
         }
     }
-    
+
     private static function processScheduler($data, $jobId)
     {
         if (empty($data) || empty($jobId)) {
@@ -153,7 +154,7 @@ class QueueWorkerController extends \yii\console\Controller
         if (!isset($data['transactionData']) || empty($data['transactionData'])) {
             return self::JOB_ERROR;
         }
-        
+
         if (!isset($data['paymentApi']) || empty($data['paymentApi'])) {
             return self::JOB_ERROR;
         }
@@ -167,13 +168,12 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
             return self::JOB_ERROR;
         }
-        
+
         return self::JOB_SUCCESS;
     }
 
@@ -186,7 +186,7 @@ class QueueWorkerController extends \yii\console\Controller
         if (!isset($data['transactionData']) || empty($data['transactionData'])) {
             return self::JOB_ERROR;
         }
-        
+
         if (!isset($data['paymentApi']) || empty($data['paymentApi'])) {
             return self::JOB_ERROR;
         }
@@ -200,16 +200,15 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
             return self::JOB_ERROR;
         }
-        
+
         return self::JOB_SUCCESS;
     }
-    
+
     private static function processStudentScheduler($data, $jobId)
     {
         if (empty($data) || empty($jobId)) {
@@ -230,8 +229,7 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
             return self::JOB_ERROR;
@@ -239,7 +237,7 @@ class QueueWorkerController extends \yii\console\Controller
 
         return self::JOB_SUCCESS;
     }
-    
+
     private static function processUploadedResultFile($data, $jobId)
     {
         if (empty($data) || empty($jobId)) {
@@ -260,8 +258,7 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
             return self::JOB_ERROR;
@@ -269,7 +266,7 @@ class QueueWorkerController extends \yii\console\Controller
 
         return self::JOB_SUCCESS;
     }
-    
+
     private static function processUploadedOdeAwardFile($data, $jobId)
     {
         if (empty($data) || empty($jobId)) {
@@ -290,8 +287,7 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
             return self::JOB_ERROR;
@@ -299,7 +295,7 @@ class QueueWorkerController extends \yii\console\Controller
 
         return self::JOB_SUCCESS;
     }
-    
+
     private static function processTransactionRefund($data, $jobId)
     {
         if (empty($data) || empty($jobId)) {
@@ -320,8 +316,7 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
             return self::JOB_ERROR;
@@ -350,8 +345,7 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
             return self::JOB_ERROR;
@@ -380,8 +374,7 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
             return self::JOB_ERROR;
@@ -409,8 +402,7 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
             return self::JOB_ERROR;
@@ -418,7 +410,7 @@ class QueueWorkerController extends \yii\console\Controller
 
         return self::JOB_SUCCESS;
     }
-    
+
     private static function processBulkPaymentScheduler($data, $jobId)
     {
         if (empty($data) || empty($jobId)) {
@@ -428,7 +420,7 @@ class QueueWorkerController extends \yii\console\Controller
         if (!isset($data['transactionData']) || empty($data['transactionData'])) {
             return self::JOB_ERROR;
         }
-        
+
         if (!isset($data['paymentApi']) || empty($data['paymentApi'])) {
             return self::JOB_ERROR;
         }
@@ -442,13 +434,12 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $sqsJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $sqsJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $sqsJobId);
             return self::JOB_ERROR;
         }
-        
+
         return self::JOB_SUCCESS;
     }
 
@@ -461,7 +452,7 @@ class QueueWorkerController extends \yii\console\Controller
         if (!isset($data['bookStatusData']) || empty($data['bookStatusData'])) {
             return self::JOB_ERROR;
         }
-        
+
         if (!isset($data['bookStatusApi']) || empty($data['bookStatusApi'])) {
             return self::JOB_ERROR;
         }
@@ -475,16 +466,15 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $sqsJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $sqsJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $sqsJobId);
             return self::JOB_ERROR;
         }
-        
+
         return self::JOB_SUCCESS;
     }
-    
+
     private static function processStudentDeleteScheduler($data, $jobId)
     {
         if (empty($data) || empty($jobId)) {
@@ -504,8 +494,7 @@ class QueueWorkerController extends \yii\console\Controller
                 return self::JOB_ERROR;
             }
             BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
             BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
             return self::JOB_ERROR;
@@ -513,5 +502,56 @@ class QueueWorkerController extends \yii\console\Controller
 
         return self::JOB_SUCCESS;
     }
-   
+
+    /**
+     * Processes a bulk PLA result update job via scheduler.
+     *
+     * This method validates the input data and job ID, then uses the LogPlaResultApi
+     * class to process the provided PLA result data. It updates the job status
+     * accordingly using the BeanstalkJob queue management system.
+     *
+     * @param array $data   The job payload data, expected to include 'resultData' and optionally 'beanstalkJobId'.
+     * @param int   $jobId  The unique job identifier for the scheduler system.
+     *
+     * @return int Returns JOB_SUCCESS if processed successfully, or JOB_ERROR on failure.
+     */
+    private function processBulkResultPlaUpdateScheduler($data, $jobId)
+    {
+        // Validate input data and job ID
+        if (empty($data) || empty($jobId)) {
+            return self::JOB_ERROR;
+        }
+
+        // Check if 'resultData' is present and non-empty
+        if (!isset($data['resultData']) || empty($data['resultData'])) {
+            return self::JOB_ERROR;
+        }
+
+        // Retrieve optional Beanstalk job ID from data
+        $beanstalkJobId = isset($data['beanstalkJobId']) ? $data['beanstalkJobId'] : NULL;
+
+        try {
+            // Create a new instance of the result API model
+            $logPlaResultApi = new \result\models\LogPlaResultApi();
+
+            // Attempt to process the PLA result data
+            if (!$logPlaResultApi->processLogPlaResultApiScheduler($data['resultData'])) {
+                // If processing fails, mark job as error and log the failure reason
+                BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+                BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $logPlaResultApi->schedulerJobError);
+                return self::JOB_ERROR;
+            }
+
+            // Mark job as successfully completed
+            BeanstalkJob::setJobAsCompleted($jobId, $beanstalkJobId);
+        } catch (\Exception $ex) {
+            // On exception, log the error and mark job as failed
+            BeanstalkJob::appendJobLog($jobId, $beanstalkJobId, $ex->getMessage());
+            BeanstalkJob::setJobAsError($jobId, $beanstalkJobId);
+            return self::JOB_ERROR;
+        }
+
+        // Job processed successfully
+        return self::JOB_SUCCESS;
+    }
 }

@@ -67,6 +67,7 @@ class AuthItem extends BaseAuthItem
     const ROLE_RESULT_MANAGER = 'ROLE_RESULT_MANAGER';
     const ROLE_ADMIN_VIEW = 'ADMIN_VIEW';
     const ROLE_AGNIVEER_VERIFIER = 'ROLE_AGNIVEER_VERIFIER';
+    const ROLE_RESULT_PLA_ADMIN = 'RESULT_PLA_ADMIN';
 
     const IS_SYSTEM_NO = 0;
     const IS_SYSTEM_YES = 1;
@@ -811,6 +812,8 @@ class AuthItem extends BaseAuthItem
     const LOG_PLA_RESULT_ADD = 'LOG_PLA_RESULT_ADD';
     const LOG_PLA_RESULT_EDIT = 'LOG_PLA_RESULT_EDIT';
     const LOG_PLA_RESULT_DELETE = 'LOG_PLA_RESULT_DELETE';
+    const LOG_PLA_RESULT_VIEW_BULK = 'LOG_PLA_RESULT_VIEW_BULK';
+    const LOG_PLA_RESULT_EDIT_BULK = 'LOG_PLA_RESULT_EDIT_BULK';
 
     public $userCount;
  
@@ -1628,12 +1631,7 @@ class AuthItem extends BaseAuthItem
         $permission = [
             self::STUDENT_RESULT => 'STUDENT RESULT',
             self::STUDENT_RESULT_VIEW => 'STUDENT RESULT VIEW',
-            self::STUDENT_RESULT_EXPORT => 'STUDENT RESULT EXPORT',
-            self::LOG_PLA_RESULT => 'LOG PLA RESULT',
-            self::LOG_PLA_RESULT_ADD => 'LOG PLA RESULT ADD',
-            self::LOG_PLA_RESULT_EDIT => 'LOG PLA RESULT EDIT',
-            self::LOG_PLA_RESULT_DELETE => 'LOG PLA RESULT DELETE',
-            self::LOG_PLA_RESULT_VIEW => 'LOG PLA RESULT VIEW',
+            self::STUDENT_RESULT_EXPORT => 'STUDENT RESULT EXPORT'
         ];
 
         return !empty($key) ? $permission[$key] : $permission;
@@ -2015,12 +2013,15 @@ class AuthItem extends BaseAuthItem
                 self::MODULE_TOC_MANAGER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_TOC_MANAGER))),
                 self::TOC_MANAGER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::TOC_MANAGER_APPROVED_STUDENTS))),
             ],
-            self::MODULE_VERIFIER => [
-                self::MODULE_VERIFIER => ucwords(strtolower(str_replace('_', ' ', self::MODULE_VERIFIER))),
-                self::VERIFIER_APPROVED_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_APPROVED_STUDENTS))),
-                self::VERIFIER_UNPAID_STUDENTS => ucwords(strtolower(str_replace('_', ' ', self::VERIFIER_UNPAID_STUDENTS))),
-            ],           
-                       
+            self::LOG_PLA_RESULT => [
+                self::LOG_PLA_RESULT => ucwords(strtolower(str_replace('_', ' ', self::LOG_PLA_RESULT))),
+                self::LOG_PLA_RESULT_VIEW => ucwords(strtolower(str_replace('_', ' ', self::LOG_PLA_RESULT_VIEW))),
+                self::LOG_PLA_RESULT_ADD => ucwords(strtolower(str_replace('_', ' ', self::LOG_PLA_RESULT_ADD))),
+                self::LOG_PLA_RESULT_EDIT => ucwords(strtolower(str_replace('_', ' ', self::LOG_PLA_RESULT_EDIT))),
+                self::LOG_PLA_RESULT_DELETE => ucwords(strtolower(str_replace('_', ' ', self::LOG_PLA_RESULT_DELETE))),
+                self::LOG_PLA_RESULT_VIEW_BULK => ucwords(strtolower(str_replace('_', ' ', self::LOG_PLA_RESULT_VIEW_BULK))),
+                self::LOG_PLA_RESULT_EDIT_BULK => ucwords(strtolower(str_replace('_', ' ', self::LOG_PLA_RESULT_EDIT_BULK))),
+            ],                     
         ];
 
         return !empty($key) ? $permission[$key] : $permission;

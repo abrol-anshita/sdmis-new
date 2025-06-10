@@ -103,8 +103,10 @@ class AdminSidebarWidget extends Widget
             $this->DevRoleMenu();
         }else if (Yii::$app->user->hasAdminViewRole()) {
             $this->AdminViewRoleMenu();
-        }else if (Yii::$app->user->hasAgniveerVerifierRole()) {
+        } else if (Yii::$app->user->hasAgniveerVerifierRole()) {
             $this->AgniveerVerifierRoleMenu();
+        } else if (Yii::$app->user->hasResultPlaAdminRole()) {
+            $this->resultPlaAdminRoleMenu();
         }
         
 
@@ -4433,6 +4435,27 @@ class AdminSidebarWidget extends Widget
             'name' => 'Award Entry Agniveer',
         ];
         }
+        return $this->menu;
+    }
+
+    public function resultPlaAdminRoleMenu() {
+        $this->menu['log_result_pla'] = [
+            'icon' => 'fa fa-list',
+            'url' => Url::toRoute(['/log-pla-result/index']),
+            'name' => 'Log Result PLA',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/log-pla-result/summary']),
+                    'name' => 'Summary',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/log-pla-result/index']),
+                    'name' => 'List',
+                ],
+            ]
+        ];
         return $this->menu;
     }
 }

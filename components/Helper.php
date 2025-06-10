@@ -381,6 +381,9 @@ class Helper
 
     public static function mask($str, $start = 0, $length = null)
     {
+        if (empty($str)) {
+            return $str;
+        }
         $mask = preg_replace("/\S/", "*", $str);
         if (is_null($length)) {
             $mask = substr($mask, $start);

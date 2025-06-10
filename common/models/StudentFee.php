@@ -38,6 +38,7 @@ class StudentFee extends BaseStudentFee
     const PAYMENT_MODE_CSC_WALLET = 'CSC';
     const PAYMENT_MODE_BOI = 'BOI';
     const PAYMENT_MODE_CCAVENUE = 'CCAVENUE';
+    const PAYMENT_MODE_BLEAP = 'BLEAP';
 
     public $enrollment_no;
 
@@ -672,7 +673,7 @@ class StudentFee extends BaseStudentFee
         }
     }
 
-    public static function addFees($feesData = [], $studentModel)
+    public static function addFees($feesData, $studentModel)
     {
         if (empty($feesData)) {
             throw new \components\exceptions\AppException('No fee data found !!');

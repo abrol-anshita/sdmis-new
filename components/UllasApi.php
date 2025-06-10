@@ -15,8 +15,10 @@ use Yii;
  */
 class UllasApi extends \yii\base\Component
 {
-    private $apiUrl = 'https://ts.sdms.nic.in/nadmin/api/v1/nios/learners/';
-    private $XAuthorizationToken = '911dba590f7996acc66532e1908fabd6719f09a2e259317924980ca43c7d3edc';
+    // private $apiUrl = 'https://ts.sdms.nic.in/nadmin/api/v1/nios/learners/';
+    private $apiUrl = 'https://ts.sdms.nic.in/nilpapi/api/v1/nios/ack';
+    // private $XAuthorizationToken = '911dba590f7996acc66532e1908fabd6719f09a2e259317924980ca43c7d3edc';
+    private $XAuthorizationToken = 'DUfE6AMx5R17igB_OFwxteW6ZRV-yYwN';
     private $allowedApi = ['discrepancyRecords' => 'discrepancy-records'];
     public $error = '';
     public $studentModel;
@@ -103,25 +105,68 @@ class UllasApi extends \yii\base\Component
         return $resp;
     }
 
-    public function updateDiscrepancyRecords($params)
+    public function acknowledgeRecords($params)
     {
         // echo '<pre>'; print_r($params);die;
-        $apiUrl = $this->apiUrl . $this->allowedApi['discrepancyRecords'];
+        // $apiUrl = $this->apiUrl . $this->allowedApi['discrepancyRecords'];
+        $apiUrl = $this->apiUrl;
         $headers = [
             // 'Content-Type' => 'application/json',
             'X-Authorization-Token' => $this->XAuthorizationToken
         ];
+        
         $options = [
             'json' => $params
         ];
         
         $resp = $this->callApi('POST', $apiUrl, $headers, $options);
-        // echo '<pre>'; print_r($resp);die;
-
+        // print_r($resp);die;
         if (is_array($resp)) {
             if (isset($resp['data']) && is_array($resp['data']) && count($resp['data']) > 0) {
-                foreach ($resp['data'] as $row) {
-                    if (isset($row['nic_result_id']) && isset($row['errorMessage'])) {
+                $invalidRecords = @$resp['data']['invalidRecords'] ?? [];
+                $notFound = @$resp['data']['notFound'] ?? [];
+                $updated = @$resp['data']['updated'] ?? [];
+                $saveErrors = @$resp['data']['saveErrors'] ?? [];
+                foreach($updated as $row) {
+                    if (isset($row['nic_result_id'])) {
+                        $logPlaResultApiLog = LogPlaResultApi::findByNicResultId($row['nic_result_id'], [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'orderBy' => ['id' => SORT_DESC]
+                        ]);
+                        // print_r($logPlaResultApiLog); die;
+        
+                        if (empty($logPlaResultApiLog)) {
+                            $logPlaResultApiLog = new LogPlaResultApi();
+                            $logPlaResultApiLog->nic_result_id = $row['nic_result_id'];
+                        }
+        
+                        $logPlaResultApiLog->status = @$row['nios_status'];
+                        // $logPlaResultApiLog->mhtno = @$row['mhtno'];
+                        $logPlaResultApiLog->discrepancy_details = @$row['discrepancy_details'];
+                        // $logPlaResultApiLog->nic_api_error = (string) @$row['errorMessage'];
+                        $logPlaResultApiLog->save(true, ['mhtno', 'status', 'discrepancy_details', 'nic_api_error']);
+                    }
+                }
+                foreach($saveErrors as $row) {
+                    if (isset($row['record']) && isset($row['error'])) {
+                        $logPlaResultApiLog = LogPlaResultApi::findByNicResultId($row['record']['nic_result_id'], [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'orderBy' => ['id' => SORT_DESC]
+                        ]);
+        
+                        if (empty($logPlaResultApiLog)) {
+                            $logPlaResultApiLog = new LogPlaResultApi();
+                            $logPlaResultApiLog->nic_result_id = $row['record']['nic_result_id'];
+                        }
+        
+                        $logPlaResultApiLog->discrepancy_details = @$row['record']['discrepancy_details'];
+                        $logPlaResultApiLog->nic_api_error =  json_encode(@$row['error']);
+                        $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error']);
+                    }
+                }
+
+                foreach($invalidRecords as $row) {
+                    if (isset($row['nic_result_id'])) {
                         $logPlaResultApiLog = LogPlaResultApi::findByNicResultId($row['nic_result_id'], [
                             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                             'orderBy' => ['id' => SORT_DESC]
@@ -129,12 +174,33 @@ class UllasApi extends \yii\base\Component
         
                         if (empty($logPlaResultApiLog)) {
                             $logPlaResultApiLog = new LogPlaResultApi();
+                            $logPlaResultApiLog->nic_result_id = $row['nic_result_id'];
                         }
         
-                        $logPlaResultApiLog->nic_api_error = (string) $row['errorMessage'];
-                        $logPlaResultApiLog->save(true, ['nic_api_error']);
+                        $logPlaResultApiLog->discrepancy_details = @$row['discrepancy_details'];
+                        $logPlaResultApiLog->nic_api_error =  @$row['error'];
+                        $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error']);
                     }
                 }
+
+                foreach($notFound as $row) {
+                    if (isset($row['nic_result_id'])) {
+                        $logPlaResultApiLog = LogPlaResultApi::findByNicResultId($row['nic_result_id'], [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'orderBy' => ['id' => SORT_DESC]
+                        ]);
+        
+                        if (empty($logPlaResultApiLog)) {
+                            $logPlaResultApiLog = new LogPlaResultApi();
+                            $logPlaResultApiLog->nic_result_id = $row['nic_result_id'];
+                        }
+        
+                        $logPlaResultApiLog->discrepancy_details = @$row['discrepancy_details'];
+                        $logPlaResultApiLog->nic_api_error =  'Record Not Found';
+                        $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error']);
+                    }
+                }
+
                 return true;
             } elseif (isset($resp['message'])) {
                 $this->error = $resp['message'];

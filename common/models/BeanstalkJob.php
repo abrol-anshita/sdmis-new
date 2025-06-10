@@ -33,6 +33,7 @@ class BeanstalkJob extends BaseBeanstalkJob
     const BULK_PAYMENT_SCHEDULER = 'bulk-payment-scheduler';
     const BOOK_STATUS_SCHEDULER = 'book-status-scheduler';
     const STUDENT_DELETE = 'student-delete';
+    const BULK_RESULT_PLA_UPDATE_SCHEDULER = 'bulk-result-pla-update-scheduler';
     
     /**
      * @inheritdoc
@@ -239,5 +240,10 @@ class BeanstalkJob extends BaseBeanstalkJob
     public static function createStudentDeleteSchedulerJob($data)
     {
         return self::_createJob(self::STUDENT_DELETE, $data);
+    }
+
+    public static function createBulkResultPlaSchedulerJob($data)
+    {
+        return self::_createJob(self::BULK_RESULT_PLA_UPDATE_SCHEDULER, $data);
     }
 }
