@@ -109,7 +109,7 @@ $form = ActiveForm::begin([
                                                                                 Total Exam Fee
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($fee['examFees']) ? Student::currencySign($studentModel->admission_type) . $fee['examFees'] : ''; ?>
+                                                                                <?= !empty($fee['examFees']) ? Student::currencySign($studentModel->admission_type) . $fee['examFees'] : '0'; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -117,7 +117,7 @@ $form = ActiveForm::begin([
                                                                                 Online Processing Fee
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($fee['applicationFees']) ? Student::currencySign($studentModel->admission_type) . (int) $fee['applicationFees'] : ''; ?>
+                                                                                <?= !empty($fee['applicationFees']) ? Student::currencySign($studentModel->admission_type) . (int) $fee['applicationFees'] : '0'; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -139,6 +139,10 @@ $form = ActiveForm::begin([
                                         </div>
                                         <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
                                         <input type="hidden" id="guid" name="feeId" value="<?= $studentFeeModel['id']; ?>">
+                                        
+                                        <?php if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL): ?>
+                                            <a href="/home/final-submit-with-zero-exam-fee?feeId=<?= $studentFeeModel['id']; ?>&guid=<?= $studentModel->guid; ?>" class="button button--right-res-full button--small button--radius blue"> Final Submit </a>
+                                        <?php else: ?>   
                                         <?php if ($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN): ?>
                                             <div class="is__review-section">
                                                 <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
@@ -257,6 +261,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                 </div>
                                             </div>
+                                        <?php endif; ?>
                                         <?php endif; ?>
                                         <!-- <div class="row">
                                             <div class="col-12"> 

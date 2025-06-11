@@ -1165,7 +1165,7 @@ class StudentFee extends BaseStudentFee
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
-
+        if($studentModel->is_special_category != Student::SPECIAL_CATEGORY_JAIL){
         $fees = \common\models\Fee::findByKeys([
             'academicYearCode' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
             'streamCode' => $studentModel->stream_code,
@@ -1271,6 +1271,11 @@ class StudentFee extends BaseStudentFee
             }
         }
         $list['totalFees'] = $totalFees;
+        }
+        // 0 or no exam fee for special category jail
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL){
+            $list['totalFees'] = 0.00;
+        }
         return self::addExamFees($list, $studentModel, $params);
     }
 
