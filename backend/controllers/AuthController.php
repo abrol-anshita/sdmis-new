@@ -1050,7 +1050,7 @@ class AuthController extends AdminController
             ->andWhere('regional_code is NOT NULL')
           //  ->andWhere(['mobile_no' => 9717087856])
                // ->andWhere(['is_special_category' => 15])
-            ->andWhere(['academic_year_code' => 2024])
+            ->andWhere(['academic_year_code' => 2024, 'block_code' =>12])
            // ->andWhere(['id' => 4749951])
               //  ->limit(50)
             //                        ->andWhere('regional_code = 105')
