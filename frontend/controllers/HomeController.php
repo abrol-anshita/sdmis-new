@@ -741,37 +741,47 @@ class HomeController extends AppController
         ]);
     }
 
-    public function actionFinalSubmitWithZeroExamFee($feeId, $guid)
+    public function actionFinalSubmitExamFee()
     {
-        $studentModel = Student::findByGuid($guid,[
-            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-        ]);
-        $transactionModel = new Transaction;
-        $transactionModel->isNewRecord = true;
-        $orderId = $transactionModel->createTransactionId();
+        $request = Yii::$app->request;
+        if ($request->isPost) {
 
-        // Create Order In Table while generate transaction
-        $transactionData = [
-            'transaction_id' => $orderId,
-            'type' => Transaction::PAYMENT_TYPE_EXEMPTED,
-            'student_fees_id' => $feeId,
-            'student_id' => $studentModel->id,
-            'status' => Transaction::TYPE_STATUS_PAID,
-            'amount' => 0.00,
-            'admission_type' => $studentModel->admission_type,
-            'is_consumed' => Transaction::IS_CONSUMED_YES,
-            'status' => Transaction::TYPE_STATUS_PAID,
-            'currency' => 'INR',
-        ];
-        $transactionModel->setAttributes($transactionData);
-        if (!$transactionModel->save()) {
-            throw new AppException("Sorry, While processing data has been raise error. Please try again.");
+            $guid = $request->post('guid');
+            $feeId = $request->post('feeId');
+
+            $studentModel = Student::findByGuid($guid,[
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+            if($studentModel ->is_special_category != Student::SPECIAL_CATEGORY_JAIL){
+                throw new AppException("Sorry, You are not allowed for this action.");
+            }
+            $transactionModel = new Transaction;
+            $transactionModel->isNewRecord = true;
+            $orderId = $transactionModel->createTransactionId();
+
+            // Create Order In Table while generate transaction
+            $transactionData = [
+                'transaction_id' => $orderId,
+                'type' => Transaction::PAYMENT_TYPE_EXEMPTED,
+                'student_fees_id' => $feeId,
+                'student_id' => $studentModel->id,
+                'status' => Transaction::TYPE_STATUS_PAID,
+                'amount' => 0.00,
+                'admission_type' => $studentModel->admission_type,
+                'is_consumed' => Transaction::IS_CONSUMED_YES,
+                'status' => Transaction::TYPE_STATUS_PAID,
+                'currency' => 'INR',
+            ];
+            $transactionModel->setAttributes($transactionData);
+            if (!$transactionModel->save()) {
+                throw new AppException("Sorry, While processing data has been raise error. Please try again.");
+            }
+
+            //After Success Payment Perform some action
+            Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
+
+            return $this->redirect(['thanks']);
         }
-        
-        //After Success Payment Perform some action
-        Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
-        
-        return $this->redirect(['thanks']);
     }
    
     public function actionViewRecheckFee($guid, $feeId)
