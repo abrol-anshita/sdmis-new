@@ -30,7 +30,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
             <div class="adm-c-readOnly__screen__container">
                 <ul class="adm-c-readOnly__screen__container__grid col2">
                     <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Serial No</div>
+                        <div class="field-label">Mht No</div>
                         <div class="field-value"><?= $model->mhtno ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
@@ -44,14 +44,6 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                      <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Father Name</div>
                         <div class="field-value"><?= $model->father_name ?></div>
-                    </li>
-                    <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Mother Name</div>
-                        <div class="field-value"><?= $model->mother_name ?></div>
-                    </li>
-                    <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Mother Name</div>
-                        <div class="field-value"><?= $model->mother_name ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Mother Name</div>
@@ -102,16 +94,8 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                         <div class="field-value"><?= $model->marks_status ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Financial Year</div>
-                        <div class="field-value"><?= $model->financial_year ?></div>
-                    </li>
-                    <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Status Key</div>
                         <div class="field-value"><?= $model->status_key ?></div>
-                    </li>
-                    <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Financial Year</div>
-                        <div class="field-value"><?= $model->financial_year ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Reading</div>
