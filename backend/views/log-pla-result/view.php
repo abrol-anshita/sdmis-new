@@ -54,6 +54,22 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                         <div class="field-value"><?= $model->age ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Gender</div>
+                        <div class="field-value"><?= $model->gender ?></div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Social Category</div>
+                        <div class="field-value"><?= $model->social_category ?></div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">profession</div>
+                        <div class="field-value"><?= $model->profession ?></div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">UDISE Code</div>
+                        <div class="field-value"><?= $model->udise_code ?></div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">State</div>
                         <div class="field-value"><?= State::getNameByNilpCode($model->state) ?></div>
                     </li>
