@@ -301,12 +301,14 @@ LogResultPlaController.CreateUpdate = (function ($) {
             }
         });
         $('#logplaresultapisearch-exam_month').change(function(){
+            console.log('called');
             var examYear = $('#logplaresultapisearch-exam_year').val();
             var examMonth = $(this).val();
             if (examYear != '' && examMonth != '') {
                 LogResultPlaController.getDropdownData({'type':'examDate', 'examYear': examYear, 'examMonth': examMonth, _csrf: yii.getCsrfToken()}, $('#logplaresultapisearch-exam_date'));
             }
         });
+        
         $('#logplaresultapisearch-exam_date').change(function(){
             var examYear = $('#logplaresultapisearch-exam_year').val();
             var examMonth = $('#logplaresultapisearch-exam_month').val();
@@ -315,6 +317,7 @@ LogResultPlaController.CreateUpdate = (function ($) {
                 LogResultPlaController.getDropdownData({'type':'state', 'examYear': examYear, 'examMonth': examMonth, 'examDate': examDate, _csrf: yii.getCsrfToken()}, $('#logplaresultapisearch-state'));
             }
         });
+
         $('#logplaresultapisearch-state').change(function(){
             var examYear = $('#logplaresultapisearch-exam_year').val();
             var examMonth = $('#logplaresultapisearch-exam_month').val();
