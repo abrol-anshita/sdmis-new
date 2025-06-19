@@ -261,6 +261,35 @@ class LogPlaResultApi extends BaseLogPlaResultApi
     }
 
     /**
+     * Returns a simple mapping of months.
+     *
+     * @return array Month number to itself.
+     */
+    public static function getMonthNameArr($month = null) 
+    {
+        $months = [
+            '01' => 'January',
+            '02' => 'February',
+            '03' => 'March',
+            '04' => 'April',
+            '05' => 'May',
+            '06' => 'June',
+            '07' => 'July',
+            '08' => 'August',
+            '09' => 'September',
+            '10' => 'October',
+            '11' => 'November',
+            '12' => 'December'
+        ];
+
+        if ($month) {
+            return $months[$month];
+        }
+
+        return $months;
+    }
+
+    /**
      * Processes pending PLA result records and updates their status via external API.
      *
      * @param array $resultData Parameters for filtering and processing results.

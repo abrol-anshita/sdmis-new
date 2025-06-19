@@ -55,11 +55,11 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">State</div>
-                        <div class="field-value"><?= State::getName($model->nios_state_code) ?></div>
+                        <div class="field-value"><?= State::getNameByNilpCode($model->state) ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">District</div>
-                        <div class="field-value"><?= District::getName($model->nios_district_code) ?></div>
+                        <div class="field-value"><?= District::getNameByNilpCode($model->district) ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Mobile</div>
@@ -83,7 +83,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Exam Month</div>
-                        <div class="field-value"><?= $model->exam_month ?></div>
+                        <div class="field-value"><?= LogPlaResultApi::getMonthNameArr(str_pad($model->exam_month, 2, '0', STR_PAD_LEFT)) ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Total Marks</div>
