@@ -34,6 +34,11 @@ class LogPlaResultApi extends BaseLogPlaResultApi
     const STATUS_RESULT_FAILED = 'F';
     const STATUS_RESULT_IMPROMVEMENT = 'I';
 
+    // Result Gender Constants
+    const GENDER_MALE = 'm';
+    const GENDER_FEMALE = 'f';
+    const GENDER_TRANSGENDER = 't';
+
     /** @var string|null Error message for failed scheduler job execution. */
     public $schedulerJobError;
 
@@ -287,6 +292,24 @@ class LogPlaResultApi extends BaseLogPlaResultApi
         }
 
         return $months;
+    }
+
+    public static function getGender($gender = '') 
+    {
+        $genderArr = [
+            self::GENDER_MALE => 'Male',
+            self::GENDER_FEMALE => 'Female',
+            self::GENDER_TRANSGENDER => 'TRANSGENDER'
+        ];
+
+        if ($gender) {
+            if (isset($genderArr[$gender])) {
+                return $genderArr[$gender];
+            }
+            return '';
+        }
+
+        return $genderArr;
     }
 
     /**

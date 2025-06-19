@@ -11,7 +11,7 @@ use \yii\helpers\Url;
 $this->title = 'Log PLA Result Manager';
 $url =  Url::toRoute(['stream/save']);
 $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data': '';
-$this->params['breadcrumb'][] = ['label' => 'Dashboard / Setup', 'url' => Url::toRoute(['location/add-country'])];
+$this->params['breadcrumb'][] = ['label' => 'Dashboard / ', 'url' => Url::toRoute([''])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
 $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-search', 'url' => "javascript:;", 'class' => 'js-searchBreadcrumb'];
 $this->params['breadcrumbMenu'][] = ['label' => 'New', 'icon' => 'fa fa-plus', 'url' => $url];
@@ -136,6 +136,9 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                     ],
                                     [
                                         'attribute' => 'exam_month',
+                                         'value' => function($model) {
+                                            return LogPlaResultApi::getMonthNameArr(str_pad($model->exam_month, 2, '0', STR_PAD_LEFT));
+                                        }
                                     ],
                                     [
                                         'attribute' => 'exam_date',
@@ -155,11 +158,6 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
                                     [
-                                        'attribute' => 'last_name',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
-                                    [
                                         'attribute' => 'mother_name',
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
@@ -174,6 +172,16 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                     ],
+                                    [
+                                        'attribute' => 'gender',
+                                        'filter' => false,
+                                        'sortLinkOptions' => ['class' => 'sort'],
+                                        'value' => function($model) {
+                                            return LogPlaResultApi::getGender($model->gender);
+                                        }
+                                    ],
+                                    'social_category',
+                                    'profession',
                                     [
                                         'attribute' => 'mobile',
                                         'filter' => false,
