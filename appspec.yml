@@ -8,10 +8,10 @@ hooks:
     - location: miscellaneous/codedeploy/ApplicationStop
       timeout: 300
       runas: root
-  #BeforeInstall:
-  #  - location: miscellaneous/codedeploy/BeforeInstall
-  #    timeout: 600
-  #    runas: root
+  BeforeInstall:
+    - location: miscellaneous/codedeploy/BeforeInstall
+      timeout: 600
+      runas: root
   AfterInstall:
     - location: miscellaneous/codedeploy/AfterInstall
       timeout: 600

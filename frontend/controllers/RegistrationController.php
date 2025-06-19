@@ -2271,7 +2271,7 @@ class RegistrationController extends AppController
     public function actionExam()
     {
         if(!Yii::$app->session->has('exam_fee_notification') && (!Yii::$app->session['exam_fee_notification'])){
-            throw new \components\exceptions\AppException('Oops!! Invalid Request');
+            //throw new \components\exceptions\AppException('Oops!! Invalid Request');
         }
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
