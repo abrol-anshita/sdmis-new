@@ -67,19 +67,7 @@ $showSearchCls = "";
                   </div>
              </div>
         </div>
-        <div class="form-grider cop-form design1">
-             <div class="cop-form--container">
-                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                     <?=
-                        $form->field($model, 'status', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(result\models\LogPlaResultApi::getLogResultPlaStatusArr(), ['class' => 'chzn-select', 'prompt' => 'Select Status']
-                        )->label(FALSE)
-                     ?>
-                  </div>
-             </div>
-        </div>
+        
         <div class="form-grider cop-form design1">
              <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -88,6 +76,20 @@ $showSearchCls = "";
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList([], ['class' => 'chzn-select', 'prompt' => 'Select District']
+                        )->label(FALSE)
+                     ?>
+                  </div>
+             </div>
+        </div>
+
+        <div class="form-grider cop-form design1">
+             <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                     <?=
+                        $form->field($model, 'status', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(result\models\LogPlaResultApi::getLogResultPlaStatusArr(), ['class' => 'chzn-select', 'prompt' => 'Select Status']
                         )->label(FALSE)
                      ?>
                   </div>

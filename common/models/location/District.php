@@ -105,6 +105,10 @@ class District extends BaseDistrict
             }
         }
 
+        if (isset($params['notNullNilpDistrictCode'])) {
+            $modelAQ->andWhere('state.nilp_district_code IS NOT NULL');
+        }
+
         if (isset($params['isDeleted'])) {
             $modelAQ->andWhere('district.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
@@ -222,6 +226,7 @@ class District extends BaseDistrict
                 'district.nilp_district_code', 'district.name'
             ],
             'forceCache' => TRUE,
+            'notNullNilpDistrictCode' => true,
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,

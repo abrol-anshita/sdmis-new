@@ -1,4 +1,7 @@
 <?php
+
+use result\models\LogPlaResultApi;
+
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
     'id' => 'LogPlaResultApiSearchForm',
@@ -31,6 +34,19 @@ $showSearchCls = (isset($searchParams['LogPlaResultApiSearch']) && array_filter(
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(result\models\LogPlaResultApi::getMonthArr(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Month']
+                        )->label(FALSE)
+                     ?>
+                  </div>
+             </div>
+        </div>
+        <div class="form-grider cop-form design1">
+             <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                     <?=
+                        $form->field($model, 'exam_date', [
+                            'template' => "{label}\n{input}\n{hint}\n{error}",
+                        ])
+                        ->dropDownList(LogPlaResultApi::getExamDateDropdown(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Date']
                         )->label(FALSE)
                      ?>
                   </div>
