@@ -113,11 +113,17 @@ class CourseGroupSubject extends BaseCourseGroupSubject
         $courseGroupSubjectModel =  self::find()
             ->select('course_group_subject.*, subject.name')
             ->leftJoin('subject', 'subject.code = course_group_subject.subject_code');
-            if(!empty($courseGroup) && is_array($courseGroup)){
-                $courseGroupSubjectModel->where(['IN','course_group_subject.course_group_id', $courseGroup]);
+        
+            $conditions = ['subject.is_active' => 1];
+
+            // Apply course group condition
+            if (!empty($courseGroup) && is_array($courseGroup)) {
+                $conditions = ['and', $conditions, ['IN', 'course_group_subject.course_group_id', $courseGroup]];
             } else {
-                $courseGroupSubjectModel->where('course_group_subject.course_group_id=:courseGroupId', [':courseGroupId' => $courseGroup]);
+                $conditions = ['and', $conditions, ['course_group_subject.course_group_id' => $courseGroup]];
             }
+
+            $courseGroupSubjectModel->where($conditions);
 
         if(!empty($params['subjectCodeNotIn'])){
             if(is_array($params['subjectCodeNotIn'])){
