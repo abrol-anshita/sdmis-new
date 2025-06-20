@@ -681,7 +681,7 @@ class LogStudentProfile extends BaseLogStudentProfile
             'date_of_birth' => 'dob',
             'gender' => 'gender',
             'course_name' => 'courseCode',
-            'study_centre_preference_1' => 'studyCenterCode',
+            'study_centre_preference_1' => 'studyCenterCode', // tc_id
             'tp_id' => 'tp_id',
             'district_code' => 'districtCode',
             'state_code' => 'stateCode',
@@ -908,7 +908,7 @@ class LogStudentProfile extends BaseLogStudentProfile
                                 // Creating entry for student document for student photo
                                 $studentDocument = new \common\models\StudentDocument();
                                 $studentDocument->student_id = $studentModel->id;
-                                $studentDocument->media_id = $studentModel->study_center_id;
+                                $studentDocument->media_id = $mediaId;
                                 $studentDocument->type = \common\models\StudentDocument::PHOTO;
                                 if(!$studentDocument->save()){
                                     $logStatus = self::STATUS_FAILED;
