@@ -306,8 +306,9 @@ class LogPlaResultController extends AdminController
 
             $dropDownArr = [];
             foreach ($models as $model) {
-                $dropDownArr[$model['unique_val']] = $model['unique_val'];
-                if ($postParams['type'] == 'examDate') {
+                if ($postParams['type'] == 'examMonth') {
+                    $dropDownArr[$model['unique_val']] = LogPlaResultApi::getMonthNameArr(str_pad($model['unique_val'], 2, '0', STR_PAD_LEFT));
+                } elseif ($postParams['type'] == 'examDate') {
                     $dropDownArr[$model['unique_val']] = date('d-M-Y', strtotime($model['unique_val']));
                 } elseif ($postParams['type'] == 'state') {
                     $dropDownArr[$model['unique_val']] = State::getNameByNilpCode($model['unique_val']);

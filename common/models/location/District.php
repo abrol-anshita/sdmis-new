@@ -106,7 +106,7 @@ class District extends BaseDistrict
         }
 
         if (isset($params['notNullNilpDistrictCode'])) {
-            $modelAQ->andWhere('state.nilp_district_code IS NOT NULL');
+            $modelAQ->andWhere('district.nilp_district_code IS NOT NULL');
         }
 
         if (isset($params['isDeleted'])) {

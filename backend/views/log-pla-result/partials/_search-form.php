@@ -33,7 +33,7 @@ $showSearchCls = (isset($searchParams['LogPlaResultApiSearch']) && array_filter(
                         $form->field($model, 'exam_month', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
-                        ->dropDownList(result\models\LogPlaResultApi::getMonthArr(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Month']
+                        ->dropDownList(result\models\LogPlaResultApi::getMonthNameArr(), ['class' => 'chzn-select', 'prompt' => 'Select Exam Month']
                         )->label(FALSE)
                      ?>
                   </div>
@@ -82,8 +82,8 @@ $showSearchCls = (isset($searchParams['LogPlaResultApiSearch']) && array_filter(
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
                 <?=
-                $form->field($model, 'first_name')->textInput([
-                    'placeholder' => 'Name',
+                $form->field($model, 'search')->textInput([
+                    'placeholder' => 'search',
                     'class'    => 'cop-form--container-field fs14__regular adm-u-fieldHeight48'
                 ])->label(FALSE)
             ?>

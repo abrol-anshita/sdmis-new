@@ -36,9 +36,9 @@ class LogPlaResultApiSearch extends LogPlaResultApi
     {
         return [
             [['search', 'state', 'district', 'exam_month', 'exam_date', 'status_key'], 'string'],
-            [['search', 'exam_year', 'exam_month', 'exam_date', 'state'], 'required', 'on' => self::SCENARIO_SUMMARY],
+            [['exam_year', 'exam_month', 'exam_date', 'state'], 'required', 'on' => self::SCENARIO_SUMMARY],
             [['exam_year'], 'number'],
-            [['status'], 'integer', 'skipOnEmpty' => false],
+            [['status'], 'integer'],
 
             // [['status'], 'in', 'range' => LogPlaResultApi::getLogResultPlaStatusArr(), 'strict' => true]
 
@@ -49,7 +49,7 @@ class LogPlaResultApiSearch extends LogPlaResultApi
     {
         $scenarios = parent::scenarios();
         $scenarios[self::SCENARIO_SUMMARY] = ['exam_year', 'exam_month', 'exam_date', 'state', 'status', 'district'];
-        $scenarios[self::SCENARIO_LIST] = ['exam_year', 'exam_month', 'exam_date', 'state', 'status', 'district', 'status_key'];
+        $scenarios[self::SCENARIO_LIST] = ['search', 'exam_year', 'exam_month', 'exam_date', 'state', 'status', 'district', 'status_key'];
         return $scenarios;
     }
 
@@ -79,13 +79,14 @@ class LogPlaResultApiSearch extends LogPlaResultApi
         $query->andFilterWhere([
             'enrollment_no' => $this->enrollment_no
         ]);
-
+        
         $query->andFilterWhere([
             'or',
-            ['like', 'log_pla_result_api.student_name', $this->search],
+            ['like', 'log_pla_result_api.enrollment_no', $this->search],
+            ['like', 'log_pla_result_api.udise_code', $this->search],
+            ['like', 'log_pla_result_api.first_name', $this->search],
             ['like', 'log_pla_result_api.father_name', $this->search],
             ['like', 'log_pla_result_api.mother_name', $this->search],
-            ['like', 'log_pla_result_api.guardian_name', $this->search]
         ]);
 
         if (!empty($this->exam_year)) {
