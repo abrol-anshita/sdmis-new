@@ -1987,6 +1987,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'OBE Exam Registration List',
                         'target' => '_blank',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/dynamic-report']),
+                        'name' => 'Dynamic Reports',
+                    ],
                 ],
             ],
             'studentreports' => [
