@@ -85,13 +85,13 @@ class EserviceController extends AppController
         ];
         $registeredSubjects = \common\models\StudentSubject::findByStudentId($this->studentId, $subjectParams);
         $studentSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId, ['notToc' => true]);
-        $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
+       // $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
         $tocSubjects = [];
-        if ($previousSubjects !== NULL) {
-            foreach ($previousSubjects as $value) {
-                $tocSubjects[$value['subject_code']] = $value['subject_name'] . '-' . $value['subject_code'];
-            }
-        }
+        // if ($previousSubjects !== NULL) {
+        //     foreach ($previousSubjects as $value) {
+        //         $tocSubjects[$value['subject_code']] = $value['subject_name'] . '-' . $value['subject_code'];
+        //     }
+        // }
         $subjectsCount = \common\models\StudentSubject::getStudentSubjectByCourseGroup($this->studentId);
         $courseGroupModel = \common\models\CourseGroup::getCourseGroupByCourse(Yii::$app->student->identity->course_code);
         $courseGroups = array();
@@ -221,7 +221,7 @@ class EserviceController extends AppController
             }
         }
         return $this->render('add-subject', [
-            'previousSubjects' => $previousSubjects,
+            //'previousSubjects' => $previousSubjects,
             'tocSubjects' => $tocSubjects,
             'subjects' => $studentSubjects,
             'registeredSubjects' => $registeredSubjects,

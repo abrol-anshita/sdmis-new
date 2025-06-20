@@ -6,6 +6,7 @@ use yii\bootstrap\ActiveForm;
 use common\models\Student;
 use common\models\Stream;
 use common\models\Subject;
+use common\models\StudentSubject;
 
 $this->registerJs('EserviceController.createUpdate();');
 $this->title = 'Eservice - Add Subject';
@@ -25,7 +26,9 @@ if(in_array(Yii::$app->student->identity->is_special_category, array(Student::SP
     $is_agniveer_yes_no = Subject::IS_AGNIVEER_SUBJECT; 
 }
 
-$tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
+//$tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
+$tocStatus = StudentSubject::getTocStatus();
+
 ?>
 <div class="container">
     <div class="row">
@@ -130,7 +133,7 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                 </div>
                             </div>
 
-                            <?php if (isset($previousSubjects) && !empty($previousSubjects)) : ?>
+                            <?php if (isset($studentSubjects) && !empty($studentSubjects)) : ?>
                                 <div class="card-header is__accordion__header" id="headingTwo">
                                     <h5 class="mb-0">
                                         <button class="btn btn-link" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseOne">
@@ -155,13 +158,13 @@ $tocStatusList = common\models\StudentPreviousSubject::getTocStatusDropdown();
                                                                 <td>TOC Status</td>
                                                             </tr>
                                                         </thead>
-                                                        <?php foreach ($previousSubjects as $subject) : ?>
+                                                        <?php foreach ($studentSubjects as $subject) : ?>
                                                             <tr>
                                                                 <td><?php echo $subject['subject_name'] . "-" . $subject['subject_code']; ?></td>
                                                                 <td><?php echo ($subject['is_transfer_of_credit'] == 1) ? 'YES' : 'NO'; ?></td>
                                                                 <td><?php echo $subject['transfer_of_credit_thory_mark'] ?></td>
                                                                 <td><?php echo $subject['transfer_of_credit_practical_mark'] ?></td>
-                                                                <td><?php echo $subject['is_transfer_of_credit'] == 1 ? $tocStatusList[$subject['transfer_of_credit_status']] : '-'; ?></td>
+                                                                <td><?php echo $subject['is_transfer_of_credit'] == 1 ? $tocStatus[$subject['transfer_of_credit_status']] : '-'; ?></td>
                                                             </tr>
                                                         <?php endforeach; ?>
                                                     </tbody>
