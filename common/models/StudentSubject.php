@@ -385,7 +385,7 @@ class StudentSubject extends BaseStudentSubject
         $isMultipleStudents = is_array($studentId) ? true : false;
         $query =  self::find()
                 ->select('student_subject.*, subject.name')
-                ->innerJoin('subject', 'subject.code = student_subject.subject_code AND subject.is_active = 1')
+                ->leftJoin('subject', 'subject.code = student_subject.subject_code')
                 ->orderBy(['subject.name' => SORT_ASC]);
         
         if($isMultipleStudents) {
