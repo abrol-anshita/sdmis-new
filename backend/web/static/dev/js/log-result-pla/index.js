@@ -171,7 +171,6 @@ var LogResultPlaController = (function ($) {
         },
         updateLogResultPlaStatusAll: function () {
             $('.updateLogResultPlaAllAction').on('click', function (e) {
-                alert('hi');
                 e.preventDefault();
                 var elem = $(this);
                 var elem = $(this);
