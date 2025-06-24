@@ -74,7 +74,7 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--field">Mother's Name</span>
                                 <span class="is__review-section__list--detail"><?= strtoupper($studentModel->mother_name); ?></span>
                             </li>
-                            <?php if($studentModel->orphan_id != 117) { ?>
+                            <?php if($studentProfile['orphan_id'] != 117) { ?>
                                 <li>
                                     <span class="is__review-section__list--field">Guardian's / Institution's Name</span>
                                     <span class="is__review-section__list--detail"><?= isset($studentProfile['guardian_name']) ? $studentProfile['guardian_name'] :''; ?></span>
@@ -222,7 +222,7 @@ $form = ActiveForm::begin([
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Orphan</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->orphan_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentProfile['orphan_id']); ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Course Applied For</span>

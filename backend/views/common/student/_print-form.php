@@ -100,7 +100,7 @@
                                                         <tr>
                                                             <td><strong>Mother's Name</strong> <span>: <?= strtoupper($student->mother_name); ?></span></td>
                                                         </tr>
-                                                        <?php if ($student->orphan_id != 117) { ?>
+                                                        <?php if ($studentProfile['orphan_id'] != 117) { ?>
                                                             <tr>
                                                                 <td><strong>Guardian's / Institution's Name</strong> <span>: <?= $studentProfile['guardian_name'] ? $studentProfile['guardian_name'] : 'N/A'; ?> </span></td>
                                                             </tr>
@@ -235,7 +235,7 @@
                                                 <td><strong>Ex-serviceman</strong> <span>: <?= \common\models\ListType::getListTypeName($student->is_exserviceman); ?></span></td>
                                             </tr>
                                             <tr>
-                                                <td><strong>Orphan</strong> <span>: <?= \common\models\ListType::getListTypeName($student->orphan_id); ?></span></td>
+                                                <td><strong>Orphan</strong> <span>: <?= \common\models\ListType::getListTypeName($studentProfile['orphan_id']); ?></span></td>
                                                 <td><strong>Course Applied For</strong> <span>: <?= \common\models\Course::getNameByCode($student->course_code); ?></span></td>
                                                 <td><strong>Medium of Study</strong> <span>: <?= \common\models\Medium::getName($student->medium_code); ?></span></td>
                                             </tr>

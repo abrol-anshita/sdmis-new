@@ -1046,7 +1046,7 @@ class RegistrationForm extends \yii\base\Model
         $this->category = $studentModel['social_class_id'];
         $this->ex_serviceman = $studentModel['is_exserviceman'];
         $this->disability = $studentModel['disability_id'];
-        $this->orphan = $studentModel['orphan_id'];
+        $this->orphan = $studentProfile['orphan_id'];
         $this->guardian_name = isset($studentProfile['guardian_name']) ? $studentProfile['guardian_name'] : null;
         $this->identity_type = $studentModel['identity_type'];
         $this->identity_no = $studentModel['identity_no'];

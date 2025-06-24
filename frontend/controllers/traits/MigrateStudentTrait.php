@@ -181,7 +181,7 @@ trait MigrateStudentTrait
         $studentModel->social_class_id = $studentExistingData->social_class_id;
         $studentModel->is_exserviceman = $studentExistingData->is_exserviceman;
         $studentModel->disability_id = $studentExistingData->disability_id;
-        $studentModel->orphan_id = $studentExistingData->orphan_id;
+        //$studentModel->orphan_id = $studentExistingData->orphan_id;
         $studentModel->previous_qualification_id = $studentExistingData->previous_qualification_id;
         $studentModel->part_admission = Student::IS_PART_ADMISSION_NO;
         $studentModel->persuing_pilot_licence = $studentExistingData->persuing_pilot_licence;
@@ -233,6 +233,7 @@ trait MigrateStudentTrait
         $studentProfileModel->extra_curricular_id                     = $studentProfileExistingData->extra_curricular_id;
         $studentProfileModel->annual_family_income_id                 = $studentProfileExistingData->annual_family_income_id;
         $studentProfileModel->economically_backward_class_id          = $studentProfileExistingData->economically_backward_class_id;
+        $studentProfileModel->orphan_id                               = $studentProfileExistingData->orphan_id;
     }
 
     private function _copyDocument($studentId)

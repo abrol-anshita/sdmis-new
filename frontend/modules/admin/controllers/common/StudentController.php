@@ -887,8 +887,8 @@ class StudentController extends \frontend\modules\admin\controllers\AdminControl
         }
 
         // updating the student profile data in the student data - that has different column names
-        $model->father_educational_qualification_id = $studentProfile->father_edu_qualification_id;
-        $model->mother_educational_qualification_id = $studentProfile->mother_edu_qualification_id;
+        // $model->father_educational_qualification_id = $studentProfile->father_edu_qualification_id;
+        // $model->mother_educational_qualification_id = $studentProfile->mother_edu_qualification_id;
 
         return $model;
     }

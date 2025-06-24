@@ -613,7 +613,7 @@ class ObeRegistrationForm extends \yii\base\Model
         $this->category = $studentModel['social_class_id'];
         $this->ex_serviceman = $studentModel['is_exserviceman'];
         $this->disability = $studentModel['disability_id'];
-        $this->orphan = $studentModel['orphan_id'];
+        $this->orphan = $studentProfile['orphan_id'];
         $this->guardian_name = isset($studentProfile['guardian_name']) ? $studentProfile['guardian_name'] : '';
         $this->identity_type = $studentModel['identity_type'];
         $this->identity_no = $studentModel['identity_no'];
@@ -895,7 +895,8 @@ class ObeRegistrationForm extends \yii\base\Model
         $student->social_class_id = $this->category;
         $student->is_exserviceman = $this->ex_serviceman;
         $student->disability_id = $this->disability;
-        $student->orphan_id = $this->orphan;
+        //$student->orphan_id = $this->orphan;
+        $studentProfile->orphan_id = $this->orphan;
         $studentProfile->guardian_name = $this->guardian_name;
         $student->identity_type = $this->identity_type;
         $student->identity_no = $this->identity_no;

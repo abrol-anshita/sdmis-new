@@ -71,7 +71,7 @@ $studentProfile = \common\models\StudentProfile::findByStudentId(Yii::$app->stud
                                                         <tr>
                                                             <td><strong>Mother's Name</strong> <span>: <?= strtoupper(Yii::$app->student->identity->mother_name); ?></span></td>
                                                         </tr>
-                                                        <?php if (Yii::$app->student->identity->orphan_id != 117) { ?>
+                                                        <?php if ($studentProfile['orphan_id'] != 117) { ?>
                                                             <tr>
                                                                 <td><strong>Guardian's / Institution's Name</strong> <span>: <?= isset($studentProfile['guardian_name']) ? $studentProfile['guardian_name'] : 'N/A'; ?> </span></td>
                                                             </tr>
@@ -204,7 +204,7 @@ $studentProfile = \common\models\StudentProfile::findByStudentId(Yii::$app->stud
                                                     <td><strong>Ex-serviceman</strong> <span>: <?= Yii::$app->student->identity->is_exserviceman == Student::IS_EX_SERVICEMAN_YES ? 'Yes' : 'No';; ?></span></td>
                                                 </tr>
                                                 <tr>
-                                                    <td><strong>Orphan</strong> <span>: <?= \common\models\ListType::getListTypeName(Yii::$app->student->identity->orphan_id); ?></span></td>
+                                                    <td><strong>Orphan</strong> <span>: <?= \common\models\ListType::getListTypeName($studentProfile['orphan_id']); ?></span></td>
                                                     <td><strong>Course Applied For</strong> <span>: <?= \common\models\Course::getNameByCode(Yii::$app->student->identity->course_code); ?></span></td>
                                                     <td><strong>Medium of Study</strong> <span>: <?= \common\models\Medium::getName(Yii::$app->student->identity->medium_code); ?></span></td>
                                                 </tr>

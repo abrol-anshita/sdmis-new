@@ -54,7 +54,7 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--field">Mother's Name</span>
                                 <span class="is__review-section__list--detail"><?= $studentModel->mother_name; ?></span>
                             </li>
-                            <?php if($studentModel->orphan_id != 117) { ?>
+                            <?php if($studentProfile['orphan_id'] != 117) { ?>
                                 <li>
                                     <span class="is__review-section__list--field">Guardian's / Institution's Name</span>
                                     <span class="is__review-section__list--detail"><?= $studentProfile['guardian_name']; ?></span>
@@ -191,7 +191,7 @@ $form = ActiveForm::begin([
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Orphan</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->orphan_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentProfile['orphan_id']); ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Course Applied For</span>
@@ -273,11 +273,11 @@ $form = ActiveForm::begin([
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Father's Edu. Qualification</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentProfile['father_educational_qualification_id']) ? \common\models\ListType::getListTypeName($studentProfile['father_educational_qualification_id']) : ''; ?></span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentProfile['father_edu_qualification_id']) ? \common\models\ListType::getListTypeName($studentProfile['father_edu_qualification_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Mother's Edu. Qualification</span>
-                                <span class="is__review-section__list--detail"><?= !empty($studentProfile['mother_educational_qualification_id']) ? \common\models\ListType::getListTypeName($studentProfile['mother_educational_qualification_id']) : ''; ?></span>
+                                <span class="is__review-section__list--detail"><?= !empty($studentProfile['mother_edu_qualification_id']) ? \common\models\ListType::getListTypeName($studentProfile['mother_edu_qualification_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Place of Residence</span>
