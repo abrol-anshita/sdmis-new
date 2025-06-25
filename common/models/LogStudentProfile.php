@@ -839,7 +839,6 @@ class LogStudentProfile extends BaseLogStudentProfile
                         $studentModel->aadhaar_number = isset($logStudentModel->aadhar_number) ? $logStudentModel->aadhar_number : NULL;
                         $studentModel->study_center_state = isset($logStudentModel->state_Code) ? $logStudentModel->state_Code : NULL;
                         $studentModel->study_center_district = isset($logStudentModel->study_center_district) ? $logStudentModel->study_center_district : NULL;
-                        //$studentModel->tp_id = isset($logStudentModel->tp_id) ? $logStudentModel->tp_id : NULL; // commented temperarly
                         $studentModel->gender = self::genderOptions($logStudentModel->gender,true);
 
                         $studentModel->is_special_category = $sourceId;
@@ -900,7 +899,17 @@ class LogStudentProfile extends BaseLogStudentProfile
                         if ($studentModel->save()) {
                             $logStudentModel->student_id = $studentModel->id;
 
-                            // Creating entry for media
+                            //creating entry for student profile table
+                            $studentProfile = new \common\models\StudentProfile();
+                            $studentProfile->student_id = $studentModel->id;
+                            $studentProfile->last_login = time();
+                            $studentProfile->tp_id = isset($logStudentModel->tp_id) ? $logStudentModel->tp_id : NULL;
+                            if(!$studentProfile->save()){
+                                $logStatus = self::STATUS_FAILED;
+                                $errorMessage = Helper::convertModelErrorsToString($studentProfile->getErrors());
+                            }
+
+                            // Creating entry for media table
                             $encStudentPhoto = $logStudentModel->student_photo;
 
                             $mediaId = \common\models\Media::uploadMediaData($encStudentPhoto);
