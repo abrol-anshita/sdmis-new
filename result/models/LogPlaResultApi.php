@@ -428,7 +428,9 @@ class LogPlaResultApi extends BaseLogPlaResultApi
                 $apiData = ["ackRecords" => []];
 
                 // Prepare API data
+                $ids = [];
                 foreach($models as $model) {
+                    $ids[] = $model->id;
                     if ($model->status == self::STATUS_APPROVED) {
                         $apiData["ackRecords"][] = [
                             "nic_result_id" => (int) $model->nic_result_id,
@@ -443,6 +445,8 @@ class LogPlaResultApi extends BaseLogPlaResultApi
                         ];
                     }
                 }
+
+                LogPlaResultApi::updateAll(['is_processed' => LogPlaResultApi::IS_READY_TO_PROCESS], ['in', 'id', $ids]);
 
                 // Send acknowledgement to external API
                 $ullasApiObj = new UllasApi();
