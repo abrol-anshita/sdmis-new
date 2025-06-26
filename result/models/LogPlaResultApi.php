@@ -309,7 +309,7 @@ class LogPlaResultApi extends BaseLogPlaResultApi
         return $months;
     }
 
-    public static function getGender($gender = '') 
+    public static function getGenderArr($gender = '') 
     {
         $genderArr = [
             self::GENDER_MALE => 'Male',
@@ -417,14 +417,14 @@ class LogPlaResultApi extends BaseLogPlaResultApi
                     'resultCount' => ModelCache::RETURN_ALL,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                     'limit' => 1000,
-                    'offset' => 0
+                    'offset' => 0,
+                    'orderBy' => ['id' => SORT_ASC],
                 ]);
     
                 if ($models === NULL) {
                     throw new \yii\web\HttpException("Invalid Learner ID!");
                 }
 
-                $count = count($models);
                 $apiData = ["ackRecords" => []];
 
                 // Prepare API data
@@ -441,7 +441,7 @@ class LogPlaResultApi extends BaseLogPlaResultApi
                         $apiData["ackRecords"][] = [
                             "nic_result_id" => (int) $model->nic_result_id,
                             "nios_status" => self::STATUS_REJECTED,
-                            "discrepancy_details" => $model->discrepancy_details
+                            "discrepancy_details" => !empty($model->discrepancy_details) ? $model->discrepancy_details : 'Discrepancy in record'
                         ];
                     }
                 }

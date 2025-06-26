@@ -171,7 +171,7 @@ class UllasApi extends \yii\base\Component
         
                         $logPlaResultApiLog->discrepancy_details = @$row['record']['discrepancy_details'];
                         $logPlaResultApiLog->nic_api_error =  json_encode(@$row['error']);
-                        $logPlaResultApiLog->is_processed = LogPlaResultApi::IS_PROCESSED;
+                        $logPlaResultApiLog->is_processed = LogPlaResultApi::IS_PROCESSED_FAILED;
                         $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error', 'is_processed']);
                     }
                 }
@@ -190,7 +190,7 @@ class UllasApi extends \yii\base\Component
         
                         $logPlaResultApiLog->discrepancy_details = @$row['discrepancy_details'];
                         $logPlaResultApiLog->nic_api_error =  @$row['error'];
-                        $logPlaResultApiLog->is_processed = LogPlaResultApi::IS_PROCESSED;
+                        $logPlaResultApiLog->is_processed = LogPlaResultApi::IS_PROCESSED_FAILED;
                         $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error', 'is_processed']);
                     }
                 }
@@ -209,7 +209,7 @@ class UllasApi extends \yii\base\Component
         
                         $logPlaResultApiLog->discrepancy_details = @$row['discrepancy_details'];
                         $logPlaResultApiLog->nic_api_error =  'Record Not Found';
-                        $logPlaResultApiLog->is_processed = LogPlaResultApi::IS_PROCESSED;
+                        $logPlaResultApiLog->is_processed = LogPlaResultApi::IS_PROCESSED_FAILED;
                         $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error', 'is_processed']);
                     }
                 }
