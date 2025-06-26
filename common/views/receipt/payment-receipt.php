@@ -116,10 +116,10 @@ $deliveryModes = \common\models\Eservice::getDeliveryType();
                                                             <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Module</td>
                                                             <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= ($paymentDetails['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $paymentDetails['module']; ?> <?= !empty($paymentDetails['eservice_id']) ? ' ('.common\models\Eservice::getName($paymentDetails['eservice_id']).')' : ''?>
                                                             <?php
-                                                            if(!empty($otherDetails)){
-                                                                $otherDetails = reset($otherDetails);
-                                                                echo ' ('.common\models\Eservice::getName($otherDetails['eservice_id']).')';    
-                                                            }
+                                                                if(isset($otherDetails) && !empty($otherDetails) && $paymentDetails['module'] == 'E_SERVICES'){
+                                                                    $otherDetails = reset($otherDetails);
+                                                                    echo ' ('.common\models\Eservice::getName($otherDetails['eservice_id']).')';    
+                                                                }
                                                             ?>
                                                             <?= $paymentDetails['module'] == \common\models\StudentFee::MODULE_EXAM_FEE && !empty($paymentDetails['isFaExam']) && $paymentDetails['isFaExam'] == 1 ? ' ( FA )' : '' ?></td>
                                                         </tr>
