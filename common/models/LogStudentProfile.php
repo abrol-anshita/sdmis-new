@@ -685,7 +685,7 @@ class LogStudentProfile extends BaseLogStudentProfile
             'tp_id' => 'tp_id',
             'district_code' => 'districtCode',
             'state_code' => 'stateCode',
-            'student_photo' => 'candidatePhoto',
+            'photo_url' => 'candidatePhoto',
         ];
 
         // sample data & keys
@@ -693,13 +693,17 @@ class LogStudentProfile extends BaseLogStudentProfile
         // "nameOfStudent": "Shailendra Kumar Patel",
         // "fatherName": "S.D. Patel",
         // "motherName": "MAYA Patel",
-        // "aadhaarNumber": "422183946048",
         // "email": "shailendracs2011@gmail.com",
         // "mobileNo": 8076227430,
         // "dob": "2016-01-17",
         // "gender": "male", // 'male','female','transgender'
         // "courseCode": 2, // 2,
-        // "studyCenterCode" : 82919
+        // "studyCenterCode" : 82919,
+        // "tp_id" : "1456",
+        // "districtCode" : "910916",
+        // "stateCode" : "9109",
+        // "candidatePhoto" : "https://images.unsplash.com/photo-1633332755192-727a05c4013d"
+
     }
 
     public static function genderOptions($gender = null, $flip = false)
@@ -910,9 +914,9 @@ class LogStudentProfile extends BaseLogStudentProfile
                             }
 
                             // Creating entry for media table
-                            $encStudentPhoto = $logStudentModel->student_photo;
+                            $photoUrl = $logStudentModel->photo_url;
 
-                            $mediaId = \common\models\Media::uploadMediaData($encStudentPhoto);
+                            $mediaId = \common\models\Media::uploadMediaFromUrl($photoUrl);
                             if(!empty($mediaId)){
                                 // Creating entry for student document for student photo
                                 $studentDocument = new \common\models\StudentDocument();
