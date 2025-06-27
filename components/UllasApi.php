@@ -16,7 +16,8 @@ use Yii;
 class UllasApi extends \yii\base\Component
 {
     // private $apiUrl = 'https://ts.sdms.nic.in/nadmin/api/v1/nios/learners/';
-    private $apiUrl = 'https://ts.sdms.nic.in/nilpapi/api/v1/nios/ack';
+    // private $apiUrl = 'https://ts.sdms.nic.in/nilpapi/api/v1/nios/ack'; // dev
+    private $apiUrl = 'https://ullas.education.gov.in/nilpapi/api/v1/nios/ack'; // live
     // private $XAuthorizationToken = '911dba590f7996acc66532e1908fabd6719f09a2e259317924980ca43c7d3edc';
     private $XAuthorizationToken = 'DUfE6AMx5R17igB_OFwxteW6ZRV-yYwN';
     private $allowedApi = ['discrepancyRecords' => 'discrepancy-records'];
