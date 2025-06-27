@@ -152,6 +152,7 @@ class HomeController extends AppController
         return $this->renderPartial('@common/views/receipt/payment-receipt', [
             'paymentDetails' => $paymentDetails,
             'studentModel' => $this->_studentModel,
+            'otherDetails' => (!empty($paymentDetails['other_details']))?$otherDetails:''
         ]);
     }
 
