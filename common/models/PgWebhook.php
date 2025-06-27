@@ -187,7 +187,8 @@ class PgWebhook extends BasePgWebhook
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
                 'joinTransaction' => 'innerJoin',
                 'notPayStatus' => Transaction::TYPE_STATUS_PAID,
-                'limit' => 50,
+                'limit' => 100,
+                'orderBy' => ['id' => SORT_ASC]
             ]
         );
 
@@ -203,6 +204,12 @@ class PgWebhook extends BasePgWebhook
             $pgResponse = json_decode($webhookResponse->response, true);
             // print_r($webhookResponse);
             // print_r($pgResponse);die;
+            if (!is_array($pgResponse)) {
+                $webhookResponse->is_processed = self::IS_PROCESSED_FAILED;
+                $webhookResponse->failed_msg = json_last_error_msg();
+                $webhookResponse->save(true, ['failed_msg','is_processed', 'modified_on']);
+                continue;
+            }
             $status = '';
             $responseTransactionId = '';
             if (in_array($webhookResponse->pg_type, [Transaction::TYPE_PAYU, Transaction::PAYMENT_TYPE_UBI, Transaction::PAYMENT_TYPE_HDFC, Transaction::PAYMENT_TYPE_IHDFC])) {
