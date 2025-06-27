@@ -116,6 +116,12 @@ $deliveryModes = \common\models\Eservice::getDeliveryType();
                                                             <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Module</td>
                                                             <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= ($paymentDetails['module'] == \common\models\StudentFee::MODULE_RECHECK_FEE) ? 'RECHECK/RE-EVALUATION' : $paymentDetails['module']; ?> <?= !empty($paymentDetails['eservice_id']) ? ' ('.common\models\Eservice::getName($paymentDetails['eservice_id']).')' : ''?> <?= $paymentDetails['module'] == \common\models\StudentFee::MODULE_EXAM_FEE && !empty($paymentDetails['isFaExam']) && $paymentDetails['isFaExam'] == 1 ? ' ( FA )' : '' ?></td>
                                                         </tr>
+                                                        <?php if($paymentDetails['module'] == \common\models\StudentFee::MODULE_SHORT_FEE) : ?>
+                                                        <tr>
+                                                            <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Comments</td>
+                                                            <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= isset($paymentDetails['other_details']) ? $paymentDetails['other_details'] : "-" ?></td>
+                                                        </tr>
+                                                        <?php endif; ?>
                                                         <tr>
                                                             <td align="left" style="width:60%;   font-size:10pt;  font-weight:bold;  color:#333; padding:2mm; border-top: solid 0.264583333mm #000000;">Transaction Date</td>
                                                             <td align="left" style=" width:40%;  font-size:10pt;  color:#333; padding:2mm; border-left: solid 0.264583333mm #000000; border-top: solid 0.264583333mm #000000;"><?= date('d-m-Y H:i:s', $paymentDetails['created_on']); ?></td>
