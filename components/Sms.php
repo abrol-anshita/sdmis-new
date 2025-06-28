@@ -15,6 +15,7 @@ class Sms extends \yii\base\Component
     const API_SMSBUSINESS = 'smsbusiness';
     const API_EZYSMS = 'ezysms';
     const API_C2C = 'c2c';
+    const API_MBT = 'mbt';
     
     public $type;
     protected $loadConfig = [];
@@ -88,7 +89,16 @@ class Sms extends \yii\base\Component
             ];
             return $this->_sendEzysms($mobiles, $message);
         }
-        
+        if ($this->type == self::API_MBT) {
+            $this->loadConfig = [
+                'key' => 'aHNpwWoh',
+                'entityid' => '1001444940000021775',
+                'from' => 'HQNIOS',
+                'templateid' => $templateId
+            ];
+            return $this->_sendMBTsms($mobiles, $message);
+        }
+
         if ($this->type == self::API_C2C) {
             $this->loadConfig = [
                 'ukey' => 'Itu7DaiyPYs80PguC9bfWVy9T',
@@ -128,6 +138,14 @@ class Sms extends \yii\base\Component
         $url= "http://125.16.147.178/VoicenSMS/webresources/CreateSMSCampaignGet?ukey={$this->loadConfig['ukey']}&msisdn=$mobiles&language={$this->loadConfig['language']}&credittype={$this->loadConfig['credittype']}&senderid={$this->loadConfig['senderid']}&templateid={$this->loadConfig['templateid']}&message=$message&filetype=2";
         //echo $url;exit;
         //$url = "http://push.ezysms.in/api.php?username={$this->loadConfig['username']}&password={$this->loadConfig['password']}&sender={$this->loadConfig['senderId']}&sendto=$mobiles&message=$message&PEID={$this->loadConfig['PEID']}&templateid={$this->loadConfig['templateid']}";
+        $response = \components\Helper::httpGet($url);
+        $decodeResponse = json_decode($response, TRUE);
+        return ($decodeResponse['status'] === 'failure') ? false : true;
+    }
+
+    protected function _sendMBTsms($mobiles, $message)
+    {
+        $url= "https://api.mbtsms.co/api/sms?key={$this->loadConfig['key']}&from={$this->loadConfig['from']}&to=$mobiles&body=$message&templateid={$this->loadConfig['templateid']}&entityid={$this->loadConfig['entityid']}";
         $response = \components\Helper::httpGet($url);
         $decodeResponse = json_decode($response, TRUE);
         return ($decodeResponse['status'] === 'failure') ? false : true;
