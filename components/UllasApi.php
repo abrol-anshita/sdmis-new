@@ -16,7 +16,8 @@ use Yii;
 class UllasApi extends \yii\base\Component
 {
     // private $apiUrl = 'https://ts.sdms.nic.in/nadmin/api/v1/nios/learners/';
-    private $apiUrl = 'https://ts.sdms.nic.in/nilpapi/api/v1/nios/ack';
+    // private $apiUrl = 'https://ts.sdms.nic.in/nilpapi/api/v1/nios/ack'; // dev
+    private $apiUrl = 'https://ullas.education.gov.in/nilpapi/api/v1/nios/ack'; // live
     // private $XAuthorizationToken = '911dba590f7996acc66532e1908fabd6719f09a2e259317924980ca43c7d3edc';
     private $XAuthorizationToken = 'DUfE6AMx5R17igB_OFwxteW6ZRV-yYwN';
     private $allowedApi = ['discrepancyRecords' => 'discrepancy-records'];
@@ -127,25 +128,35 @@ class UllasApi extends \yii\base\Component
                 $notFound = @$resp['data']['notFound'] ?? [];
                 $updated = @$resp['data']['updated'] ?? [];
                 $saveErrors = @$resp['data']['saveErrors'] ?? [];
+                $approvedNicResultIds = [];
                 foreach($updated as $row) {
                     if (isset($row['nic_result_id'])) {
-                        $logPlaResultApiLog = LogPlaResultApi::findByNicResultId($row['nic_result_id'], [
-                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                            'orderBy' => ['id' => SORT_DESC]
-                        ]);
-                        // print_r($logPlaResultApiLog); die;
-        
-                        if (empty($logPlaResultApiLog)) {
-                            $logPlaResultApiLog = new LogPlaResultApi();
-                            $logPlaResultApiLog->nic_result_id = $row['nic_result_id'];
+                        if (isset($row['nios_status']) && $row['nios_status'] == LogPlaResultApi::STATUS_APPROVED) {
+                            $approvedNicResultIds[] = $row['nic_result_id'];
+                        } else {
+                            $logPlaResultApiLog = LogPlaResultApi::findByNicResultId($row['nic_result_id'], [
+                                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                                'orderBy' => ['id' => SORT_DESC]
+                            ]);
+                            // print_r($logPlaResultApiLog); die;
+            
+                            if (empty($logPlaResultApiLog)) {
+                                $logPlaResultApiLog = new LogPlaResultApi();
+                                $logPlaResultApiLog->nic_result_id = $row['nic_result_id'];
+                            }
+            
+                            $logPlaResultApiLog->status = @$row['nios_status'];
+                            $logPlaResultApiLog->is_processed = LogPlaResultApi::IS_PROCESSED;
+                            // $logPlaResultApiLog->mhtno = @$row['mhtno'];
+                            $logPlaResultApiLog->discrepancy_details = @$row['discrepancy_details'];
+                            // $logPlaResultApiLog->nic_api_error = (string) @$row['errorMessage'];
+                            $logPlaResultApiLog->save(true, ['mhtno', 'status', 'discrepancy_details', 'nic_api_error', 'is_processed']);
                         }
-        
-                        $logPlaResultApiLog->status = @$row['nios_status'];
-                        // $logPlaResultApiLog->mhtno = @$row['mhtno'];
-                        $logPlaResultApiLog->discrepancy_details = @$row['discrepancy_details'];
-                        // $logPlaResultApiLog->nic_api_error = (string) @$row['errorMessage'];
-                        $logPlaResultApiLog->save(true, ['mhtno', 'status', 'discrepancy_details', 'nic_api_error']);
                     }
+                }
+                if (count($approvedNicResultIds) > 0) 
+                {
+                    LogPlaResultApi::updateAll(['is_processed' => LogPlaResultApi::IS_PROCESSED], ['in', 'nic_result_id', $approvedNicResultIds]);
                 }
                 foreach($saveErrors as $row) {
                     if (isset($row['record']) && isset($row['error'])) {
@@ -161,7 +172,8 @@ class UllasApi extends \yii\base\Component
         
                         $logPlaResultApiLog->discrepancy_details = @$row['record']['discrepancy_details'];
                         $logPlaResultApiLog->nic_api_error =  json_encode(@$row['error']);
-                        $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error']);
+                        $logPlaResultApiLog->is_processed = LogPlaResultApi::IS_PROCESSED_FAILED;
+                        $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error', 'is_processed']);
                     }
                 }
 
@@ -179,7 +191,8 @@ class UllasApi extends \yii\base\Component
         
                         $logPlaResultApiLog->discrepancy_details = @$row['discrepancy_details'];
                         $logPlaResultApiLog->nic_api_error =  @$row['error'];
-                        $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error']);
+                        $logPlaResultApiLog->is_processed = LogPlaResultApi::IS_PROCESSED_FAILED;
+                        $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error', 'is_processed']);
                     }
                 }
 
@@ -197,7 +210,8 @@ class UllasApi extends \yii\base\Component
         
                         $logPlaResultApiLog->discrepancy_details = @$row['discrepancy_details'];
                         $logPlaResultApiLog->nic_api_error =  'Record Not Found';
-                        $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error']);
+                        $logPlaResultApiLog->is_processed = LogPlaResultApi::IS_PROCESSED_FAILED;
+                        $logPlaResultApiLog->save(true, ['discrepancy_details', 'nic_api_error', 'is_processed']);
                     }
                 }
 

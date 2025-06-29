@@ -39,6 +39,13 @@ class LogPlaResultApi extends BaseLogPlaResultApi
     const GENDER_FEMALE = 'f';
     const GENDER_TRANSGENDER = 't';
 
+    // Process status constants
+    const IS_NOT_PROCESS = 0;
+    const IS_PROCESSED = 1;
+    const IS_READY_TO_PROCESS = 2;
+    const IS_PROCESSED_FAILED = -1;
+    const IS_PROCESSED_RECHECK = 3;
+
     /** @var string|null Error message for failed scheduler job execution. */
     public $schedulerJobError;
 
@@ -106,12 +113,20 @@ class LogPlaResultApi extends BaseLogPlaResultApi
             $modelAQ->andWhere($tableName.'.district =:district', [':district' => $params['district']]);
         }
 
+        if (isset($params['statusNotIn'])) {
+            $modelAQ->andWhere(['NOT IN', $tableName . '.status', $params['statusNotIn']]);
+        }
+
         if (isset($params['mhtNoIn'])) {
             $modelAQ->andWhere(['IN', $tableName . '.mhtno', $params['mhtNoIn']]);
         }
 
         if (isset($params['likeMhtNo'])) {
             $modelAQ->andWhere(['LIKE', $tableName . '.mhtno', $params['likeMhtNo']]);
+        }
+
+        if (isset($params['isProcessed'])) {
+            $modelAQ->andWhere($tableName . '.is_processed =:isProcessed', [':isProcessed' => $params['isProcessed']]);
         }
 
         // Debug: print the final SQL query
@@ -294,7 +309,7 @@ class LogPlaResultApi extends BaseLogPlaResultApi
         return $months;
     }
 
-    public static function getGender($gender = '') 
+    public static function getGenderArr($gender = '') 
     {
         $genderArr = [
             self::GENDER_MALE => 'Male',
@@ -377,6 +392,66 @@ class LogPlaResultApi extends BaseLogPlaResultApi
 
             } while($count == $limit);
             return true;
+        } catch (Exception $e) {
+            // echo $e->getMessage();die;
+            return false;
+        }
+    }
+
+    /**
+     * Processes pending PLA result records and updates their status via external API/ Cronjob.
+     *
+     * @param array $resultData Parameters for filtering and processing results.
+     * @return bool True on success, false on failure.
+     */
+    public function processLogPlaResultApi() 
+    {
+        ini_set('memory_limit', '-1');
+        set_time_limit(0);
+        try {
+            
+                // Fetch a batch of pending records
+                $models = self::findByParams([
+                    'statusNotIn' => [self::STATUS_APPROVED, self::STATUS_REJECTED],
+                    'isProcessed' => self::IS_NOT_PROCESS,
+                    'resultCount' => ModelCache::RETURN_ALL,
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'limit' => 1000,
+                    'offset' => 0,
+                    'orderBy' => ['id' => SORT_ASC],
+                ]);
+    
+                if ($models === NULL) {
+                    throw new \yii\web\HttpException("Invalid Learner ID!");
+                }
+
+                $apiData = ["ackRecords" => []];
+
+                // Prepare API data
+                $ids = [];
+                foreach($models as $model) {
+                    $ids[] = $model->id;
+                    if ($model->status == self::STATUS_APPROVED) {
+                        $apiData["ackRecords"][] = [
+                            "nic_result_id" => (int) $model->nic_result_id,
+                            "nios_status" => self::STATUS_APPROVED,
+                            "mhtno" => !empty($model->mhtno) ? $model->mhtno : self::generateMhtNo($model)
+                        ];
+                    } else {
+                        $apiData["ackRecords"][] = [
+                            "nic_result_id" => (int) $model->nic_result_id,
+                            "nios_status" => self::STATUS_REJECTED,
+                            "discrepancy_details" => !empty($model->discrepancy_details) ? $model->discrepancy_details : 'Discrepancy in record'
+                        ];
+                    }
+                }
+
+                LogPlaResultApi::updateAll(['is_processed' => LogPlaResultApi::IS_READY_TO_PROCESS], ['in', 'id', $ids]);
+
+                // Send acknowledgement to external API
+                $ullasApiObj = new UllasApi();
+                $ullasApiObj->acknowledgeRecords($apiData);
+
         } catch (Exception $e) {
             // echo $e->getMessage();die;
             return false;

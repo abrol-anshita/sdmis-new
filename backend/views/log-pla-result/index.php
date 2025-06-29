@@ -177,7 +177,7 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                         'filter' => false,
                                         'sortLinkOptions' => ['class' => 'sort'],
                                         'value' => function($model) {
-                                            return LogPlaResultApi::getGender($model->gender);
+                                            return LogPlaResultApi::getGenderArr($model->gender);
                                         }
                                     ],
                                     'social_category',

@@ -184,9 +184,9 @@ class LogPlaResultController extends AdminController
         set_time_limit(0);
 
         try {
-            // if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
+            if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-            // }
+            }
 
             $postParams = Yii::$app->request->post();
 
@@ -207,18 +207,35 @@ class LogPlaResultController extends AdminController
                 throw new \components\exceptions\AppException("Invalid status");
             }
 
-            // Dispatch job to background queue
-            $beanstalkJobId = BeanstalkJob::createBulkResultPlaSchedulerJob([
-                'resultData' => [
-                    'examYear' => $examYear,
-                    'examMonth' => $examMonth,
-                    'examDate' => $examDate,
+            // update status of all rows
+            LogPlaResultApi::updateAll(
+                [
+                    'status' => $status,
+                    'discrepancy_details' => $message,
+                    'is_processed' => LogPlaResultApi::IS_NOT_PROCESS
+                ],
+                [
+                    'exam_year' => $examYear,
+                    'exam_month' => $examMonth,
+                    'exam_date' => $examDate,
                     'state' => $state,
                     'district' => $district,
-                    'status' => $status,
-                    'message' => $message
+                    'status' => LogPlaResultApi::STATUS_PENDING
                 ]
-            ]);
+            );
+
+            // // Dispatch job to background queue
+            // $beanstalkJobId = BeanstalkJob::createBulkResultPlaSchedulerJob([
+            //     'resultData' => [
+            //         'examYear' => $examYear,
+            //         'examMonth' => $examMonth,
+            //         'examDate' => $examDate,
+            //         'state' => $state,
+            //         'district' => $district,
+            //         'status' => $status,
+            //         'message' => $message
+            //     ]
+            // ]);
 
             $this->setSuccessMessage('Log PLA Result updated successfully.');
             return \components\Helper::outputJsonResponse(['success' => 1, 'message' => 'Log PLA Result updated successfully.']);
