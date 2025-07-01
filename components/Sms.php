@@ -59,6 +59,15 @@ class Sms extends \yii\base\Component
             ];
             return $this->_sendC2Csms($mobiles, $message);
         }
+        if ($this->type == self::API_MBT) {
+            $this->loadConfig = [
+                'key' => 'aHNpwWoh',
+                'entityid' => '1001444940000021775',
+                'from' => 'HQNIOS',
+                'templateid' => '1007161587342820880'
+            ];
+            return $this->_sendMBTsms($mobiles, $message);
+        }
         return false;
     }
 
