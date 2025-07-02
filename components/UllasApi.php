@@ -19,7 +19,8 @@ class UllasApi extends \yii\base\Component
     // private $apiUrl = 'https://ts.sdms.nic.in/nilpapi/api/v1/nios/ack'; // dev
     private $apiUrl = 'https://ullas.education.gov.in/nilpapi/api/v1/nios/ack'; // live
     // private $XAuthorizationToken = '911dba590f7996acc66532e1908fabd6719f09a2e259317924980ca43c7d3edc';
-    private $XAuthorizationToken = 'DUfE6AMx5R17igB_OFwxteW6ZRV-yYwN';
+    // private $XAuthorizationToken = 'DUfE6AMx5R17igB_OFwxteW6ZRV-yYwN'; // dev
+    private $XAuthorizationToken = 'MOW1fHHRwyEi-RRRB88FYtxZw_6Swex6';
     private $allowedApi = ['discrepancyRecords' => 'discrepancy-records'];
     public $error = '';
     public $studentModel;
@@ -121,7 +122,7 @@ class UllasApi extends \yii\base\Component
         ];
         
         $resp = $this->callApi('POST', $apiUrl, $headers, $options);
-        // print_r($resp);die;
+        // print_r($resp);
         if (is_array($resp)) {
             if (isset($resp['data']) && is_array($resp['data']) && count($resp['data']) > 0) {
                 $invalidRecords = @$resp['data']['invalidRecords'] ?? [];
@@ -156,7 +157,7 @@ class UllasApi extends \yii\base\Component
                 }
                 if (count($approvedNicResultIds) > 0) 
                 {
-                    LogPlaResultApi::updateAll(['is_processed' => LogPlaResultApi::IS_PROCESSED], ['in', 'nic_result_id', $approvedNicResultIds]);
+                    LogPlaResultApi::updateAll(['is_processed' => LogPlaResultApi::IS_PROCESSED, 'status' => LogPlaResultApi::STATUS_APPROVED], ['in', 'nic_result_id', $approvedNicResultIds]);
                 }
                 foreach($saveErrors as $row) {
                     if (isset($row['record']) && isset($row['error'])) {

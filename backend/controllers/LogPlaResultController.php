@@ -109,14 +109,13 @@ class LogPlaResultController extends AdminController
      */
     public function actionUpdateStatus()
     {
-        throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         ini_set("memory_limit", "-1");
         set_time_limit(0);
 
         try {
-            // if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
+            if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-            // }
+            }
 
             $postParams = Yii::$app->request->post();
 
@@ -137,7 +136,7 @@ class LogPlaResultController extends AdminController
 
             // Fetch models by ID
             $models = LogPlaResultApi::findById($id, [
-                'mhtNoIn' => ['N/A'],
+                // 'mhtNoIn' => ['N/A'],
                 'resultCount' => ModelCache::RETURN_ALL,
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
             ]);
@@ -153,7 +152,7 @@ class LogPlaResultController extends AdminController
                     $apiData["ackRecords"][] = [
                         "nic_result_id" => (int) $model->nic_result_id,
                         "nios_status" => LogPlaResultApi::STATUS_APPROVED,
-                        "mhtno" => !empty($model->mhtno) ? $model->mhtno : LogPlaResultApi::generateMhtNo($model)
+                        "mhtno" => (!empty($model->mhtno) && $model->mhtno != 'N/A') ? $model->mhtno : LogPlaResultApi::generateMhtNo($model)
                     ];
                 } else {
                     $apiData["ackRecords"][] = [
@@ -163,7 +162,7 @@ class LogPlaResultController extends AdminController
                     ];
                 }
             }
-
+            // print_r($apiData);die;
             // Send acknowledgment to Ullas API
             $ullasApiObj = new UllasApi();
             $ullasApiObj->acknowledgeRecords($apiData);
