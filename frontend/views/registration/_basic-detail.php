@@ -74,6 +74,9 @@ $form = ActiveForm::begin([
     <div class="row">
         <div class="col-12">
             <?= $this->render('partials/_tabs.php', ['filled_state' => $filled_state, 'basicDetail' => 1]) ?>
+            <?php if(!Yii::$app->student->isGuest) { ?>
+            <a href="javascript:;" data-url='/home/delete-unpaid-student' data-id="<?= Yii::$app->student->identity->id; ?>" class="button grey pull-right small js-deleteStudent" style="margin-left: 10px;">Delete Your Record</a>
+            <?php } ?>
             <div id="consentMessage" class="is__section-head">
                 You are registering for  <?= $model->stream_code <= Stream::STREAM_2CODE ? "Stream {$model->stream_code}" : '' ?>
                 <?= $model->stream_code > Stream::STREAM_2CODE ? 'On Demand' : '' ?>
