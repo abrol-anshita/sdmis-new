@@ -52,6 +52,7 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_JAIN_SHWETABER = 18;
     const TYPE_LSC = 23;
     const TYPE_PM_VIKAS = 24;
+    const TYPE_GRAM_PANCHAYAT = 25;
 
     
     const IS_DISABLED_YES = 1;
@@ -1085,9 +1086,14 @@ class StudyCenter extends BaseStudyCenter {
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_LSC){
             $params['studyCenterType'] = self::TYPE_LSC;
         }
+        
 
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_PM_VIKAS){
             $params['studyCenterType'] = self::TYPE_PM_VIKAS;
+        }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_KARNATAKA_GRAM_PANCHAYAT_PROJECT){
+            $params['studyCenterType'] = self::TYPE_GRAM_PANCHAYAT;
         }
         
         if($studentModel->stream_code == Stream::STREAM_5CODE){
