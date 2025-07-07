@@ -105,13 +105,13 @@ class EserviceController extends AppController
             $courseGroups[$val['id']] = $courseGroupModel[$key]['max_limit'] - $k;
         }
         $newSubjectCount = 0;
-        //$tocSubjectsCount = count($previousSubjects);
+        $tocSubjectsCount = count($getTocSubjects);
         $existingSubjectsCount = count($studentSubjects);
         $pendingAddRequests = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_SUBJECT);
         $pendingTOCRequests = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_TOC);
         $pendingRequestsCount = $pendingAddRequests + $pendingTOCRequests;
         // Check Total Subjects Validation
-        if (!$this->_checkMaximumSubjectValidation($existingSubjectsCount, $pendingRequestsCount)) {
+        if (!$this->_checkMaximumSubjectValidation($existingSubjectsCount, $pendingRequestsCount, $tocSubjectsCount)) {
             throw new \components\exceptions\AppException('Not Eligible to add more subjects');
         }
         $temp = array();
@@ -235,7 +235,7 @@ class EserviceController extends AppController
         ]);
     }
 
-    private  function _checkMaximumSubjectValidation($mainSubjectsCount, $pendingRequestsCount)
+    private  function _checkMaximumSubjectValidation($mainSubjectsCount, $pendingRequestsCount, $tocSubjectsCount)
     {
         $courseCode = Yii::$app->student->identity->course_code;
         $previous_qualification_status = Yii::$app->student->identity->previous_qualification_status;
@@ -248,7 +248,7 @@ class EserviceController extends AppController
         } else {
             $courseMaxSubjects = \common\models\Course::getCourseMaximumSubjects($courseCode);
         }
-        if ($mainSubjectsCount +  $pendingRequestsCount >= $courseMaxSubjects) {
+        if ($mainSubjectsCount +  $pendingRequestsCount + $tocSubjectsCount >= $courseMaxSubjects) {
             $this->setErrorMessage("You can't  apply more than " . $courseMaxSubjects . ' subjects including TOC subjects');
             return false;
         }
@@ -2221,7 +2221,7 @@ class EserviceController extends AppController
         $pendingAddSubjects = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_SUBJECT);
         $pendingTOCSubjects = \common\models\StudentEservice::checkPendingRequests(Yii::$app->student->identity->id, Eservice::ADD_TOC);
         $pendingRequestsCount = $pendingAddSubjects + $pendingTOCSubjects;
-        if (!$this->_checkMaximumSubjectValidation($existingSubjectsCount, $pendingRequestsCount)) {
+        if (!$this->_checkMaximumSubjectValidation($existingSubjectsCount, $pendingRequestsCount, $tocSubjectsCount)) {
             throw new \components\exceptions\AppException('You are not eligible for TOC');
         }
         $noOfUnits = 1;
