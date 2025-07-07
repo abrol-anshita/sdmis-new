@@ -52,7 +52,8 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_JAIN_SHWETABER = 18;
     const TYPE_LSC = 23;
     const TYPE_PM_VIKAS = 24;
-    const TYPE_GRAM_PANCHAYAT_KARNATAKA = 25;
+    const TYPE_GRAM_PANCHAYAT_KARNATAKA = 17;
+    const TYPE_SHHEEN_GROUP = 25;
 
     
     const IS_DISABLED_YES = 1;
