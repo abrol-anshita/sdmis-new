@@ -2,7 +2,7 @@
 
 namespace frontend\controllers;
 
-use common\models\base\Student;
+use common\models\Student;
 use common\models\caching\ModelCache;
 use Yii;
 use yii\base\InvalidParamException;
@@ -263,7 +263,12 @@ class AuthController extends AppController
         if (isset($userConnectionModel)  && !empty($userConnectionModel)) {
             if (!empty($userConnectionModel['study_center_id'])) {
                 $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
-
+                $studyCentreType = $studyCenterModel['study_center_type'];
+                $getSpecialCategory = null;
+                if(!empty($studyCentreType)){
+                    $getSpecialCategory = Student::mappingSpecialCategory($studyCentreType);
+                }
+                
                 if($studyCenterModel['category'] != \common\models\StudyCenter::CATEGORY_OBE){
                     if (empty($streamCode)) {
                         $streamCode = \common\models\Stream::STREAM_1CODE;
@@ -297,25 +302,27 @@ class AuthController extends AppController
                     return $this->redirect($redirectUrl);
                 } elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_IS_CORRECTIONHOME) {
                     if ($streamCode == \common\models\Stream::STREAM_5CODE) {
-                        $redirectUrl = Yii::$app->params['domain'] . "/modules/obe-registration/verify-password?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_CORRECTION_HOME . "&token=$token";
+                        $redirectUrl = Yii::$app->params['domain'] . "/modules/obe-registration/verify-password?stream_code=$streamCode&block_code=$blockCode&special_category=$getSpecialCategory&token=$token";
                     } else {
-                        $redirectUrl = Yii::$app->params['domain'] . "/registration/verify-password?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_CORRECTION_HOME . "&token=$token";
+                        $redirectUrl = Yii::$app->params['domain'] . "/registration/verify-password?stream_code=$streamCode&block_code=$blockCode&special_category=$getSpecialCategory&token=$token";
                     }
 
                     return $this->redirect($redirectUrl);
-                }elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_AGNIVEER_ARMY) {
-                    $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY . "&token=$token";
-                    return $this->redirect($redirectUrl);
-                }elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_AGNIVEER_AIRFORCE) {
-                    $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE . "&token=$token";
-                    return $this->redirect($redirectUrl);
-                }elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_AGNIVEER_NAVY) {
-                    $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY . "&token=$token";
-                    return $this->redirect($redirectUrl);
-                }elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_JAIN_SHWETABER) {
-                    $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_JAIN_SHWETAMBER . "&token=$token";
-                    return $this->redirect($redirectUrl);
                 }
+                
+                // elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_AGNIVEER_ARMY) {
+                //     $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY . "&token=$token";
+                //     return $this->redirect($redirectUrl);
+                // }elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_AGNIVEER_AIRFORCE) {
+                //     $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE . "&token=$token";
+                //     return $this->redirect($redirectUrl);
+                // }elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_AGNIVEER_NAVY) {
+                //     $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY . "&token=$token";
+                //     return $this->redirect($redirectUrl);
+                // }elseif ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_JAIN_SHWETABER) {
+                //     $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=" . \common\models\Student::SPECIAL_CATEGORY_JAIN_SHWETAMBER . "&token=$token";
+                //     return $this->redirect($redirectUrl);
+                // }
                 else {
 
                     if ($studyCenterModel['student_registration_enabled'] != 1) {
@@ -329,6 +336,11 @@ class AuthController extends AppController
                     }
                     else if(($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_IS_SPQEM) || ($studyCenterModel['study_center_type'] == \common\models\StudyCenter::TYPE_IS_ITI)){
                         $redirectUrl = Yii::$app->params['domain'] . "/registration/select-type?stream_code=$streamCode&block_code=$blockCode&token=$token";
+                    }
+                    elseif (!empty($studyCentreType)){
+                        //print_r($getSpecialCategory);die;
+                        $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&special_category=$getSpecialCategory&token=$token";
+                        return $this->redirect($redirectUrl);
                     }
                     else{
                         $redirectUrl = Yii::$app->params['domain'] . "/registration/index?stream_code=$streamCode&block_code=$blockCode&token=$token";
