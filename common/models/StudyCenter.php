@@ -1180,6 +1180,13 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_IS_CORRECTIONHOME => 'Correction Home',
             self:: TYPE_IKT => 'Indian Knowledge Tradition (IKT)',
             self:: TYPE_AGNIVEER_ARMY => 'Agniveer Army',
+            self::TYPE_AGNIVEER_AIRFORCE => 'Agniveer Airforce',
+            self::TYPE_AGNIVEER_NAVY => 'Agniveer Navy',
+            self::TYPE_JAIN_SHWETABER => 'Jain Shwetaber',
+            self::TYPE_LSC => 'LSC',
+            self::TYPE_PM_VIKAS => 'PM Vikas',
+            self::TYPE_GRAM_PANCHAYAT_KARNATAKA => 'Gram Panchayat Karnataka',
+            self::TYPE_SHHEEN_GROUP => 'Shheen Group',
             
         ];
     }
