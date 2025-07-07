@@ -2,6 +2,7 @@
 
 namespace frontend\controllers;
 
+use common\models\base\SubjectExpert;
 use Yii;
 use common\models\Eservice;
 use yii\helpers\ArrayHelper;
@@ -11,6 +12,7 @@ use common\models\StudentEservice;
 use common\models\Student;
 use common\models\OtpLogs;
 use common\models\Course;
+use common\models\StudentSubject;
 use components\Security;
 
 /**
@@ -85,10 +87,10 @@ class EserviceController extends AppController
         ];
         $registeredSubjects = \common\models\StudentSubject::findByStudentId($this->studentId, $subjectParams);
         $studentSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId, ['notToc' => true]);
-        $previousSubjects = \common\models\StudentPreviousSubject::findStudentPreviousSubjects($this->studentId);
+        $getTocSubjects = \common\models\StudentSubject::findByStudentId($this->studentId, ['isToc' => StudentSubject::IS_TOC_YES]);
         $tocSubjects = [];
-        if ($previousSubjects !== NULL) {
-            foreach ($previousSubjects as $value) {
+        if ($getTocSubjects !== NULL) {
+            foreach ($getTocSubjects as $value) {
                 $tocSubjects[$value['subject_code']] = $value['subject_name'] . '-' . $value['subject_code'];
             }
         }
@@ -148,8 +150,9 @@ class EserviceController extends AppController
                     }
                 }
 
-
-                if (isset($alreadyRegisteredSubjects[$subject_code])) {
+                $alreadyRegisteredSubjects = \common\models\StudentSubject::getStudentSubject($this->studentId);
+                $registeredSubjectCodes = array_keys($alreadyRegisteredSubjects);
+                if (in_array($subject_code, $registeredSubjectCodes)) {
                     $this->setErrorMessage('You have aleady registered for this subject');
                     return $this->redirect(\yii\helpers\Url::toRoute(['eservice/add-subject?guid=' . $guid]));
                 }
