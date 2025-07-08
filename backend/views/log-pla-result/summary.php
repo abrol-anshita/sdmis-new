@@ -69,16 +69,16 @@ if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
                                     [
                                         'class' => 'yii\grid\SerialColumn'
                                     ],
-                                    [
-                                        'attribute' => 'exam_year',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
-                                    [
-                                        'attribute' => 'exam_month',
-                                        'filter' => false,
-                                        'sortLinkOptions' => ['class' => 'sort'],
-                                    ],
+                                    // [
+                                    //     'attribute' => 'exam_year',
+                                    //     'filter' => false,
+                                    //     'sortLinkOptions' => ['class' => 'sort'],
+                                    // ],
+                                    // [
+                                    //     'attribute' => 'exam_month',
+                                    //     'filter' => false,
+                                    //     'sortLinkOptions' => ['class' => 'sort'],
+                                    // ],
                                     [
                                         'attribute' => 'exam_date',
                                         'filter' => false,

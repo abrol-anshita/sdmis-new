@@ -107,7 +107,7 @@ class LogPlaResultApiSearch extends LogPlaResultApi
             $query->andWhere('log_pla_result_api.exam_date = :examDate', [':examDate' => $examDate]);
         }
 
-        if ($this->status !== NULL) {
+        if ($this->status !== NULL && $this->status !== '') {
             $query->andWhere('log_pla_result_api.status = :status', [':status' => $this->status]);
         }
 
@@ -116,12 +116,15 @@ class LogPlaResultApiSearch extends LogPlaResultApi
         }
 
         if (!empty($this->state)) {
+            $this->state = str_pad($this->state, 2, '0', STR_PAD_LEFT);
             $query->andWhere('log_pla_result_api.state = :state', [':state' => $this->state]);
         }
 
         if (!empty($this->district)) {
             $query->andWhere('log_pla_result_api.district = :district', [':district' => $this->district]);
         }
+
+        // echo $query->createCommand()->getRawSql();die;
 
         return $dataProvider;
     }
@@ -168,7 +171,7 @@ class LogPlaResultApiSearch extends LogPlaResultApi
             $query->andWhere('log_pla_result_api.district = :district', [':district' => $this->district]);
         }
         
-        if ($this->status !== NULL) {
+        if ($this->status !== NULL && $this->status !== '') {
             $query->andWhere('log_pla_result_api.status = :status', [':status' => $this->status]);
         }
 
