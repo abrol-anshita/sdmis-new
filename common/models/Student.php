@@ -88,8 +88,9 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE = 19;
     const SPECIAL_CATEGORY_ITI_ODISHA = 21;
     const SPECIAL_CATEGORY_JAIN_SHWETAMBER = 22;
-    const SPECIAL_CATEGORY_PM_VIKAS = 23;
-    const SPECIAL_CATEGORY_LSC= 24;
+    const SPECIAL_CATEGORY_LSC= 23;
+    const SPECIAL_CATEGORY_PM_VIKAS = 24;
+    const SPECIAL_CATEGORY_SHAHEEN = 25;
      
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
@@ -2014,6 +2015,43 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_CORRECTION_HOME => StudyCenter::TYPE_IS_CORRECTIONHOME
         ];
     }
+
+    public static function mappingSpecialCategory($studyCentreType){
+        
+         // not getting study centre type
+            // self::SPECIAL_CATEGORY_OBE => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_ORMAS => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_UN_WOMEN => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_DELHI_GOVT => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_TEJASVINI => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_JAMAAT_E_ULEMA => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_PLAN_INDIA => StudyCenter:: ,
+            //self::SPECIAL_CATEGORY_ITI_ODISHA => StudyCenter:: ,
+        
+        $list = [
+            StudyCenter::TYPE_IS_JAIL => self::SPECIAL_CATEGORY_JAIL,
+            StudyCenter::TYPE_IS_ARMY => self::SPECIAL_CATEGORY_NEPIA,
+            StudyCenter::TYPE_IS_SPQEM => self::SPECIAL_CATEGORY_SPQEM,
+            StudyCenter::TYPE_IS_ITI => self::SPECIAL_CATEGORY_ITI,
+            StudyCenter::TYPE_SSSLSG => self::SPECIAL_CATEGORY_SSSLSG,
+            StudyCenter::TYPE_OOSC => self::SPECIAL_CATEGORY_OOSC,
+            StudyCenter::TYPE_IS_CORRECTIONHOME => self::SPECIAL_CATEGORY_CORRECTION_HOME,
+            StudyCenter::TYPE_GRAM_PANCHAYAT_KARNATAKA => self::SPECIAL_CATEGORY_KARNATAKA_GRAM_PANCHAYAT_PROJECT,
+            StudyCenter::TYPE_AGNIVEER_ARMY => self::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,
+            StudyCenter::TYPE_AGNIVEER_AIRFORCE => self::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,
+            StudyCenter::TYPE_AGNIVEER_NAVY => self::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,
+            StudyCenter::TYPE_JAIN_SHWETABER => self::SPECIAL_CATEGORY_JAIN_SHWETAMBER,
+            StudyCenter::TYPE_LSC => self::SPECIAL_CATEGORY_LSC,
+            StudyCenter::TYPE_PM_VIKAS => self::SPECIAL_CATEGORY_PM_VIKAS,
+            StudyCenter::TYPE_SHHEEN_GROUP => self::SPECIAL_CATEGORY_SHAHEEN,
+        ];
+
+        if(!empty($studyCentreType)){
+            return array_key_exists($studyCentreType, $list) ? $list[$studyCentreType] : '';
+        }
+    }
+
+
     
     public static function getStudentFeeGroupByRegion($params = [])
     {
