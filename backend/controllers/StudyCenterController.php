@@ -135,7 +135,40 @@ class StudyCenterController extends AdminController
         
         return $this->render('save', ['model' => $model]);
     }
-    
+
+    public function actionSaveGeoBlock($guid = null)
+    {
+        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_EDIT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        if ($guid === null) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'Invalid study center GUID.'));
+        }
+
+        $model = $this->findByModel($guid);
+        $model->modified_by = Yii::$app->user->id;
+
+        if (Yii::$app->request->isPost) {
+            $postData = Yii::$app->request->post();
+            $model->setScenario(StudyCenter::SCENARIO_SAVE_GEO_BLOCK);
+
+            if (isset($postData['geo_block_code'])) {
+                $model->geo_block_code = $postData['geo_block_code'];
+
+                if ($model->save(false)) {
+                    $this->setSuccessMessage('Geo Block updated successfully.');
+                    return $this->redirect(['home/index']);
+                } else {
+                    $this->setErrorMessage('Failed to update Geo Block.');
+                }
+            } else {
+                $this->setErrorMessage('Geo Block code not provided.');
+            }
+            return $this->redirect(['home/index']);
+        }
+    }
+ 
     /**
      * save user
      * @param type $studyCenter
@@ -1071,5 +1104,19 @@ class StudyCenterController extends AdminController
         return $this->redirect(\yii\helpers\Url::toRoute(['study-center/index']));
 
    }
+
+    public function actionGetGeoBlock()
+    {
+        $districtCode = Yii::$app->request->post('districtCode');
+        if (empty($districtCode)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'invalid.request'));
+        }
+
+        $geoBlockModel = \common\models\MstGeoBlock::getGeoBlockDropdown(['districtCode' => $districtCode]);
+
+        $template = $this->renderPartial('/common/location/_dropdown.php', ['dropdownArr' => $geoBlockModel, 'prompt' => 'Select Geo Block']);
+
+        return \components\Helper::outputJsonResponse(['success' => 1, 'template' => $template]);
+    }
     
 }

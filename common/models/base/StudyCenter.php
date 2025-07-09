@@ -16,6 +16,7 @@ use Yii;
  * @property int|null $country_code
  * @property int $state_code
  * @property int $district_code
+ * @property int|null $geo_block_code
  * @property int|null $is_nodal
  * @property string|null $nodal_center_code
  * @property string|null $name
@@ -45,17 +46,20 @@ use Yii;
  * @property int|null $is_mobile_verified
  * @property int $is_active
  * @property int $is_deleted
+ * @property int|null $status_reason_id
  * @property int|null $is_spqem
  * @property int $is_practical_centre
  * @property int $study_center_type
  * @property string|null $latitude
  * @property string|null $longitude
  * @property int|null $renewal_required
- * @property string|null $renewal_date
+ * @property string|null $accreditation_expiry_date
  * @property int|null $accreditation_year
  * @property string|null $accreditation_date
  * @property int|null $accreditation_upto
  * @property int|null $student_registration_enabled
+ * @property int|null $is_fee_required
+ * @property int|null $sub_category
  * @property int|null $created_by
  * @property int|null $modified_by
  * @property int|null $created_on
@@ -69,13 +73,15 @@ use Yii;
  * @property int|null $media_id2
  * @property int|null $old_rc
  * @property int|null $accreditation_media_id
- * @property int|null $status_update_inprocess
+ * @property int $status_update_inprocess
+ * @property string|null $udise_code
  *
  * @property Media $accreditationMedia
  * @property BulkTransactionDetail[] $bulkTransactionDetails
  * @property Country $countryCode
  * @property Course[] $courseCodes
  * @property District $districtCode
+ * @property MstGeoBlock $geoBlockCode
  * @property Media $mediaId1
  * @property Media $mediaId2
  * @property PcpBatch[] $pcpBatches
@@ -85,14 +91,17 @@ use Yii;
  * @property ResultArchieve[] $resultArchieves
  * @property Result[] $results
  * @property State $stateCode
+ * @property ListType $statusReason
  * @property StudentStudyCenter[] $studentStudyCenters
  * @property Student[] $students
  * @property Student[] $students0
  * @property StudyCenterCourse[] $studyCenterCourses
+ * @property StudyCenterDatesheet[] $studyCenterDatesheets
  * @property StudyCenterLog[] $studyCenterLogs
  * @property StudyCenterMedium[] $studyCenterMedia
  * @property StudyCenterNotification[] $studyCenterNotifications
  * @property StudyCenterSeat[] $studyCenterSeats
+ * @property StudyCenterStatus[] $studyCenterStatuses
  * @property StudyCentreSubject[] $studyCentreSubjects
  * @property Medium[] $studyMediumCodes
  * @property Subject[] $subjectCodes
@@ -116,8 +125,8 @@ class StudyCenter extends \yii\db\ActiveRecord
     {
         return [
             [['code', 'guid', 'state_code', 'district_code'], 'required'],
-            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required', 'accreditation_year', 'accreditation_upto', 'student_registration_enabled', 'created_by', 'modified_by', 'created_on', 'modified_on', 'media_id1', 'media_id2', 'old_rc', 'accreditation_media_id', 'status_update_inprocess'], 'integer'],
-            [['renewal_date', 'accreditation_date'], 'safe'],
+            [['category', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'geo_block_code', 'is_nodal', 'is_science', 'jail', 'type', 'gender_for', 'is_disabled', 'is_army', 'command_id', 'is_email_verified', 'is_mobile_verified', 'is_active', 'is_deleted', 'status_reason_id', 'is_spqem', 'is_practical_centre', 'study_center_type', 'renewal_required', 'accreditation_year', 'accreditation_upto', 'student_registration_enabled', 'is_fee_required', 'sub_category', 'created_by', 'modified_by', 'created_on', 'modified_on', 'media_id1', 'media_id2', 'old_rc', 'accreditation_media_id', 'status_update_inprocess'], 'integer'],
+            [['accreditation_expiry_date', 'accreditation_date'], 'safe'],
             [['code', 'nodal_center_code', 'pincode'], 'string', 'max' => 6],
             [['ai_code'], 'string', 'max' => 9],
             [['guid'], 'string', 'max' => 36],
@@ -127,16 +136,19 @@ class StudyCenter extends \yii\db\ActiveRecord
             [['phone_no', 'std_code', 'email', 'head_name', 'designation'], 'string', 'max' => 50],
             [['mobile_no'], 'string', 'max' => 10],
             [['latitude', 'longitude'], 'string', 'max' => 32],
+            [['udise_code'], 'string', 'max' => 11],
             [['guid'], 'unique'],
             [['code'], 'unique'],
             [['code', 'country_code', 'state_code', 'district_code'], 'unique', 'targetAttribute' => ['code', 'country_code', 'state_code', 'district_code']],
-            [['accreditation_media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['accreditation_media_id' => 'id']],
-            [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::className(), 'targetAttribute' => ['country_code' => 'code']],
-            [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::className(), 'targetAttribute' => ['district_code' => 'code']],
-            [['media_id1'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id1' => 'id']],
-            [['media_id2'], 'exist', 'skipOnError' => true, 'targetClass' => Media::className(), 'targetAttribute' => ['media_id2' => 'id']],
-            [['regional_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::className(), 'targetAttribute' => ['regional_center_code' => 'code']],
-            [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::className(), 'targetAttribute' => ['state_code' => 'code']],
+            [['geo_block_code'], 'exist', 'skipOnError' => true, 'targetClass' => MstGeoBlock::class, 'targetAttribute' => ['geo_block_code' => 'code']],
+            [['accreditation_media_id'], 'exist', 'skipOnError' => true, 'targetClass' => Media::class, 'targetAttribute' => ['accreditation_media_id' => 'id']],
+            [['country_code'], 'exist', 'skipOnError' => true, 'targetClass' => Country::class, 'targetAttribute' => ['country_code' => 'code']],
+            [['district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::class, 'targetAttribute' => ['district_code' => 'code']],
+            [['media_id1'], 'exist', 'skipOnError' => true, 'targetClass' => Media::class, 'targetAttribute' => ['media_id1' => 'id']],
+            [['media_id2'], 'exist', 'skipOnError' => true, 'targetClass' => Media::class, 'targetAttribute' => ['media_id2' => 'id']],
+            [['regional_center_code'], 'exist', 'skipOnError' => true, 'targetClass' => Regional::class, 'targetAttribute' => ['regional_center_code' => 'code']],
+            [['state_code'], 'exist', 'skipOnError' => true, 'targetClass' => State::class, 'targetAttribute' => ['state_code' => 'code']],
+            [['status_reason_id'], 'exist', 'skipOnError' => true, 'targetClass' => ListType::class, 'targetAttribute' => ['status_reason_id' => 'id']],
         ];
     }
 
@@ -155,6 +167,7 @@ class StudyCenter extends \yii\db\ActiveRecord
             'country_code' => 'Country Code',
             'state_code' => 'State Code',
             'district_code' => 'District Code',
+            'geo_block_code' => 'Geo Block Code',
             'is_nodal' => 'Is Nodal',
             'nodal_center_code' => 'Nodal Center Code',
             'name' => 'Name',
@@ -162,9 +175,9 @@ class StudyCenter extends \yii\db\ActiveRecord
             'jail' => 'Jail',
             'type' => 'Type',
             'school' => 'School',
-            'address1' => 'Address 1',
-            'address2' => 'Address 2',
-            'address3' => 'Address 3',
+            'address1' => 'Address1',
+            'address2' => 'Address2',
+            'address3' => 'Address3',
             'pincode' => 'Pincode',
             'phone_no' => 'Phone No',
             'mobile_no' => 'Mobile No',
@@ -184,17 +197,20 @@ class StudyCenter extends \yii\db\ActiveRecord
             'is_mobile_verified' => 'Is Mobile Verified',
             'is_active' => 'Is Active',
             'is_deleted' => 'Is Deleted',
+            'status_reason_id' => 'Status Reason ID',
             'is_spqem' => 'Is Spqem',
             'is_practical_centre' => 'Is Practical Centre',
             'study_center_type' => 'Study Center Type',
             'latitude' => 'Latitude',
             'longitude' => 'Longitude',
             'renewal_required' => 'Renewal Required',
-            'renewal_date' => 'Renewal Date',
+            'accreditation_expiry_date' => 'Accreditation Expiry Date',
             'accreditation_year' => 'Accreditation Year',
             'accreditation_date' => 'Accreditation Date',
             'accreditation_upto' => 'Accreditation Upto',
             'student_registration_enabled' => 'Student Registration Enabled',
+            'is_fee_required' => 'Is Fee Required',
+            'sub_category' => 'Sub Category',
             'created_by' => 'Created By',
             'modified_by' => 'Modified By',
             'created_on' => 'Created On',
@@ -204,11 +220,12 @@ class StudyCenter extends \yii\db\ActiveRecord
             'bank_name' => 'Bank Name',
             'bank_account_number' => 'Bank Account Number',
             'ifsc_code' => 'Ifsc Code',
-            'media_id1' => 'Media Id 1',
-            'media_id2' => 'Media Id 2',
+            'media_id1' => 'Media Id1',
+            'media_id2' => 'Media Id2',
             'old_rc' => 'Old Rc',
             'accreditation_media_id' => 'Accreditation Media ID',
-            'status_update_inprocess' => 'Status Update Inprocess'
+            'status_update_inprocess' => 'Status Update Inprocess',
+            'udise_code' => 'Udise Code',
         ];
     }
 
@@ -219,7 +236,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getAccreditationMedia()
     {
-        return $this->hasOne(Media::className(), ['id' => 'accreditation_media_id']);
+        return $this->hasOne(Media::class, ['id' => 'accreditation_media_id']);
     }
 
     /**
@@ -229,7 +246,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getBulkTransactionDetails()
     {
-        return $this->hasMany(BulkTransactionDetail::className(), ['study_centre_id' => 'id']);
+        return $this->hasMany(BulkTransactionDetail::class, ['study_centre_id' => 'id']);
     }
 
     /**
@@ -239,7 +256,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getCountryCode()
     {
-        return $this->hasOne(Country::className(), ['code' => 'country_code']);
+        return $this->hasOne(Country::class, ['code' => 'country_code']);
     }
 
     /**
@@ -249,7 +266,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getCourseCodes()
     {
-        return $this->hasMany(Course::className(), ['code' => 'course_code'])->viaTable('study_center_course', ['study_center_id' => 'id']);
+        return $this->hasMany(Course::class, ['code' => 'course_code'])->viaTable('study_center_course', ['study_center_id' => 'id']);
     }
 
     /**
@@ -259,7 +276,17 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getDistrictCode()
     {
-        return $this->hasOne(District::className(), ['code' => 'district_code']);
+        return $this->hasOne(District::class, ['code' => 'district_code']);
+    }
+
+    /**
+     * Gets query for [[GeoBlockCode]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getGeoBlockCode()
+    {
+        return $this->hasOne(MstGeoBlock::class, ['code' => 'geo_block_code']);
     }
 
     /**
@@ -269,7 +296,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getMediaId1()
     {
-        return $this->hasOne(Media::className(), ['id' => 'media_id1']);
+        return $this->hasOne(Media::class, ['id' => 'media_id1']);
     }
 
     /**
@@ -279,7 +306,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getMediaId2()
     {
-        return $this->hasOne(Media::className(), ['id' => 'media_id2']);
+        return $this->hasOne(Media::class, ['id' => 'media_id2']);
     }
 
     /**
@@ -289,7 +316,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getPcpBatches()
     {
-        return $this->hasMany(PcpBatch::className(), ['study_center_id' => 'id']);
+        return $this->hasMany(PcpBatch::class, ['study_center_id' => 'id']);
     }
 
     /**
@@ -299,7 +326,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getPcpStudyCentreAllocations()
     {
-        return $this->hasMany(PcpStudyCentreAllocation::className(), ['pcp_centre_id' => 'id']);
+        return $this->hasMany(PcpStudyCentreAllocation::class, ['pcp_centre_id' => 'id']);
     }
 
     /**
@@ -309,7 +336,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getPcpStudyCentreAllocations0()
     {
-        return $this->hasMany(PcpStudyCentreAllocation::className(), ['study_centre_id' => 'id']);
+        return $this->hasMany(PcpStudyCentreAllocation::class, ['study_centre_id' => 'id']);
     }
 
     /**
@@ -319,7 +346,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getRegionalCenterCode()
     {
-        return $this->hasOne(Regional::className(), ['code' => 'regional_center_code']);
+        return $this->hasOne(Regional::class, ['code' => 'regional_center_code']);
     }
 
     /**
@@ -329,7 +356,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getResultArchieves()
     {
-        return $this->hasMany(ResultArchieve::className(), ['study_center_code' => 'code']);
+        return $this->hasMany(ResultArchieve::class, ['study_center_code' => 'code']);
     }
 
     /**
@@ -339,7 +366,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getResults()
     {
-        return $this->hasMany(Result::className(), ['study_center_code' => 'code']);
+        return $this->hasMany(Result::class, ['study_center_code' => 'code']);
     }
 
     /**
@@ -349,7 +376,17 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStateCode()
     {
-        return $this->hasOne(State::className(), ['code' => 'state_code']);
+        return $this->hasOne(State::class, ['code' => 'state_code']);
+    }
+
+    /**
+     * Gets query for [[StatusReason]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStatusReason()
+    {
+        return $this->hasOne(ListType::class, ['id' => 'status_reason_id']);
     }
 
     /**
@@ -359,7 +396,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudentStudyCenters()
     {
-        return $this->hasMany(StudentStudyCenter::className(), ['study_center_id' => 'id']);
+        return $this->hasMany(StudentStudyCenter::class, ['study_center_id' => 'id']);
     }
 
     /**
@@ -369,7 +406,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudents()
     {
-        return $this->hasMany(Student::className(), ['study_center_id' => 'id']);
+        return $this->hasMany(Student::class, ['study_center_id' => 'id']);
     }
 
     /**
@@ -379,7 +416,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudents0()
     {
-        return $this->hasMany(Student::className(), ['pcp_centre_id' => 'id']);
+        return $this->hasMany(Student::class, ['pcp_centre_id' => 'id']);
     }
 
     /**
@@ -389,7 +426,17 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudyCenterCourses()
     {
-        return $this->hasMany(StudyCenterCourse::className(), ['study_center_id' => 'id']);
+        return $this->hasMany(StudyCenterCourse::class, ['study_center_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudyCenterDatesheets]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterDatesheets()
+    {
+        return $this->hasMany(StudyCenterDatesheet::class, ['study_center_id' => 'id']);
     }
 
     /**
@@ -399,7 +446,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudyCenterLogs()
     {
-        return $this->hasMany(StudyCenterLog::className(), ['study_center_id' => 'id']);
+        return $this->hasMany(StudyCenterLog::class, ['study_center_id' => 'id']);
     }
 
     /**
@@ -409,7 +456,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudyCenterMedia()
     {
-        return $this->hasMany(StudyCenterMedium::className(), ['study_center_id' => 'id']);
+        return $this->hasMany(StudyCenterMedium::class, ['study_center_id' => 'id']);
     }
 
     /**
@@ -419,7 +466,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudyCenterNotifications()
     {
-        return $this->hasMany(StudyCenterNotification::className(), ['study_center_id' => 'id']);
+        return $this->hasMany(StudyCenterNotification::class, ['study_center_id' => 'id']);
     }
 
     /**
@@ -429,7 +476,17 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudyCenterSeats()
     {
-        return $this->hasMany(StudyCenterSeat::className(), ['study_center_id' => 'id']);
+        return $this->hasMany(StudyCenterSeat::class, ['study_center_id' => 'id']);
+    }
+
+    /**
+     * Gets query for [[StudyCenterStatuses]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getStudyCenterStatuses()
+    {
+        return $this->hasMany(StudyCenterStatus::class, ['study_center_id' => 'id']);
     }
 
     /**
@@ -449,7 +506,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getStudyMediumCodes()
     {
-        return $this->hasMany(Medium::className(), ['code' => 'study_medium_code'])->viaTable('study_center_medium', ['study_center_id' => 'id']);
+        return $this->hasMany(Medium::class, ['code' => 'study_medium_code'])->viaTable('study_center_medium', ['study_center_id' => 'id']);
     }
 
     /**
@@ -469,7 +526,7 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getSubjectExperts()
     {
-        return $this->hasMany(SubjectExpert::className(), ['study_center_id' => 'id']);
+        return $this->hasMany(SubjectExpert::class, ['study_center_id' => 'id']);
     }
 
     /**
@@ -479,6 +536,6 @@ class StudyCenter extends \yii\db\ActiveRecord
      */
     public function getUserConnections()
     {
-        return $this->hasMany(UserConnection::className(), ['study_center_id' => 'id']);
+        return $this->hasMany(UserConnection::class, ['study_center_id' => 'id']);
     }
 }

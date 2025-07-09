@@ -33,6 +33,7 @@ class StudyCenter extends BaseStudyCenter {
     
     const SCENARIO_LOCATE_AI = 'locate-ai';
     const SCENARIO_ACCREDITATION = 'accreditation';
+    const SCENARIO_SAVE_GEO_BLOCK = 'geo-block';
     
     const TYPE_IS_NORMAL = 0;
     const TYPE_IS_JAIL = 1;
@@ -98,7 +99,7 @@ class StudyCenter extends BaseStudyCenter {
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
-            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'name', 'is_science',  
+            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code','geo_block_code', 'name', 'is_science',  
                 'gender_for','address1',  'pincode', 'type', 'phone_no', 'email'], 'required', 'on' => self::SCENARIO_DEFAULT],
             ['command_id', 'required', 'when' => function($model){
                     return $model->study_center_type == self::TYPE_IS_ARMY;
@@ -109,7 +110,7 @@ class StudyCenter extends BaseStudyCenter {
             ],
             [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
-            [['course_code','study_medium_code'], 'required','except' => self::SCENARIO_ACCREDITATION],
+            [['course_code','study_medium_code'], 'required', 'except' => [self::SCENARIO_ACCREDITATION, self::SCENARIO_SAVE_GEO_BLOCK]],
             [['accreditation_date','accreditation_expiry_date','accreditation_media_id'], 'safe'], // 'renewal_date',
             [['accreditation_media_id'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],            
             [['seat'], 'integer'],

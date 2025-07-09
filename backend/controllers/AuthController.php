@@ -101,6 +101,7 @@ class AuthController extends AdminController
                 }
                 if (Yii::$app->user->hasStudyCenterRole()) {
                     Yii::$app->session->set('ai_logged_in_dashboard_notification', true);
+                    Yii::$app->session->set('ai_geo_block_enter', true);   
                 }
                 return $this->redirect(\Yii::$app->homeUrl);
             }
