@@ -8,6 +8,7 @@ use yii\bootstrap\ActiveForm;
 $stateList = $districtList = $course = [];
 $stateList = \common\models\location\State::getStateDropdown(['countryCode' => $model->country_code]);
 $districtList = \common\models\location\District::getDistrictDropdown(['stateCode' => $model->state_code]);
+$geoBlockList = \common\models\MstGeoBlock::getGeoBlockDropdown(['districtCode' => $model->district_code]);
 $courses = \common\models\StudyCenterCourse::find()->where(['study_center_id' => $model->id])->all();
 $mediums = \common\models\StudyCenterMedium::find()->where(['study_center_id' => $model->id])->all();
 $aiReasonDropdown = common\models\ListType::getAiStatusReasonDropdown();
@@ -261,6 +262,18 @@ $form = ActiveForm::begin([
                 ->dropDownList(
                         $districtList, ['class' => 'chzn-select district', 'prompt' => 'Select District']
                 )->label('District');
+        ?>
+        <?=
+        $form->field($model, 'geo_block_code', [
+            'options' => ['class' => 'form-grider cop-form design1'],
+            'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+            'errorOptions' => ['class' => ' cop-form--help-block'],
+            'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+
+                ])
+                ->dropDownList(
+                        $geoBlockList, ['class' => 'chzn-select js-geoBlock', 'prompt' => 'Select Geo Block']
+                )->label('Geo Block');
         ?>
         <?=
             $form->field($model, 'pincode', [

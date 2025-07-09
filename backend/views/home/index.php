@@ -25,6 +25,19 @@ if (Yii::$app->user->hasStudyCenterRole()) {
         $this->registerJs($js, $this::POS_END);
         Yii::$app->session->remove('ai_logged_in_renewal_notification');
     }
+    // popup for entering geo block for AI if geo block empty
+    $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+    $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
+    
+    if(empty($studyCenterModel['geo_block_code']) && Yii::$app->session->has('ai_geo_block_enter') && (Yii::$app->session['ai_geo_block_enter'])){
+        $js =<<<JS
+            $(document).ready(function(){
+                $('#geoBlockEnterForAllAI').modal('show');
+        });
+        JS;
+        $this->registerJs($js, $this::POS_END);
+        Yii::$app->session->remove('ai_geo_block_enter');
+    }
 }
 //Dashboard Popup shown to all AI end
 if (!Yii::$app->user->hasStudyCenterRole()) {
@@ -241,3 +254,9 @@ else {
     </div>
 </div>
 <?= $this->render('partials/image_modal.php') ?>
+<?php if (Yii::$app->user->hasStudyCenterRole()): ?>
+    <?= $this->render('partials/geo_block_modal.php',[
+        'guid' => $studyCenterModel['guid'],
+        'districtCode' => $studyCenterModel['district_code'],
+    ]) ?>
+<?php endif; ?>
