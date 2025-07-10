@@ -141,17 +141,17 @@ class DeletedPaidStudent extends BaseDeletedPaidStudent
             }
         }
         
-        if(!empty($deletedPaidStudentData['student_previous_subjects'])){
-            foreach ($deletedPaidStudentData['student_previous_subjects'] as $value) {
-                $studentPrevSubject = new \common\models\StudentPreviousSubject();
-                $studentPrevSubject->setAttributes($value);
-                if($studentPrevSubject->validate()){
-                    $studentPrevSubject->save();
-                }else{
-                    throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentPrevSubject->getErrors()));
-                }
-            }
-        }
+        // if(!empty($deletedPaidStudentData['student_previous_subjects'])){
+        //     foreach ($deletedPaidStudentData['student_previous_subjects'] as $value) {
+        //         $studentPrevSubject = new \common\models\StudentPreviousSubject();
+        //         $studentPrevSubject->setAttributes($value);
+        //         if($studentPrevSubject->validate()){
+        //             $studentPrevSubject->save();
+        //         }else{
+        //             throw new \components\exceptions\AppException(Helper::convertModelErrorsToString($studentPrevSubject->getErrors()));
+        //         }
+        //     }
+        // }
         
         if(!empty($deletedPaidStudentData['student_subjects'])){
             foreach ($deletedPaidStudentData['student_subjects'] as $value) {

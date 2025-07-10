@@ -1779,17 +1779,17 @@ class RegistrationForm extends \yii\base\Model
         }
         if (!empty($tocSubjects)) {
             foreach ($tocSubjects as $subjectCode => $subject) {
-                $studentPreviousSubjectModel = new \common\models\StudentPreviousSubject;
-                $studentPreviousSubjectModel->student_id = $studentModel['id'];
-                $studentPreviousSubjectModel->subject_code = $subjectCode;
-                $studentPreviousSubjectModel->subject_name = \common\models\Subject::getName($subjectCode);
-                $studentPreviousSubjectModel->is_transfer_of_credit = \common\models\StudentPreviousSubject::IS_TOC_YES;
-                $studentPreviousSubjectModel->transfer_of_credit_thory_mark = $subject['Theory'];
-                $studentPreviousSubjectModel->transfer_of_credit_practical_mark = $subject['Practical'];
-                $studentPreviousSubjectModel->transfer_of_credit_status = \common\models\StudentPreviousSubject::TOC_STATUS_APPROVED;
-                $studentPreviousSubjectModel->modified_by = $studentModel['id'];
-                $studentPreviousSubjectModel->created_by = $studentModel['id'];
-                $studentPreviousSubjectModel->save(true);
+                // $studentPreviousSubjectModel = new \common\models\StudentPreviousSubject;
+                // $studentPreviousSubjectModel->student_id = $studentModel['id'];
+                // $studentPreviousSubjectModel->subject_code = $subjectCode;
+                // $studentPreviousSubjectModel->subject_name = \common\models\Subject::getName($subjectCode);
+                // $studentPreviousSubjectModel->is_transfer_of_credit = \common\models\StudentPreviousSubject::IS_TOC_YES;
+                // $studentPreviousSubjectModel->transfer_of_credit_thory_mark = $subject['Theory'];
+                // $studentPreviousSubjectModel->transfer_of_credit_practical_mark = $subject['Practical'];
+                // $studentPreviousSubjectModel->transfer_of_credit_status = \common\models\StudentPreviousSubject::TOC_STATUS_APPROVED;
+                // $studentPreviousSubjectModel->modified_by = $studentModel['id'];
+                // $studentPreviousSubjectModel->created_by = $studentModel['id'];
+                // $studentPreviousSubjectModel->save(true);
 
                 $studentSubjectExist = \common\models\StudentSubject::findByStudentId($studentModel['id'], [
                     'subjectCode' => $subjectCode,
@@ -2202,9 +2202,9 @@ class RegistrationForm extends \yii\base\Model
                     $previousSubjects[$this->previous_subject7]['theory'] = $this->previous_theory7;
                     $previousSubjects[$this->previous_subject7]['practical'] = $this->previous_practical7;
                 }
-                \common\models\StudentPreviousSubject::saveData($student->id, [
-                    'previousSubjects' => $previousSubjects
-                ]);
+                // \common\models\StudentPreviousSubject::saveData($student->id, [
+                //     'previousSubjects' => $previousSubjects
+                // ]);
                
                 if (!empty($this->subjects)) {
                     foreach ($this->subjects as $key => $subjects) {
