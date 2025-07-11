@@ -5798,35 +5798,6 @@ class Student extends BaseStudent implements IdentityInterface
             $data['student_child'] = \yii\helpers\ArrayHelper::toArray($studentChild);
             StudentParentChild::deleteAll('child_id =:childId', [':childId' => $model->id]);
         }
-       
-        // Deleting Student Fees & Fee Details
-        $studentFees = \common\models\StudentFee::findByStudentId($model->id, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'resultCount' => 'all'
-        ]);
-        $data['student_fees'] = [];
-        $data['student_fee_details'] = [];
-        if (!empty($studentFees)) {
-            $data['student_fees'] = \yii\helpers\ArrayHelper::toArray($studentFees);
-            foreach ($studentFees as $studentFee) {
-                $studentFeeDetails = \common\models\StudentFeeDetail::findByStudentFeesId($studentFee->id, [
-                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                            'resultCount' => 'all'
-                ]);
-                if (!empty($studentFeeDetails)) {
-                    foreach ($studentFeeDetails as $studentFeeDetail) {
-                        $data['student_fee_details'][] = \yii\helpers\ArrayHelper::toArray($studentFeeDetail);
-                        \common\models\StudentFeeDetail::deleteAll('student_fees_id =:studentFeesId', [':studentFeesId' => $studentFeeDetail->student_fees_id]);
-                    }
-                }
-            }
-            
-            // student Fee Modified Date
-             $tempModified = array_column($data['student_fees'] , 'modified_on');
-             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
-             
-            \common\models\StudentFee::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
-        }
 
         // Deleting Transaction & Transaction Details
         $transactions = \common\models\Transaction::findByStudentId($model->id, [
@@ -5855,6 +5826,35 @@ class Student extends BaseStudent implements IdentityInterface
             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
             
             \common\models\Transaction::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
+        // Deleting Student Fees & Fee Details
+        $studentFees = \common\models\StudentFee::findByStudentId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => 'all'
+        ]);
+        $data['student_fees'] = [];
+        $data['student_fee_details'] = [];
+        if (!empty($studentFees)) {
+            $data['student_fees'] = \yii\helpers\ArrayHelper::toArray($studentFees);
+            foreach ($studentFees as $studentFee) {
+                $studentFeeDetails = \common\models\StudentFeeDetail::findByStudentFeesId($studentFee->id, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'resultCount' => 'all'
+                ]);
+                if (!empty($studentFeeDetails)) {
+                    foreach ($studentFeeDetails as $studentFeeDetail) {
+                        $data['student_fee_details'][] = \yii\helpers\ArrayHelper::toArray($studentFeeDetail);
+                        \common\models\StudentFeeDetail::deleteAll('student_fees_id =:studentFeesId', [':studentFeesId' => $studentFeeDetail->student_fees_id]);
+                    }
+                }
+            }
+            
+            // student Fee Modified Date
+            $tempModified = array_column($data['student_fees'] , 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            
+            \common\models\StudentFee::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
         // Deleting Exam On Demand
