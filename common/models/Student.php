@@ -5971,6 +5971,15 @@ class Student extends BaseStudent implements IdentityInterface
             $msg = 'You are not allowed to pay Exam Fee';
         }
 
+        //Check for short fee pending or not
+        $studentFeeModel = \common\models\StudentFee::findByStudentId($studentModel->id, [
+            'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
+            'payStatus' => 0
+        ]);
+        if(!empty($studentFeeModel)){
+            $msg = 'You are not allowed to Pay Exam Fee Because you have not paid your short fee';
+        }
+
         if ($returnMsg) {
             if (!empty($msg)) {
                 return $studentModel->name . ' Not Eligible - ' . $msg;
