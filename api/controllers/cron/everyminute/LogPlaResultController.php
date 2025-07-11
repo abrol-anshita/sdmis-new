@@ -14,6 +14,7 @@ class LogPlaResultController extends \api\controllers\cron\CronController
 
     public function actionIndex()
     {
+        exit;
         (new LogPlaResultApi())->processLogPlaResultApi();
         return "SUCCESS";
     }

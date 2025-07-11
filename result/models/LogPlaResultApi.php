@@ -117,6 +117,10 @@ class LogPlaResultApi extends BaseLogPlaResultApi
             $modelAQ->andWhere(['NOT IN', $tableName . '.status', $params['statusNotIn']]);
         }
 
+        if (isset($params['statusIn'])) {
+            $modelAQ->andWhere(['IN', $tableName . '.status', $params['statusIn']]);
+        }
+
         if (isset($params['mhtNoIn'])) {
             $modelAQ->andWhere(['IN', $tableName . '.mhtno', $params['mhtNoIn']]);
         }
@@ -406,13 +410,14 @@ class LogPlaResultApi extends BaseLogPlaResultApi
      */
     public function processLogPlaResultApi() 
     {
+        exit;
         ini_set('memory_limit', '-1');
         set_time_limit(0);
         try {
             
                 // Fetch a batch of pending records
                 $models = self::findByParams([
-                    'statusNotIn' => [self::STATUS_APPROVED, self::STATUS_REJECTED],
+                    'statusIn' => [self::STATUS_APPROVED, self::STATUS_REJECTED],
                     'isProcessed' => self::IS_NOT_PROCESS,
                     'resultCount' => ModelCache::RETURN_ALL,
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
