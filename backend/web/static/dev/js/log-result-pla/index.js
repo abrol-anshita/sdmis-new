@@ -15,9 +15,13 @@ var LogResultPlaController = (function ($) {
                 if (action == '5') {
                     color = 'blue';
                     $('#modalTitleMsg').html('Approve');
+                    $('#resultDateDetails').show();
+                    $('#rejectReasonDetails,#commentSection').hide();
                 } else if(action == '2') {
                     color = 'red';
                     $('#modalTitleMsg').html('Reject');
+                    $('#resultDateDetails').hide();
+                    $('#rejectReasonDetails,#commentSection').show();
                 } else {
                     bootbox.alert('Not a valid action');
                     return;
@@ -33,7 +37,7 @@ var LogResultPlaController = (function ($) {
                 var init = 0;
                // $('.comments').val('Student E-Service approved');
                 $('#statusUpdateResultPlaActionModal').find('.confirmStatusUpdateRequest').off().on('click', function () {
-                    var rejectReason, rejectReasonTxt, message;
+                    var rejectReason, rejectReasonTxt, message, resultDate;
                     if (action == 2) {
                         rejectReason = $('#rejectReason').val();
                         rejectReasonTxt = $('#rejectReason option:selected').text();
@@ -51,19 +55,27 @@ var LogResultPlaController = (function ($) {
                         } else {
                             message = rejectReasonTxt;
                         }
+                    } else if (action == 5) {
+                        resultDate = $('#resultDate').val();
+                        if (resultDate == '') {
+                            bootbox.alert('Please select result date');
+                            return;
+                        }
                     }
 
                     idEncrypted = CryptoJS.AES.encrypt(id.toString(), encriptionKey).toString();
                     actionEncrypted = CryptoJS.AES.encrypt(action.toString(), encriptionKey).toString();
                     messageEncrtypted = CryptoJS.AES.encrypt(message, encriptionKey).toString();
+                    resultDateEncrypted = CryptoJS.AES.encrypt(resultDate, encriptionKey).toString();
                     
                     var url = baseHttpPath + '/log-pla-result/update-status';
                     $.ajax({
                         type: 'POST',
                         url: url,
                         dataType: 'json',
-                        data: {id: idEncrypted, message : messageEncrtypted, status: actionEncrypted, _csrf: yii.getCsrfToken()},
+                        data: {id: idEncrypted, message : messageEncrtypted, status: actionEncrypted, resultDate: resultDateEncrypted, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
+                            $('#statusUpdateResultPlaActionModal').modal('hide');
                             if (data.success == "1") {
                                 // window.location.reload();
                                 bootbox.alert('Result PLA Status changed successfully');
@@ -105,9 +117,13 @@ var LogResultPlaController = (function ($) {
                 if (action == '5') {
                     color = 'blue';
                     $('#modalTitleMsg').html('Approve');
+                    $('#resultDateDetails').show();
+                    $('#rejectReasonDetails,#commentSection').hide();
                 } else if(action == '2') {
                     color = 'red';
                     $('#modalTitleMsg').html('Reject');
+                    $('#resultDateDetails').hide();
+                    $('#rejectReasonDetails,#commentSection').show();
                 } else {
                     bootbox.alert('Not a valid action');
                     return;
@@ -120,7 +136,7 @@ var LogResultPlaController = (function ($) {
                 var init = 0;
                // $('.comments').val('Student E-Service approved');
                 $('#statusUpdateResultPlaActionModal').find('.confirmStatusUpdateRequest').off().on('click', function () {
-                    var rejectReason, rejectReasonTxt, message;
+                    var rejectReason, rejectReasonTxt, message, resultDate;
                     if (action == 2) {
                         rejectReason = $('#rejectReason').val();
                         rejectReasonTxt = $('#rejectReason option:selected').text();
@@ -138,18 +154,26 @@ var LogResultPlaController = (function ($) {
                         } else {
                             message = rejectReasonTxt;
                         }
+                    } else if (action == 5) {
+                        resultDate = $('#resultDate').val();
+                        if (resultDate == '') {
+                            bootbox.alert('Please select result date');
+                            return;
+                        }
                     }
                     resultIdsEncrypted = CryptoJS.AES.encrypt(resultIds.toString(), encriptionKey).toString();
                     actionEncrypted = CryptoJS.AES.encrypt(action, encriptionKey).toString();
                     messageEncrtypted = CryptoJS.AES.encrypt(message, encriptionKey).toString();
+                    resultDateEncrypted = CryptoJS.AES.encrypt(resultDate, encriptionKey).toString();
                     
                     var url = baseHttpPath + '/log-pla-result/update-status';
                     $.ajax({
                         type: 'POST',
                         url: url,
                         dataType: 'json',
-                        data: {id: resultIdsEncrypted, message : messageEncrtypted, status: actionEncrypted, _csrf: yii.getCsrfToken()},
+                        data: {id: resultIdsEncrypted, message : messageEncrtypted, status: actionEncrypted,resultDate: resultDateEncrypted, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
+                            $('#statusUpdateResultPlaActionModal').modal('hide');
                             if (data.success == "1") {
                                 bootbox.alert('Result PLA Status changed successfully');
                             } else {
@@ -186,9 +210,13 @@ var LogResultPlaController = (function ($) {
                 if (action == '5') {
                     color = 'blue';
                     $('#modalTitleMsg').html('Approve');
+                    $('#resultDateDetails').show();
+                    $('#rejectReasonDetails,#commentSection').hide();
                 } else if(action == '2') {
                     color = 'red';
                     $('#modalTitleMsg').html('Reject');
+                    $('#resultDateDetails').hide();
+                    $('#rejectReasonDetails,#commentSection').show();
                 } else {
                     bootbox.alert('Not a valid action');
                     return;
@@ -204,7 +232,7 @@ var LogResultPlaController = (function ($) {
                 var init = 0;
                // $('.comments').val('Student E-Service approved');
                 $('#statusUpdateResultPlaActionModal').find('.confirmStatusUpdateRequest').off().on('click', function () {
-                    var rejectReason, rejectReasonTxt, message;
+                    var rejectReason, rejectReasonTxt, message, resultDate;
                     if (action == 2) {
                         rejectReason = $('#rejectReason').val();
                         rejectReasonTxt = $('#rejectReason option:selected').text();
@@ -222,6 +250,12 @@ var LogResultPlaController = (function ($) {
                         } else {
                             message = rejectReasonTxt;
                         }
+                    } else if (action == 5) {
+                        resultDate = $('#resultDate').val();
+                        if (resultDate == '') {
+                            bootbox.alert('Please select result date');
+                            return;
+                        }
                     }
 
                     examYearEncrypted = CryptoJS.AES.encrypt(examYear.toString(), encriptionKey).toString();
@@ -231,14 +265,16 @@ var LogResultPlaController = (function ($) {
                     districtEncrypted = CryptoJS.AES.encrypt(district.toString(), encriptionKey).toString();
                     actionEncrypted = CryptoJS.AES.encrypt(action.toString(), encriptionKey).toString();
                     messageEncrtypted = CryptoJS.AES.encrypt(message, encriptionKey).toString();
+                    resultDateEncrypted = CryptoJS.AES.encrypt(resultDate, encriptionKey).toString();
                     
                     var url = baseHttpPath + '/log-pla-result/update-status-all';
                     $.ajax({
                         type: 'POST',
                         url: url,
                         dataType: 'json',
-                        data: {examYear: examYearEncrypted, examMonth: examMonthEncrypted, examDate: examDateEncrypted, state: stateEncrypted, district: districtEncrypted, message : messageEncrtypted, status: actionEncrypted, _csrf: yii.getCsrfToken()},
+                        data: {examYear: examYearEncrypted, examMonth: examMonthEncrypted, examDate: examDateEncrypted, state: stateEncrypted, district: districtEncrypted, message : messageEncrtypted, status: actionEncrypted, resultDate: resultDateEncrypted, _csrf: yii.getCsrfToken()},
                         success: function (data, textStatus, jqXHR) {
+                            $('#statusUpdateResultPlaActionModal').modal('hide');
                             if (data.success == "1") {
                                 // window.location.reload();
                                 bootbox.alert('Result PLA Status changed successfully');
@@ -290,6 +326,11 @@ var LogResultPlaController = (function ($) {
 
 LogResultPlaController.CreateUpdate = (function ($) {
     var attachEvents = function () {
+        $('#resultDate').datepicker({
+            format: 'yyyy-mm-dd',
+            autoclose: true,
+            todayHighlight: true
+        });
         LogResultPlaController.updateLogResultPlaStatus();
         LogResultPlaController.bulkUpdateLogResultPlaStatus();
         LogResultPlaController.updateLogResultPlaStatusAll();

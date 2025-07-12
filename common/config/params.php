@@ -249,4 +249,8 @@ return [
             'endDate' => '2025-07-27',
         ],
     ],
+    'nilp-ullas' => [
+        'apiUrl' => 'https://ullas.education.gov.in/nilpapi/api/v1/nios/ack',
+        'XAuthorizationToken' => 'MOW1fHHRwyEi-RRRB88FYtxZw_6Swex6'
+    ]
 ];

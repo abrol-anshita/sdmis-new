@@ -440,7 +440,8 @@ class LogPlaResultApi extends BaseLogPlaResultApi
                         $apiData["ackRecords"][] = [
                             "nic_result_id" => (int) $model->nic_result_id,
                             "nios_status" => self::STATUS_APPROVED,
-                            "mhtno" => !empty($model->mhtno) ? $model->mhtno : self::generateMhtNo($model)
+                            "mhtno" => !empty($model->mhtno) ? $model->mhtno : self::generateMhtNo($model),
+                            "result_date" => $model->result_date
                         ];
                     } else {
                         $apiData["ackRecords"][] = [

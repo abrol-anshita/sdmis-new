@@ -15,12 +15,8 @@ use Yii;
  */
 class UllasApi extends \yii\base\Component
 {
-    // private $apiUrl = 'https://ts.sdms.nic.in/nadmin/api/v1/nios/learners/';
-    // private $apiUrl = 'https://ts.sdms.nic.in/nilpapi/api/v1/nios/ack'; // dev
-    private $apiUrl = 'https://ullas.education.gov.in/nilpapi/api/v1/nios/ack'; // live
-    // private $XAuthorizationToken = '911dba590f7996acc66532e1908fabd6719f09a2e259317924980ca43c7d3edc';
-    // private $XAuthorizationToken = 'DUfE6AMx5R17igB_OFwxteW6ZRV-yYwN'; // dev
-    private $XAuthorizationToken = 'MOW1fHHRwyEi-RRRB88FYtxZw_6Swex6';
+    private $apiUrl = 'https://ts.sdms.nic.in/nilpapi/api/v1/nios/ack'; // dev
+    private $XAuthorizationToken = 'DUfE6AMx5R17igB_OFwxteW6ZRV-yYwN'; // dev
     private $allowedApi = ['discrepancyRecords' => 'discrepancy-records'];
     public $error = '';
     public $studentModel;
@@ -37,6 +33,9 @@ class UllasApi extends \yii\base\Component
 
     public function init($config = [])
     {
+        
+        $this->apiUrl = Yii::$app->params['nilp-ullas']['apiUrl'];
+        $this->XAuthorizationToken = Yii::$app->params['nilp-ullas']['XAuthorizationToken'];
         // $this->getToken();
     }
 
