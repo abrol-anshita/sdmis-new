@@ -12,6 +12,7 @@ var LogResultPlaController = (function ($) {
                 var action = elem.data('action');
                 var color = 'blue';
                 
+                $('#statusUpdateResultPlaActionModal').modal('show');
                 if (action == '5') {
                     color = 'blue';
                     $('#modalTitleMsg').html('Approve');
@@ -33,9 +34,9 @@ var LogResultPlaController = (function ($) {
                 if(typeof id === "undefined" || id === "") {
                     return;
                 }
-                $('#statusUpdateResultPlaActionModal').modal('show');
+                
                 var init = 0;
-               // $('.comments').val('Student E-Service approved');
+                
                 $('#statusUpdateResultPlaActionModal').find('.confirmStatusUpdateRequest').off().on('click', function () {
                     var rejectReason, rejectReasonTxt, message, resultDate;
                     if (action == 2) {
@@ -114,6 +115,7 @@ var LogResultPlaController = (function ($) {
                     return;
                 }
                 
+                $('#statusUpdateResultPlaActionModal').modal('show');
                 if (action == '5') {
                     color = 'blue';
                     $('#modalTitleMsg').html('Approve');
@@ -132,7 +134,7 @@ var LogResultPlaController = (function ($) {
                 $('#scReasonNew').html(elem.data('statusreason'));
                 $('#scReasonNew, #scStatusNew, #modalTitleMsg').css('color', color);
                
-                $('#statusUpdateResultPlaActionModal').modal('show');
+                
                 var init = 0;
                // $('.comments').val('Student E-Service approved');
                 $('#statusUpdateResultPlaActionModal').find('.confirmStatusUpdateRequest').off().on('click', function () {
@@ -207,6 +209,7 @@ var LogResultPlaController = (function ($) {
                 var action = elem.data('action');
                 var color = 'blue';
                 
+                $('#statusUpdateResultPlaActionModal').modal('show');
                 if (action == '5') {
                     color = 'blue';
                     $('#modalTitleMsg').html('Approve');
@@ -228,7 +231,7 @@ var LogResultPlaController = (function ($) {
                 if(typeof id === "undefined" || id === "") {
                     // return;
                 }
-                $('#statusUpdateResultPlaActionModal').modal('show');
+                
                 var init = 0;
                // $('.comments').val('Student E-Service approved');
                 $('#statusUpdateResultPlaActionModal').find('.confirmStatusUpdateRequest').off().on('click', function () {
