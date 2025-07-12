@@ -127,6 +127,7 @@ class LogPlaResultController extends AdminController
             // Decrypt input parameters
             $status = (int) Security::cryptoAesDecrypt($postParams['status'], Yii::$app->params['hashKey']);
             $message = Security::cryptoAesDecrypt($postParams['message'], Yii::$app->params['hashKey']);
+            $resultDate = Security::cryptoAesDecrypt($postParams['resultDate'], Yii::$app->params['hashKey']);
             $id = Security::cryptoAesDecrypt($postParams['id'], Yii::$app->params['hashKey']);
             $id = explode(',', $id);
 
@@ -152,8 +153,10 @@ class LogPlaResultController extends AdminController
                     $apiData["ackRecords"][] = [
                         "nic_result_id" => (int) $model->nic_result_id,
                         "nios_status" => LogPlaResultApi::STATUS_APPROVED,
-                        "mhtno" => (!empty($model->mhtno) && $model->mhtno != 'N/A') ? $model->mhtno : LogPlaResultApi::generateMhtNo($model)
+                        "mhtno" => (!empty($model->mhtno) && $model->mhtno != 'N/A') ? $model->mhtno : LogPlaResultApi::generateMhtNo($model),
+                        'result_date' => $resultDate,
                     ];
+                    $model->save(true, ['result_date']);
                 } else {
                     $apiData["ackRecords"][] = [
                         "nic_result_id" => (int) $model->nic_result_id,
@@ -161,6 +164,7 @@ class LogPlaResultController extends AdminController
                         "discrepancy_details" => $message
                     ];
                 }
+                $model->result_date = $resultDate;
             }
             // print_r($apiData);die;
             // Send acknowledgment to Ullas API
@@ -201,6 +205,7 @@ class LogPlaResultController extends AdminController
             $district = Security::cryptoAesDecrypt($postParams['district'], Yii::$app->params['hashKey']);
             $status = (int) Security::cryptoAesDecrypt($postParams['status'], Yii::$app->params['hashKey']);
             $message = Security::cryptoAesDecrypt($postParams['message'], Yii::$app->params['hashKey']);
+            $resultDate = Security::cryptoAesDecrypt($postParams['resultDate'], Yii::$app->params['hashKey']);
 
             if (!in_array($status, [LogPlaResultApi::STATUS_APPROVED, LogPlaResultApi::STATUS_REJECTED])) {
                 throw new \components\exceptions\AppException("Invalid status");
@@ -210,6 +215,7 @@ class LogPlaResultController extends AdminController
             LogPlaResultApi::updateAll(
                 [
                     'status' => $status,
+                    'result_date' => $resultDate,
                     'discrepancy_details' => $message,
                     'is_processed' => LogPlaResultApi::IS_NOT_PROCESS
                 ],

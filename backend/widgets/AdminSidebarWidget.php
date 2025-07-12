@@ -2080,6 +2080,23 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'log_result_pla' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/log-pla-result/index']),
+                'name' => 'Log Result PLA',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/log-pla-result/summary']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/log-pla-result/index']),
+                        'name' => 'List',
+                    ],
+                ]
+            ]
             // 'tejasvini-integration' => [
             //     'icon' => 'fa fa-user',
             //     'url' => 'javascript:void(0)',
@@ -2093,6 +2110,7 @@ class AdminSidebarWidget extends Widget
             //     ],
             // ]
         ];
+        
     }
 
     private function accountantMenu()
@@ -4447,7 +4465,7 @@ class AdminSidebarWidget extends Widget
         $this->menu['log_result_pla'] = [
             'icon' => 'fa fa-list',
             'url' => Url::toRoute(['/log-pla-result/index']),
-            'name' => 'Log Result PLA',
+            'name' => 'Log Result ULLAS',
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',

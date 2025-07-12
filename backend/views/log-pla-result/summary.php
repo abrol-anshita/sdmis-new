@@ -20,14 +20,15 @@ $this->registerJs('LogResultPlaController.createUpdate();');
 $actionDropdown = '';
 if (\Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_EDIT)) {
        
-    $actionDropdown = "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
-    . "<select class='chzn-select selectAction'>"
-    . "<option value=''>Select Action</option>"
-    . "<option value='".LogPlaResultApi::STATUS_APPROVED."'>Approve</option>"
-    . "<option value='".LogPlaResultApi::STATUS_REJECTED."'>Reject</option>"
-    . "</select>
-    . </div></div></div>"
-    . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1 triggerAction'>Apply</a></div></div></div>";
+    $actionDropdown = "";
+    // "<div class='adm-c-form adm-c-form-xs adm-u-fieldRadius8 adm-u-fieldShadow adm-u-fieldBorderClr2 col2 col2--withButton p-2'><div class='form-grider cop-form design1 mb-0'><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48 '>"
+    // . "<select class='chzn-select selectAction'>"
+    // . "<option value=''>Select Action</option>"
+    // . "<option value='".LogPlaResultApi::STATUS_APPROVED."'>Approve</option>"
+    // . "<option value='".LogPlaResultApi::STATUS_REJECTED."'>Reject</option>"
+    // . "</select>
+    // . </div></div></div>"
+    // . "<div class='filters-wrapper__action mb-0'><div class='adm-c-button cml-10'><a href='javascript:;' class='btn theme-button adm-u-pad15_22 text-light mb-1 triggerAction'>Apply</a></div></div></div>";
 }
 
 ?>
