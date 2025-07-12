@@ -224,7 +224,7 @@ else {
                                                 <span class="title"><a href="<?= Url::toRoute(['modules/study-center/short-fee']) ?>" target="_blank">Pay Short Fee</a></span>
                                             <?php endif;?>  
                                             <?php if (Yii::$app->user->hasStudyCenterRole() && empty($studyCenterModel['geo_block_code'])): ?>
-                                                <span class="title"><a href="javascript:;" class="js-GeoBlockCode">Add Geo Block</a></span>
+                                                <span class="title"><a href="javascript:;" class="js-GeoBlockCode">Update Block / Mandal / Taluk</a></span>
                                             <?php endif;?>     
                                             </div>
                                         </div>
