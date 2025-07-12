@@ -73,9 +73,9 @@ class HomeController extends AdminController
             $params['isNotNullStudyCenter'] = true;
             Yii::$app->session->set('ai_logged_in_dashboard_notification', true);
 
-            if (!empty($studyCenterModel) && empty($studyCenterModel['geo_block_code'])) {
-                Yii::$app->session->set('ai_geo_block_enter', true);
-            }
+            // if (!empty($studyCenterModel) && empty($studyCenterModel['geo_block_code'])) {
+            //     Yii::$app->session->set('ai_geo_block_enter', true);
+            // }
         }
 
         if (Yii::$app->user->hasNodalCenterRole()) {

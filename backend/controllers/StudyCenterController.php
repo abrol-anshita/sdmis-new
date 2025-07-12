@@ -138,9 +138,9 @@ class StudyCenterController extends AdminController
 
     public function actionSaveGeoBlock($guid = null)
     {
-        if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_EDIT)) {
-            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-        }
+        // if (!Yii::$app->user->can(AuthItem::STUDY_CENTRE_EDIT)) {
+        //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        // }
 
         if ($guid === null) {
             throw new \components\exceptions\AppException(Yii::t('app', 'Invalid study center GUID.'));
