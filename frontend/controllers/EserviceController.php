@@ -302,12 +302,9 @@ class EserviceController extends AppController
 
         $validity =  StudentEservice::checkDuplicateDocumentValidation(Yii::$app->student->identity->id, $eserviceModel['id']);
         if (!$validity) {
-            if (!$validity && $eserviceModel['id'] == Eservice::ORIGINAL_MARKSHEET_PART_ADMISSION) {
-                throw new \components\exceptions\AppException('Not Allowed!! Only Passed students can apply for this eservice', 403);
-            } else {
-                throw new \components\exceptions\AppException('Not Allowed!!', 403);
-            }
+            throw new \components\exceptions\AppException('Not Allowed!!', 403);
         }
+        
         if ((Yii::$app->student->identity->is_appear == 1) && in_array($eserviceModel['id'], array(
             \common\models\Eservice::MARK_SHEET,
             \common\models\Eservice::ORIGINAL_IMPROVEMENT_MARKSHEET
