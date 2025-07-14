@@ -869,6 +869,12 @@ class HomeController extends AppController
         if ($days > \common\models\StudentSubjectRecheck::RECHECK_REVAL_OPEN_DAYS) {
             throw new \components\exceptions\AppException("Recheck/Re-val Is Closed Now");
         }
+
+        //logic to restrict paying recheck/re-val for public exams exam from here
+        $data = substr($result['data']['account_sub_head'], -4, 3);
+        if($data == StudentSubjectRecheck::APRIL || $data == StudentSubjectRecheck::OCTOBER){
+            throw new \components\exceptions\AppException("InValid Data");
+        }
         /** Process End 
          * to open recheck/re-val for 15 days after result declared  
         **/
@@ -1039,6 +1045,12 @@ class HomeController extends AppController
         //Check for result declared or not
         if($currentDate < $resultDeclaredDate || empty($result['data']['result_date'])){
             throw new \components\exceptions\AppException("Recheck/Re-val Is Not Opened Yet");
+        }
+
+        //logic to restrict paying recheck/re-val for on-demand exam from here
+        $data = substr($result['data']['account_sub_head'], -4, 3);
+        if($data != StudentSubjectRecheck::APRIL || $data != StudentSubjectRecheck::OCTOBER){
+            throw new \components\exceptions\AppException("InValid Data");
         }
 
         $dateDiff = date_diff($currentDate,$resultDeclaredDate);
