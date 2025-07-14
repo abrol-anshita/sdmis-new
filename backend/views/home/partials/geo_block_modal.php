@@ -10,7 +10,7 @@ $geoBlockList = \common\models\MstGeoBlock::getGeoBlockDropdown(['districtCode' 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
-                <h4 class="modal-title">Choose Geo Block</h4>
+                <h4 class="modal-title">Update Block / Mandal / Taluk</h4>
             </div>
             <div class="modal-body">
                 <form action="<?= \yii\helpers\Url::toRoute(['/study-center/save-geo-block', 'guid' => $guid]) ?>" method="POST" id="study-center-geo-block-modal">
