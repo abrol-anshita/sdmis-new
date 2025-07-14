@@ -214,24 +214,26 @@ else {
                                         </div>
                                     </div>
                                 <?php endif; ?>
+                                <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
                                 <div class="counters__wrapper__main--tile clr3">
                                     <div class="box">
                                         <div class="counters__wrapper__main--tile--icon"><span class="fa fa-bell"></span></div>
                                         <div class="counters__wrapper__main--tile--content">
                                             <span class="counter"> Important</span>
                                             <div class="title__wrap">
-                                            <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
+                                            
                                             <?php if($hasShortFee): ?>
                                                 <span class="title"><a href="<?= Url::toRoute(['modules/study-center/short-fee']) ?>" target="_blank">Pay Short Fee</a></span>
                                             <?php endif;?>  
                                             <?php if (empty($studyCenterModel['geo_block_code'])): ?>
                                                 <span class="title"><a href="javascript:;" class="js-GeoBlockCode">Update Block / Mandal / Taluk</a></span>
                                             <?php endif;?> 
-                                            <?php endif;?>     
+                                                
                                             </div>
                                         </div>
                                     </div>
                                 </div>
+                                <?php endif;?> 
                             </div>
                         </div>
                     </div> 
