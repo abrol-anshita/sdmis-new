@@ -123,7 +123,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                             'visible' => $showDownload,
                             'sortLinkOptions' => ['class' => 'sort'],
                             'value' => function ($model) {
-                                return '<a href="' . yii\helpers\Url::toRoute(['modules/exam-center/download', 'subjectCode' => $model->subject_code]) . '"><i class="fa fa-cloud-download"></i></a>';
+                                return '<a href="' . yii\helpers\Url::toRoute(['modules/exam-center/download', 'subjectCode' => $model->subject_code]) . '"><i class="fa fa-download"></i></a>';
                             },
                         ],
                     ],

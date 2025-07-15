@@ -93,7 +93,7 @@ class SummativeAssessmentController extends AdminController
                                     ->andWhere('exam_on_demand.exam_center_code = :examCenterCode', [':examCenterCode' => $examCentreCode])
                                     ->andWhere('exam_on_demand.academic_year_code = :academicYearCode', [':academicYearCode' => $activeBlockDate['academic_year_code']])
                                     ->andWhere('subject.is_practical = :isPractical', [':isPractical' => ModelCache::IS_ACTIVE_YES])
-                                    ->andWhere('exam_on_demand.confirm_date < :confirmDate', [':confirmDate' => date('Y-m-d')])
+                                    ->andWhere('exam_on_demand.confirm_date <= :confirmDate', [':confirmDate' => date('Y-m-d')])
                                     ->andWhere('exam_on_demand.block_code = :blockCode', [':blockCode' => $activeBlockDate['block_code']])->asArray()->all();
         
         
