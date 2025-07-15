@@ -871,10 +871,10 @@ class HomeController extends AppController
         }
 
         //logic to restrict paying recheck/re-val for public exams exam from here
-        $data = substr($result['data']['account_sub_head'], -4, 3);
-        if($data == StudentSubjectRecheck::APRIL || $data == StudentSubjectRecheck::OCTOBER){
-            throw new \components\exceptions\AppException("InValid Data");
-        }
+//        $data = substr($result['data']['account_sub_head'], -4, 3);
+//        if($data == StudentSubjectRecheck::APRIL || $data == StudentSubjectRecheck::OCTOBER){
+//            throw new \components\exceptions\AppException("InValid Data");
+//        }
         /** Process End 
          * to open recheck/re-val for 15 days after result declared  
         **/
