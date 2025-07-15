@@ -1667,11 +1667,17 @@ RegistrationController.CreateUpdate = (function ($) {
                 $('#registrationform-email').val('');
                 return false;
             }
-            if(mobileCount >= 3 && specialCategory != 10){
-                alert('You can register only 3 time with a single mobile No.');
-                $('#registrationform-mobile_no ').val('');
-                return false;
+            skipSpecialCatrgories = [
+                10
+            ];
+            if(!skipSpecialCatrgories.includes(specialCategory)){
+                if(mobileCount >= 3){
+                    alert('You can register only 3 time with a single mobile No.');
+                    $('#registrationform-mobile_no ').val('');
+                    return false;
+                }
             }
+           
             $('#globalLoader').removeClass('hide');
             $.ajax({
                 url: 'send-otp',

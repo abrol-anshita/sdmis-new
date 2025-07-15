@@ -1250,13 +1250,19 @@ class RegistrationForm extends \yii\base\Model
         if (Yii::$app->student->isGuest && !empty($student)) {
             throw new \components\exceptions\AppException('This email is already registered. Please register from a different email', 501);
         }
-        $studentCount = Student::findByMobileNo($this->mobile_no, [
-            'countOnly' => 1,
-            'resultCount' => 'all'
-        ]);
-        if (Yii::$app->student->isGuest && $studentCount >= 3) {
-            throw new \components\exceptions\AppException('You can register only 3 time with a single mobile No.!!', 501);
+
+        //Mobile Number Validation Check removed for some special Categories 
+        $skipMobileNoValidationCategories = self::skipMobileNumberValidation();
+        if(!in_array($this->is_special_category, $skipMobileNoValidationCategories)){
+            $studentCount = Student::findByMobileNo($this->mobile_no, [
+                'countOnly' => 1,
+                'resultCount' => 'all'
+            ]);
+            if (Yii::$app->student->isGuest && $studentCount >= 3) {
+                throw new \components\exceptions\AppException('You can register only 3 time with a single mobile No.!!', 501);
+            }
         }
+        
         Student::ValidateDateOfBirth([
             'dob' => $this->date_of_birth,
             'streamCode' => $this->stream_code,
@@ -3068,6 +3074,13 @@ class RegistrationForm extends \yii\base\Model
         //        var_dump($filePath);die;
         //        unlink($filePath);
         return $response = ['success' => 1, 'extension' => $extension, 'fileName' => $fileName, 'media' => $awsResponse];
+    }
+
+    public static function skipMobileNumberValidation()
+    {
+        return [
+            Student::SPECIAL_CATEGORY_SSSLSG,
+        ];
     }
     
 }
