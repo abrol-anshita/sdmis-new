@@ -88,9 +88,11 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE = 19;
     const SPECIAL_CATEGORY_ITI_ODISHA = 21;
     const SPECIAL_CATEGORY_JAIN_SHWETAMBER = 22;
+
     const SPECIAL_CATEGORY_LSC= 23;
     const SPECIAL_CATEGORY_PM_VIKAS = 24;
     const SPECIAL_CATEGORY_SHAHEEN = 25;
+
      
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
@@ -211,19 +213,19 @@ class Student extends BaseStudent implements IdentityInterface
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['gender', 'publishers_comments', 'reference_no', 'identity_type','identity_no', 'enrollment_no', 'dispatch_date', 'api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'guardian_name', 'other_docname', 'alternate_email', 'aadhaar_number', 'previous_roll_number', 'x_roll_number', 'device_type', 'mobile_no', 'otp_token', 'ip_address', 'master_name']
+                'attributes' => ['gender', 'reference_no', 'identity_type','identity_no', 'enrollment_no', 'api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'other_docname', 'alternate_email', 'aadhaar_number', 'previous_roll_number', 'x_roll_number', 'device_type', 'mobile_no', 'otp_token', 'ip_address', 'master_name']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'gender' => 'cleanEncodeUTF8',
-                        'publishers_comments' => 'cleanEncodeUTF8',
+                        //'publishers_comments' => 'cleanEncodeUTF8',
                         'reference_no' => 'cleanEncodeUTF8',
                         'identity_type' => 'cleanEncodeUTF8',
                         'identity_no' => 'cleanEncodeUTF8',
                         'enrollment_no' => 'cleanEncodeUTF8',
-                        'dispatch_date' => 'cleanEncodeUTF8',
+                        //'dispatch_date' => 'cleanEncodeUTF8',
                         'api_auth_token' => 'cleanEncodeUTF8',
                         'password_hash' => 'cleanEncodeUTF8',
                         'password_reset_token' => 'cleanEncodeUTF8',
@@ -231,7 +233,7 @@ class Student extends BaseStudent implements IdentityInterface
                         'father_name' => 'cleanEncodeUTF8',
                         'mother_name' => 'cleanEncodeUTF8',
                         'email' => 'cleanEncodeUTF8',
-                        'guardian_name' => 'cleanEncodeUTF8',
+                        //'guardian_name' => 'cleanEncodeUTF8',
                         'other_docname' => 'cleanEncodeUTF8',
                         'alternate_email' => 'cleanEncodeUTF8',
                         'aadhaar_number' => 'cleanEncodeUTF8',
@@ -245,12 +247,12 @@ class Student extends BaseStudent implements IdentityInterface
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'gender' => 'cleanEncodeUTF8',
-                        'publishers_comments' => 'cleanEncodeUTF8',
+                        //'publishers_comments' => 'cleanEncodeUTF8',
                         'reference_no' => 'cleanEncodeUTF8',
                         'identity_type' => 'cleanEncodeUTF8',
                         'identity_no' => 'cleanEncodeUTF8',
                         'enrollment_no' => 'cleanEncodeUTF8',
-                        'dispatch_date' => 'cleanEncodeUTF8',
+                        //'dispatch_date' => 'cleanEncodeUTF8',
                         'api_auth_token' => 'cleanEncodeUTF8',
                         'password_hash' => 'cleanEncodeUTF8',
                         'password_reset_token' => 'cleanEncodeUTF8',
@@ -258,7 +260,7 @@ class Student extends BaseStudent implements IdentityInterface
                         'father_name' => 'cleanEncodeUTF8',
                         'mother_name' => 'cleanEncodeUTF8',
                         'email' => 'cleanEncodeUTF8',
-                        'guardian_name' => 'cleanEncodeUTF8',
+                        //'guardian_name' => 'cleanEncodeUTF8',
                         'other_docname' => 'cleanEncodeUTF8',
                         'alternate_email' => 'cleanEncodeUTF8',
                         'aadhaar_number' => 'cleanEncodeUTF8',
@@ -309,7 +311,7 @@ class Student extends BaseStudent implements IdentityInterface
         $this->name = strtoupper($this->name);
         $this->father_name = strtoupper($this->father_name);
         $this->mother_name = strtoupper($this->mother_name);
-        $this->guardian_name = strtoupper($this->guardian_name);
+        //$this->guardian_name = strtoupper($this->guardian_name);
 
         return parent::beforeSave($insert);
     }
