@@ -1048,10 +1048,10 @@ class HomeController extends AppController
         }
 
         //logic to restrict paying recheck/re-val for on-demand exam from here
-        $data = substr($result['data']['account_sub_head'], -4, 3);
-        if($data != StudentSubjectRecheck::APRIL || $data != StudentSubjectRecheck::OCTOBER){
-            throw new \components\exceptions\AppException("InValid Data");
-        }
+//        $data = substr($result['data']['account_sub_head'], -4, 3);
+//        if($data != StudentSubjectRecheck::APRIL || $data != StudentSubjectRecheck::OCTOBER){
+//            throw new \components\exceptions\AppException("InValid Data");
+//        }
 
         $dateDiff = date_diff($currentDate,$resultDeclaredDate);
         $days = $dateDiff->format("%a");
