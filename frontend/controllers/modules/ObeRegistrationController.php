@@ -143,6 +143,7 @@ class ObeRegistrationController extends AppController
         }
 
         $model = new \frontend\models\RegistrationForm;
+        $model->is_special_category = $indexList['is_special_category'] ?? '';
         $skipOtpCategories = $model->checkSkipOtp();
         $model->validate_otp = 1;
         $indexList['is_special_category'] = $model->is_special_category;
