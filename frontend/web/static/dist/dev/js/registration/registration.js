@@ -1668,7 +1668,7 @@ RegistrationController.CreateUpdate = (function ($) {
                 return false;
             }
             skipSpecialCatrgories = [
-                10
+                '10'
             ];
             if(!skipSpecialCatrgories.includes(specialCategory)){
                 if(mobileCount >= 3){
