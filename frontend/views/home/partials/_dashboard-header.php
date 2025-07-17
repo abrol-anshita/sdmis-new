@@ -5,6 +5,8 @@ use common\models\Course;
 use common\models\StudentParentChild;
 use common\models\caching\ModelCache;
 
+$this->registerJs('RegistrationController.createUpdate();');
+
 $controller  = Yii::$app->controller->id;
 $action = Yii::$app->controller->action->id;
 
@@ -73,6 +75,9 @@ $studentData = Yii::$app->student->identity;
                     <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login','isChild' => true]) ?>"><span class="fa fa-link"></span> Go to <?= $studentParentChild->child->courseCode->name; ?></a>
                 </li>
         <?php endif; ?>
+        <li>
+            <a href="javascript:;" data-url='/home/delete-unpaid-student' data-id="<?= Yii::$app->student->identity->id; ?>" class="button grey pull-right small js-deleteStudent" style="margin-left: 10px;">Delete Your Record</a>
+        </li>
        
         
         <li class="menu-icon">
