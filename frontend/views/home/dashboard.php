@@ -202,6 +202,9 @@ $this->title = 'Dashboard';
                                         <?php if (($reRegister['status'] === true && empty($reRegister['message']) && empty($studentParentChild))): ?>
                                             <a class="btn btn-info white--color btn-sm" href="<?= \yii\helpers\Url::toRoute(['/home/re-register']) ?>">Re-Register</a>
                                         <?php endif; ?>
+                                        <?php if ($reRegister['status'] === true && empty($reRegister['message']) && !empty($studentParentChild) && !empty($studentParentChild['child_id'])): ?>
+                                            <a class="btn btn-info white--color btn-sm" href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login','isChild' => true]) ?>">Go To New Account</a>
+                                        <?php endif; ?>
                                         
                                         <a href="javascript:;" class="btn btn-danger white--color btn-sm" data-toggle="modal" data-target="#myDetail">My Details</a>
                                     </div>
@@ -931,6 +934,7 @@ $this->title = 'Dashboard';
                     <div class="centre__content">
                         <h1 class="title">TMA Status</h1>
                         <table class="table">
+                            <h3>REMARK: TMA carries 20% weightage of Maximum Theory marks for each Academic subject. TMA marks are proportionately reflected in the the marksheet based on the formula (20% weightage of Maximum Theory marks). Kindly see the prospectus for details.</h3>
                             <?php $subjects = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, [
                                 'selectCols' => ['student_subject.*', 'subject.code', 'subject.is_vocational'],
                                 'joinSubject' => 'innerJoin',
