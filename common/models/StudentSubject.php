@@ -328,6 +328,14 @@ class StudentSubject extends BaseStudentSubject
             $modelAQ->{$params['joinRegional']}('regional', 'regional.code = student.regional_code');
 
         }
+
+        if(isset($params['isFormativeFee'])){
+            $modelAQ->andWhere($tableName . '.is_formative_fee =:isFormativeFee', [':isFormativeFee' => $params['isFormativeFee']]);
+        }
+
+        if(isset($params['isFormativeMarksNull'])){
+            $modelAQ->andWhere($tableName . '.formative_mark IS NULL');
+        }
         
         $rawSql = $modelAQ->createCommand()->getRawSql();
        //echo $rawSql;exit;
@@ -409,6 +417,14 @@ class StudentSubject extends BaseStudentSubject
         }
         if(!empty($params) && isset($params['notVocational'])){
             $query->andWhere('subject.is_vocational=:notVocational', [':notVocational' => Subject::IS_VOCATIONAL_NO]);
+        }
+
+        if(!empty($params) && isset($params['isFormativeFee'])){
+            $query->andWhere('student_subject.is_formative_fee=:isFormativeFee', [':isFormativeFee' => $params['isFormativeFee']]);
+        }
+
+        if(!empty($params) && isset($params['isFormativeMarksNull'])){
+            $query->andWhere('student_subject.formative_mark IS NULL');
         }
         if (isset($params['courseCode'])) {
             if (is_array($params['courseCode'])) {

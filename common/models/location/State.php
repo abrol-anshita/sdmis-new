@@ -99,6 +99,10 @@ class State extends BaseState
             }
         }
 
+        if (isset($params['notNullNilpStateCode'])) {
+            $modelAQ->andWhere('state.nilp_state_code IS NOT NULL');
+        }
+
         if (isset($params['isDeleted'])) {
             $modelAQ->andWhere('state.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
@@ -112,6 +116,8 @@ class State extends BaseState
         if (isset($params['isAadhaarState'])) {
             $modelAQ->andWhere('state.is_aadhaar_state = :isAadhaarState', [':isAadhaarState' => $params['isAadhaarState']]);
         }
+
+        // echo $modelAQ->createCommand()->getRawSql();
 
         return (new \common\models\caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
@@ -198,11 +204,30 @@ class State extends BaseState
         if($code == NULL){
             return '';
         }
+        $code = (int) $code;
         $data = self::findByNilpCode($code, $params);
         if(!empty($data)){
             return $data['name'];
         }
         return 'Invalid Value';
+    }
+
+    public static function getNilpStateDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'state.nilp_state_code', 'state.name'
+            ],
+            'notNullNilpStateCode' => true,
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => 'all',
+            'orderBy' => ['state.name' => SORT_ASC],
+        ];
+        $stateModel = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = \yii\helpers\ArrayHelper::map($stateModel, 'nilp_state_code', 'name');
+
+        return $list;
     }
 
 }

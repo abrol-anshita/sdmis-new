@@ -180,6 +180,11 @@ var HomeController = (function ($) {
                         showInLegend: false
                     }]
             });
+        },
+        geoBlockCode: function () {
+            $('.js-GeoBlockCode').on('click', function () {
+                $('#geoBlockEnterForAllAI').modal('show');
+            });
         }
     };
 }(jQuery));

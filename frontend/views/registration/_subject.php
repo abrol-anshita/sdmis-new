@@ -81,8 +81,15 @@ $form = ActiveForm::begin([
             <?=
             $this->render('partials/_tabs.php', ['subject' => 1])
             ?>
-            <div class="is__section-head">Online Registration Form For Stream <?= $studentModel->stream_code ?> | 
-                <?= \common\models\Course::getNameByCode($studentModel->course_code) ?></div>
+            
+            <?php if(in_array($studentModel->is_special_category,$agniveerCategories)){
+                $title = 'Trade '. \common\models\Trade::getNameById($studentModel->trade_id);
+            }else{
+                $title = 'Stream'. $studentModel->stream_code .'|'. \common\models\Course::getNameByCode($studentModel->course_code);
+            }
+            ?>
+            
+            <div class="is__section-head">Online Registration Form For  <?= $title ?> </div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">

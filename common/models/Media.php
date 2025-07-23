@@ -242,4 +242,100 @@ class Media extends BaseMedia
         return '';
     }
 
+
+    //Function to upload base64 encrypted media 
+    public static function uploadMediaData($encodedFile) 
+    {
+        if (!isset($encodedFile) || empty($encodedFile)) {
+            return false;
+        }
+
+        $imageParts = explode(";base64,", $encodedFile);
+        $imageTypeAux = explode("image/", $imageParts[0]);
+        $extension = $imageTypeAux[1];
+        $fileBase64 = $imageParts[1];
+        $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.paperFolderName'];
+        $fileName = time() . '.' . $extension;
+        $filePath = $uploadDir . '/' . $fileName;
+        $file = base64_decode($fileBase64);
+
+        // checking content type
+        $f = finfo_open();
+        $contentType = finfo_buffer($f, $file, FILEINFO_MIME_TYPE);
+        if (self::mime2ext($contentType) != $extension) {
+            return false;
+        }
+
+        //saving the file to temporary folder
+        if (file_put_contents($filePath, $file)) {
+
+            $fileSize = filesize($filePath); /* get the image size */
+            
+            if ($fileSize > 6144000) {
+                return false;
+            }
+
+            $options = [
+                'ProcessLocalFile' => true,
+                'RenameFile' => true,
+            ];
+            $filePath = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.paperFolderName']. '/' . \Yii::$app->params['upload.dir.tempFolderName'] . '/' . $fileName;
+            $model = new \common\models\Media;
+            $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
+            if (!empty($awsResponse['orig'])) {
+
+                @unlink($filePath);
+                return  $awsResponse['orig'];
+            }
+        }
+        return false;
+    }
+
+    //function to upload media from url
+    public static function uploadMediaFromUrl($url)
+    {
+        $path = parse_url($url, PHP_URL_PATH);
+        if(empty($path)) return false;
+
+        $extension = pathinfo($path, PATHINFO_EXTENSION);
+        $uploadDir = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.paperFolderName'];
+        $fileName = time() . '.' . $extension;
+        $filePath = $uploadDir . '/' . $fileName;
+
+        $file = file_get_contents($url);
+
+        //saving the file to temporary folder
+        if (file_put_contents($filePath, $file)) {
+
+            $fileSize = filesize($filePath); /* get the image size */
+            
+            if ($fileSize > 6144000) {
+                return false;
+            }
+
+            $options = [
+                'ProcessLocalFile' => true,
+                'RenameFile' => true,
+            ];
+            $filePath = \Yii::$app->params['upload.dir.back'] . "/" . \Yii::$app->params['upload.dir.paperFolderName'] . '/' . $fileName;
+            $model = new \common\models\Media;
+            $awsResponse = $model->processLocalFileAndCreateNewMedia($filePath, $options);
+            if (!empty($awsResponse['orig'])) {
+
+                @unlink($filePath);
+                return  $awsResponse['orig'];
+            }
+        }
+        return false;
+    }
+
+    private static function mime2ext($mime) {
+        $mime_map = [
+            'image/jpeg' => 'jpeg',
+            'image/png' => 'png',
+        ];
+
+        return isset($mime_map[$mime]) ? $mime_map[$mime] : '';
+    }
+
 }

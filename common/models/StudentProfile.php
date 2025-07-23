@@ -80,7 +80,6 @@ class StudentProfile extends BaseStudentProfile
 
     public static function updateLastLogin($studentId) 
     {
-        // die('ooo');
         if (empty($studentId)) {
             return false;
         }

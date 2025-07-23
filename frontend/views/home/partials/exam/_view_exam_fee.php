@@ -21,7 +21,12 @@ if (!empty($activeExamBlock)) {
 //$activeExamBlock['blockCode'] = 12;
 //$title = '(RL cases)';
 $this->registerJs('RegistrationController.createUpdate();');
-$action = ['/payment/payu/public-exam'];
+$action = Url::to(['/payment/payu/public-exam']);
+$formId = 'PayExamFeeForm';
+if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL){
+        $action = Url::to(['/home/final-submit-exam-fee']);
+        $formId = '';
+}
 
 if($isFaExam){
     $fa = 'FA';
@@ -32,7 +37,7 @@ if($isFaExam){
 <?php
 $form = ActiveForm::begin([
             'action' => $action,
-            'id' => 'PayExamFeeForm',
+            'id' => $formId,
             'options' => [
                 'class' => 'widget__wrapper-searchFilter',
                 'autocomplete' => 'off',
@@ -109,7 +114,7 @@ $form = ActiveForm::begin([
                                                                                 Total Exam Fee
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($fee['examFees']) ? Student::currencySign($studentModel->admission_type) . $fee['examFees'] : ''; ?>
+                                                                                <?= !empty($fee['examFees']) ? Student::currencySign($studentModel->admission_type) . $fee['examFees'] : '0'; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -117,7 +122,7 @@ $form = ActiveForm::begin([
                                                                                 Online Processing Fee
                                                                             </td>
                                                                             <td align="right">
-                                                                                <?= !empty($fee['applicationFees']) ? Student::currencySign($studentModel->admission_type) . (int) $fee['applicationFees'] : ''; ?>
+                                                                                <?= !empty($fee['applicationFees']) ? Student::currencySign($studentModel->admission_type) . (int) $fee['applicationFees'] : '0'; ?>
                                                                             </td>
                                                                         </tr>
                                                                         <tr>
@@ -139,6 +144,10 @@ $form = ActiveForm::begin([
                                         </div>
                                         <input type="hidden" id="guid" name="guid" value="<?= $studentModel->guid; ?>">
                                         <input type="hidden" id="guid" name="feeId" value="<?= $studentFeeModel['id']; ?>">
+                                        
+                                        <?php if ($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL): ?>
+                                             <button type="submit" class="button button--right-res-full button--small button--radius blue" name="button">Final Submit</button>
+                                        <?php else: ?>   
                                         <?php if ($studentModel->admission_type == Student::ADMISSION_TYPE_FOREIGN): ?>
                                             <div class="is__review-section">
                                                 <div class="is__review-section--title"><span class="text">Payment Gateways</span></div>
@@ -257,6 +266,7 @@ $form = ActiveForm::begin([
                                                     </div>
                                                 </div>
                                             </div>
+                                        <?php endif; ?>
                                         <?php endif; ?>
                                         <!-- <div class="row">
                                             <div class="col-12"> 

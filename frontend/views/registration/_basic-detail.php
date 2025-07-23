@@ -74,6 +74,9 @@ $form = ActiveForm::begin([
     <div class="row">
         <div class="col-12">
             <?= $this->render('partials/_tabs.php', ['filled_state' => $filled_state, 'basicDetail' => 1]) ?>
+            <?php if(!Yii::$app->student->isGuest) { ?>
+            <a href="javascript:;" data-url='/home/delete-unpaid-student' data-id="<?= Yii::$app->student->identity->id; ?>" class="button grey pull-right small js-deleteStudent" style="margin-left: 10px;">Delete Your Record</a>
+            <?php } ?>
             <div id="consentMessage" class="is__section-head">
                 You are registering for  <?= $model->stream_code <= Stream::STREAM_2CODE ? "Stream {$model->stream_code}" : '' ?>
                 <?= $model->stream_code > Stream::STREAM_2CODE ? 'On Demand' : '' ?>
@@ -685,12 +688,12 @@ $form = ActiveForm::begin([
                                         <div class="row">
                                         <?php if ($model->course_code == Course::SENIOR_SECONDARY) { ?>
                                             <div class="col-12 col-md-6">
-                                                <?php if($model->is_special_category == Student::AGNIVEER_ID_AIRFORCE || Student::AGNIVEER_ID_ARMY || Student::AGNIVEER_ID_NAVY) { 
-                                                        $prompt = 'Select Stream';
-                                                        $title = 'Stream';
-                                                    }else{
+                                                <?php if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE || Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY || Student::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY) { 
                                                         $prompt = 'Select Trade';
                                                         $title = 'Trade';
+                                                    }else{
+                                                        $prompt = 'Select Stream';
+                                                        $title = 'Stream';
                                                     }
                                                 ?>
                                                 <?=                                    

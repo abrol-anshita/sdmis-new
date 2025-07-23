@@ -273,7 +273,7 @@ class ExistingStudent extends BaseExistingStudent
             if (!$result) {
                 return [
                     'status' => 0,
-                    'message' => 'You are not allowed to pay public examination fee.'
+                    'message' => 'You are not allowed to pay FA examination fee.'
                 ];
             }
             return [

@@ -286,6 +286,15 @@ $examSubjectsArchive = common\models\StudentExamSubjectArchieve::findByStudentId
                             <div class="is__review-section--title"><span class="text">Subjects</span></div>
                             <div class="table__structure">
                                 <div class="table-responsive">
+                                    <?php if($studentModel['stream_code'] == Stream::STREAM_1CODE): ?>
+                                    <div class="adm-c-sectionHeader design4">
+                                    <div class="adm-c-sectionHeader__container">
+                                        <div class="adm-c-sectionHeader__label">
+                                        <div class="adm-c-sectionHeader__label__title fs14__medium">Remark: TMA carries 20% weightage of Maximum Theory marks for each Academic subject. TMA marks are proportionately reflected in the the marksheet based on the formula (20% weightage of Maximum Theory marks). Kindly see the prospectus for details. </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                    <?php endif; ?>
                                     <table class="table">
                                         <thead>
                                             <tr>

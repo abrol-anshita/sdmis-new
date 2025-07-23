@@ -2,7 +2,10 @@
 use common\models\Student;
 use common\models\Stream;
 use common\models\Course;
+use common\models\StudentParentChild;
 use common\models\caching\ModelCache;
+
+$this->registerJs('RegistrationController.createUpdate();');
 
 $controller  = Yii::$app->controller->id;
 $action = Yii::$app->controller->action->id;
@@ -57,6 +60,7 @@ $studentData = Yii::$app->student->identity;
         <?php 
             $studentParentChild = \common\models\StudentParentChild::findByStudentId($studentData->id,[
                 'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                'type' => StudentParentChild::TYPE_UPGRADE_STUDENT,
             ]);
             if (!empty($studentParentChild['parent_id'])): 
             ?>
@@ -71,7 +75,11 @@ $studentData = Yii::$app->student->identity;
                     <a href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login','isChild' => true]) ?>"><span class="fa fa-link"></span> Go to <?= $studentParentChild->child->courseCode->name; ?></a>
                 </li>
         <?php endif; ?>
-       
+        <?php if ($studentData->pay_status == \common\models\Student::PAY_STATUS_UNPAID): ?>
+        <li>
+            <a href="javascript:;" data-url='/home/delete-unpaid-student' data-id="<?= Yii::$app->student->identity->id; ?>" class="button grey pull-right small js-deleteStudent" style="margin-left: 10px;">Delete Your Record</a>
+        </li>
+       <?php endif; ?>
         
         <li class="menu-icon">
             <a href="javascript:;"><span class="fa fa-bars"></span> Menu</a>

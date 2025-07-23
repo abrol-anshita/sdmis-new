@@ -73,6 +73,7 @@ class Eservice extends BaseEservice {
     const CHANGE_COURSE = 54;
     const ORIGINAL_IMPROVEMENT_MARKSHEET = 58;
     const REMOVE_SUBJECT = 57;
+    const X_PASSING_MONTH_CHANGE = 56;
     const VALIDATION_TYPE_DURATION = 1;
     const VALIDATION_TYPE_CHANGE = 2;
     const VALIDATION_TYPE_CORRECTION = 3;
@@ -418,7 +419,8 @@ class Eservice extends BaseEservice {
             self::PREV_QUALIFICATION_CHANGE , 
             self::SOCIAL_CATEGORY_CHANGE,
             self::DISABILITY_CHANGE,
-            self::X_PASSING_YEAR_CHANGE
+            self::X_PASSING_YEAR_CHANGE,
+            self::X_PASSING_MONTH_CHANGE
         ];
     }
     
@@ -538,7 +540,8 @@ class Eservice extends BaseEservice {
             self::REMOVE_TOC => "/eservice/remove-toc?guid=",
             self::CHANGE_COURSE => "/eservice/change-course?guid=",
             self::ORIGINAL_IMPROVEMENT_MARKSHEET => "/eservice/duplicate-document?guid=",
-            self::REMOVE_SUBJECT => "/eservice/remove-subject?guid="
+            self::REMOVE_SUBJECT => "/eservice/remove-subject?guid=",
+            self::X_PASSING_MONTH_CHANGE => "/eservice/other-details-change?guid=",
         ];
     }
     

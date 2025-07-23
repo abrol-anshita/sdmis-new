@@ -105,6 +105,10 @@ class District extends BaseDistrict
             }
         }
 
+        if (isset($params['notNullNilpDistrictCode'])) {
+            $modelAQ->andWhere('district.nilp_district_code IS NOT NULL');
+        }
+
         if (isset($params['isDeleted'])) {
             $modelAQ->andWhere('district.is_deleted = :isDeleted', [':isDeleted' => $params['isDeleted']]);
         }
@@ -172,6 +176,7 @@ class District extends BaseDistrict
             'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
             'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'isStudyCenterDistrict' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
             'orderBy' => ['district.name' => SORT_ASC]
         ];
         
@@ -212,6 +217,25 @@ class District extends BaseDistrict
             return $data['name'];
         }
         return 'Invalid Value';
+    }
+
+    public static function getNilpDistrictDropdown($params = [])
+    {
+        $queryParams = [
+            'selectCols' => [
+                'district.nilp_district_code', 'district.name'
+            ],
+            'forceCache' => TRUE,
+            'notNullNilpDistrictCode' => true,
+            'status' => \common\models\caching\ModelCache::IS_ACTIVE_YES,
+            'isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO,
+            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+            'orderBy' => ['district.name' => SORT_ASC]
+        ];
+        
+        $districtModel = self::findByParams( \yii\helpers\ArrayHelper::merge($queryParams, $params));
+        $list = \yii\helpers\ArrayHelper::map($districtModel, 'nilp_district_code', 'name');
+        return $list;
     }
 
 }

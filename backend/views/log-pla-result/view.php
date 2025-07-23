@@ -30,7 +30,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
             <div class="adm-c-readOnly__screen__container">
                 <ul class="adm-c-readOnly__screen__container__grid col2">
                     <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Serial No</div>
+                        <div class="field-label">Mht No</div>
                         <div class="field-value"><?= $model->mhtno ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
@@ -50,24 +50,32 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                         <div class="field-value"><?= $model->mother_name ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Mother Name</div>
-                        <div class="field-value"><?= $model->mother_name ?></div>
-                    </li>
-                    <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Mother Name</div>
-                        <div class="field-value"><?= $model->mother_name ?></div>
-                    </li>
-                    <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Age</div>
                         <div class="field-value"><?= $model->age ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Gender</div>
+                        <div class="field-value"><?= $model->gender ?></div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">Social Category</div>
+                        <div class="field-value"><?= $model->social_category ?></div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">profession</div>
+                        <div class="field-value"><?= $model->profession ?></div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
+                        <div class="field-label">UDISE Code</div>
+                        <div class="field-value"><?= $model->udise_code ?></div>
+                    </li>
+                    <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">State</div>
-                        <div class="field-value"><?= State::getName($model->nios_state_code) ?></div>
+                        <div class="field-value"><?= State::getNameByNilpCode($model->state) ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">District</div>
-                        <div class="field-value"><?= District::getName($model->nios_district_code) ?></div>
+                        <div class="field-value"><?= District::getNameByNilpCode($model->district) ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Mobile</div>
@@ -91,7 +99,7 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Exam Month</div>
-                        <div class="field-value"><?= $model->exam_month ?></div>
+                        <div class="field-value"><?= LogPlaResultApi::getMonthNameArr(str_pad($model->exam_month, 2, '0', STR_PAD_LEFT)) ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Total Marks</div>
@@ -102,16 +110,8 @@ $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];
                         <div class="field-value"><?= $model->marks_status ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Financial Year</div>
-                        <div class="field-value"><?= $model->financial_year ?></div>
-                    </li>
-                    <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Status Key</div>
                         <div class="field-value"><?= $model->status_key ?></div>
-                    </li>
-                    <li class="adm-c-readOnly__screen__container__list">
-                        <div class="field-label">Financial Year</div>
-                        <div class="field-value"><?= $model->financial_year ?></div>
                     </li>
                     <li class="adm-c-readOnly__screen__container__list">
                         <div class="field-label">Reading</div>

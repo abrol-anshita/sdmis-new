@@ -28,6 +28,8 @@ class StudentSubjectRecheck extends BaseStudentSubjectRecheck
 
     const RECHECK_REVAL_OPEN_DAYS = 15;
 
+    const APRIL = 104;
+    const OCTOBER = 110;
 
     /**
      * @inheritdoc

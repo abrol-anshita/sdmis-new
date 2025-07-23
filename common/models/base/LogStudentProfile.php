@@ -56,18 +56,15 @@ use Yii;
  * @property string|null $rural_urban
  * @property string|null $nios_subject
  * @property string|null $photo_url
- * @property string|null $photo_bytes
  * @property string|null $signature_url
- * @property string|null $signature_bytes
  * @property string|null $dob_proof_url
- * @property string|null $dob_proof_bytes
  * @property string|null $address_proof_url
- * @property string|null $address_proof_bytes
  * @property string|null $error
  * @property int $status
  * @property string $recieved_data
- * @property string|null $first_step_reponse
- * @property string|null $second_step_reponse
+ * @property int|null $tp_id
+ * @property string|null $first_step_response
+ * @property string|null $second_step_response
  * @property int|null $modified_by
  * @property int|null $created_by
  * @property int|null $modified_on
@@ -92,9 +89,8 @@ class LogStudentProfile extends \yii\db\ActiveRecord
     {
         return [
             [['source_type', 'tejasvini_id', 'pin_code', 'recieved_data'], 'required'],
-            [['tejasvini_id', 'iti_roll_no', 'student_id', 'stream_block', 'course_name', 'pin_code', 'mobile_no', 'pa_pin_code', 'status', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
-            [['date_of_birth', 'nios_subject', 'recieved_data'], 'safe'],
-            [['photo_bytes', 'signature_bytes', 'dob_proof_bytes', 'address_proof_bytes'], 'string'],
+            [['tejasvini_id', 'iti_roll_no', 'student_id', 'stream_block', 'course_name', 'pin_code', 'mobile_no', 'pa_pin_code', 'status', 'tp_id', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['date_of_birth'], 'safe'],
             [['source_type'], 'string', 'max' => 16],
             [['application_no', 'reference_no', 'enrollment_no', 'aadhar_number'], 'string', 'max' => 12],
             [['allocated_study_centre', 'study_centre_preference_1', 'study_centre_preference_2', 'study_centre_preference_3'], 'string', 'max' => 7],
@@ -104,8 +100,9 @@ class LogStudentProfile extends \yii\db\ActiveRecord
             [['category', 'nationality', 'previous_qualification_status', 'dual_enrollment'], 'string', 'max' => 64],
             [['religious', 'mother_tongue'], 'string', 'max' => 32],
             [['previous_qualification'], 'string', 'max' => 128],
-            [['error', 'first_step_reponse', 'second_step_reponse'], 'string', 'max' => 2048],
-            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
+            [['nios_subject', 'recieved_data'], 'string', 'max' => 500],
+            [['error', 'first_step_response', 'second_step_response'], 'string', 'max' => 2048],
+            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::class, 'targetAttribute' => ['student_id' => 'id']],
         ];
     }
 
@@ -164,18 +161,15 @@ class LogStudentProfile extends \yii\db\ActiveRecord
             'rural_urban' => 'Rural Urban',
             'nios_subject' => 'Nios Subject',
             'photo_url' => 'Photo Url',
-            'photo_bytes' => 'Photo Bytes',
             'signature_url' => 'Signature Url',
-            'signature_bytes' => 'Signature Bytes',
             'dob_proof_url' => 'Dob Proof Url',
-            'dob_proof_bytes' => 'Dob Proof Bytes',
             'address_proof_url' => 'Address Proof Url',
-            'address_proof_bytes' => 'Address Proof Bytes',
             'error' => 'Error',
             'status' => 'Status',
             'recieved_data' => 'Recieved Data',
-            'first_step_reponse' => 'First Step Reponse',
-            'second_step_reponse' => 'Second Step Reponse',
+            'tp_id' => 'Tp ID',
+            'first_step_response' => 'First Step Response',
+            'second_step_response' => 'Second Step Response',
             'modified_by' => 'Modified By',
             'created_by' => 'Created By',
             'modified_on' => 'Modified On',
@@ -190,6 +184,6 @@ class LogStudentProfile extends \yii\db\ActiveRecord
      */
     public function getStudent()
     {
-        return $this->hasOne(Student::className(), ['id' => 'student_id']);
+        return $this->hasOne(Student::class, ['id' => 'student_id']);
     }
 }

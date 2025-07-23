@@ -123,7 +123,7 @@ $form = ActiveForm::begin([
                                             $form->field($model, 'delivery_type', [
                                                 'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                 'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                            ->dropDownList(\common\models\Eservice::getDeliveryByPost(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Delivery Type'])
+                                            ->dropDownList(\common\models\Eservice::getDeliveryByPost(), ['class' => 'chzn-search chznSearchSingle'])
                                             ->label('<span class="is__form__label--title">Delivery Type</span>');
                                             
                                         
@@ -135,7 +135,7 @@ $form = ActiveForm::begin([
                                                     $form->field($model, 'delivery_type', [
                                                         'template' => "{label}\n <div class='chsn-noSearch'>{input} </div> \n{hint}\n{error}",
                                                         'labelOptions' => ['class' => 'is__form__label is__form__label__required']])
-                                                    ->dropDownList(\common\models\Eservice::getDeliveryByPost(), ['class' => 'chzn-search chznSearchSingle', 'prompt' => 'Select Delivery Type'])
+                                                    ->dropDownList(\common\models\Eservice::getDeliveryByPost(), ['class' => 'chzn-search chznSearchSingle'])
                                                     ->label('<span class="is__form__label--title">Delivery Type</span>');
                                             ?>
                                         </div>
@@ -190,11 +190,7 @@ $form = ActiveForm::begin([
                     <div class="is__accordion__paging white--bg">
                         <div>
                             <?= Html::submitButton('Pay Now', ['class' => 'button button--small button--radius blue duplicate-document-submit', 'id' => 'payNow', 'confirm'=> 'Are you Sure']) ?>
-                            <?php if (Yii::$app->student->identity->admission_type == Student::ADMISSION_TYPE_FOREIGN) : ?>
-                                <a href="javascript:;" class="button button--right-res-full button--small button--radius blue ml-1" data-toggle="modal" data-target="#inrPaymentModal">
-                                    Pay in INR
-                                </a>
-                            <?php endif; ?>
+                            
                         </div>
                     </div>
                 </div>

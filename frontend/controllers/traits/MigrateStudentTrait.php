@@ -19,6 +19,7 @@ use common\models\Block;
 use yii\web\UploadedFile;
 use frontend\models\ChangeExamCenterModel;
 use common\models\Course;
+use common\models\StudentParentChild;
 
 /**
  * Trait contains all the functions to migrate student from 10th to 12th.
@@ -53,16 +54,13 @@ trait MigrateStudentTrait
         $existStudentModel = Student::findByMasterName($newStudentDataString, [
             'courseCode' => \common\models\Course::SENIOR_SECONDARY,
             // 'existOnly' => true,
-            'isDeleted' => false,
+            'isDeleted' => 0,
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
         ]);
 
         //Check for master name already exist or not
         if ($existStudentModel) {
-            
-            $exception = 'Student Id:-'.$existStudentModel->id. "\n Student Name:-".$existStudentModel->name. "\n Father Name:-".$existStudentModel->father_name. "\n Mother Name:- ".$existStudentModel->mother_name . "\n Academic Year:-".$existStudentModel->academic_year_code. "\n Course:-". Course::getNameByCode($existStudentModel->course_code). "\n Stream:-".$existStudentModel->stream_code. " \n Block:-". Block::getNameByCode($existStudentModel->block_code). "\n Referance Number:-".$this->_studentModel->reference_no. "\n Enrollment No:-".$this->_studentModel->enrollment_no. "\n Application Status:-".$existStudentModel->application_status ;
-            throw new \components\exceptions\AppException("".$exception ,0,0,null,false,"Warning: Duplicate Master Name Exist \n Details: \n");
-            
-            //return $this->render('/registration/partials/_duplicate-student-modal', ['studentModel' => $existStudentModel, 'showBackBtn' => true]);
+            return $this->render('/registration/partials/_duplicate-student-modal', ['studentModel' => $existStudentModel, 'showBackBtn' => true]);
         }
 
         $transaction = Yii::$app->db->beginTransaction();
@@ -79,7 +77,8 @@ trait MigrateStudentTrait
             
             $this->_copyAddressDetails($studentModel->id);
             $this->_copyDocument($studentModel->id);
-            $this->_updateParent($studentModel->id);
+            //parent child created for migration of student
+            $this->_updateParent($studentModel->id, StudentParentChild::TYPE_UPGRADE_STUDENT);
             $transaction->commit();
             $this->setSuccessMessage('Your details have been successfully copied for ' . Course::getNameByCode($studentModel->course_code) . '. Please go to your dashboard and fill the other form details');
             return $this->redirect(['/home/dashboard']);
@@ -87,6 +86,26 @@ trait MigrateStudentTrait
             $transaction->rollBack();
             throw new \components\exceptions\AppException($ex->getMessage());
         }
+    }
+
+    public function actionDeleteUnpaidStudent()
+    {
+        if (!Yii::$app->request->isAjax) {
+            throw new \components\exceptions\AppException('Invalid Request !!');
+        }
+        $postData = Yii::$app->request->post();
+
+        if (empty($postData['id'])) {
+            throw new \components\exceptions\AppException('Missing Required Parameters.');
+        }
+
+        Student::deleteSingle($postData['id']);
+        return \components\Helper::outputJsonResponse(
+        [
+            'success' => 1,
+            'message' => 'Record Deleted Successfully'
+        ]);
+        
     }
 
     private function _copyBasicDetails($studentModel, $studentExistingData, $params = [])
@@ -243,32 +262,36 @@ trait MigrateStudentTrait
         }
     }
 
-    private function _updateParent($studentId)
+    private function _updateParent($studentId, $type)
     {
         $oldStudentId = $this->_studentModel->id;
         $studentParentChild = \common\models\StudentParentChild::findByStudentId($oldStudentId,[
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'type' => $type,
         ]);
 
         if(empty($studentParentChild)){
             $newStudentParentChild= new \common\models\StudentParentChild;
             $newStudentParentChild->student_id = $studentId;
             $newStudentParentChild->parent_id = $oldStudentId;
-            if (!$newStudentParentChild->save(true, ['student_id','parent_id'])) {
+            $newStudentParentChild->type = $type;
+            if (!$newStudentParentChild->save(true, ['student_id','parent_id','type'])) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($newStudentParentChild->getErrors()));
             }
 
             $oldStudentParentChild= new \common\models\StudentParentChild;
             $oldStudentParentChild->student_id = $oldStudentId;
             $oldStudentParentChild->child_id = $studentId;
-            if (!$oldStudentParentChild->save(true, ['student_id','child_id'])) {
+            $oldStudentParentChild->type = $type;
+            if (!$oldStudentParentChild->save(true, ['student_id','child_id','type'])) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($oldStudentParentChild->getErrors()));
             }
         }else{
             $newStudentParentChild= new \common\models\StudentParentChild;
             $newStudentParentChild->student_id = $studentId;
             $newStudentParentChild->parent_id = $studentParentChild->student_id;
-            if (!$newStudentParentChild->save(true, ['student_id','parent_id'])) {
+            $newStudentParentChild->type = $type;
+            if (!$newStudentParentChild->save(true, ['student_id','parent_id','type'])) {
                 throw new \components\exceptions\AppException(\components\Helper::convertModelErrorsToString($newStudentParentChild->getErrors()));
             }
 
@@ -614,8 +637,9 @@ trait MigrateStudentTrait
                 $masterNameCheck = Student::findByMasterName($studentModel->master_name);
                 if(!empty($masterNameCheck) && count($masterNameCheck) > 0){
                     
-                    $exception = 'Student Name:-'.$studentModel->name. "\n Father Name:-".$studentModel->father_name. "\n Mother Name:- ".$studentModel->mother_name . "\n Academic Year:-".$studentModel->academic_year_code. "\n Course:-". Course::getNameByCode($studentModel->course_code). "\n Stream:-".$studentModel->stream_code. " \n Block:-". Block::getNameByCode($studentModel->block_code). "\n Student Id:-".$this->_studentModel->id. "\n Referance Number:-".$this->_studentModel->reference_no. "\n Enrollment No:-".$this->_studentModel->enrollment_no. "\n Application Status:-".$studentModel->application_status ;
-                    throw new \components\exceptions\AppException("".$exception ,0,0,null,false,"Warning: Duplicate Master Name Exist \n Details: \n");
+                    // $exception = 'Student Name:-'.$studentModel->name. "\n Father Name:-".$studentModel->father_name. "\n Mother Name:- ".$studentModel->mother_name . "\n Academic Year:-".$this->_studentModel->academic_year_code. "\n Course:-". Course::getNameByCode($this->_studentModel->course_code). "\n Stream:-".$this->_studentModel->stream_code. " \n Block:-". Block::getNameByCode($this->_studentModel->block_code). "\n Student Id:-".$this->_studentModel->id. "\n Referance Number:-".$this->_studentModel->reference_no. "\n Enrollment No:-".$this->_studentModel->enrollment_no. "\n Application Status:-".$this->_studentModel->application_status ;
+                    // throw new \components\exceptions\AppException("".$exception ,0,0,null,false,"Warning: Duplicate Master Name Exist \n Details: \n");
+                    return $this->render('/registration/partials/_duplicate-student-modal', ['studentModel' => $studentModel, 'showBackBtn' => true]);
                 }
                 if (!$studentModel->validate()) {
                     
@@ -626,7 +650,8 @@ trait MigrateStudentTrait
                 $studentModel->save();
                 $this->_copyAddressDetails($studentModel->id);
                 $this->_copyDocument($studentModel->id);
-                $this->_updateParent($studentModel->id);
+                //parent child created for re-register
+                $this->_updateParent($studentModel->id, StudentParentChild::TYPE_RE_REGISTER_STUDENT);
                 $transaction->commit();
                 $this->setSuccessMessage('Your details have been successfully copied. Please go to your dashboard and fill the other form details');
                 return $this->redirect(['/home/dashboard']);

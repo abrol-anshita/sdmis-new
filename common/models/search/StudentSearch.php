@@ -582,7 +582,7 @@ class StudentSearch extends \common\models\Student
                     ]);
                     $query->innerJoin('student_study_center', 'student_study_center.student_id = student.id');
                     $query->andWhere('student_study_center.study_center_id =:studyCenterId', [':studyCenterId' => $this->study_center_id]);
-                    $query->andWhere('student_study_center.perference =:perference', [':perference' => StudentStudyCenter::PREFERENCE_1]);
+                    //$query->andWhere('student_study_center.perference =:perference', [':perference' => StudentStudyCenter::PREFERENCE_1]);
                 } else {
                     $query->andFilterWhere([
                         'or',

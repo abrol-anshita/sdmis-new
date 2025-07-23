@@ -152,7 +152,7 @@ return [
         ],
         'sms' => [
             'class' => 'components\Sms',
-            'type' => components\Sms::API_C2C
+            'type' => components\Sms::API_MBT
         ],
         'qrcode' => [
             'class' => '\Da\QrCode\Component\QrCodeComponent'

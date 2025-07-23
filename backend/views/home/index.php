@@ -6,6 +6,7 @@ use yii\helpers\Url;
 
 $this->title = "Dashboard";
 if (Yii::$app->user->hasStudyCenterRole()) {
+    $this->registerJs("HomeController.geoBlockCode();");
 //Dashboard Popup shown to all AI start
     if( Yii::$app->session->has('ai_logged_in_dashboard_notification') && (Yii::$app->session['ai_logged_in_dashboard_notification'])){
         $js =<<<JS
@@ -25,6 +26,19 @@ if (Yii::$app->user->hasStudyCenterRole()) {
         $this->registerJs($js, $this::POS_END);
         Yii::$app->session->remove('ai_logged_in_renewal_notification');
     }
+    // popup for entering geo block for AI if geo block empty
+    $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id);
+    $studyCenterModel = \common\models\StudyCenter::findById($userConnectionModel['study_center_id']);
+    
+    // if(empty($studyCenterModel['geo_block_code']) && Yii::$app->session->has('ai_geo_block_enter') && (Yii::$app->session['ai_geo_block_enter'])){
+    //     $js =<<<JS
+    //         $(document).ready(function(){
+    //             $('#geoBlockEnterForAllAI').modal('show');
+    //     });
+    //     JS;
+    //     $this->registerJs($js, $this::POS_END);
+    //     Yii::$app->session->remove('ai_geo_block_enter');
+    // }
 }
 //Dashboard Popup shown to all AI end
 if (!Yii::$app->user->hasStudyCenterRole()) {
@@ -76,11 +90,11 @@ else {
                                         </p>
                                     <?php endif; ?>
                                 <?php endif; ?>
-                                <?php if($hasShortFee): ?>
+                                <!-- </?php if($hasShortFee): ?>
                                     <p class="text-center">
-                                        <a class="text__cyan" href="<?= Url::toRoute(['modules/study-center/short-fee']) ?>" target="_blank">Pay Short Fee</a>
+                                        <a class="text__cyan" href="</?= Url::toRoute(['modules/study-center/short-fee']) ?>" target="_blank">Pay Short Fee</a>
                                     </p>
-                                <?php endif;?>    
+                                </?php endif;?>     -->
                             <?php endif; ?>
                         </div>
                         <div class="col-12">
@@ -200,6 +214,26 @@ else {
                                         </div>
                                     </div>
                                 <?php endif; ?>
+                                <?php if (Yii::$app->user->hasStudyCenterRole()): ?>
+                                <div class="counters__wrapper__main--tile clr3">
+                                    <div class="box">
+                                        <div class="counters__wrapper__main--tile--icon"><span class="fa fa-bell"></span></div>
+                                        <div class="counters__wrapper__main--tile--content">
+                                            <span class="counter"> Important</span>
+                                            <div class="title__wrap">
+                                            
+                                            <?php if($hasShortFee): ?>
+                                                <span class="title"><a href="<?= Url::toRoute(['modules/study-center/short-fee']) ?>" target="_blank">Pay Short Fee</a></span>
+                                            <?php endif;?>  
+                                            <?php if (empty($studyCenterModel['geo_block_code'])): ?>
+                                                <span class="title"><a href="javascript:;" class="js-GeoBlockCode">Update Block / Mandal / Taluk</a></span>
+                                            <?php endif;?> 
+                                                
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <?php endif;?> 
                             </div>
                         </div>
                     </div> 
@@ -241,3 +275,9 @@ else {
     </div>
 </div>
 <?= $this->render('partials/image_modal.php') ?>
+<?php if (Yii::$app->user->hasStudyCenterRole()): ?>
+    <?= $this->render('partials/geo_block_modal.php',[
+        'guid' => $studyCenterModel['guid'],
+        'districtCode' => $studyCenterModel['district_code'],
+    ]) ?>
+<?php endif; ?>

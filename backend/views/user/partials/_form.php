@@ -229,9 +229,9 @@ $form = ActiveForm::begin([
                 ?>
             </div>
         </div>
-        <div class="col-md-6 col-sm-6 col-xs-12 publicExamCenter <?= (isset($model->public_exam_center_code) && !empty($model->public_exam_center_code)) ? '' : 'hide' ?>">
+        <!-- <div class="col-md-6 col-sm-6 col-xs-12 publicExamCenter </?= (isset($model->public_exam_center_code) && !empty($model->public_exam_center_code)) ? '' : 'hide' ?>">
             <div>
-                <?=
+                </?=
                         $form->field($model, 'public_exam_center_code', [
                             'options' => ['class' => 'form-grider cop-form design1'],
                             'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
@@ -242,7 +242,7 @@ $form = ActiveForm::begin([
                         )->label('Public Exam Center');
                 ?>
             </div>
-        </div>
+        </div> -->
         <div class="col-md-6 col-sm-6 col-xs-12 studyCenter <?= (isset($model->study_center_id) && !empty($model->study_center_id)) ? '' : 'hide' ?>">
             <div>
                 <?=

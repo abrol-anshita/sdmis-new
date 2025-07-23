@@ -14,6 +14,8 @@ use common\models\AcademicYear;
 use common\models\Course;
 use \common\models\StudentSubject;
 use yii\helpers\Html;
+use common\models\StudentParentChild;
+use common\models\caching\ModelCache;
 
 $icardFlag = true;
 $studentModel = Yii::$app->student->identity;
@@ -114,34 +116,34 @@ $this->registerJs("RegistrationController.studentResponse()");
 //Dashboard Popup shown to all students end
 
 // Dashboard APAAR/ABC Popup shown to all students start
-if(empty($studentModel->abc_apar_id)){
-    if (!Yii::$app->session->has('student_logged_in_apaar_notification')) {
-        Yii::$app->session->set('student_logged_in_apaar_notification', 1);
-    }
-    $popupDispCount = Yii::$app->session->get('student_logged_in_apaar_notification');
+// if(empty($studentModel->abc_apar_id)){
+//     if (!Yii::$app->session->has('student_logged_in_apaar_notification')) {
+//         Yii::$app->session->set('student_logged_in_apaar_notification', 1);
+//     }
+//     $popupDispCount = Yii::$app->session->get('student_logged_in_apaar_notification');
     
-    if ($popupDispCount <= 3) {
-        $popupDispCount++;
-        Yii::$app->session->set('student_logged_in_apaar_notification', $popupDispCount);
-        $js =<<<JS
-            $(document).ready(function(){
-                $('#ApaarRegistrationModal').modal('show');
-        });
-        JS;
-        $this->registerJs($js, $this::POS_END);
-    }
-}
+//     if ($popupDispCount <= 3) {
+//         $popupDispCount++;
+//         Yii::$app->session->set('student_logged_in_apaar_notification', $popupDispCount);
+//         $js =<<<JS
+//             $(document).ready(function(){
+//                 $('#ApaarRegistrationModal').modal('show');
+//         });
+//         JS;
+//         $this->registerJs($js, $this::POS_END);
+//     }
+// }
 // Dashboard APAAR/ABC Popup shown to all students end
 //Dashboard Leaflet Popup shown to all students start
-if( Yii::$app->session->has('leaflet_notification') && (Yii::$app->session['leaflet_notification'])){
-    $js =<<<JS
-        $(document).ready(function(){
-            $('#LeafletModalForAll').modal('show');
-    });
-    JS;
-    $this->registerJs($js, $this::POS_END);
-    Yii::$app->session->remove('leaflet_notification');
- }
+// if( Yii::$app->session->has('leaflet_notification') && (Yii::$app->session['leaflet_notification'])){
+//     $js =<<<JS
+//         $(document).ready(function(){
+//             $('#LeafletModalForAll').modal('show');
+//     });
+//     JS;
+//     $this->registerJs($js, $this::POS_END);
+//     Yii::$app->session->remove('leaflet_notification');
+//  }
  //Dashboard Leaflet Popup shown to all students end
 $this->title = 'Dashboard';
 ?>
@@ -190,8 +192,18 @@ $this->title = 'Dashboard';
                                         <?php if (($result['status'] === true && empty($result['message'])) || (($resultChangeStream['status'] === true && empty($resultChangeStream['message'])))): ?>
                                             <a class="btn btn-info white--color btn-sm changeDetails" href="<?= \yii\helpers\Url::toRoute(['/home/change-details']) ?>">Change Details</a>
                                         <?php endif; ?>
-                                        <?php if (($reRegister['status'] === true && empty($reRegister['message']) && empty($studentModel->parent_child_id))): ?>
+                                        <?php
+                                            //Check for already re-registerd or not
+                                            $studentParentChild = StudentParentChild::findByStudentId($studentModel->id,[
+                                                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                                                'type' => StudentParentChild::TYPE_RE_REGISTER_STUDENT,
+                                            ]);
+                                        ?>
+                                        <?php if (($reRegister['status'] === true && empty($reRegister['message']) && empty($studentParentChild))): ?>
                                             <a class="btn btn-info white--color btn-sm" href="<?= \yii\helpers\Url::toRoute(['/home/re-register']) ?>">Re-Register</a>
+                                        <?php endif; ?>
+                                        <?php if ($reRegister['status'] === true && empty($reRegister['message']) && !empty($studentParentChild) && !empty($studentParentChild['child_id'])): ?>
+                                            <a class="btn btn-info white--color btn-sm" href="<?= \yii\helpers\Url::toRoute(['/home/migrate-student-login','isChild' => true]) ?>">Go To New Account</a>
                                         <?php endif; ?>
                                         
                                         <a href="javascript:;" class="btn btn-danger white--color btn-sm" data-toggle="modal" data-target="#myDetail">My Details</a>
@@ -922,6 +934,7 @@ $this->title = 'Dashboard';
                     <div class="centre__content">
                         <h1 class="title">TMA Status</h1>
                         <table class="table">
+                            <h3>REMARK: TMA carries 20% weightage of Maximum Theory marks for each Academic subject. TMA marks are proportionately reflected in the the marksheet based on the formula (20% weightage of Maximum Theory marks). Kindly see the prospectus for details.</h3>
                             <?php $subjects = \common\models\StudentSubject::findByStudentId(Yii::$app->student->identity->id, [
                                 'selectCols' => ['student_subject.*', 'subject.code', 'subject.is_vocational'],
                                 'joinSubject' => 'innerJoin',

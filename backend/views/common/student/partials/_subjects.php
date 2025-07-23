@@ -30,6 +30,15 @@ $studentSubjects = StudentSubject::findByStudentId($model->id, $subjectParams);
         </div>
       </div>
     </div>
+    <?php if($model->stream_code == Stream::STREAM_1CODE): ?>
+    <div class="adm-c-sectionHeader design4">
+      <div class="adm-c-sectionHeader__container">
+        <div class="adm-c-sectionHeader__label">
+          <div class="adm-c-sectionHeader__label__title fs14__medium">Remark: TMA carries 20% weightage of Maximum Theory marks for each Academic subject. TMA marks are proportionately reflected in the the marksheet based on the formula (20% weightage of Maximum Theory marks). Kindly see the prospectus for details. </div>
+        </div>
+      </div>
+    </div>
+    <?php endif; ?>
     <section class="adm-c-tableGrid  adm-c-tableGrid-xs design2">
       <div class="adm-c-tableGrid__wrapper">
         <div class="adm-c-tableGrid__container">
