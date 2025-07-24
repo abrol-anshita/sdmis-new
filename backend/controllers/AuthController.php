@@ -230,7 +230,7 @@ class AuthController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-        //        throw new \components\exceptions\AppException('this report is closed for now');
+        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "public-report";
 
         $queryParams = Yii::$app->request->queryParams;
@@ -955,7 +955,7 @@ class AuthController extends AdminController
 
     public function actionEserviceReport()
     {
-        //        throw new \components\exceptions\AppException('this report is closed for now');
+        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = 'public-report';
         $model = new \common\models\report\StudentReports;
         $records = $model->searchEservice(Yii::$app->request->queryParams);
@@ -2385,6 +2385,7 @@ class AuthController extends AdminController
 
     public function actionSubjectWiseNumberOfStudentsReport()
     {
+        throw new \components\exceptions\AppException('this report is closed for now');
         if ((!Yii::$app->user->isGuest) && (!Yii::$app->user->can(AuthItem::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -2511,6 +2512,7 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertEvaluatedTmaOfOtherAi()
     {
+        throw new \components\exceptions\AppException('this report is closed for now');
         ini_set("memory_limit", "-1");
         set_time_limit(0);
 
@@ -2780,6 +2782,7 @@ class AuthController extends AdminController
 
     public function actionExportCsvSubjectWiseMediumWiseAdmissions()
     {
+        throw new \components\exceptions\AppException('this report is closed for now');
         try {
             $queryParams = Yii::$app->request->queryParams;
             $params = [];

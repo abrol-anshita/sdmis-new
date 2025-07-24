@@ -5510,6 +5510,113 @@ class Student extends BaseStudent implements IdentityInterface
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
+        if (isset($params['inStreamCode'])) {
+            $filters[] = 's.stream_code IN ('.implode(',', $params['inStreamCode']).')';
+        }
+
+        if (isset($params['streamCode'])) {
+            $filters[] = 's.stream_code = :streamCode';
+            $bindings[':streamCode'] = $params['streamCode'];
+        }
+
+        if (isset($params['blockCode'])) {
+            $filters[] = 's.block_code = :blockCode';
+            $bindings[':blockCode'] = $params['blockCode'];
+        }
+
+        if (isset($params['courseCode'])) {
+            $filters[] = 's.course_code = :courseCode';
+            $bindings[':courseCode'] = $params['courseCode'];
+        }
+
+        if (isset($params['isSpecialCategory'])) {
+            if (is_array($params['isSpecialCategory'])) {
+                $filters[] = 's.is_special_category IN ('.implode(',', $params['isSpecialCategory']).')';
+                $modelAQ->andWhere(['IN', $tableName . '.is_special_category', $params['isSpecialCategory']]);
+        } else {
+            $modelAQ->andWhere($tableName . '.is_special_category =:isSpecialCategory', [':isSpecialCategory' => $params['isSpecialCategory']]);
+        }
+        }
+        
+
+        if (isset($params['isSpecialCategory'])) {
+            $filters[] = 's.is_pecial_category = :isSpecialCategory';
+            $bindings[':isSpecialCategory'] = $params['isSpecialCategory'];
+        }
+
+        if (isset($queryParams['isSpecialCategory']) && !empty($queryParams['isSpecialCategory'])) {
+            $params['isSpecialCategory'] = $queryParams['isSpecialCategory'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['gender']) && !empty($queryParams['gender'])) {
+            $params['gender'] = $queryParams['gender'];
+        }
+
+        if (isset($queryParams['disabilityType']) && !empty($queryParams['disabilityType'])) {
+            $params['disabilityType'] = $queryParams['disabilityType'];
+        }
+
+        if (isset($queryParams['socialClass']) && !empty($queryParams['socialClass'])) {
+            $params['socialClass'] = $queryParams['socialClass'];
+        }
+
+        if (isset($queryParams['existingLearner']) && !empty($queryParams['existingLearner'])) {
+            $params['existingLearner'] = ($queryParams['existingLearner'] == 2) ? \common\models\Student::IS_EXISTING_LEARNER_NO : $queryParams['existingLearner'];
+        }
+
+        if (isset($queryParams['column']) && !empty($queryParams['column'])) {
+            $params['orderBy'] = $queryParams['column'];
+            $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
+        } else {
+            $params['orderBy'] = ['approved_percentage' => SORT_ASC];
+        }
+
+        if ($this->subject_code) {
+            $filters[] = 'ss.subject_code = :subject_code';
+            $bindings[':subject_code'] = $this->subject_code;
+        }
+
+        $where = 's.application_status = 1 AND s.course_code IN (2,3)';
+        if ($filters) {
+            $where .= ' AND ' . implode(' AND ', $filters);
+        }
+
+        $sql = "SELECT 
+                agg.academic_year_code AS academicYearCode,
+                agg.stream_code,
+                str.name AS streamName,
+                agg.block_code,
+                blk.name AS blockName,
+                agg.subject_code AS SubCode,
+                sub.name AS SubName,
+                CASE WHEN sub.is_practical = 0 THEN 'No' ELSE 'Yes' END AS IsPractical,
+                CASE WHEN sub.is_vocational = 0 THEN 'No' ELSE 'Yes' END AS IsVocational,
+                agg.totstu
+            FROM (
+                SELECT 
+                    s.academic_year_code,
+                    s.stream_code,
+                    s.block_code,
+                    ss.subject_code,
+                    COUNT(*) AS totstu
+                FROM student s
+                JOIN student_subject ss ON ss.student_id = s.id
+                WHERE s.application_status = ".Student::APPLICATION_STATUS_APPROVED."
+                AND s.course_code IN (2, 3)
+                AND s.regional_center_code = ".$regionalCenterCode."
+                AND s.academic_year_code = ".\common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE)."
+                GROUP BY s.academic_year_code, s.stream_code, s.block_code, ss.subject_code
+            ) agg
+            JOIN stream str ON str.code = agg.stream_code
+            JOIN block blk ON blk.code = agg.block_code
+            JOIN subject sub ON sub.code = agg.subject_code
+            ORDER BY agg.subject_code
+            LIMIT 100";
+
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
         return $records;

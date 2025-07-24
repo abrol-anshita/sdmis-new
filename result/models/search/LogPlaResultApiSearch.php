@@ -25,6 +25,7 @@ class LogPlaResultApiSearch extends LogPlaResultApi
     public $exam_date;
     public $state;
     public $district;
+    public $page_size;
 
     const SCENARIO_SUMMARY = 'summary';
     const SCENARIO_LIST = 'list';
@@ -38,7 +39,7 @@ class LogPlaResultApiSearch extends LogPlaResultApi
             [['search', 'state', 'district', 'exam_month', 'exam_date', 'status_key'], 'string'],
             [['exam_year', 'exam_month', 'exam_date', 'state'], 'required', 'on' => self::SCENARIO_SUMMARY],
             [['exam_year'], 'number'],
-            [['status'], 'integer'],
+            [['status', 'page_size'], 'integer'],
 
             // [['status'], 'in', 'range' => LogPlaResultApi::getLogResultPlaStatusArr(), 'strict' => true]
 
@@ -49,7 +50,7 @@ class LogPlaResultApiSearch extends LogPlaResultApi
     {
         $scenarios = parent::scenarios();
         $scenarios[self::SCENARIO_SUMMARY] = ['exam_year', 'exam_month', 'exam_date', 'state', 'status', 'district'];
-        $scenarios[self::SCENARIO_LIST] = ['search', 'exam_year', 'exam_month', 'exam_date', 'state', 'status', 'district', 'status_key'];
+        $scenarios[self::SCENARIO_LIST] = ['search', 'exam_year', 'exam_month', 'exam_date', 'state', 'status', 'district', 'status_key', 'page_size'];
         return $scenarios;
     }
 
@@ -65,16 +66,14 @@ class LogPlaResultApiSearch extends LogPlaResultApi
         // print_r($params);die;
 
         $query = LogPlaResultApi::find();
-
+        $this->load($params);
         $dataProvider = new ActiveDataProvider([
             'query' => $query,
             'pagination' => [
-                'pageSize' => Yii::$app->params['paginationLimit']
+                'pageSize' => ($this->page_size > 0) ? $this->page_size : Yii::$app->params['paginationLimit'],
                 // 'pageSize' => 5
             ]
         ]);
-
-        $this->load($params);
 
         $query->andFilterWhere([
             'enrollment_no' => $this->enrollment_no
