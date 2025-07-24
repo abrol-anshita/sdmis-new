@@ -60,20 +60,142 @@ class LogPlaResultController extends AdminController
     /**
      * Lists all Log PLA result entries.
      */
-    public function actionIndex()
+    public function actionIndex($export = 0)
     {
         if (!Yii::$app->user->can(AuthItem::LOG_PLA_RESULT_VIEW)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
 
         $searchModel = new \result\models\search\LogPlaResultApiSearch();
+        
+        $queryParams = \Yii::$app->request->queryParams;
+        if ($export == 1) {
+            set_time_limit(0);
+            ini_set('memory_limit', '-1');
+            $queryParams['LogPlaResultApiSearch']['page_size'] = 100000;
+        }
+
         $searchModel->scenario = \result\models\search\LogPlaResultApiSearch::SCENARIO_LIST;
-        $dataProvider = $searchModel->search(\Yii::$app->request->queryParams);
+        $dataProvider = $searchModel->search($queryParams);
+        if ($export == 1) {
+            return $this->_export($dataProvider, $queryParams);
+        }
 
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider
         ]);
+    }
+
+    private function _export($dataProvider, $queryParams)
+    {
+        $allocatedModels = $dataProvider->getModels();
+        // echo "<pre>"; print_r(count($allocatedModels));die;
+        $filename = 'ULLAS-RESULT-'.time().'.csv';
+        
+        $headerFields = [
+                0 => 'Sr No',
+                1 => 'NIC Result ID',
+                2 => 'Learner ID',
+                3 => 'Enrollment No',
+                4 => 'MHTNO',
+                5 => 'First Name',
+                6 => 'Last Name',
+                7 => 'Father Name',
+                8 => 'Mother Name',
+                9 => 'Age',
+                10 => 'Gender',
+                11 => 'Social Category',
+                12 => 'Profession',
+                13 => 'UDISE Code',
+                14 => 'State',
+                15 => 'District',
+                16 => 'Mobile',
+                17 => 'Exam ID',
+                18 => 'Exam Title',
+                19 => 'Exam Date',
+                20 => 'Financial Year',
+                21 => 'Total Marks',
+                22 => 'Marks Status',
+                23 => 'Status Key',
+                24 => 'Reading',
+                25 => 'Writing',
+                26 => 'Numeracy',
+                27 => 'Reading Grace Mark',
+                28 => 'Writing Grace Mark',
+                29 => 'Numeracy Grace Mark',
+                30 => 'Exam Year',
+                31 => 'Exam Month',
+                32 => 'Result',
+                33 => 'Result Date',
+                34 => 'Created On',
+                35 => 'Status',
+                36 => 'Discrepancy Details',
+                37 => 'NIC API Error',
+            ];
+
+        $output = "";
+        for ($f = 0; $f < count($headerFields); $f++) {
+            $output .= '"' . $headerFields[$f] . '",';
+        }
+        $output .= "\r\n";
+        $stateParams = [];
+        $districtParams = [];
+        if (isset($queryParams['LogPlaResultApiSearch']['state'])) {
+            $stateParams['nilpStateCode'] = (int) $queryParams['LogPlaResultApiSearch']['state'];
+        }
+        if (isset( $queryParams['LogPlaResultApiSearch']['district'])) {
+            $districtParams['nilpDistrictCode'] = $queryParams['LogPlaResultApiSearch']['district'];
+        }
+        $stateList = State::getNilpStateDropdown($stateParams);
+        $districtList = District::getNilpDistrictDropdown($districtParams);
+        if(!empty($allocatedModels)){
+            foreach ($allocatedModels as $key=>$model) {
+                $output .= '"' . ($key+1) . '",' ; 
+                $output .= '"' . $model->nic_result_id . '",' ; 
+                $output .= '"' . $model->learner_id . '",' ; 
+                $output .= '"' . $model->enrollment_no . '",' ; 
+                $output .= '"' . $model->mhtno . '",' ; 
+                $output .= '"' . $model->first_name . '",' ; 
+                $output .= '"' . ($model->last_name != 'None' ? $model->last_name : '') . '",' ; 
+                $output .= '"' . ($model->father_name != 'None' ? $model->father_name : '') . '",' ; 
+                $output .= '"' . ($model->mother_name != 'None' ? $model->mother_name : '') . '",' ; 
+                $output .= '"' . $model->age . '",' ; 
+                $output .= '"' . (!empty($model->gender)?LogPlaResultApi::getGenderArr($model->gender):'') . '",' ; 
+                $output .= '"' . $model->social_category . '",' ; 
+                $output .= '"' . $model->profession . '",' ; 
+                $output .= '"' . $model->udise_code . '",' ; 
+                $output .= '"' . $stateList[(int) $model->state] . '",' ; 
+                $output .= '"' . $districtList[$model->district] . '",' ; 
+                $output .= '"' . $model->mobile . '",' ; 
+                $output .= '"' . $model->exam_id . '",' ; 
+                $output .= '"' . $model->exam_title . '",' ; 
+                $output .= '"' . date('d-M-Y', strtotime($model->exam_date)) . '",' ; 
+                $output .= '"' . $model->financial_year . '",' ; 
+                $output .= '"' . $model->total_marks . '",' ; 
+                $output .= '"' . $model->marks_status . '",' ; 
+                $output .= '"' . $model->status_key . '",' ; 
+                $output .= '"' . $model->reading . '",' ; 
+                $output .= '"' . $model->writing . '",' ; 
+                $output .= '"' . $model->numeracy . '",' ; 
+                $output .= '"' . $model->reading_grace_mark . '",' ; 
+                $output .= '"' . $model->writing_grace_mark . '",' ; 
+                $output .= '"' . $model->numeracy_grace_mark . '",' ; 
+                $output .= '"' . $model->exam_year . '",' ; 
+                $output .= '"' . LogPlaResultApi::getMonthNameArr(str_pad($model->exam_month, 2, '0', STR_PAD_LEFT)) . '",' ; 
+                $output .= '"' . $model->result . '",' ; 
+                $output .= '"' . $model->result_date . '",' ; 
+                $output .= '"' . date('d-M-Y', $model->created_on) . '",' ; 
+                $output .= '"' . LogPlaResultApi::getLogResultPlaStatusTitle($model->status) . '",' ; 
+                $output .= '"' . $model->discrepancy_details . '",' ; 
+                $output .= '"' . $model->nic_api_error . '",' ;
+                $output .= "\r\n";
+            }
+        }
+        $response = Yii::$app->getResponse();
+        $response->setDownloadHeaders($filename);
+        $response->content = $output;
+        return $response;
     }
 
     /**

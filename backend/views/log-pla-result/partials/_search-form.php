@@ -1,6 +1,7 @@
 <?php
 
 use result\models\LogPlaResultApi;
+use yii\helpers\Html;
 
 $searchParams = Yii::$app->request->queryParams;
 $form = \yii\bootstrap\ActiveForm::begin([
@@ -106,8 +107,10 @@ $showSearchCls = (isset($searchParams['LogPlaResultApiSearch']) && array_filter(
         </div>
         <div class="action-button">
             <div class="adm-c-button cml-10">
-                 <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
-                 <a href="/log-pla-result/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
+                <!-- <input type="submit" class="btn btn-primary adm-u-pad15_22 mb-1" value="Export" onclick="document.getElementById('exportFlag').value = 1;"> -->
+                 <?= Html::a('Export CSV', array_merge(['log-pla-result/index'], Yii::$app->request->get(), ['export' => '1']), ['class' => 'btn btn-primary adm-u-pad15_22 mb-1']) ?>
+                <?= \yii\helpers\Html::submitButton('Search', ['class' => 'btn theme-button adm-u-pad15_22 text-light mb-1', 'type' => 'submit']) ?>
+                <a href="/log-pla-result/index" class="btn btn-dark  adm-u-pad15_22 mb-1">Reset</a>
             </div>
         </diV>
      
