@@ -725,8 +725,8 @@ class RegistrationForm extends \yii\base\Model
         $list = [
             Student::IDENTITY_TYPE_PM_VIKAS => 'PM Vikas Candidate No'
         ];
-        if(!empty($specialCategoryId) && array_key_exists($specialCategoryId,$list)){
-            return $list[ $specialCategoryId ];
+        if(!empty($specialCategoryId) ){
+            return array_key_exists($specialCategoryId,$list)? $list[ $specialCategoryId ] : null;
         }
         return $list;
     }
