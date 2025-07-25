@@ -1302,12 +1302,7 @@ class RegistrationForm extends \yii\base\Model
             $student->isNewRecord = TRUE;
         }
         $isCourseChanged = !empty($student->id) && $this->course_code != $student->course_code ? true : false;
-        $studentProfile = StudentProfile::findByStudentId($student->id,[
-            'resultFormat' => 'object'
-        ]);
-        if(empty($studentProfile)){
-            $studentProfile = new StudentProfile();
-        }
+        
         if (empty($student->guid)) {
             //            if($this->validate_otp == 0){
                             //$this->mobile_no = Student::generateMobileNumber($this->is_special_category);
@@ -1391,8 +1386,6 @@ class RegistrationForm extends \yii\base\Model
         $student->social_class_id = $this->category;
         $student->is_exserviceman = $this->ex_serviceman;
         $student->disability_id = $this->disability;
-        $studentProfile->orphan_id = $this->orphan;
-        $studentProfile->guardian_name = $this->guardian_name;
         $student->identity_type = $this->identity_type;
         $student->identity_no = $this->identity_no;
         $student->existing_learner = $this->existing_learner;
@@ -1532,11 +1525,19 @@ class RegistrationForm extends \yii\base\Model
         }
        
         $result = $student->save();
-        if ($result) {
+            if ($result) {
+                $studentProfile = StudentProfile::findByStudentId($student->id,[
+                'resultFormat' => 'object'
+            ]);
+            if(empty($studentProfile)){
+                $studentProfile = new StudentProfile();
+            }
             // saving student profile data
             if(empty($studentProfile->id)){
                 $studentProfile->isNewRecord = TRUE;
                 $studentProfile->student_id = $student->id;
+                $studentProfile->orphan_id = $this->orphan;
+                $studentProfile->guardian_name = $this->guardian_name;
             }
             if($studentProfile->save()){
                 $this->addError('error', \components\Helper::convertModelErrorsToString($studentProfile->getErrors()));
