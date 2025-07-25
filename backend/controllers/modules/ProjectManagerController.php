@@ -24,9 +24,9 @@ class ProjectManagerController extends StudentController
         if(Yii::$app->user->hasProjectManagerJEURole() || Yii::$app->user->hasProjectManagerRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() ){
             $userConnectionModel = \common\models\UserConnection::findByUserId(Yii::$app->user->id); 
             if (isset($userConnectionModel)  && !empty($userConnectionModel)) {
-                if(empty($userConnectionModel['regional_code'])){
-                    throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
-                }
+                // if(empty($userConnectionModel['regional_code'])){
+                //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+                // }
                 $this->regionalCode = $userConnectionModel['regional_code'];
                 $this->isSpecialCategory = $userConnectionModel['project_id'];
             }
