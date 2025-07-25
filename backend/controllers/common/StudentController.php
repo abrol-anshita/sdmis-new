@@ -44,7 +44,7 @@ class StudentController extends \backend\controllers\AdminController
     protected $ooscUnpaid = FALSE;
     protected $isNodal = FALSE;
     protected $recheckFeePaid = FALSE;
-    protected $isSpecialCategory = '';
+    protected $isSpecialCategory = NULL;
     protected $agniveer = FALSE;
 
     protected $isObeStudyCentre = FALSE;
@@ -194,6 +194,7 @@ class StudentController extends \backend\controllers\AdminController
             $model->verified_by = $this->verifierId;
             $model->approved_by = $this->approverId;
             $model->agniveer = $this->agniveer;
+            $model->is_special_category = $this->isSpecialCategory;
 
             $requestParams = \Yii::$app->request->queryParams;
             $requestParams['selectCols'] = array(

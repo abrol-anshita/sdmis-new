@@ -88,8 +88,11 @@ class Student extends BaseStudent implements IdentityInterface
     const SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE = 19;
     const SPECIAL_CATEGORY_ITI_ODISHA = 21;
     const SPECIAL_CATEGORY_JAIN_SHWETAMBER = 22;
-    const SPECIAL_CATEGORY_PM_VIKAS = 23;
-    const SPECIAL_CATEGORY_LSC= 24;
+
+    const SPECIAL_CATEGORY_LSC= 23;
+    const SPECIAL_CATEGORY_PM_VIKAS = 24;
+    const SPECIAL_CATEGORY_SHAHEEN = 25;
+
      
     const IS_TOC_YES = 1;
     const IS_TOC_NO = 0;
@@ -237,19 +240,19 @@ class Student extends BaseStudent implements IdentityInterface
             ],
             [
                 'class' => \components\behaviors\PurifyStringBehavior::className(),
-                'attributes' => ['gender', 'publishers_comments', 'reference_no', 'identity_type','identity_no', 'enrollment_no', 'dispatch_date', 'api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'guardian_name', 'other_docname', 'alternate_email', 'aadhaar_number', 'previous_roll_number', 'x_roll_number', 'device_type', 'mobile_no', 'otp_token', 'ip_address', 'master_name']
+                'attributes' => ['gender', 'reference_no', 'identity_type','identity_no', 'enrollment_no', 'api_auth_token', 'password_hash', 'password_reset_token', 'name', 'father_name', 'mother_name', 'email', 'other_docname', 'alternate_email', 'aadhaar_number', 'previous_roll_number', 'x_roll_number', 'device_type', 'mobile_no', 'otp_token', 'ip_address', 'master_name']
             ],
             [
                 'class' => \components\behaviors\PurifyValidateBehavior::className(),
                 'attributes' => [
                     \yii\db\ActiveRecord::EVENT_BEFORE_INSERT => [
                         'gender' => 'cleanEncodeUTF8',
-                        'publishers_comments' => 'cleanEncodeUTF8',
+                        //'publishers_comments' => 'cleanEncodeUTF8',
                         'reference_no' => 'cleanEncodeUTF8',
                         'identity_type' => 'cleanEncodeUTF8',
                         'identity_no' => 'cleanEncodeUTF8',
                         'enrollment_no' => 'cleanEncodeUTF8',
-                        'dispatch_date' => 'cleanEncodeUTF8',
+                        //'dispatch_date' => 'cleanEncodeUTF8',
                         'api_auth_token' => 'cleanEncodeUTF8',
                         'password_hash' => 'cleanEncodeUTF8',
                         'password_reset_token' => 'cleanEncodeUTF8',
@@ -257,7 +260,7 @@ class Student extends BaseStudent implements IdentityInterface
                         'father_name' => 'cleanEncodeUTF8',
                         'mother_name' => 'cleanEncodeUTF8',
                         'email' => 'cleanEncodeUTF8',
-                        'guardian_name' => 'cleanEncodeUTF8',
+                        //'guardian_name' => 'cleanEncodeUTF8',
                         'other_docname' => 'cleanEncodeUTF8',
                         'alternate_email' => 'cleanEncodeUTF8',
                         'aadhaar_number' => 'cleanEncodeUTF8',
@@ -271,12 +274,12 @@ class Student extends BaseStudent implements IdentityInterface
                     ],
                     \yii\db\ActiveRecord::EVENT_BEFORE_UPDATE => [
                         'gender' => 'cleanEncodeUTF8',
-                        'publishers_comments' => 'cleanEncodeUTF8',
+                        //'publishers_comments' => 'cleanEncodeUTF8',
                         'reference_no' => 'cleanEncodeUTF8',
                         'identity_type' => 'cleanEncodeUTF8',
                         'identity_no' => 'cleanEncodeUTF8',
                         'enrollment_no' => 'cleanEncodeUTF8',
-                        'dispatch_date' => 'cleanEncodeUTF8',
+                        //'dispatch_date' => 'cleanEncodeUTF8',
                         'api_auth_token' => 'cleanEncodeUTF8',
                         'password_hash' => 'cleanEncodeUTF8',
                         'password_reset_token' => 'cleanEncodeUTF8',
@@ -284,7 +287,7 @@ class Student extends BaseStudent implements IdentityInterface
                         'father_name' => 'cleanEncodeUTF8',
                         'mother_name' => 'cleanEncodeUTF8',
                         'email' => 'cleanEncodeUTF8',
-                        'guardian_name' => 'cleanEncodeUTF8',
+                        //'guardian_name' => 'cleanEncodeUTF8',
                         'other_docname' => 'cleanEncodeUTF8',
                         'alternate_email' => 'cleanEncodeUTF8',
                         'aadhaar_number' => 'cleanEncodeUTF8',
@@ -335,7 +338,7 @@ class Student extends BaseStudent implements IdentityInterface
         $this->name = strtoupper($this->name);
         $this->father_name = strtoupper($this->father_name);
         $this->mother_name = strtoupper($this->mother_name);
-        $this->guardian_name = strtoupper($this->guardian_name);
+        //$this->guardian_name = strtoupper($this->guardian_name);
 
         return parent::beforeSave($insert);
     }
@@ -945,6 +948,10 @@ class Student extends BaseStudent implements IdentityInterface
 
             if (isset($params['tmaUploadDateGreaterThanEqualTo'])) {
                 $modelAQ->andWhere('student_subject.tma_upload_date >= :tmaUploadDateGreaterThanEqualTo', [':tmaUploadDateGreaterThanEqualTo' => $params['tmaUploadDateGreaterThanEqualTo']]);
+            }
+
+            if (isset($params['tmaUploadDateLessThanEqualTo'])) {
+                $modelAQ->andWhere('student_subject.tma_upload_date <= :tmaUploadDateLessThanEqualTo', [':tmaUploadDateLessThanEqualTo' => $params['tmaUploadDateLessThanEqualTo']]);
             }
 
             if (isset($params['tmaUploadStartFromBlockDate'])) {
@@ -2041,6 +2048,43 @@ class Student extends BaseStudent implements IdentityInterface
             self::SPECIAL_CATEGORY_CORRECTION_HOME => StudyCenter::TYPE_IS_CORRECTIONHOME
         ];
     }
+
+    public static function mappingSpecialCategory($studyCentreType){
+        
+         // not getting study centre type
+            // self::SPECIAL_CATEGORY_OBE => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_ORMAS => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_UN_WOMEN => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_DELHI_GOVT => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_TEJASVINI => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_JAMAAT_E_ULEMA => StudyCenter:: ,
+            // self::SPECIAL_CATEGORY_PLAN_INDIA => StudyCenter:: ,
+            //self::SPECIAL_CATEGORY_ITI_ODISHA => StudyCenter:: ,
+        
+        $list = [
+            StudyCenter::TYPE_IS_JAIL => self::SPECIAL_CATEGORY_JAIL,
+            StudyCenter::TYPE_IS_ARMY => self::SPECIAL_CATEGORY_NEPIA,
+            StudyCenter::TYPE_IS_SPQEM => self::SPECIAL_CATEGORY_SPQEM,
+            StudyCenter::TYPE_IS_ITI => self::SPECIAL_CATEGORY_ITI,
+            StudyCenter::TYPE_SSSLSG => self::SPECIAL_CATEGORY_SSSLSG,
+            StudyCenter::TYPE_OOSC => self::SPECIAL_CATEGORY_OOSC,
+            StudyCenter::TYPE_IS_CORRECTIONHOME => self::SPECIAL_CATEGORY_CORRECTION_HOME,
+            StudyCenter::TYPE_GRAM_PANCHAYAT_KARNATAKA => self::SPECIAL_CATEGORY_KARNATAKA_GRAM_PANCHAYAT_PROJECT,
+            StudyCenter::TYPE_AGNIVEER_ARMY => self::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY,
+            StudyCenter::TYPE_AGNIVEER_AIRFORCE => self::SPECIAL_CATEGORY_AGNIVEER_ID_AIRFORCE,
+            StudyCenter::TYPE_AGNIVEER_NAVY => self::SPECIAL_CATEGORY_AGNIVEER_ID_NAVY,
+            StudyCenter::TYPE_JAIN_SHWETABER => self::SPECIAL_CATEGORY_JAIN_SHWETAMBER,
+            StudyCenter::TYPE_LSC => self::SPECIAL_CATEGORY_LSC,
+            StudyCenter::TYPE_PM_VIKAS => self::SPECIAL_CATEGORY_PM_VIKAS,
+            StudyCenter::TYPE_SHHEEN_GROUP => self::SPECIAL_CATEGORY_SHAHEEN,
+        ];
+
+        if(!empty($studyCentreType)){
+            return array_key_exists($studyCentreType, $list) ? $list[$studyCentreType] : '';
+        }
+    }
+
+
     
     public static function getStudentFeeGroupByRegion($params = [])
     {
@@ -4421,6 +4465,13 @@ class Student extends BaseStudent implements IdentityInterface
         $studentYearCode = $studentModel['academic_year_code'];
         $studentBlockCode = $studentModel['block_code'];
 
+        //check applied to pay FA fee only if fa marks are not awarded for that subject
+        $faElegibleSubjects = self::getFaFeeEligibleSubjects($studentId);
+
+        if(empty($faElegibleSubjects)){
+            return false;
+        }
+
         if ($studentYearCode == ($activeYearCode - 1)) {
             if ($activeBlockCode == Block::BLOCK_2CODE || $studentBlockCode == Block::BLOCK_1CODE) {
                 $studentYearBlockStatus = true;
@@ -4508,6 +4559,15 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         return false;
+    }
+
+    public static function getFaFeeEligibleSubjects($studentId){
+        $studentSubjectModel = StudentSubject::findByStudentId($studentId,[
+            'resultFormat' => ModelCache::RETURN_ALL,
+            'isFormativeFee' => ModelCache::IS_ACTIVE_YES,
+            'isFormativeMarksNull' => true,
+        ]);
+        return $studentSubjectModel;
     }
 
     public static function isEligibleForTma($studentId, $params = [])
@@ -5019,36 +5079,36 @@ class Student extends BaseStudent implements IdentityInterface
                 new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student_subject.tma_received = 4 THEN student.enrollment_no END ) TotStudents_UploadedTMA"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 THEN student_subject.subject_code END ) TotTMA_Uploaded"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) TotAllocatedSubjects"),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 0 THEN student_subject.student_id END) TotUnAllocatedSubjects"),
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 0 OR student_subject.tma_allocation_status IS NULL THEN student_subject.student_id END) TotUnAllocatedSubjects"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) TotEvaluatedSubjects"),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 0 THEN student_subject.student_id END) TotAllocated_UnEvaluatedSubjects"),
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 0 OR student_subject.tma_evaluation_status IS NULL THEN student_subject.student_id END) TotAllocated_UnEvaluatedSubjects"),
                 new \yii\db\Expression("ROUND( 
-                    (COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) / 
+                    (COUNT(CASE WHEN IFNULL(student_subject.tma_received,4) IN (3,4,5) AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) / 
                     COUNT( student_subject.subject_code )
                     )*100, 2) 
                     PerAllocated"
                 ), 
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) as tmaPreAllocatedCount"),
+                new \yii\db\Expression("COUNT(CASE WHEN IFNULL(student_subject.tma_received,4) IN (3,4,5) AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) as tmaPreAllocatedCount"),
                 new \yii\db\Expression("COUNT( student_subject.subject_code ) as tmaSubjectCount"),
                 new \yii\db\Expression('ROUND( 
                     (COUNT(
-                        CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) / 
+                        CASE WHEN IFNULL(student_subject.tma_received,4) IN (3,4,5) AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) / 
                         COUNT( student_subject.subject_code ))*100, 2
                     ) PerEvaluated'
                 ),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) as tmaPreEvaluatedCount"),
+                new \yii\db\Expression("COUNT(CASE WHEN IFNULL(student_subject.tma_received,4) IN (3,4,5) AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) as tmaPreEvaluatedCount"),
             ],
             'joinStudentSubject' => 'innerJoin',
             'joinRegional' => 'innerjoin',
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
-            //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
-            //'printQ' => 1,
-            //'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            'tmaUploadDateGreaterThanEqualTo' => '2024-11-10',
+            'tmaUploadDateLessThanEqualTo' => '2025-08-30',
             'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             'groupBy' => ['student.regional_code','regional.name'],
             'orderBy' => [
                            'COUNT( student_subject.subject_code )' => SORT_DESC
                        ],
+            'limit' => 100,
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
@@ -5078,24 +5138,24 @@ class Student extends BaseStudent implements IdentityInterface
                 new \yii\db\Expression("COUNT(DISTINCT CASE WHEN student_subject.tma_received = 4 THEN student.enrollment_no END ) TotStudents_UploadedTMA"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 THEN student_subject.subject_code END ) TotTMA_Uploaded"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) TotAllocatedSubjects"),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 0 THEN student_subject.student_id END) TotUnAllocatedSubjects"),
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 0 OR student_subject.tma_allocation_status IS NULL THEN student_subject.student_id END) TotUnAllocatedSubjects"),
                 new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) TotEvaluatedSubjects"),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 0 THEN student_subject.student_id END) TotAllocated_UnEvaluatedSubjects"),
+                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 0 OR student_subject.tma_evaluation_status IS NULL THEN student_subject.student_id END) TotAllocated_UnEvaluatedSubjects"),
                 new \yii\db\Expression("ROUND( 
-                    (COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) / 
+                    (COUNT(CASE WHEN IFNULL(student_subject.tma_received,4) IN (3,4,5) AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) / 
                     COUNT( student_subject.subject_code )
                     )*100, 2) 
                     PerAllocated"
                 ), 
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) as tmaPreAllocatedCount"),
+                new \yii\db\Expression("COUNT(CASE WHEN IFNULL(student_subject.tma_received,4) IN (3,4,5) AND student_subject.tma_allocation_status = 1 THEN student_subject.student_id END) as tmaPreAllocatedCount"),
                 new \yii\db\Expression("COUNT( student_subject.subject_code ) as tmaSubjectCount"),
                 new \yii\db\Expression('ROUND( 
                     (COUNT(
-                        CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) / 
+                        CASE WHEN IFNULL(student_subject.tma_received,4) IN (3,4,5) AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) / 
                         COUNT( student_subject.subject_code ))*100, 2
                     ) PerEvaluated'
                 ),
-                new \yii\db\Expression("COUNT(CASE WHEN student_subject.tma_received = 4 AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) as tmaPreEvaluatedCount"),
+                new \yii\db\Expression("COUNT(CASE WHEN IFNULL(student_subject.tma_received,4) IN (3,4,5) AND student_subject.tma_allocation_status = 1 AND student_subject.tma_evaluation_status = 1 THEN student_subject.student_id END) as tmaPreEvaluatedCount"),
                 
             ],
             'joinStudentSubject' => 'innerJoin',
@@ -5103,15 +5163,15 @@ class Student extends BaseStudent implements IdentityInterface
             'joinStudyCenter' => 'innerJoin',
             'regionalCode' => $regionalCode,
             'applicationStatus' => Student::APPLICATION_STATUS_APPROVED,
-            //'tmaUploadDateGreaterThanEqualTo' => '2022-06-01',
-            //'printQ' => 1,
-            'academicYearLessThan' => \common\models\AcademicYear::ACADEMIC_YEAR_2024,
+            'tmaUploadDateGreaterThanEqualTo' => '2024-11-10',
+            'tmaUploadDateLessThanEqualTo' => '2025-08-30',
             'inStudentSubjectTmaRecieved' => [\common\models\StudentSubject::TMA_FEE_RECEIVED, \common\models\StudentSubject::TMA_UPLOADED_ONLINE, \common\models\StudentSubject::TMA_UPLOADED_ONLINE_WITH_LATE_FEE],
             
             'groupBy' => ['student.regional_code','regional.name','study_center.code', 'study_center.name'],
             'orderBy' => [
                 'COUNT( student_subject.subject_code )' => SORT_DESC
             ],
+            'limit' => 100,
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
@@ -5484,6 +5544,113 @@ class Student extends BaseStudent implements IdentityInterface
             'resultCount' => caching\ModelCache::RETURN_ALL
         ];
 
+        if (isset($params['inStreamCode'])) {
+            $filters[] = 's.stream_code IN ('.implode(',', $params['inStreamCode']).')';
+        }
+
+        if (isset($params['streamCode'])) {
+            $filters[] = 's.stream_code = :streamCode';
+            $bindings[':streamCode'] = $params['streamCode'];
+        }
+
+        if (isset($params['blockCode'])) {
+            $filters[] = 's.block_code = :blockCode';
+            $bindings[':blockCode'] = $params['blockCode'];
+        }
+
+        if (isset($params['courseCode'])) {
+            $filters[] = 's.course_code = :courseCode';
+            $bindings[':courseCode'] = $params['courseCode'];
+        }
+
+        if (isset($params['isSpecialCategory'])) {
+            if (is_array($params['isSpecialCategory'])) {
+                $filters[] = 's.is_special_category IN ('.implode(',', $params['isSpecialCategory']).')';
+                $modelAQ->andWhere(['IN', $tableName . '.is_special_category', $params['isSpecialCategory']]);
+        } else {
+            $modelAQ->andWhere($tableName . '.is_special_category =:isSpecialCategory', [':isSpecialCategory' => $params['isSpecialCategory']]);
+        }
+        }
+        
+
+        if (isset($params['isSpecialCategory'])) {
+            $filters[] = 's.is_pecial_category = :isSpecialCategory';
+            $bindings[':isSpecialCategory'] = $params['isSpecialCategory'];
+        }
+
+        if (isset($queryParams['isSpecialCategory']) && !empty($queryParams['isSpecialCategory'])) {
+            $params['isSpecialCategory'] = $queryParams['isSpecialCategory'];
+        }
+
+        if (isset($queryParams['academicYearCode']) && !empty($queryParams['academicYearCode'])) {
+            $params['academicYearCode'] = $queryParams['academicYearCode'];
+        }
+
+        if (isset($queryParams['gender']) && !empty($queryParams['gender'])) {
+            $params['gender'] = $queryParams['gender'];
+        }
+
+        if (isset($queryParams['disabilityType']) && !empty($queryParams['disabilityType'])) {
+            $params['disabilityType'] = $queryParams['disabilityType'];
+        }
+
+        if (isset($queryParams['socialClass']) && !empty($queryParams['socialClass'])) {
+            $params['socialClass'] = $queryParams['socialClass'];
+        }
+
+        if (isset($queryParams['existingLearner']) && !empty($queryParams['existingLearner'])) {
+            $params['existingLearner'] = ($queryParams['existingLearner'] == 2) ? \common\models\Student::IS_EXISTING_LEARNER_NO : $queryParams['existingLearner'];
+        }
+
+        if (isset($queryParams['column']) && !empty($queryParams['column'])) {
+            $params['orderBy'] = $queryParams['column'];
+            $params['orderDirection'] = ($queryParams['order'] == 'SORT_ASC') ? SORT_ASC : SORT_DESC;
+        } else {
+            $params['orderBy'] = ['approved_percentage' => SORT_ASC];
+        }
+
+        if ($this->subject_code) {
+            $filters[] = 'ss.subject_code = :subject_code';
+            $bindings[':subject_code'] = $this->subject_code;
+        }
+
+        $where = 's.application_status = 1 AND s.course_code IN (2,3)';
+        if ($filters) {
+            $where .= ' AND ' . implode(' AND ', $filters);
+        }
+
+        $sql = "SELECT 
+                agg.academic_year_code AS academicYearCode,
+                agg.stream_code,
+                str.name AS streamName,
+                agg.block_code,
+                blk.name AS blockName,
+                agg.subject_code AS SubCode,
+                sub.name AS SubName,
+                CASE WHEN sub.is_practical = 0 THEN 'No' ELSE 'Yes' END AS IsPractical,
+                CASE WHEN sub.is_vocational = 0 THEN 'No' ELSE 'Yes' END AS IsVocational,
+                agg.totstu
+            FROM (
+                SELECT 
+                    s.academic_year_code,
+                    s.stream_code,
+                    s.block_code,
+                    ss.subject_code,
+                    COUNT(*) AS totstu
+                FROM student s
+                JOIN student_subject ss ON ss.student_id = s.id
+                WHERE s.application_status = ".Student::APPLICATION_STATUS_APPROVED."
+                AND s.course_code IN (2, 3)
+                AND s.regional_center_code = ".$regionalCenterCode."
+                AND s.academic_year_code = ".\common\models\AcademicYear::getActiveAcademicYearCode(\common\models\Stream::STREAM_1CODE)."
+                GROUP BY s.academic_year_code, s.stream_code, s.block_code, ss.subject_code
+            ) agg
+            JOIN stream str ON str.code = agg.stream_code
+            JOIN block blk ON blk.code = agg.block_code
+            JOIN subject sub ON sub.code = agg.subject_code
+            ORDER BY agg.subject_code
+            LIMIT 100";
+
         $records = self::findByParams(\yii\helpers\ArrayHelper::merge($queryParams, $params));
         
         return $records;
@@ -5774,11 +5941,40 @@ class Student extends BaseStudent implements IdentityInterface
             $data['student_child'] = \yii\helpers\ArrayHelper::toArray($studentChild);
             StudentParentChild::deleteAll('child_id =:childId', [':childId' => $model->id]);
         }
-       
+
+        // Deleting Transaction & Transaction Details
+        $transactions = \common\models\Transaction::findByStudentId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => 'all'
+        ]);
+        $data['transaction'] = [];
+        $data['transaction_details'] = [];
+        if (!empty($transactions)) {
+            $data['transaction'] = \yii\helpers\ArrayHelper::toArray($transactions);
+            foreach ($transactions as $transaction) {
+                $transactionDetails = \common\models\TransactionDetail::findByTransactionId($transaction->id, [
+                            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                            'resultCount' => 'all'
+                ]);
+                if (!empty($transactionDetails)) {
+                    foreach ($transactionDetails as $transactionDetail) {
+                        $data['transaction_details'][] = \yii\helpers\ArrayHelper::toArray($transactionDetail);
+                        \common\models\TransactionDetail::deleteAll('transaction_id =:transactionId', [':transactionId' => $transactionDetail->transaction_id]);
+                    }
+                }
+            }
+            
+            // Transaction Modified Date
+            $tempModified = array_column($data['transaction'] , 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            
+            \common\models\Transaction::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+
         // Deleting Student Fees & Fee Details
         $studentFees = \common\models\StudentFee::findByStudentId($model->id, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'resultCount' => 'all'
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            'resultCount' => 'all'
         ]);
         $data['student_fees'] = [];
         $data['student_fee_details'] = [];
@@ -5798,9 +5994,9 @@ class Student extends BaseStudent implements IdentityInterface
             }
             
             // student Fee Modified Date
-             $tempModified = array_column($data['student_fees'] , 'modified_on');
-             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
-             
+            $tempModified = array_column($data['student_fees'] , 'modified_on');
+            $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            
             \common\models\StudentFee::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
@@ -5893,7 +6089,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_PAID){
             // throw new \components\exceptions\AppException($msg . 'You were registered for April 2024 exam. You will be able to pay the exam fee after the declaration of the result');
-            $msg = 'You were registered for Oct 2024 exam. You will be able to pay the exam fee after the declaration of the result';
+            $msg = 'You were registered for April 2025 exam. You will be able to pay the exam fee after the declaration of the result';
         }
         if($studentModel->is_exam_fee == Student::EXAM_FEE_RECENT_ADMISSION){
         //  throw new \components\exceptions\AppException($msg .'Current admission block 1: You are registered for next admission session');
@@ -5906,6 +6102,25 @@ class Student extends BaseStudent implements IdentityInterface
         if($studentModel->is_exam_fee != Student::EXAM_FEE_ELIGIBLE && $studentModel->is_exam_fee != Student::EXAM_FEE_MCASE ){
         //  throw new \components\exceptions\AppException('You are not allowed to pay Exam Fee');
             $msg = 'You are not allowed to pay Exam Fee';
+        }
+
+        //students for academic year 2024 12 block or greater are not allowed to pay exam fee
+        if($studentModel->academic_year_code > AcademicYear::ACADEMIC_YEAR_2025 || ($studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2025 && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE) ){
+            $msg = 'You are not allowed to pay Exam Fee';
+        }
+
+        //students for academic year less then 2020 or 2020 and block 11 are not eligible to pay exam fee
+        if($studentModel->academic_year_code < AcademicYear::ACADEMIC_YEAR_2020 || ($studentModel->academic_year_code == AcademicYear::ACADEMIC_YEAR_2020 && $studentModel->block_code == Block::STREAM_1BLOCK_1_CODE) ){
+            $msg = 'You are not allowed to pay Exam Fee';
+        }
+
+        //Check for short fee pending or not
+        $studentFeeModel = \common\models\StudentFee::findByStudentId($studentModel->id, [
+            'module' => \common\models\StudentFee::MODULE_SHORT_FEE,
+            'payStatus' => 0
+        ]);
+        if(!empty($studentFeeModel)){
+            $msg = 'You are not allowed to Pay Exam Fee Because you have not paid your short fee';
         }
 
         if ($returnMsg) {

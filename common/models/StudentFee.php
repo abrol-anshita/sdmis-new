@@ -38,6 +38,7 @@ class StudentFee extends BaseStudentFee
     const PAYMENT_MODE_CSC_WALLET = 'CSC';
     const PAYMENT_MODE_BOI = 'BOI';
     const PAYMENT_MODE_CCAVENUE = 'CCAVENUE';
+    const PAYMENT_MODE_BLEAP = 'BLEAP';
 
     public $enrollment_no;
 
@@ -672,7 +673,7 @@ class StudentFee extends BaseStudentFee
         }
     }
 
-    public static function addFees($feesData = [], $studentModel)
+    public static function addFees($feesData, $studentModel)
     {
         if (empty($feesData)) {
             throw new \components\exceptions\AppException('No fee data found !!');
@@ -1164,7 +1165,7 @@ class StudentFee extends BaseStudentFee
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('No Student Found with the given Id', 404);
         }
-
+        if($studentModel->is_special_category != Student::SPECIAL_CATEGORY_JAIL){
         $fees = \common\models\Fee::findByKeys([
             'academicYearCode' => AcademicYear::getActiveAcademicYearCode(Stream::STREAM_1CODE),
             'streamCode' => $studentModel->stream_code,
@@ -1270,6 +1271,11 @@ class StudentFee extends BaseStudentFee
             }
         }
         $list['totalFees'] = $totalFees;
+        }
+        // 0 or no exam fee for special category jail
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_JAIL){
+            $list['totalFees'] = 0.00;
+        }
         return self::addExamFees($list, $studentModel, $params);
     }
 

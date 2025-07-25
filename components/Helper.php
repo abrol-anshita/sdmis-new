@@ -381,6 +381,9 @@ class Helper
 
     public static function mask($str, $start = 0, $length = null)
     {
+        if (empty($str)) {
+            return $str;
+        }
         $mask = preg_replace("/\S/", "*", $str);
         if (is_null($length)) {
             $mask = substr($mask, $start);
@@ -632,4 +635,40 @@ class Helper
             die;
         } 
     }
+
+    public static function repairBrokenJson($input) {
+        // Step 1: Match keys with broken JSON as string value
+        $pattern = '/"([^"]+)":"({.*})"/U'; // lazy match to catch inner JSON-looking strings
+
+        $fixed = preg_replace_callback($pattern, function ($matches) {
+            $key = $matches[1];
+            $val = $matches[2];
+
+            // Escape quotes inside the inner value
+            $escapedVal = addcslashes($val, '"\\'); // escape " and \
+
+            return "\"$key\":\"$escapedVal\"";
+        }, $input);
+
+        // Step 2: Try decoding now
+        $data = json_decode($fixed, true);
+
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            echo "JSON Decode Error: " . json_last_error_msg() . "\n";
+            return null;
+        }
+
+        // Step 3: Try decoding any string value that is itself JSON
+        foreach ($data as $key => $val) {
+            if (is_string($val) && (str_starts_with($val, '{') || str_starts_with($val, '['))) {
+                $inner = json_decode($val, true);
+                if (json_last_error() === JSON_ERROR_NONE) {
+                    $data[$key] = $inner;
+                }
+            }
+        }
+
+        return $data;
+    }
+
 }

@@ -11,7 +11,7 @@ use Yii;
  * @property int $student_id
  * @property int $last_login
  * @property string|null $agniveer_batch_id
- * @property int|null $karnataka_sync
+ * @property int $karnataka_sync
  * @property int|null $orphan_id
  * @property string|null $guardian_name
  * @property int|null $disadvantage_group_id
@@ -37,6 +37,7 @@ use Yii;
  * @property string|null $tracking_no
  * @property int $is_nta
  * @property string|null $nta_application_no
+ * @property int|null $tp_id
  * @property int|null $created_on
  * @property int|null $modified_on
  *
@@ -72,7 +73,7 @@ class StudentProfile extends \yii\db\ActiveRecord
     {
         return [
             [['student_id', 'last_login'], 'required'],
-            [['student_id', 'last_login', 'karnataka_sync', 'orphan_id', 'disadvantage_group_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'father_edu_qualification_id', 'mother_edu_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'is_books_sent', 'is_books_received', 'is_nta', 'created_on', 'modified_on'], 'integer'],
+            [['student_id', 'last_login', 'karnataka_sync', 'orphan_id', 'disadvantage_group_id', 'mother_tongue_id', 'nationality_id', 'religion_id', 'father_edu_qualification_id', 'mother_edu_qualification_id', 'residence_place_id', 'geographical_area_id', 'employment_id', 'extra_curricular_id', 'annual_family_income_id', 'economically_backward_class_id', 'is_books_sent', 'is_books_received', 'is_nta', 'tp_id', 'created_on', 'modified_on'], 'integer'],
             [['books_received_response_date', 'publisher_download_date', 'dispatch_date'], 'safe'],
             [['agniveer_batch_id'], 'string', 'max' => 20],
             [['guardian_name'], 'string', 'max' => 255],
@@ -132,6 +133,7 @@ class StudentProfile extends \yii\db\ActiveRecord
             'tracking_no' => 'Tracking No',
             'is_nta' => 'Is Nta',
             'nta_application_no' => 'Nta Application No',
+            'tp_id' => 'Tp ID',
             'created_on' => 'Created On',
             'modified_on' => 'Modified On',
         ];

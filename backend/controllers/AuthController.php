@@ -101,6 +101,7 @@ class AuthController extends AdminController
                 }
                 if (Yii::$app->user->hasStudyCenterRole()) {
                     Yii::$app->session->set('ai_logged_in_dashboard_notification', true);
+                    //Yii::$app->session->set('ai_geo_block_enter', true);   
                 }
                 return $this->redirect(\Yii::$app->homeUrl);
             }
@@ -229,7 +230,7 @@ class AuthController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-        //        throw new \components\exceptions\AppException('this report is closed for now');
+        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "public-report";
 
         $queryParams = Yii::$app->request->queryParams;
@@ -849,38 +850,54 @@ class AuthController extends AdminController
             throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
         }
 
+        $url = 'home/eservices';
+        
+        $valid = time() + (5 * 60); //5 min
+        $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
+        $secObj = Security::encrypt(Yii::$app->params['hashKeySSO'], $token);
+        $token = $secObj->getData();
+        // $token = urlencode($token);
+        $token = strtr($token, '+/=', '._-');
+        $secObj = Security::encrypt(Yii::$app->params['hashKeySSO'], $studyCenterModel->code);
+        $code = $secObj->getData();
+        // $code = urlencode($code);
+        $code = strtr($code, '+/=', '._-');
+        $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$code.'&url='.$url;
+        
+        return $this->redirect($redirectUrl);
+
         // \common\models\OtherFee::processAfterSuccessfullPayment();exit;
-        $model = new \backend\models\RenewalForm;
+        // $model = new \backend\models\RenewalForm;
 
-        if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
-            $postParams = Yii::$app->request->post();
-            $model->load(Yii::$app->request->post());
-            if ($model->validate()) {
-                $referenceId = $studyCenterModel->id;
-                $params = [];
-                $renewalFees = \common\models\OtherFee::calculateRenewalFees($isForeignAI);
-                $otherFeeId = \common\models\OtherFee::addRenewalFees($renewalFees, $studyCenterModel->id);
-                $params['other_fee_id'] = $otherFeeId;
-                $params['no_of_units'] = 1;
-                $params['payment_method'] = $postParams['paymentMethod'];
-                $params['fees'] = $renewalFees['totalFees'];
-                $params['study_center_id'] = $studyCenterModel['id'];
-                //$params['fees'] = 1;
-                $this->setSession($params);
-                return $this->redirect(['/payment/payu-payment']);
-            } else {
-                $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
-            }
+        // if (Yii::$app->request->isPost && $model->load(Yii::$app->request->post()) && $model->validate()) {
+        //     $postParams = Yii::$app->request->post();
+        //     $model->load(Yii::$app->request->post());
+        //     if ($model->validate()) {
+        //         $referenceId = $studyCenterModel->id;
+        //         $params = [];
+        //         $renewalFees = \common\models\OtherFee::calculateRenewalFees($isForeignAI);
+        //         $otherFeeId = \common\models\OtherFee::addRenewalFees($renewalFees, $studyCenterModel->id);
+        //         $params['other_fee_id'] = $otherFeeId;
+        //         $params['no_of_units'] = 1;
+        //         $params['payment_method'] = $postParams['paymentMethod'];
+        //         $params['fees'] = $renewalFees['totalFees'];
+        //         $params['study_center_id'] = $studyCenterModel['id'];
+        //         //$params['fees'] = 1;
+        //         $this->setSession($params);
+        //         return $this->redirect(['/payment/payu-payment']);
+        //     } else {
+        //         $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        //     }
 
-            $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
-        }
-        \Yii::$app->view->params['bodyClass'] = 'login__Class';
-        return $this->render('non-functional-renewal-form', [
-            'model' => $model,
-            'code' => $code,
-            'aiName' => $studyCenterModel->name,
-            'isForeignAI' => $isForeignAI
-        ]);
+        //     $this->setErrorMessage(\yii\helpers\Html::errorSummary($model, ['header' => '']));
+        // }
+        // \Yii::$app->view->params['bodyClass'] = 'login__Class';
+        // return $this->render('non-functional-renewal-form', [
+        //     'model' => $model,
+        //     'code' => $code,
+        //     'aiName' => $studyCenterModel->name,
+        //     'isForeignAI' => $isForeignAI
+        // ]);
     }
 
     public function actionNonFunctionalRenewalReceipt($code)
@@ -893,22 +910,38 @@ class AuthController extends AdminController
             throw new \components\exceptions\AppException("Oops! You are not eligible for this action");
         }
 
-        $otherTmaFee = \common\models\OtherFee::getRenewalFeesByReferenceId($studyCenterModel->id);
-        if (empty($otherTmaFee)) {
-            $this->setErrorMessage('No Renewal fee found.');
-            return $this->refresh();
-        }
+        $url = 'home/eservice-history';
+        
+        $valid = time() + (5 * 60); //5 min
+        $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
+        $secObj = Security::encrypt(Yii::$app->params['hashKeySSO'], $token);
+        $token = $secObj->getData();
+        // $token = urlencode($token);
+        $token = strtr($token, '+/=', '._-');
+        $secObj = Security::encrypt(Yii::$app->params['hashKeySSO'], $studyCenterModel->code);
+        $code = $secObj->getData();
+        // $code = urlencode($code);
+        $code = strtr($code, '+/=', '._-');
+        $redirectUrl =  Yii::$app->params['examDomain'] . '/auth/sso-login?otp=' . $token.'&code='.$code.'&url='.$url;
+        
+        return $this->redirect($redirectUrl);
 
-        $transaction = \common\models\OtherTransaction::findByReferenceId($studyCenterModel->id, [
-            'otherFeeId' => $otherTmaFee['id'],
-            'payStatus' => \common\models\OtherTransaction::TYPE_STATUS_PAID,
-        ]);
+        // $otherTmaFee = \common\models\OtherFee::getRenewalFeesByReferenceId($studyCenterModel->id);
+        // if (empty($otherTmaFee)) {
+        //     $this->setErrorMessage('No Renewal fee found.');
+        //     return $this->refresh();
+        // }
 
-        return $this->render('@common/views/receipt/renewal-payment-receipt.php', [
-            'receipt' => true,
-            'paymentDetails' => $transaction,
-            'studyCenterModel' => $studyCenterModel
-        ]);
+        // $transaction = \common\models\OtherTransaction::findByReferenceId($studyCenterModel->id, [
+        //     'otherFeeId' => $otherTmaFee['id'],
+        //     'payStatus' => \common\models\OtherTransaction::TYPE_STATUS_PAID,
+        // ]);
+
+        // return $this->render('@common/views/receipt/renewal-payment-receipt.php', [
+        //     'receipt' => true,
+        //     'paymentDetails' => $transaction,
+        //     'studyCenterModel' => $studyCenterModel
+        // ]);
     }
 
     private function setSession($params)
@@ -922,7 +955,7 @@ class AuthController extends AdminController
 
     public function actionEserviceReport()
     {
-        //        throw new \components\exceptions\AppException('this report is closed for now');
+        throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = 'public-report';
         $model = new \common\models\report\StudentReports;
         $records = $model->searchEservice(Yii::$app->request->queryParams);
@@ -1013,19 +1046,19 @@ class AuthController extends AdminController
         set_time_limit(0);
         $students = Student::find()
             ->select('id')
-            ->where(['pay_status' => 0, 'existing_learner' => 0])
+            ->where(['pay_status' => 1, 'existing_learner' => 0])
             ->andWhere('reference_no IS NULL')
             ->andWhere('regional_code is NOT NULL')
-            ->andWhere(['mobile_no' => 7291964474])
+          //  ->andWhere(['mobile_no' => 9717087856])
                // ->andWhere(['is_special_category' => 15])
-            ->andWhere(['academic_year_code' => 2024])
-           // ->andWhere(['id' => 4461001])
+            ->andWhere(['academic_year_code' => 2024, 'block_code' =>12])
+           // ->andWhere(['id' => 4749951])
               //  ->limit(50)
             //                        ->andWhere('regional_code = 105')
             //                ->andWhere(['>', 'id', 436482])
             //                ->orderBy(['stream_code' => SORT_ASC])
            ->asArray()->all();
-              // var_dump($students->createCommand()->getRawSql());die;
+             //  var_dump($students->createCommand()->getRawSql());die;
                //var_dump(count($students));die;
         foreach ($students as $value) {
             Student::generateReferenceNumberCopy($value['id']);
@@ -2352,6 +2385,7 @@ class AuthController extends AdminController
 
     public function actionSubjectWiseNumberOfStudentsReport()
     {
+        throw new \components\exceptions\AppException('this report is closed for now');
         if ((!Yii::$app->user->isGuest) && (!Yii::$app->user->can(AuthItem::SUBJECT_WISE_NUMBER_OF_STUDENTS_REPORT))) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
@@ -2478,6 +2512,7 @@ class AuthController extends AdminController
 
     public function actionSubjectExpertEvaluatedTmaOfOtherAi()
     {
+        throw new \components\exceptions\AppException('this report is closed for now');
         ini_set("memory_limit", "-1");
         set_time_limit(0);
 
@@ -2747,6 +2782,7 @@ class AuthController extends AdminController
 
     public function actionExportCsvSubjectWiseMediumWiseAdmissions()
     {
+        throw new \components\exceptions\AppException('this report is closed for now');
         try {
             $queryParams = Yii::$app->request->queryParams;
             $params = [];

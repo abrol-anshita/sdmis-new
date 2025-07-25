@@ -107,6 +107,14 @@ class StudentExamSubject extends BaseStudentExamSubject
             if(isset($params['inTmaReceived'])){
              $modelAQ->andWhere(['IN', 'student_subject'. '.tma_received', $params['inTmaReceived']]);
             }
+
+            if(isset($params['isFormativeFee'])){
+                $modelAQ->andWhere('student_subject' . '.is_formative_fee =:isFormativeFee', [':isFormativeFee' => $params['isFormativeFee']]);
+            }
+    
+            if(isset($params['isFormativeMarksNull'])){
+                $modelAQ->andWhere('student_subject' . '.formative_mark IS NULL');
+            }
         }
 
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);

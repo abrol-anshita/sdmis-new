@@ -17,6 +17,10 @@ use Yii;
  * @property string|null $father_name
  * @property string|null $mother_name
  * @property int|null $age
+ * @property string|null $gender
+ * @property string|null $social_category
+ * @property string|null $profession
+ * @property string|null $udise_code
  * @property string|null $state
  * @property string|null $district
  * @property string|null $mobile
@@ -48,6 +52,8 @@ use Yii;
  */
 class LogPlaResultApi extends \yii\db\ActiveRecord
 {
+
+
     /**
      * {@inheritdoc}
      */
@@ -62,12 +68,15 @@ class LogPlaResultApi extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['nic_result_id', 'learner_id', 'enrollment_no', 'mhtno', 'first_name', 'last_name', 'father_name', 'mother_name', 'age', 'gender', 'social_category', 'profession', 'udise_code', 'state', 'district', 'mobile', 'exam_id', 'exam_title', 'exam_date', 'financial_year', 'total_marks', 'marks_status', 'status_key', 'reading', 'writing', 'numeracy', 'reading_grace_mark', 'writing_grace_mark', 'numeracy_grace_mark', 'exam_year', 'exam_month', 'result', 'result_date', 'discrepancy_details', 'nic_api_error', 'created_on', 'nios_state_code', 'nios_district_code'], 'default', 'value' => null],
+            [['status'], 'default', 'value' => 0],
             [['age', 'exam_year', 'exam_month', 'status', 'created_on', 'nios_state_code', 'nios_district_code'], 'integer'],
             [['total_marks', 'reading', 'writing', 'numeracy', 'reading_grace_mark', 'writing_grace_mark', 'numeracy_grace_mark'], 'number'],
             [['result_date'], 'safe'],
-            [['nic_result_id', 'learner_id', 'first_name', 'last_name', 'father_name', 'mother_name', 'state', 'district', 'mobile', 'exam_id', 'exam_title', 'exam_date', 'financial_year', 'marks_status', 'status_key'], 'string', 'max' => 100],
+            [['nic_result_id', 'learner_id', 'first_name', 'last_name', 'father_name', 'mother_name', 'gender', 'social_category', 'profession', 'state', 'district', 'mobile', 'exam_id', 'exam_title', 'exam_date', 'financial_year', 'marks_status', 'status_key'], 'string', 'max' => 100],
             [['enrollment_no', 'result'], 'string', 'max' => 50],
             [['mhtno'], 'string', 'max' => 20],
+            [['udise_code'], 'string', 'max' => 11],
             [['discrepancy_details', 'nic_api_error'], 'string', 'max' => 512],
             [['nios_state_code', 'nios_district_code'], 'exist', 'skipOnError' => true, 'targetClass' => District::class, 'targetAttribute' => ['nios_state_code' => 'state_code', 'nios_district_code' => 'code']],
         ];
@@ -89,6 +98,10 @@ class LogPlaResultApi extends \yii\db\ActiveRecord
             'father_name' => 'Father Name',
             'mother_name' => 'Mother Name',
             'age' => 'Age',
+            'gender' => 'Gender',
+            'social_category' => 'Social Category',
+            'profession' => 'Profession',
+            'udise_code' => 'Udise Code',
             'state' => 'State',
             'district' => 'District',
             'mobile' => 'Mobile',
@@ -127,4 +140,5 @@ class LogPlaResultApi extends \yii\db\ActiveRecord
     {
         return $this->hasOne(District::class, ['state_code' => 'nios_state_code', 'code' => 'nios_district_code']);
     }
+
 }

@@ -2277,7 +2277,7 @@ class RegistrationController extends AppController
     public function actionExam()
     {
         if(!Yii::$app->session->has('exam_fee_notification') && (!Yii::$app->session['exam_fee_notification'])){
-            throw new \components\exceptions\AppException('Oops!! Invalid Request');
+            //throw new \components\exceptions\AppException('Oops!! Invalid Request');
         }
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
         if (empty($activeExamBlock)) {
@@ -2395,13 +2395,13 @@ class RegistrationController extends AppController
         $activeExamBlock = BlockDate::getActiveExamBlock(Stream::STREAM_1CODE);
       //  print_r($activeExamBlock);exit;
         // Added for time being
-         $activeExamBlock = [
-             'academicYearCode' => 2025,
-             'blockCode' => 11,
-             'examStartDate' => '2024-11-21',
-             'examEndDate' => '2025-05-31',
-             'examExtensionDate' => '2025-03-31',
-         ];
+        //  $activeExamBlock = [
+        //      'academicYearCode' => 2025,
+        //      'blockCode' => 11,
+        //      'examStartDate' => '2024-11-21',
+        //      'examEndDate' => '2025-05-31',
+        //      'examExtensionDate' => '2025-03-31',
+        //  ];
         if (empty($activeExamBlock)) {
              throw new \components\exceptions\AppException('Oops!! No active exam block found');
         }

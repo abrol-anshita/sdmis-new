@@ -10,29 +10,45 @@ use result\models\LogPlaResultApi;
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
-                <h4 class="modal-title"><i class="fa fa-bell"></i>Do you want to <strong id="modalTitleMsg"></strong> this Pla Result</h4>
+                <h4 class="modal-title"><i class="fa fa-bell"></i>Do you want to <strong id="modalTitleMsg"></strong> this ULLAS Result</h4>
             </div>
             <div class="modal-body">
-                <div class="form-group">
-                    <label class="is__form__label is__form__label__required is__form__label__with-info" for="">
-                        <span class="is__form__label--title">New Status of Study Center: </span><strong id="scStatusNew"></strong>
-                    </label>
+                <div id="rejectReasonDetails" class="form-grider cop-form design1 required">
+                    <div class="head-wrapper">
+                        <div class="head-wrapper__title label-required">
+                            <label class="head-wrapper__title-label fs14__medium" for="rejectReason"><span class="is__form__label--title">Reason for status update: </span><strong ></strong></label>
+                        </div>
+                    </div>
+                    <div class="cop-form--container">
+                        <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+                            <select id="rejectReason" class="chzn-select">
+                                <option value="">Select Reject Reason</option>
+                                <?php foreach(LogPlaResultApi::getLogResultPlaRejectReasonArr() as $rkey => $rejectReason): ?>
+                                    <option value="<?=$rkey?>"><?=$rejectReason?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                    </div>
+                    <p class=" cop-form--help-block"></p>
                 </div>
-                <div class="form-group">
-                    <label class="is__form__label is__form__label__required is__form__label__with-info" for="">
-                        <span class="is__form__label--title">Reason for status update: </span><strong ></strong>
-                    </label>
-                    <select id="rejectReason" class="chzn-select">
-                        <option value="">Select Reject Reason</option>
-                        <?php foreach(LogPlaResultApi::getLogResultPlaRejectReasonArr() as $rkey => $rejectReason): ?>
-                            <option value="<?=$rkey?>"><?=$rejectReason?></option>
-                        <?php endforeach; ?>
-                    </select>
+                <div id="resultDateDetails" class="form-grider cop-form design1 required" style="width: auto;">
+                    <div class="head-wrapper">
+                        <div class="head-wrapper__title label-required">
+                            <label class="head-wrapper__title-label fs14__medium" for="resultDate">Result Date</label>
+                        </div>
+                    </div>
+                    <div class="cop-form--container">
+                        <input type="text" id="resultDate" class="cop-form--container-field fs14__regular adm-u-fieldHeight48" autocomplete="off" placeholder="Result Date" aria-required="true" aria-invalid="false">
+                    </div>
+                    <p class=" cop-form--help-block"></p>
                 </div>
-                <p class="notyMessage">Comments</p>
-                <div class="form-group">
-                    <textarea class="form-conrol comments" placeholder="Comments..."></textarea>
+                <div id="commentSection">
+                    <p class="notyMessage">Comments</p>
+                    <div class="form-group">
+                        <textarea class="form-conrol comments" placeholder="Comments..."></textarea>
+                    </div>
                 </div>
+                
             </div>
             <div class="modal-footer">
                 <button type="button" class="button grey small" data-dismiss="modal">Cancel</button>

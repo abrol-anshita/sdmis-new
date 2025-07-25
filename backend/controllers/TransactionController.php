@@ -85,6 +85,14 @@ class TransactionController extends AdminController
                     // check status api request
                     $responseData = $obj->checkStatus($txnId);
                     $this->updateCCAvenueTransaction($responseData,$transactionModel);
+                } elseif($method == StudentFee::PAYMENT_MODE_BLEAP) {
+                    $payu = new \components\PayuMoney(['paymentMethod' => $method]);
+                    $payu->verifyPayment($txnId);
+                    $response = $payu->response;
+                    if(!empty($response) && in_array($method, [StudentFee::PAYMENT_MODE_UBI, StudentFee::PAYMENT_MODE_IDBI, StudentFee::PAYMENT_MODE_HDFC, StudentFee::PAYMENT_MODE_IHDFC, StudentFee::PAYMENT_MODE_SYNDICATE])){
+                        $responseData = $response['transaction_details'][$txnId];
+                        $this->updateTransaction($responseData);
+                    }
                 } else{
                     $payu = new \components\PayuMoney(['paymentMethod' => $method]);
                     $payu->verifyPayment($txnId);

@@ -103,8 +103,10 @@ class AdminSidebarWidget extends Widget
             $this->DevRoleMenu();
         }else if (Yii::$app->user->hasAdminViewRole()) {
             $this->AdminViewRoleMenu();
-        }else if (Yii::$app->user->hasAgniveerVerifierRole()) {
+        } else if (Yii::$app->user->hasAgniveerVerifierRole()) {
             $this->AgniveerVerifierRoleMenu();
+        } else if (Yii::$app->user->hasResultPlaAdminRole()) {
+            $this->resultPlaAdminRoleMenu();
         }
         
 
@@ -1985,6 +1987,11 @@ class AdminSidebarWidget extends Widget
                         'name' => 'OBE Exam Registration List',
                         'target' => '_blank',
                     ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/auth/dynamic-report']),
+                        'name' => 'Dynamic Reports',
+                    ],
                 ],
             ],
             'studentreports' => [
@@ -2073,6 +2080,23 @@ class AdminSidebarWidget extends Widget
                     ],
                 ],
             ],
+            'log_result_pla' => [
+                'icon' => 'fa fa-list',
+                'url' => Url::toRoute(['/log-pla-result/index']),
+                'name' => 'Log Result PLA',
+                'children' => [
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/log-pla-result/summary']),
+                        'name' => 'Summary',
+                    ],
+                    [
+                        'icon' => 'fa fa-angle-double-right',
+                        'url' => Url::toRoute(['/log-pla-result/index']),
+                        'name' => 'List',
+                    ],
+                ]
+            ]
             // 'tejasvini-integration' => [
             //     'icon' => 'fa fa-user',
             //     'url' => 'javascript:void(0)',
@@ -2086,6 +2110,7 @@ class AdminSidebarWidget extends Widget
             //     ],
             // ]
         ];
+        
     }
 
     private function accountantMenu()
@@ -4433,6 +4458,27 @@ class AdminSidebarWidget extends Widget
             'name' => 'Award Entry Agniveer',
         ];
         }
+        return $this->menu;
+    }
+
+    public function resultPlaAdminRoleMenu() {
+        $this->menu['log_result_pla'] = [
+            'icon' => 'fa fa-list',
+            'url' => Url::toRoute(['/log-pla-result/index']),
+            'name' => 'Log Result ULLAS',
+            'children' => [
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/log-pla-result/summary']),
+                    'name' => 'Summary',
+                ],
+                [
+                    'icon' => 'fa fa-angle-double-right',
+                    'url' => Url::toRoute(['/log-pla-result/index']),
+                    'name' => 'List',
+                ],
+            ]
+        ];
         return $this->menu;
     }
 }

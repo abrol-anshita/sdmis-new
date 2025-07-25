@@ -51,6 +51,8 @@ class AuthItemController extends AdminController
 
         return $this->render('create', [
             'model' => $model,
+            'records' => null,
+            'pages' => null
         ]);
     }
 

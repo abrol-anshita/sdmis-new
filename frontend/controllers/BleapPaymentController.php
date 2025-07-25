@@ -167,7 +167,7 @@ class BleapPaymentController extends PaymentController
             // Create Order In Table while generate transaction
             $transactionData = [
                 'transaction_id' => $orderId,
-                'type' => 'PAYU',
+                'type' => StudentFee::PAYMENT_MODE_BLEAP,
                 'student_fees_id' => $studentFeesId,
                 'student_id' => $this->_studentModel->id,
                 'status' => \common\models\Transaction::TYPE_STATUS_FOR_CREATED,
@@ -258,7 +258,7 @@ class BleapPaymentController extends PaymentController
 
             $this->redirect(['/home/pay-virtual-registration-fee']);
 
-        } catch (Exception $ex) {
+        } catch (\Exception $ex) {
             $transaction->rollBack();
             // $session->remove($payuSessionKey);           
             throw new \components\exceptions\AppException("Oops! During payment gateway raise error. Please find below error :<br/><br/>" . $ex->getMessage());

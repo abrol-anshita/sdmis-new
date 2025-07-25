@@ -1108,11 +1108,11 @@ class StudentEservice extends BaseStudentEservice
             if (count($mainSubjects) >= 5) {
                 return false;
             }
-            foreach ($mainSubjects as $key => $subject) {
-                if ($subject['result'] != StudentSubject::IS_RESULT_PASS) {
-                    return false;
-                }
-            }
+            // foreach ($mainSubjects as $key => $subject) {
+            //     if ($subject['result'] != StudentSubject::IS_RESULT_PASS) {
+            //         return false;
+            //     }
+            // }
         }
         return true;
     }

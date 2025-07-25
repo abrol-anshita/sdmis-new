@@ -152,6 +152,7 @@ class HomeController extends AppController
         return $this->renderPartial('@common/views/receipt/payment-receipt', [
             'paymentDetails' => $paymentDetails,
             'studentModel' => $this->_studentModel,
+            'otherDetails' => (!empty($paymentDetails['other_details']))?$otherDetails:''
         ]);
     }
 
@@ -318,6 +319,11 @@ class HomeController extends AppController
     public function actionThankyou()
     {
         return $this->render('thankyou');
+    }
+
+    public function actionThanks()
+    {
+        return $this->render('thanks');
     }
 
     public function actionVocalHome()
@@ -588,6 +594,9 @@ class HomeController extends AppController
 
         if ($isFaExam) {
             $examSubjectParams['isFa'] = 1;
+            $examSubjectParams['isFormativeFee'] = ModelCache::IS_ACTIVE_YES;
+            //$examSubjectParams['isFormativeMarksNull'] = true;
+            $examSubjectParams['joinWithStudentSubject'] = 'innerJoin';
         }else{
             $examSubjectParams['isFa'] = 0;
         }
@@ -606,6 +615,9 @@ class HomeController extends AppController
         if ($isFaExam) {
             $studentSubjectParams['isPractical'] = 1;
             $studentSubjectParams['notVocational'] = true;
+            $studentSubjectParams['isFormativeFee'] = ModelCache::IS_ACTIVE_YES;
+            //$studentSubjectParams['isFormativeMarksNull'] = true;
+            
         }
      //   print_r($studentSubjectParams);exit;
         $studentSubjects = StudentSubject::getStudentSubject($studentId, $studentSubjectParams);
@@ -730,7 +742,48 @@ class HomeController extends AppController
         ]);
     }
 
-    
+    public function actionFinalSubmitExamFee()
+    {
+        $request = Yii::$app->request;
+        if ($request->isPost) {
+
+            $guid = $request->post('guid');
+            $feeId = $request->post('feeId');
+
+            $studentModel = Student::findByGuid($guid,[
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+            if($studentModel ->is_special_category != Student::SPECIAL_CATEGORY_JAIL){
+                throw new AppException("Sorry, You are not allowed for this action.");
+            }
+            $transactionModel = new Transaction;
+            $transactionModel->isNewRecord = true;
+            $orderId = $transactionModel->createTransactionId();
+
+            // Create Order In Table while generate transaction
+            $transactionData = [
+                'transaction_id' => $orderId,
+                'type' => Transaction::PAYMENT_TYPE_EXEMPTED,
+                'student_fees_id' => $feeId,
+                'student_id' => $studentModel->id,
+                'status' => Transaction::TYPE_STATUS_PAID,
+                'amount' => 0.00,
+                'admission_type' => $studentModel->admission_type,
+                'is_consumed' => Transaction::IS_CONSUMED_YES,
+                'status' => Transaction::TYPE_STATUS_PAID,
+                'currency' => 'INR',
+            ];
+            $transactionModel->setAttributes($transactionData);
+            if (!$transactionModel->save()) {
+                throw new AppException("Sorry, While processing data has been raise error. Please try again.");
+            }
+
+            //After Success Payment Perform some action
+            Transaction::processAfterTransaction($transactionModel->student_id, $transactionModel->id);
+
+            return $this->redirect(['thanks']);
+        }
+    }
    
     public function actionViewRecheckFee($guid, $feeId)
     {
@@ -815,6 +868,12 @@ class HomeController extends AppController
 
         if ($days > \common\models\StudentSubjectRecheck::RECHECK_REVAL_OPEN_DAYS) {
             throw new \components\exceptions\AppException("Recheck/Re-val Is Closed Now");
+        }
+
+        //logic to restrict paying recheck/re-val for public exams exam from here
+        $data = substr($result['data']['account_sub_head'], -4, 3);
+        if($data == StudentSubjectRecheck::APRIL && $data == StudentSubjectRecheck::OCTOBER){
+            throw new \components\exceptions\AppException("InValid Data");
         }
         /** Process End 
          * to open recheck/re-val for 15 days after result declared  
@@ -986,6 +1045,12 @@ class HomeController extends AppController
         //Check for result declared or not
         if($currentDate < $resultDeclaredDate || empty($result['data']['result_date'])){
             throw new \components\exceptions\AppException("Recheck/Re-val Is Not Opened Yet");
+        }
+
+        //logic to restrict paying recheck/re-val for on-demand exam from here
+        $data = substr($result['data']['account_sub_head'], -4, 3);
+        if($data != StudentSubjectRecheck::APRIL && $data != StudentSubjectRecheck::OCTOBER){
+            throw new \components\exceptions\AppException("InValid Data");
         }
 
         $dateDiff = date_diff($currentDate,$resultDeclaredDate);

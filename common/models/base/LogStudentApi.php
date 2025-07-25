@@ -12,7 +12,7 @@ use Yii;
  * @property string $type
  * @property string $source
  * @property string|null $request
- * @property string|null $response
+ * @property resource|null $response
  * @property int|null $created_by
  * @property int|null $created_on
  *
@@ -37,10 +37,11 @@ class LogStudentApi extends \yii\db\ActiveRecord
         return [
             [['student_id', 'created_by', 'created_on'], 'integer'],
             [['type', 'source'], 'required'],
+            [['response'], 'string'],
             [['type', 'source'], 'string', 'max' => 32],
-            [['request', 'response'], 'string', 'max' => 1024],
-            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
-            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::className(), 'targetAttribute' => ['student_id' => 'id']],
+            [['request'], 'string', 'max' => 512],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['created_by' => 'id']],
+            [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::class, 'targetAttribute' => ['student_id' => 'id']],
         ];
     }
 
@@ -68,7 +69,7 @@ class LogStudentApi extends \yii\db\ActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'created_by']);
+        return $this->hasOne(User::class, ['id' => 'created_by']);
     }
 
     /**
@@ -78,6 +79,6 @@ class LogStudentApi extends \yii\db\ActiveRecord
      */
     public function getStudent()
     {
-        return $this->hasOne(Student::className(), ['id' => 'student_id']);
+        return $this->hasOne(Student::class, ['id' => 'student_id']);
     }
 }

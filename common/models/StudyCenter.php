@@ -33,6 +33,7 @@ class StudyCenter extends BaseStudyCenter {
     
     const SCENARIO_LOCATE_AI = 'locate-ai';
     const SCENARIO_ACCREDITATION = 'accreditation';
+    const SCENARIO_SAVE_GEO_BLOCK = 'geo-block';
     
     const TYPE_IS_NORMAL = 0;
     const TYPE_IS_JAIL = 1;
@@ -52,6 +53,8 @@ class StudyCenter extends BaseStudyCenter {
     const TYPE_JAIN_SHWETABER = 18;
     const TYPE_LSC = 23;
     const TYPE_PM_VIKAS = 24;
+    const TYPE_GRAM_PANCHAYAT_KARNATAKA = 17;
+    const TYPE_SHHEEN_GROUP = 25;
 
     
     const IS_DISABLED_YES = 1;
@@ -96,7 +99,7 @@ class StudyCenter extends BaseStudyCenter {
     public function rules() {
         $baseRules = parent::rules();
         $myRules = [
-            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code', 'name', 'is_science',  
+            [['code', 'regional_center_code', 'country_code', 'state_code', 'district_code','geo_block_code', 'name', 'is_science',  
                 'gender_for','address1',  'pincode', 'type', 'phone_no', 'email'], 'required', 'on' => self::SCENARIO_DEFAULT],
             ['command_id', 'required', 'when' => function($model){
                     return $model->study_center_type == self::TYPE_IS_ARMY;
@@ -107,7 +110,7 @@ class StudyCenter extends BaseStudyCenter {
             ],
             [['file'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],
             [['country_code', 'state_code', 'district_code', 'code'], 'required', 'on' => self::SCENARIO_LOCATE_AI],
-            [['course_code','study_medium_code'], 'required','except' => self::SCENARIO_ACCREDITATION],
+            [['course_code','study_medium_code'], 'required', 'except' => [self::SCENARIO_ACCREDITATION, self::SCENARIO_SAVE_GEO_BLOCK]],
             [['accreditation_date','accreditation_expiry_date','accreditation_media_id'], 'safe'], // 'renewal_date',
             [['accreditation_media_id'], 'file', 'extensions' => ['png', 'jpg', 'jpeg', 'gif','pdf'], 'maxSize' => 1024 * 1024],            
             [['seat'], 'integer'],
@@ -1085,9 +1088,14 @@ class StudyCenter extends BaseStudyCenter {
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_LSC){
             $params['studyCenterType'] = self::TYPE_LSC;
         }
+        
 
         if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_PM_VIKAS){
             $params['studyCenterType'] = self::TYPE_PM_VIKAS;
+        }
+        
+        if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_KARNATAKA_GRAM_PANCHAYAT_PROJECT){
+            $params['studyCenterType'] = self::TYPE_GRAM_PANCHAYAT;
         }
         
         if($studentModel->stream_code == Stream::STREAM_5CODE){
@@ -1173,6 +1181,13 @@ class StudyCenter extends BaseStudyCenter {
             self::TYPE_IS_CORRECTIONHOME => 'Correction Home',
             self:: TYPE_IKT => 'Indian Knowledge Tradition (IKT)',
             self:: TYPE_AGNIVEER_ARMY => 'Agniveer Army',
+            self::TYPE_AGNIVEER_AIRFORCE => 'Agniveer Airforce',
+            self::TYPE_AGNIVEER_NAVY => 'Agniveer Navy',
+            self::TYPE_JAIN_SHWETABER => 'Jain Shwetaber',
+            self::TYPE_LSC => 'LSC',
+            self::TYPE_PM_VIKAS => 'PM Vikas',
+            self::TYPE_GRAM_PANCHAYAT_KARNATAKA => 'Gram Panchayat Karnataka',
+            self::TYPE_SHHEEN_GROUP => 'Shheen Group',
             
         ];
     }

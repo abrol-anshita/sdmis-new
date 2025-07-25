@@ -683,7 +683,11 @@ class LogStudentProfile extends BaseLogStudentProfile
             'date_of_birth' => 'dob',
             'gender' => 'gender',
             'course_name' => 'courseCode',
-            'study_centre_preference_1' => 'studyCenterCode',
+            'study_centre_preference_1' => 'studyCenterCode', // tc_id
+            'tp_id' => 'tp_id',
+            'district_code' => 'districtCode',
+            'state_code' => 'stateCode',
+            'photo_url' => 'candidatePhoto',
         ];
 
         // sample data & keys
@@ -691,13 +695,17 @@ class LogStudentProfile extends BaseLogStudentProfile
         // "nameOfStudent": "Shailendra Kumar Patel",
         // "fatherName": "S.D. Patel",
         // "motherName": "MAYA Patel",
-        // "aadhaarNumber": "422183946048",
         // "email": "shailendracs2011@gmail.com",
         // "mobileNo": 8076227430,
         // "dob": "2016-01-17",
         // "gender": "male", // 'male','female','transgender'
         // "courseCode": 2, // 2,
-        // "studyCenterCode" : 82919
+        // "studyCenterCode" : 82919,
+        // "tp_id" : "1456",
+        // "districtCode" : "910916",
+        // "stateCode" : "9109",
+        // "candidatePhoto" : "https://images.unsplash.com/photo-1633332755192-727a05c4013d"
+
     }
 
     public static function genderOptions($gender = null, $flip = false)
@@ -834,7 +842,9 @@ class LogStudentProfile extends BaseLogStudentProfile
                         $studentModel->email = $logStudentModel->email;
                         $studentModel->mobile_no = $logStudentModel->mobile_no;
                         $studentModel->date_of_birth = date('Y-m-d',strtotime($logStudentModel->date_of_birth));
-                        $studentModel->aadhaar_number = $logStudentModel->aadhar_number;
+                        $studentModel->aadhaar_number = isset($logStudentModel->aadhar_number) ? $logStudentModel->aadhar_number : NULL;
+                        $studentModel->study_center_state = isset($logStudentModel->state_Code) ? $logStudentModel->state_Code : NULL;
+                        $studentModel->study_center_district = isset($logStudentModel->study_center_district) ? $logStudentModel->study_center_district : NULL;
                         $studentModel->gender = self::genderOptions($logStudentModel->gender,true);
 
                         $studentModel->is_special_category = $sourceId;
@@ -891,9 +901,36 @@ class LogStudentProfile extends BaseLogStudentProfile
                             'courseCode' => $studentModel->course_code,
                             'academicYearCode' => $studentModel->academic_year_code
                         ]);
-        
+
                         if ($studentModel->save()) {
                             $logStudentModel->student_id = $studentModel->id;
+
+                            //creating entry for student profile table
+                            $studentProfile = new \common\models\StudentProfile();
+                            $studentProfile->student_id = $studentModel->id;
+                            $studentProfile->last_login = time();
+                            $studentProfile->tp_id = isset($logStudentModel->tp_id) ? $logStudentModel->tp_id : NULL;
+                            if(!$studentProfile->save()){
+                                $logStatus = self::STATUS_FAILED;
+                                $errorMessage = Helper::convertModelErrorsToString($studentProfile->getErrors());
+                            }
+
+                            // Creating entry for media table
+                            $photoUrl = $logStudentModel->photo_url;
+
+                            $mediaId = \common\models\Media::uploadMediaFromUrl($photoUrl);
+                            if(!empty($mediaId)){
+                                // Creating entry for student document for student photo
+                                $studentDocument = new \common\models\StudentDocument();
+                                $studentDocument->student_id = $studentModel->id;
+                                $studentDocument->media_id = $mediaId;
+                                $studentDocument->type = \common\models\StudentDocument::PHOTO;
+                                if(!$studentDocument->save()){
+                                    $logStatus = self::STATUS_FAILED;
+                                    $errorMessage = Helper::convertModelErrorsToString($studentDocument->getErrors());
+                                }
+                            }
+
                             // Creating entry for student study center
                             $studentStudyCenter = new \common\models\StudentStudyCenter();
                             $studentStudyCenter->student_id = $studentModel->id;
