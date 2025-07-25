@@ -28,6 +28,7 @@ class ProjectManagerController extends StudentController
                     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
                 }
                 $this->regionalCode = $userConnectionModel['regional_code'];
+                $this->isSpecialCategory = $userConnectionModel['project_id'];
             }
         }
 

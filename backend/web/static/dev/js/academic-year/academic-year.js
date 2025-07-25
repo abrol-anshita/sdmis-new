@@ -17,7 +17,8 @@ var AcademicYearController = (function ($) {
         },
         toDatePicker: function () {
             $(".to__date").datetimepicker({
-                format:'DD-MM-YYYY'
+                format:'DD-MM-YYYY',
+                maxDate: moment()
                
             }).on('changeDate', function (selected) {
                 var endDate = new Date(selected.date.valueOf());

@@ -229,6 +229,20 @@ $form = ActiveForm::begin([
                 ?>
             </div>
         </div>
+        <div class="col-md-6 col-sm-6 col-xs-12 js-projectManager <?= (isset($model->project_id) && !empty($model->project_id)) ? '' : 'hide' ?>">
+            <div>
+                <?=
+                    $form->field($model, 'project_id', [
+                        'options' => ['class' => 'form-grider cop-form design1'],
+                        'labelOptions' => ['class' => 'head-wrapper__title-label fs14__medium'],
+                        'errorOptions' => ['class' => ' cop-form--help-block'],
+                        'template' => "<div class='head-wrapper'><div class='head-wrapper__title label-required'>{label}</div></div><div class='cop-form--container'><div class='dropdowns-customized chosen fs14__regular adm-u-fieldHeight48'>{input}</div></div>{hint}\n{error}"
+                    ])
+                    ->dropDownList(common\models\Student::getSpecialCategoryDropDown(), ['class' => 'chzn-select', 'prompt' => 'Select Special Category']
+                    )->label('Special Category');
+                ?>
+            </div>
+        </div>
         <!-- <div class="col-md-6 col-sm-6 col-xs-12 publicExamCenter </?= (isset($model->public_exam_center_code) && !empty($model->public_exam_center_code)) ? '' : 'hide' ?>">
             <div>
                 </?=

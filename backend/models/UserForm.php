@@ -36,6 +36,7 @@ class UserForm extends \yii\base\Model
     public $stream;
     public $is_overflow;
     public $co_ordinator_rc;
+    public $project_id;
     
     const SCENARIO_USER_UPDATE = 'update';
     const SCENARIO_CHANGE_PASSWORD = 'changePassword';
@@ -50,7 +51,7 @@ class UserForm extends \yii\base\Model
             ['role_id', 'each', 'rule' => ['string']],
             [['password', 'verifypassword','role_id' ], 'required', 'except' => self::SCENARIO_USER_UPDATE],
             [['password', 'verifypassword'], 'required', 'on' => self::SCENARIO_CHANGE_PASSWORD],
-            [['id', 'exam_center_code','regional_code', 'study_center_id', 'student_capacity', 'is_overflow'], 'integer'],
+            [['id', 'exam_center_code','regional_code', 'study_center_id', 'student_capacity', 'is_overflow','project_id'], 'integer'],
             ['regional_code', 'required', 'when' => function ($model) {
                     return (count(array_intersect($model->role_id, [AuthItem::ROLE_REGIONALCENTER, AuthItem::ROLE_VERIFIER, AuthItem::ROLE_MAKER]))>0) ? TRUE : FALSE;
             },
@@ -134,7 +135,7 @@ class UserForm extends \yii\base\Model
         
         $userId = (int) $this->id;
         $userGuid = $this->guid;
-        // $transaction = \Yii::$app->db->beginTransaction();
+        $transaction = \Yii::$app->db->beginTransaction();
         try {
             $role_id = null;
             if ($userId > 0) {
@@ -205,11 +206,17 @@ class UserForm extends \yii\base\Model
                 }
             }
 
-            // $transaction->commit();
+            if (in_array(AuthItem::ROLE_PROJECT_MANAGER, $this->role_id) && !empty($this->project_id)) {
+                //Delete Attach Role Before adding new Role
+                \common\models\UserConnection::deleteAll(['user_id' => $model->id]);
+                (new \common\models\UserConnection)->saveConnection(['user_id' => $model->id, 'project_id' => $this->project_id, 'regional_code' => $this->regional_code]);
+            }
+
+            $transaction->commit();
             return TRUE;
         }
         catch (\Exception $ex) {
-            // $transaction->rollBack();
+            $transaction->rollBack();
             throw $ex;
         }
     }

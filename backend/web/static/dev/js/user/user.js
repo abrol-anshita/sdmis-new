@@ -9,35 +9,54 @@ var UserController = (function ($) {
                 e.stopPropagation();
                 var elem = $(this);
                 var roleId = elem.val();
-                $('.examCenter,.regional,.studyCenter, .publicExamCenter, .capacity, .stream').addClass('hide');
+                $('.examCenter,.regional,.studyCenter, .publicExamCenter, .capacity, .stream, .js-projectManager').addClass('hide');
                 if (roleId.indexOf('EXAMCENTER') !== -1) {
-                    $('.regional, .publicExamCenter').addClass('hide');
+                    $('.regional, .publicExamCenter, .js-projectManager').addClass('hide');
                     $('.studyCenter').addClass('hide');
                     $('.examCenter').removeClass('hide');
                     $(".regional").val('').trigger("chosen:updated");
+                    $(".publicExamCenter").val('').trigger("chosen:updated");
+                    $(".studyCenter").val('').trigger("chosen:updated");
+                    $(".examCenter").val('').trigger("chosen:updated");
+                    $(".js-projectManager").val('').trigger("chosen:updated");
                 } else if (roleId.filter(value => ['REGIONALCENTER', 'VERIFIER', 'MAKER', 'STUDENT_ESERVICE_MAKER', 'STUDENT_ESERVICE_VERIFIER', 'RC_EXAMINATION', 'TOC_MANAGER', 'STUDENT_ESERVICE_VIEWER', 'STUDENT_ESERVICE_APPROVER', 'RESULT_CORRECTION_VE', 'SPOT_EVALUATION_CENTRE'].includes(value)).length > 0) {
-                    $('.examCenter, .publicExamCenter').addClass('hide');
+                    $('.examCenter, .publicExamCenter, .js-projectManager').addClass('hide');
                     $('.regional').removeClass('hide');
                     $('.studyCenter').addClass('hide');
                     $(".examCenter").val('').trigger("chosen:updated");
-                } else if (roleId.indexOf('STUDYCENTER') !== false || roleId.indexOf('NODAL_CENTER') !== false) {
+                    $(".regional").val('').trigger("chosen:updated");
+                    $(".publicExamCenter").val('').trigger("chosen:updated");
+                    $(".studyCenter").val('').trigger("chosen:updated");
+                    $(".js-projectManager").val('').trigger("chosen:updated");
+                } else if (roleId.indexOf('STUDYCENTER') !== -1 || roleId.indexOf('NODAL_CENTER') !== -1) {
                     $('.studyCenter').removeClass('hide');
-                    $('.examCenter, .publicExamCenter').addClass('hide');
+                    $('.examCenter, .publicExamCenter, .js-projectManager').addClass('hide');
                     $('.regional').addClass('hide');                    
                     $(".studyCenter").val('').trigger("chosen:updated");
+                    $(".js-projectManager").val('').trigger("chosen:updated");
                 }
-                else if (roleId.indexOf('PUBLIC_EXAM_CENTER') !== false) {
+                else if (roleId.indexOf('PUBLIC_EXAM_CENTER') !== -1) {
                     $('.regional').addClass('hide');
                     $('.studyCenter').addClass('hide');
                     $('.publicExamCenter').removeClass('hide');
-                    $(".regional, .studyCenter, .examCenter").val('').trigger("chosen:updated");
+                    $(".regional, .studyCenter, .examCenter, .js-projectManager").val('').trigger("chosen:updated");
                 }
-                else if (roleId.indexOf('ADMISSION_VERIFIER') !== false || roleId.indexOf('ADMISSION_APPROVER') !== false) {
+                else if (roleId.indexOf('ADMISSION_VERIFIER') !== -1 || roleId.indexOf('ADMISSION_APPROVER') !== -1) {
                     $('.capacity').removeClass('hide');
                     $('.stream').removeClass('hide');
                 }
-                else if (roleId.indexOf('COORDINATOR') !== false) {
+                else if (roleId.indexOf('COORDINATOR') !== -1) {
                     $('.co-ordinator').removeClass('hide');
+                }
+                else if (roleId.indexOf('PROJECT_MANAGER') !== -1) {
+                    $('.publicExamCenter, .js-projectManager').addClass('hide');
+                    $('.studyCenter').addClass('hide');
+                    $('.examCenter').addClass('hide');
+                    $('.js-projectManager').removeClass('hide');
+                    $('.regional').removeClass('hide');
+                    $(".publicExamCenter").val('').trigger("chosen:updated");
+                    $(".studyCenter").val('').trigger("chosen:updated");
+                    $(".examCenter").val('').trigger("chosen:updated");
                 }
             });
         },
