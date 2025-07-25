@@ -10,6 +10,8 @@ use Exception;
 
 class DetailController extends BaseApiController
 {
+    protected $studentProfile = null;
+
     const DOC_TYPE_TRANSACTION = 'transaction';
     const DOC_TYPE_ADMISSION_FORM = 'admission-form';
     const DOC_TYPE_ID_CARD = 'idcard';
@@ -496,13 +498,14 @@ class DetailController extends BaseApiController
 
     public function actionStudyMaterialDispatch()
     {
+        $this->getStudentProfile();
         $data = [
             'dispatch_details' => [
-                'is_books_sent' => $this->model->is_books_sent,
-                'dispatch_date' => ($this->model->dispatch_date ? date('D M Y', strtotime($this->model->dispatch_date)) : null),
-                'book_status' => $this->model->book_status,
-                'post_office' => $this->model->post_office,
-                'tracking_no' => $this->model->tracking_no
+                'is_books_sent' => $this->studentProfile->is_books_sent,
+                'dispatch_date' => ($this->studentProfile->dispatch_date ? date('D M Y', strtotime($this->studentProfile->dispatch_date)) : null),
+                'book_status' => $this->studentProfile->book_status,
+                'post_office' => $this->studentProfile->post_office,
+                'tracking_no' => $this->studentProfile->tracking_no
             ],
             'external_links' => [
                 [
@@ -528,5 +531,14 @@ class DetailController extends BaseApiController
             $this->statusCode,
             $data
         );
+    }
+
+    protected function getStudentProfile()
+    {
+         if(!empty($this->model)){
+            $this->studentProfile = \common\models\StudentProfile::findByStudentId($this->model->id,[
+                'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+            ]);
+        }
     }
 }

@@ -204,12 +204,12 @@ class StudentController extends \backend\controllers\AdminController
                 'student.name',
                 'student.father_name',
                 'student.reference_no',
-                'enrollment_no',
+                'student.enrollment_no',
                 'student.email',
                 'student.mobile_no',
                 'student.block_code',
                 'student.course_code',
-                'student.is_books_sent',
+                'student_profile.is_books_sent',
                 'student.created_on',
                 'student.is_special_category',
                 'student.academic_year_code',
@@ -217,11 +217,11 @@ class StudentController extends \backend\controllers\AdminController
                 'student.admission_type',
                 'student.stream_code',
                 'student.application_status',
-                'student.religion_id',
+                'student_profile.religion_id',
                 'student.medium_code',
-                'student.is_books_received',
-                'student.books_received_response_date',
-                'student.tracking_no',
+                'student_profile.is_books_received',
+                'student_profile.books_received_response_date',
+                'student_profile.tracking_no',
                 'student.trade_id',
                 'student.identity_no',
                 'student.identity_type',
@@ -478,7 +478,7 @@ class StudentController extends \backend\controllers\AdminController
 
                 $ids = rtrim($ids, ", ");
                 if (!empty($ids)) {
-                    \common\models\Student::updateAll(['publisher_download_date' => date('Y-m-d')], "id IN ({$ids})");
+                    \common\models\StudentProfile::updateAll(['publisher_download_date' => date('Y-m-d')], "student_id IN ({$ids})");
                 }
 
                 $filename = 'publisher_' . time() . '.csv';
@@ -1487,6 +1487,30 @@ class StudentController extends \backend\controllers\AdminController
         if ($model === NULL) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
+
+        $studentProfile = \common\models\StudentProfile::findByStudentId($model->id, [
+            'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+        ]);
+        // Remove unwanted data - one's that are not to be replaced with student profile data in the student data 
+        $unwanted = [
+            'id',
+            'guid',
+            'created_on',
+            'modified_on' 
+        ];
+        foreach ($model->attributes as $key => $value) {
+            if(in_array($key, $unwanted) ){
+                continue;
+            }
+            if(isset($studentProfile->{$key}) ){
+                $model->{$key} = $studentProfile->{$key};
+            }
+        }
+
+        // updating the student profile data in the student data - that has different column names
+        //$model->father_educational_qualification_id = $studentProfile->father_edu_qualification_id;
+        //$model->mother_educational_qualification_id = $studentProfile->mother_edu_qualification_id;
+
         return $model;
     }
 
@@ -1967,19 +1991,19 @@ class StudentController extends \backend\controllers\AdminController
         //     throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         // }
 
-        $studentModel = \backend\models\StudentBooksForm::getStudent($guid);
+        $studentProfileModel = \backend\models\StudentBooksForm::getStudentProfile($guid);
 
         $success = 1;
         if (\Yii::$app->request->isPost) {
-            $studentModel->load(\Yii::$app->request->post());
+            $studentProfileModel->load(\Yii::$app->request->post());
 
-            if ($studentModel->validate() && $studentModel->save()) {
+            if ($studentProfileModel->validate() && $studentProfileModel->save()) {
                 return \components\Helper::outputJsonResponse(['success' => 1]);
             }
-            $errors = $studentModel->errors;
+            $errors = $studentProfileModel->errors;
             return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => $errors]);
         }
-        $htmlTemplate = $this->renderAjax('partials/_book_modal.php', ['model' => $studentModel]);
+        $htmlTemplate = $this->renderAjax('partials/_book_modal.php', ['model' => $studentProfileModel]);
 
         return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
     }

@@ -26,12 +26,13 @@ $specialCategories =  [
                         Student::SPECIAL_CATEGORY_OOSC
                         ];
 
-if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
-    $studentProfile = \common\models\StudentProfile::findByStudentId($studentModel->id, [
-        'isNotNullAgniveerBatchId' => true,
-        'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-    ]);
-}
+// if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+//     $studentProfile = \common\models\StudentProfile::findByStudentId($studentModel->id, [
+//         'isNotNullAgniveerBatchId' => true,
+//         'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+//     ]);
+// }
+$studentProfile = \common\models\StudentProfile::findByStudentId($studentModel->id);
 ?>
 <?php
 $form = ActiveForm::begin([
@@ -73,10 +74,10 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--field">Mother's Name</span>
                                 <span class="is__review-section__list--detail"><?= strtoupper($studentModel->mother_name); ?></span>
                             </li>
-                            <?php if($studentModel->orphan_id != 117) { ?>
+                            <?php if($studentProfile['orphan_id'] != 117) { ?>
                                 <li>
                                     <span class="is__review-section__list--field">Guardian's / Institution's Name</span>
-                                    <span class="is__review-section__list--detail"><?= $studentModel->guardian_name; ?></span>
+                                    <span class="is__review-section__list--detail"><?= isset($studentProfile['guardian_name']) ? $studentProfile['guardian_name'] :''; ?></span>
                                 </li>
                             <?php } ?>
                             <?php if(!empty($studentModel->study_center_id)) { ?>
@@ -221,7 +222,7 @@ $form = ActiveForm::begin([
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Orphan</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->orphan_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentProfile['orphan_id']); ?></span>
                             </li> 
                             <li class="third">
                                 <span class="is__review-section__list--field">Course Applied For</span>
@@ -295,62 +296,64 @@ $form = ActiveForm::begin([
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Disadvantaged Group</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->disadvantage_group_id); ?></span>
+                                <span class="is__review-section__list--detail">
+                                    <?= isset($studentProfile['disadvantage_group_id']) && !empty($studentProfile['disadvantage_group_id']) && isset($studentProfile['disadvantage_group_id']) ? \common\models\ListType::getListTypeName($studentProfile['disadvantage_group_id']) : '' ?>
+                                </span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Mother Tongue</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->mother_tongue_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentProfile['mother_tongue_id']) ? \common\models\ListType::getListTypeName($studentProfile['mother_tongue_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Nationality</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->nationality_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentProfile['nationality_id']) ? \common\models\ListType::getListTypeName($studentProfile['nationality_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Religion</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->religion_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentProfile['religion_id']) ? \common\models\ListType::getListTypeName($studentProfile['religion_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Father's Edu. Qualification</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->father_educational_qualification_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentProfile['father_edu_qualification_id']) ? \common\models\ListType::getListTypeName($studentProfile['father_edu_qualification_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Mother's Edu. Qualification</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->mother_educational_qualification_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentProfile['mother_edu_qualification_id']) ? \common\models\ListType::getListTypeName($studentProfile['mother_edu_qualification_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Place of Residence</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->residence_place_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentProfile['residence_place_id']) ? \common\models\ListType::getListTypeName($studentProfile['residence_place_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Your Geographical Area</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->geographical_area_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentProfile['geographical_area_id']) ? \common\models\ListType::getListTypeName($studentProfile['geographical_area_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Employment</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->employment_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentProfile['employment_id']) ? \common\models\ListType::getListTypeName($studentProfile['employment_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Extra Curricular</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->extra_curricular_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentProfile['extra_curricular_id']) ? \common\models\ListType::getListTypeName($studentProfile['extra_curricular_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Annual Family Income</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->annual_family_income_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentProfile['annual_family_income_id']) ? \common\models\ListType::getListTypeName($studentProfile['annual_family_income_id']) : ''; ?></span>
                             </li>
                             <li class="third">
                                 <span class="is__review-section__list--field">Economically Backward Class</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentModel->economically_backward_class_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= isset($studentProfile['economically_backward_class_id']) ? \common\models\ListType::getListTypeName($studentProfile['economically_backward_class_id']) : ''; ?></span>
                             </li>
                         </ul>    
                     </div>
                     <?php endif; ?>
-                    <?php if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && is_object($studentProfile)):?>
+                    <?php if($studentModel->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY && !empty($studentProfile['agniveer_batch_id'])):?>
                     <div class="is__review-section">
                         <div class="is__review-section--title"><span class="text">Other Information</span> <a class="icon" href="<?= Url::toRoute(['basic-detail']) ?>"><span class="fa fa-pencil"></span></a></div>
                         <ul class="is__review-section__list">
                             <li class="third">
                                 <span class="is__review-section__list--field">Batch Number</span>
-                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentProfile->agniveer_batch_id); ?></span>
+                                <span class="is__review-section__list--detail"><?= \common\models\ListType::getListTypeName($studentProfile['agniveer_batch_id']); ?></span>
                             </li>
                         </ul>    
                     </div>

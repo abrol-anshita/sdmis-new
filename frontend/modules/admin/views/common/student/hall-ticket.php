@@ -21,6 +21,11 @@ if(!empty($studentModel->exam_center)){
 $params = serialize($params);
 $encrypt = Security::encrypt(Yii::$app->params['hashKey'], $params);
 $params = $encrypt->getData();
+$studentProfileModel = \common\models\StudentProfile::findByStudentId($studentModel->id,[
+  'selectCols' => [
+    'guardian_name'
+    ]
+]);
 ?>
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <html>
@@ -145,7 +150,7 @@ size:portrait;
                 <tr>
                   <td valign="top" style="width:25%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;">Guardian's Name</td>
                   <td valign="top"  align="left" style="width:4%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt;"> :</td>
-                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= $studentModel->guardian_name ? $studentModel->guardian_name : 'N/A'; ?></td>
+                  <td valign="top"  style="width:71%; padding-left:0mm; padding-right:0mm; padding-top:0mm; padding-bottom:0mm; font-size:10pt; text-transform:uppercase;"><?= isset($studentProfileModel->guardian_name) ? $studentProfileModel->guardian_name : 'N/A'; ?></td>
                 </tr>
                 <tr>
                   <td valign="top" colspan="3"><div style="height:3mm"></div></td>

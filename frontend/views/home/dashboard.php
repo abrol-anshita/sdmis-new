@@ -19,6 +19,7 @@ use common\models\caching\ModelCache;
 
 $icardFlag = true;
 $studentModel = Yii::$app->student->identity;
+$studentProfile = \common\models\StudentProfile::findByStudentId($studentModel->id);
 $blockDateModel = BlockDate::findByStreamCode($studentModel->stream_code, [
     'academicYearCode' => $studentModel->academic_year_code,
     'blockCode' => $studentModel->block_code
@@ -236,8 +237,8 @@ $this->title = 'Dashboard';
                                                                     </p>
                                                                     <p><strong>Phone No:</strong> <?= \components\Helper::mask($studyCenterModel['phone_no'],0,7) ?> <?= \components\Helper::mask($studyCenterModel['mobile_no'],0,7); ?></p>
                                                                     <p><strong>Email:</strong> <?= $studyCenterModel['email'] ?></p>
-                                                                    <?php if(!empty($studentModel->tracking_no)): ?>
-                                                                        <p><strong>Study Material Tracking Id:</strong> <?= $studentModel->tracking_no; ?></p>
+                                                                    <?php if(!empty($studentProfile['tracking_no'])): ?>
+                                                                        <p><strong>Study Material Tracking Id:</strong> <?= $studentProfile['tracking_no']; ?></p>
                                                                     <?php endif; ?>
                                                                 <?php endif; ?>
                                                             <?php endif; ?>
@@ -572,13 +573,13 @@ $this->title = 'Dashboard';
                                         <div class="counters__wrapper__main--tile__action">
                                             <ul>
                                                 <!--                                                <li>Dispatched</li> -->
-                                                <?php if(!empty($studentModel->tracking_no)): ?>
-                                                    <li>Tracking Id- <?= $studentModel->tracking_no; ?></li>
+                                                <?php if(!empty($studentProfile['tracking_no'])): ?>
+                                                    <li>Tracking Id- <?= $studentProfile['tracking_no']; ?></li>
                                                 <?php endif; ?>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://www.nios.ac.in/online-course-material.aspx" target="_blank">Download Study Material</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="https://nios.ac.in/student-information-section/question-paper-of-previous-year-examination-academic.aspx" target="_blank">Sample Question Papers</a></li>
                                                 <li><a class="counters__wrapper__main--tile__action--item" href="<?= \Yii::$app->params['staticHttpPath'] ?>/dist/images/pdf/price-listV2.pdf" target="_blank">Book Price List</a></li> 
-                                                <?php if(($studentModel->stream_code == Stream::STREAM_1CODE) && ($studentModel->is_books_received != Student::IS_BOOKS_RECEIVED_YES)): ?>
+                                                <?php if(($studentModel->stream_code == Stream::STREAM_1CODE) && ($studentProfile['is_books_received'] != Student::IS_BOOKS_RECEIVED_YES)): ?>
                                                     <li><a class="counters__wrapper__main--tile__action--item js-studentResponse" href="javascript:;"  data-toggle="modal" data-target="#myResponse">Submit Book Received Response</a></li> 
                                                 <?php endif; ?> 
                                                 

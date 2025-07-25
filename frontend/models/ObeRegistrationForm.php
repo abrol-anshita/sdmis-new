@@ -595,6 +595,9 @@ class ObeRegistrationForm extends \yii\base\Model
         if (empty($studentModel)) {
             throw new \components\exceptions\AppException('Invalid guid');
         }
+
+        $studentProfile = \common\models\StudentProfile::findByStudentId($studentModel['id']);
+        
         $this->state_code = $studentModel['state_code'];
         $this->stream_code = $studentModel['stream_code'];
         $this->block_code = $studentModel['block_code'];
@@ -610,8 +613,8 @@ class ObeRegistrationForm extends \yii\base\Model
         $this->category = $studentModel['social_class_id'];
         $this->ex_serviceman = $studentModel['is_exserviceman'];
         $this->disability = $studentModel['disability_id'];
-        $this->orphan = $studentModel['orphan_id'];
-        $this->guardian_name = $studentModel['guardian_name'];
+        $this->orphan = $studentProfile['orphan_id'];
+        $this->guardian_name = isset($studentProfile['guardian_name']) ? $studentProfile['guardian_name'] : '';
         $this->identity_type = $studentModel['identity_type'];
         $this->identity_no = $studentModel['identity_no'];
         $this->existing_learner = $studentModel['existing_learner'];
@@ -855,10 +858,16 @@ class ObeRegistrationForm extends \yii\base\Model
             $student = \common\models\Student::findByGuid(Yii::$app->student->identity->guid, [
                         'resultFormat' => 'object'
             ]);
+            $studentProfile = \common\models\StudentProfile::findByStudentId($student->id, [
+                        'resultFormat' => 'object'
+            ]);
         }
         else {
             $student = new \common\models\Student;
             $student->isNewRecord = TRUE;
+
+            $studentProfile = new \common\models\StudentProfile;
+            $studentProfile->isNewRecord = TRUE;
         }
         $student->stream_code = $this->stream_code;
         $student->block_code = $this->block_code;
@@ -886,8 +895,9 @@ class ObeRegistrationForm extends \yii\base\Model
         $student->social_class_id = $this->category;
         $student->is_exserviceman = $this->ex_serviceman;
         $student->disability_id = $this->disability;
-        $student->orphan_id = $this->orphan;
-        $student->guardian_name = $this->guardian_name;
+        //$student->orphan_id = $this->orphan;
+        $studentProfile->orphan_id = $this->orphan;
+        $studentProfile->guardian_name = $this->guardian_name;
         $student->identity_type = $this->identity_type;
         $student->identity_no = $this->identity_no;
         $student->existing_learner = $this->existing_learner;
@@ -996,6 +1006,8 @@ class ObeRegistrationForm extends \yii\base\Model
 
         $result = $student->save();
         if ($result) {
+            $studentProfile->student_id = $student->id;
+            $studentProfile->save();
             $this->postAddressDetails($student->id);
         }
         if ($result && Yii::$app->student->isGuest) {
@@ -1383,22 +1395,28 @@ class ObeRegistrationForm extends \yii\base\Model
                     'resultFormat' => 'object'
         ]);
 
-        $student->disadvantage_group_id = $this->disadvanteged_group;
-        $student->mother_tongue_id = $this->mother_tongue;
-        $student->nationality_id = $this->nationality;
-        $student->religion_id = $this->religion;
-        $student->father_educational_qualification_id = $this->father_qualification;
-        $student->mother_educational_qualification_id = $this->father_qualification;
-        $student->residence_place_id = $this->residence_place;
-        $student->geographical_area_id = $this->geographical_area;
-        $student->employment_id = $this->employment;
-        $student->extra_curricular_id = $this->extra_curricular;
-        $student->annual_family_income_id = $this->family_income;
-        $student->economically_backward_class_id = $this->economically_backward;
+        $studentProfile = \common\models\StudentProfile::findByStudentId($student['id'],[
+            'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
+        ]);
+
+        $studentProfile->disadvantage_group_id = $this->disadvanteged_group;
+        $studentProfile->mother_tongue_id = $this->mother_tongue;
+        $studentProfile->nationality_id = $this->nationality;
+        $studentProfile->religion_id = $this->religion;
+        $studentProfile->father_edu_qualification_id = $this->father_qualification;
+        $studentProfile->mother_edu_qualification_id = $this->father_qualification;
+        $studentProfile->residence_place_id = $this->residence_place;
+        $studentProfile->geographical_area_id = $this->geographical_area;
+        $studentProfile->employment_id = $this->employment;
+        $studentProfile->extra_curricular_id = $this->extra_curricular;
+        $studentProfile->annual_family_income_id = $this->family_income;
+        $studentProfile->economically_backward_class_id = $this->economically_backward;
         if (Yii::$app->student->identity->form_step < 2) {
             $student->form_step = 2;
         }
-        $student->save();
+        if($student->save()){
+            $studentProfile->save();
+        }
     }
 
     public function loadOptionalDetail($guid = NULL)
@@ -1408,18 +1426,20 @@ class ObeRegistrationForm extends \yii\base\Model
             throw new \components\exceptions\AppException('Invalid guid');
         }
 
-        $this->disadvanteged_group = $student['disadvantage_group_id'];
-        $this->mother_tongue = $student['mother_tongue_id'];
-        $this->nationality = $student['nationality_id'];
-        $this->religion = $student['religion_id'];
-        $this->father_qualification = $student['father_educational_qualification_id'];
-        $this->mother_qualification = $student['mother_educational_qualification_id'];
-        $this->residence_place = $student['residence_place_id'];
-        $this->geographical_area = $student['geographical_area_id'];
-        $this->employment = $student['employment_id'];
-        $this->extra_curricular = $student['extra_curricular_id'];
-        $this->family_income = $student['annual_family_income_id'];
-        $this->economically_backward = $student['economically_backward_class_id'];
+        $studentProfile = \common\models\StudentProfile::findByStudentId($student['id']);
+
+        $this->disadvanteged_group = isset($studentProfile['disadvantage_group_id']) ? $studentProfile['disadvantage_group_id'] : null;
+        $this->mother_tongue = isset($studentProfile['mother_tongue_id']) ? $studentProfile['mother_tongue_id'] : null;
+        $this->nationality = isset($studentProfile['nationality_id']) ? $studentProfile['nationality_id'] : null;
+        $this->religion = isset($studentProfile['religion_id']) ? $studentProfile['religion_id'] : null;
+        $this->father_qualification = isset($studentProfile['father_edu_qualification_id']) ? $studentProfile['father_edu_qualification_id'] : null;
+        $this->mother_qualification = isset($studentProfile['mother_edu_qualification_id']) ? $studentProfile['mother_edu_qualification_id'] : null;
+        $this->residence_place = isset($studentProfile['residence_place_id']) ? $studentProfile['residence_place_id'] : null;
+        $this->geographical_area = isset($studentProfile['geographical_area_id']) ? $studentProfile['geographical_area_id'] : null;
+        $this->employment = isset($studentProfile['employment_id']) ? $studentProfile['employment_id'] : null;
+        $this->extra_curricular = isset($studentProfile['extra_curricular_id']) ? $studentProfile['extra_curricular_id'] : null;
+        $this->family_income = isset($studentProfile['annual_family_income_id']) ? $studentProfile['annual_family_income_id'] : null;
+        $this->economically_backward = isset($studentProfile['economically_backward_class_id']) ? $studentProfile['economically_backward_class_id'] : null;
     }
 
     public function loadSubjectDetail($guid = NULL)

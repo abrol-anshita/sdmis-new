@@ -5,12 +5,16 @@ use common\models\caching\ModelCache;
 $listTypeModel = common\models\ListType::find()->asArray()->all();
 $list = yii\helpers\ArrayHelper::map($listTypeModel, 'id', 'name');
 
-if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
-  $studentProfile = \common\models\StudentProfile::findByStudentId($model->id, [
-      'isNotNullAgniveerBatchId' => true,
-      'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
-  ]);
-}
+$studentProfile = \common\models\StudentProfile::findByStudentId($model->id, [
+  'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+]);
+
+// if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
+//   $studentProfile = \common\models\StudentProfile::findByStudentId($model->id, [
+//       'isNotNullAgniveerBatchId' => true,
+//       'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+//   ]);
+// }
 ?>
 
 <div class="u-generic__box design2">
@@ -63,13 +67,13 @@ if($model->is_special_category == Student::SPECIAL_CATEGORY_AGNIVEER_ID_ARMY){
         <li class="adm-c-readOnly__screen__container__list">
           <div class="field-label">Father's Qualification</div>
           <div class="field-value">
-            <?= isset($list[$model->father_educational_qualification_id]) ? $list[$model->father_educational_qualification_id] : $model->father_educational_qualification_id ?>
+            <?= isset($list[$studentProfile->father_edu_qualification_id]) ? $list[$studentProfile->father_edu_qualification_id] : $studentProfile->father_edu_qualification_id ?>
           </div>
         </li>
         <li class="adm-c-readOnly__screen__container__list">
           <div class="field-label">Mother's Qualification</div>
           <div class="field-value">
-            <?= isset($list[$model->mother_educational_qualification_id]) ? $list[$model->mother_educational_qualification_id] : $model->mother_educational_qualification_id ?>
+            <?= isset($list[$studentProfile->mother_edu_qualification_id]) ? $list[$studentProfile->mother_edu_qualification_id] : $studentProfile->mother_edu_qualification_id ?>
           </div>
         </li>
         <li class="adm-c-readOnly__screen__container__list">

@@ -201,7 +201,7 @@ trait StudentTrait
                 'student.name',
                 'student.father_name',
                 'student.mother_name',
-                'student.guardian_name',
+                'student_profile.guardian_name',
                 'student.gender',
                 'medium.name AS mediumName',
                 'x_passing_year',
@@ -209,6 +209,7 @@ trait StudentTrait
                 'study_center.code AS studyCenterCode'
             ],
             'joinMedium' => 'innerJoin',
+            'joinStudentProfile' => 'innerJoin',
             'joinStudentSubject' => 'innerJoin',
             'joinStudyCenter' => 'leftJoin',
             'streamCode' => $streamCode,

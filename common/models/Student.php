@@ -197,6 +197,33 @@ class Student extends BaseStudent implements IdentityInterface
     // for student search model
     public $state_code;
     public $studentDocumentStatus;
+
+    // student profile attributes 
+    // for view data show etc 
+    public $guardian_name;
+    public $disadvantage_group_id;
+    public $mother_tongue_id;
+    public $nationality_id;
+    public $religion_id;
+    public $father_edu_qualification_id;
+    public $mother_edu_qualification_id;
+    public $residence_place_id;
+    public $geographical_area_id;
+    public $employment_id;
+    public $extra_curricular_id;
+    public $annual_family_income_id;
+    public $economically_backward_class_id;
+    public $is_books_sent;
+    public $is_books_received;
+    public $books_received_response_date;
+    public $publisher_download_date;
+    public $publishers_comments;
+    public $dispatch_date;
+    public $book_status;
+    public $post_office;
+    public $tracking_no;
+    public $is_nta;
+    public $nta_application_no;
     
     /**
      * @inheritdoc
@@ -580,6 +607,10 @@ class Student extends BaseStudent implements IdentityInterface
 
         if (!empty($params['parentChildId'])) {
             $modelAQ->andWhere($tableName . '.parent_child_id =:parentChildId', [':parentChildId' => $params['parentChildId']]);
+        }
+
+        if (isset($params['joinStudentProfile']) && in_array($params['joinStudentProfile'], ['leftJoin', 'innerJoin','rightJoin'])) {
+            $modelAQ->{$params['joinStudentProfile']}('student_profile', 'student_profile.student_id = student.id');
         }
 
         if (isset($params['joinStudentStudyCenter'])) {
@@ -3128,6 +3159,7 @@ class Student extends BaseStudent implements IdentityInterface
         }
 
         $studentModel = new Student();
+        $studentProfileModel = new StudentProfile();
         $studentModel->stream_code = $studentData['streamCode'];
         $studentModel->block_code = $studentData['blockCode'];
         $studentModel->course_code = $studentData['courseCode'];
@@ -3150,7 +3182,7 @@ class Student extends BaseStudent implements IdentityInterface
         $studentModel->same_as_permanent_address = !empty($studentData['sameAsPermanentAddress']) ? $studentData['sameAsPermanentAddress'] : 0;
         $studentModel->persuing_pilot_licence = !empty($studentData['persuingPilotLicence']) ? $studentData['persuingPilotLicence'] : 0;
         $studentModel->is_toc = !empty($studentData['isToc']) ? $studentData['isToc'] : 0;
-        $studentModel->is_books_sent = !empty($studentData['isBooksSent']) ? $studentData['isBooksSent'] : 0;
+        $studentProfileModel->is_books_sent = !empty($studentData['isBooksSent']) ? $studentData['isBooksSent'] : 0; // moved to student_profile
         $studentModel->is_army_ward = !empty($studentData['isArmyWard']) ? $studentData['isArmyWard'] : 0;
         $studentModel->is_email_verified = !empty($studentData['emailVerified']) ? $studentData['emailVerified'] : 0;
         $studentModel->is_mobile_verified = !empty($studentData['mobileVerified']) ? $studentData['mobileVerified'] : 0;
@@ -4748,6 +4780,8 @@ class Student extends BaseStudent implements IdentityInterface
             return false;
         }
 
+        $studentprofile = \common\models\StudentProfile::findByStudentId($student['id']);
+
         $list['studentData'] = [
             'name' => $student['name'],
             'fatherName' => $student['father_name'],
@@ -4756,9 +4790,9 @@ class Student extends BaseStudent implements IdentityInterface
             'enrollmentNo' => $student['enrollment_no'],
             'dob' => date('d-m-Y', strtotime($student['date_of_birth'])),
             'course' => Course::getNameByCode($student['course_code']),
-            'isBookSent' => $student['is_books_sent'],
-            'bookStatus' => $student['book_status'],
-            'trackingNo' => $student['tracking_no']
+            'isBookSent' => isset($studentprofile['is_books_sent']) ? $studentprofile['is_books_sent'] : '',
+            'bookStatus' => isset($studentprofile['book_status'])   ? $studentprofile['book_status']   : '',
+            'trackingNo' => isset($studentprofile['tracking_no'])   ? $studentprofile['tracking_no']   : ''
         ];
 
         $studentSubject = StudentSubject::getStudentSubject($student['id']);

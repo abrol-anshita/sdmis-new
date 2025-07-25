@@ -4,6 +4,7 @@ namespace frontend\modules\admin\models;
 
 use Yii;
 use common\models\Student;
+use common\models\StudentProfile;
 use common\models\caching\ModelCache;
 
 /**
@@ -48,18 +49,21 @@ class StudentBooksForm extends \yii\base\Model
         try {
 
             if ($id > 0) {
-                $model = Student::find()
-                        ->where('id=:id', [':id' => $id])
-                        ->andWhere('guid=:guid', [':guid' => $guid])
-                        ->one();
+                // $model = Student::find()
+                //         ->where('id=:id', [':id' => $id])
+                //         ->andWhere('guid=:guid', [':guid' => $guid])
+                //         ->one();
+                $profileModel = StudentProfile::find()
+                    ->where('student_id=:id', [':id' => $id])
+                    ->one();
             }
 
-            $model->attributes = $this->attributes;
+            $profileModel->attributes = $this->attributes;
             //echo '<pre>'; print_r($this->attributes);die;
-            $model->dispatch_date = date('Y-m-d', strtotime($model->dispatch_date));
+            $profileModel->dispatch_date = date('Y-m-d', strtotime($profileModel->dispatch_date));
 
-            if (!$model->save()) {
-                $this->addErrors($model->getErrors());
+            if (!$profileModel->save()) {
+                $this->addErrors($profileModel->getErrors());
                 $transaction->rollBack();
                 return false;
             }
@@ -81,7 +85,8 @@ class StudentBooksForm extends \yii\base\Model
 
         $params = [];
         $params['resultFormat'] = ModelCache::RETURN_TYPE_OBJECT;
-        $studentData = Student::findByGuid($guid, $params);;
+        $student = Student::findByGuid(['guid' => $guid]);
+        $studentData = StudentProfile::findById($student['id'], $params);
         
         $model->id = $studentData->id;
         $model->guid = $studentData->guid;

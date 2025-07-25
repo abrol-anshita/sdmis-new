@@ -25,6 +25,8 @@ class BasicDetailForm extends \yii\base\Model
     public $guardian_name;
     public $social_class_id;
     public $disadvantage_group_id;
+
+    private $studentProfileModelAttributes = [];
     
     /**
      * @inheritdoc
@@ -41,6 +43,15 @@ class BasicDetailForm extends \yii\base\Model
             [['father_name'], 'compare', 'compareAttribute' => 'mother_name', 'operator' => '!=', 'message' => 'Father\'s name should not exactly match with Mother\'s Name.'],
             
         ];
+    }
+
+    public function studentProfileAttributes()
+    {
+        $this->studentProfileModelAttributes = [
+            'disadvantage_group_id',
+            'guardian_name',
+        ];
+        return $this->studentProfileModelAttributes;
     }
 
     public function save()
@@ -63,6 +74,22 @@ class BasicDetailForm extends \yii\base\Model
             $updateAttrs = array_keys($attributes);
             if (!$model->save(TRUE, $updateAttrs)) {
                 return FALSE;
+            }
+
+             $studentProfileModel = \common\models\StudentProfile::findByStudentId($model->id, [
+                'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT,
+            ]);
+            if ($studentProfileModel === null) {
+                throw new \components\exceptions\AppException("Oops! You are trying to access data of this student doesn't exist or deleted.");
+            }
+
+            foreach ($this->studentProfileAttributes() as $attr) {
+                $studentProfileModel->{$attr} = $this->{$attr};
+            }
+
+            if (!$studentProfileModel->save(true, $this->studentProfileAttributes())) {
+                $this->addErrors($studentProfileModel->getErrors());
+                return false;
             }
 
             $transaction->commit();

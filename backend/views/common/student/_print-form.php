@@ -29,6 +29,7 @@
         }
     </style>
 </head>
+<?php $studentProfile = \common\models\StudentProfile::findByStudentId($student->id);?>
 <body>
     <table width="100%" cellpadding="0" cellspacing="0">
         <tr>
@@ -99,9 +100,9 @@
                                                         <tr>
                                                             <td><strong>Mother's Name</strong> <span>: <?= strtoupper($student->mother_name); ?></span></td>
                                                         </tr>
-                                                        <?php if ($student->orphan_id != 117) { ?>
+                                                        <?php if ($studentProfile['orphan_id'] != 117) { ?>
                                                             <tr>
-                                                                <td><strong>Guardian's / Institution's Name</strong> <span>: <?= $student->guardian_name ? $student->guardian_name : 'N/A'; ?> </span></td>
+                                                                <td><strong>Guardian's / Institution's Name</strong> <span>: <?= $studentProfile['guardian_name'] ? $studentProfile['guardian_name'] : 'N/A'; ?> </span></td>
                                                             </tr>
                                                         <?php } ?>
                                                     </table></td>
@@ -234,7 +235,7 @@
                                                 <td><strong>Ex-serviceman</strong> <span>: <?= \common\models\ListType::getListTypeName($student->is_exserviceman); ?></span></td>
                                             </tr>
                                             <tr>
-                                                <td><strong>Orphan</strong> <span>: <?= \common\models\ListType::getListTypeName($student->orphan_id); ?></span></td>
+                                                <td><strong>Orphan</strong> <span>: <?= \common\models\ListType::getListTypeName($studentProfile['orphan_id']); ?></span></td>
                                                 <td><strong>Course Applied For</strong> <span>: <?= \common\models\Course::getNameByCode($student->course_code); ?></span></td>
                                                 <td><strong>Medium of Study</strong> <span>: <?= \common\models\Medium::getName($student->medium_code); ?></span></td>
                                             </tr>
@@ -292,29 +293,29 @@
                                         <tr>
                                             <td style=" border-bottom:solid 0.264583333mm #000000; padding:7px;"><table width="100%" cellpadding="0" cellspacing="0">
                                                     <tr>
-                                                        <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Optional Details</td>
+                                                        <td width="100%" style="background:#e3e4e4; padding:7px; font-size:14px; font-family:Arial, Helvetica, sans-serif; font-weight:bold;">Optional Details eeeee</td>
                                                     </tr>
                                                 </table>
                                                 <table width="100%" cellpadding="0" cellspacing="0" class="detailTable threeColumn">
-                                                    <tr>
-                                                        <td><strong>Disadvantaged Group</strong> <span>: <?= \common\models\ListType::getListTypeName($student->disadvantage_group_id); ?></span></td>
-                                                        <td><strong>Mother Tongue</strong> <span>: <?= \common\models\ListType::getListTypeName($student->mother_tongue_id); ?></span></td>
-                                                        <td><strong>Nationality</strong> <span>: <?= \common\models\ListType::getListTypeName($student->nationality_id); ?></span></td>
+                                                     <tr>
+                                                        <td><strong>Disadvantaged Group</strong> <span>: <?= isset($studentProfile['disadvantage_group_id']) ? \common\models\ListType::getListTypeName($studentProfile['disadvantage_group_id']) : ''; ?></span></td>
+                                                        <td><strong>Mother Tongue</strong> <span>: <?= isset($studentProfile['mother_tongue_id']) ? \common\models\ListType::getListTypeName($studentProfile['mother_tongue_id']) : ''; ?></span></td>
+                                                        <td><strong>Nationality</strong> <span>: <?= isset($studentProfile['nationality_id']) ? \common\models\ListType::getListTypeName($studentProfile['nationality_id']) : ''; ?></span></td>
                                                     </tr>
                                                     <tr>
-                                                        <td><strong>Religion</strong> <span>: <?= \common\models\ListType::getListTypeName($student->religion_id); ?></span></td>
-                                                        <td><strong>Father's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName($student->father_educational_qualification_id); ?></span></td>
-                                                        <td><strong>Mother's Edu. Qualification</strong> <span>: <?= \common\models\ListType::getListTypeName($student->mother_educational_qualification_id); ?></span></td>
+                                                        <td><strong>Religion</strong> <span>: <?= isset($studentProfile['religion_id']) ? \common\models\ListType::getListTypeName($studentProfile['religion_id']) : ''; ?></span></td>
+                                                        <td><strong>Father's Edu. Qualification</strong> <span>: <?= isset($studentProfile['father_edu_qualification_id']) ? \common\models\ListType::getListTypeName($studentProfile['father_edu_qualification_id']) : ''; ?></span></td>
+                                                        <td><strong>Mother's Edu. Qualification</strong> <span>: <?= isset($studentProfile['mother_edu_qualification_id']) ? \common\models\ListType::getListTypeName($studentProfile['mother_edu_qualification_id']) : ''; ?></span></td>
                                                     </tr>
                                                     <tr>
-                                                        <td><strong>Place of Residence</strong> <span>: <?= \common\models\ListType::getListTypeName($student->residence_place_id); ?></span></td>
-                                                        <td><strong>Your Geographical Area</strong> <span>: <?= \common\models\ListType::getListTypeName($student->geographical_area_id); ?></span></td>
-                                                        <td><strong>Employment</strong> <span>: <?= \common\models\ListType::getListTypeName($student->employment_id); ?></span></td>
+                                                        <td><strong>Place of Residence</strong> <span>: <?= isset($studentProfile['residence_place_id']) ? \common\models\ListType::getListTypeName($studentProfile['residence_place_id']) : ''; ?></span></td>
+                                                        <td><strong>Your Geographical Area</strong> <span>: <?= isset($studentProfile['geographical_area_id']) ? \common\models\ListType::getListTypeName($studentProfile['geographical_area_id']) : ''; ?></span></td>
+                                                        <td><strong>Employment</strong> <span>: <?= isset($studentProfile['employment_id']) ? \common\models\ListType::getListTypeName($studentProfile['employment_id']) : ''; ?></span></td>
                                                     </tr>
                                                     <tr>
-                                                        <td><strong>Extra Curricular</strong> <span>: <?= \common\models\ListType::getListTypeName($student->extra_curricular_id); ?></span></td>
-                                                        <td><strong>Annual Family Income</strong> <span>: <?= \common\models\ListType::getListTypeName($student->annual_family_income_id); ?></span></td>
-                                                        <td><strong>Economically Backward Class</strong> <span>: <?= \common\models\ListType::getListTypeName($student->economically_backward_class_id); ?></span></td>
+                                                        <td><strong>Extra Curricular</strong> <span>: <?= isset($studentProfile['extra_curricular_id']) ? \common\models\ListType::getListTypeName($studentProfile['extra_curricular_id']) : ''; ?></span></td>
+                                                        <td><strong>Annual Family Income</strong> <span>: <?= isset($studentProfile['annual_family_income_id']) ? \common\models\ListType::getListTypeName($studentProfile['annual_family_income_id']) : ''; ?></span></td>
+                                                        <td><strong>Economically Backward Class</strong> <span>: <?= isset($studentProfile['economically_backward_class_id']) ? \common\models\ListType::getListTypeName($studentProfile['economically_backward_class_id']) : ''; ?></span></td>
                                                     </tr>
                                                 </table></td>
                                         </tr>

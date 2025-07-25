@@ -149,10 +149,62 @@ class StudentSearch extends \common\models\Student
     {
 
         $query = Student::find()
+            ->innerJoin('student_profile', 'student_profile.student_id = student.id')
             ->where('student.is_deleted = :isDeleted', [':isDeleted' => \common\models\caching\ModelCache::IS_DELETED_NO]);
 
         if (isset($params['selectCols'])) {
-            $query->select($params['selectCols']);
+            $colsTemp = $params['selectCols'];
+            if(!empty($params['selectCols']) && is_array($params['selectCols'])) {
+
+                // student data that is shifted to student_profile table
+                $studentProfileArray = [
+                    'guardian_name',
+                    'disadvantage_group_id',
+                    'mother_tongue_id',
+                    'nationality_id',
+                    'religion_id',
+                    'father_edu_qualification_id',
+                    'mother_edu_qualification_id',
+                    'residence_place_id',
+                    'geographical_area_id',
+                    'employment_id',
+                    'extra_curricular_id',
+                    'annual_family_income_id',
+                    'economically_backward_class_id',
+                    'is_books_sent',
+                    'is_books_received',
+                    'books_received_response_date',
+                    'publisher_download_date',
+                    'publishers_comments',
+                    'dispatch_date',
+                    'book_status',
+                    'post_office',
+                    'tracking_no',
+                    'is_nta',
+                    'nta_application_no'
+                ];
+                $skippedCols = [
+                    'id'
+                ];
+                $cols = [];
+                foreach ($colsTemp as $value) {
+                    if(in_array($value, $skippedCols)) {
+                        continue;
+                    }
+                    if($value == 'father_educational_qualification_id') {
+                        $value = 'father_edu_qualification_id As father_educational_qualification_id';
+                    }
+                    if($value == 'mother_educational_qualification_id') {
+                        $value = 'mother_edu_qualification_id As father_educational_qualification_id';
+                    }
+                    if (in_array($value, $studentProfileArray)) {
+                        $cols[] = 'student_profile.' . $value; 
+                    } else {
+                        $cols[] = $value;
+                    }
+                }
+            }
+            $query->select($cols);
         }
         $this->load($params);
         $pageLimit = Yii::$app->params['paginationLimitStudent'];
@@ -168,25 +220,25 @@ class StudentSearch extends \common\models\Student
             ],
             'sort' => [
                 'attributes' => [
-                    'application_status',
-                    'religion_id',
-                    'created_on',
-                    'reference_no',
-                    'name',
-                    'father_name',
-                    'mother_name',
-                    'stream_code',
-                    'course_code',
-                    'medium_code',
-                    'enrollment_no',
-                    'email',
-                    'mobile_no',
-                    'state_code' => [
+                    'student.application_status',
+                    'student_profile.religion_id',
+                    'student.created_on',
+                    'student.reference_no',
+                    'student.name',
+                    'student.father_name',
+                    'student.mother_name',
+                    'student.stream_code',
+                    'student.course_code',
+                    'student.medium_code',
+                    'student.enrollment_no',
+                    'student.email',
+                    'student.mobile_no',
+                    'student.state_code' => [
                         'asc' => ['state.name' => SORT_ASC],
                         'desc' => ['state.name' => SORT_DESC],
                     ],
                 ],
-                'defaultOrder' => ['created_on' => SORT_DESC],
+                'defaultOrder' => ['student.created_on' => SORT_DESC],
             ]
         ]);
 
@@ -202,7 +254,7 @@ class StudentSearch extends \common\models\Student
             //            'student.state_code' => $this->state_code,
             'student.medium_code' => $this->medium_code,
             'student.existing_learner' => $this->is_existing_learner,
-            'student.is_books_sent' => $this->is_books_sent,
+            'student_profile.is_books_sent' => $this->is_books_sent,
             'student.pay_status' => $this->pay_status,
             'student.application_status' => $this->application_status,
             'student.mobile_no' => $this->mobile_no,
@@ -322,7 +374,7 @@ class StudentSearch extends \common\models\Student
             $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_TEJASVINI]);
         }
         if (!empty($this->religion_id)) {
-            $query->andWhere('student.religion_id = :isreligionId', [':isreligionId' => $this->religion_id]);
+            $query->andWhere('student_profile.religion_id = :isreligionId', [':isreligionId' => $this->religion_id]);
         }
         if (isset($this->is_toc) && $this->is_toc != null) {
             $query->andWhere('student.is_toc = :isToc', [':isToc' => $this->is_toc]);

@@ -1528,7 +1528,7 @@ class HomeController extends AppController
     public function actionReceiveResponse()
     {
         $model = new \frontend\models\ResponseForm;
-        $model->getStudent();
+        $model->getStudentProfile();
 
         if (Yii::$app->request->isPost) {
             if ($model->load(Yii::$app->request->post()) && $model->validate() && $model->save()) {
