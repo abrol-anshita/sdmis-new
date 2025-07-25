@@ -58,6 +58,8 @@ SummativeAssessmentController.Summary = (function($) {
     var attachEvents = function () {
         
         SummativeAssessmentController.getStudyCenterSubject();
+        AcademicYearController.fromDatePicker();
+        AcademicYearController.toDatePicker();
         
         $('#regionalCode').on('change',function(){
             var elem = $(this);

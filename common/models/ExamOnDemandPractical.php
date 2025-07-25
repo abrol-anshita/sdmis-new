@@ -132,6 +132,9 @@ class ExamOnDemandPractical extends BaseExamOnDemandPractical
 
     public static function getSummativeStudentList($subjectCode,$params = [])
     {
+        $confirmStartDateBefore15Days = date('Y-m-d', strtotime('-15 days'));
+        $yesterday = date('Y-m-d', strtotime('-1 days'));
+
         $columns = 'exam_on_demand.id as exam_on_demand_id,exam_on_demand.subject_code,'.
                     'subject.name as subject_name,student.enrollment_no, student.name, student.reference_no, student.stream_code,student.course_code,'.
                     'exam_on_demand.exam_center_code,student.regional_code,exam_on_demand.academic_year_code as exam_year,exam_on_demand.block_code as exam_block,regional.name as regional_name , exam_on_demand.confirm_date';
@@ -145,7 +148,9 @@ class ExamOnDemandPractical extends BaseExamOnDemandPractical
            'joinRegionalCenter' => TRUE,
            'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
            'orderBy' => ['student.enrollment_no' => SORT_ASC],
-           'resultCount' => \common\models\caching\ModelCache::RETURN_ALL
+           'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
+           'confirmFromDate' => $confirmStartDateBefore15Days,
+           'confirmToDate' => $yesterday
         ];
         $students = \common\models\ExamOnDemand::findBySubjectCode($subjectCode, \yii\helpers\ArrayHelper::merge($queryParams, $params));
         
