@@ -230,7 +230,7 @@ class AuthController extends AdminController
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
         }
         
-        throw new \components\exceptions\AppException('this report is closed for now');
+       // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = "public-report";
 
         $queryParams = Yii::$app->request->queryParams;
@@ -955,7 +955,7 @@ class AuthController extends AdminController
 
     public function actionEserviceReport()
     {
-        throw new \components\exceptions\AppException('this report is closed for now');
+       // throw new \components\exceptions\AppException('this report is closed for now');
         $this->layout = 'public-report';
         $model = new \common\models\report\StudentReports;
         $records = $model->searchEservice(Yii::$app->request->queryParams);
