@@ -245,8 +245,8 @@ trait MigrateStudentTrait
         $studentProfileModel->mother_tongue_id                        = $studentProfileExistingData->mother_tongue_id;
         $studentProfileModel->nationality_id                          = $studentProfileExistingData->nationality_id;
         $studentProfileModel->religion_id                             = $studentProfileExistingData->religion_id;
-        $studentProfileModel->father_educational_qualification_id     = $studentProfileExistingData->father_educational_qualification_id;
-        $studentProfileModel->mother_educational_qualification_id     = $studentProfileExistingData->mother_educational_qualification_id;
+        $studentProfileModel->father_edu_qualification_id     = $studentProfileExistingData->father_edu_qualification_id;
+        $studentProfileModel->mother_edu_qualification_id     = $studentProfileExistingData->mother_edu_qualification_id;
         $studentProfileModel->residence_place_id                      = $studentProfileExistingData->residence_place_id;
         $studentProfileModel->geographical_area_id                    = $studentProfileExistingData->geographical_area_id;
         $studentProfileModel->employment_id                           = $studentProfileExistingData->employment_id;
