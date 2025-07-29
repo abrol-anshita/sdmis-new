@@ -1,5 +1,6 @@
-<?php 
+<?php
 
+use common\models\Stream;
 use yii\helpers\Html;
 use yii\widgets\LinkPager;
 $attendanceTypes = ['Present' => 'Present','Absent' => 'Absent'];
@@ -20,12 +21,13 @@ $attendanceTypes = ['Present' => 'Present','Absent' => 'Absent'];
             <td width="10%" style="text-align:center; width:10%"><?= $record['confirm_date']  ?></td>
             <?php if($isEditable): ?>
                 <td width="15%" style="text-align:right;width:15%"><?= Html::input('number','summative_marks',($record['attendance_type'] == 'Absent') ? NULL : $record['practical_marks'],['id'=>'sumMarks-'.$record['id'],'class' => 'sum_marks update-award','min' => 0,'data-guid' => $record['guid'],'data-id' => $record['id'],'disabled' => ($record['attendance_type'] == 'Absent' || $freezeState == 1 ) ? True : False,'style'=> 'text-align:right;']) ?></td>
+                <td width="10%" style="text-align:center; width:10%" id="max-marks-<?=$record['id']?>"><?=(($record['stream_code']==Stream::STREAM_1CODE)?$record['practical_max_marks']:$record['practical_max_marks']*2)?></td>
                 <td width="15%" style="text-align:center; width:15%"><?= Html::dropDownList('attendance',$record['attendance_type'],$attendanceTypes,['id'=>'attendance-'.$record['id'],'class' => 'update-attendance','data-guid' => $record['guid'],'data-id' => $record['id'],'disabled' => ($freezeState == 1) ? True : False,'prompt' => 'Mark Attendance']) ?></td>
             <?php else: ?>
                 <td width="15%" style="text-align:right;width:15%"><?= ($record['attendance_type'] == 'Absent') ? ' ' : $record['summative_marks'] ?></td>
+                <td width="10%" style="text-align:center; width:10%" id="max-marks-<?=$record['id']?>"><?=(($record['stream_code']==Stream::STREAM_1CODE)?$record['practical_max_marks']:$record['practical_max_marks']*2)?></td>
                 <td width="15%" style="text-align:center; width:15%"><?= !empty($attendanceTypes[$record['attendance_type']]) ? $attendanceTypes[$record['attendance_type']] : ''; ?></td>
             <?php endif; ?>
-            
             
             
         </tr>

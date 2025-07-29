@@ -202,6 +202,8 @@ class Stream extends BaseStream
     public static function getOdeStream()
     {
         return [
+            self::STREAM_1CODE => 'Stream 1',
+            self::STREAM_2CODE => 'Stream 2',
             self::STREAM_3CODE => 'Stream 3',
             self::STREAM_4CODE => 'Stream 4'
         ];

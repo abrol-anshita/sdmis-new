@@ -175,6 +175,11 @@ SummativeAssessmentController.Summary = (function($) {
             var id = elem.data('id');
             var sumMarks = elem.val();
             var attendanceType = $('#attendance-'+id).val();
+            var maxMarks = $('#max-marks-'+id).text();
+            if(sumMarks > maxMarks) {
+                alert('Summative marks can not be greater than maximum marks');
+                return;
+            }
             var examinerId = $('#examiner-'+id).val();  
             
              saveSummativeRecord(guid,sumMarks,attendanceType,examinerId);
