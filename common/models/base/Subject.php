@@ -21,7 +21,7 @@ use Yii;
  * @property int|null $tma_max_marks
  * @property int|null $tma_min_marks
  * @property int|null $theory_max_marks
- * @property int|null $practical_max_marks
+ * @property float|null $practical_max_marks
  * @property int|null $is_iti_toc
  * @property int|null $is_toc
  * @property int|null $is_vocational
@@ -33,7 +33,7 @@ use Yii;
  * @property int|null $modified_on
  * @property int|null $modified_by
  *
- * @property ArchivePublicExamCentreChange[] $archivePublicExamCentreChanges
+ * @property ArchPublicExamCentreChange[] $archPublicExamCentreChanges
  * @property Course $courseCode
  * @property CourseExamGroupSubject[] $courseExamGroupSubjects
  * @property CourseGroupSubject[] $courseGroupSubjects
@@ -48,6 +48,7 @@ use Yii;
  * @property ExistingStudentSubject[] $existingStudentSubjects
  * @property ExistingStudent[] $existingStudents
  * @property LabPractical[] $labPracticals
+ * @property LogAwdStudentSubject[] $logAwdStudentSubjects
  * @property LogSubjectExpertAssignment[] $logSubjectExpertAssignments
  * @property Medium $mediumCode
  * @property User $modifiedBy
@@ -85,6 +86,8 @@ use Yii;
  */
 class Subject extends \yii\db\ActiveRecord
 {
+
+
     /**
      * {@inheritdoc}
      */
@@ -99,8 +102,12 @@ class Subject extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['trade_id', 'medium_code', 'tma_max_marks', 'tma_min_marks', 'theory_max_marks', 'practical_max_marks', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'default', 'value' => null],
+            [['is_deleted'], 'default', 'value' => 0],
+            [['is_active'], 'default', 'value' => 1],
             [['code', 'guid', 'course_code', 'name'], 'required'],
-            [['code', 'course_code', 'trade_id', 'is_practical', 'on_demand', 'is_language', 'medium_code', 'is_science', 'is_pilot', 'tma_max_marks', 'tma_min_marks', 'theory_max_marks', 'practical_max_marks', 'is_iti_toc', 'is_toc', 'is_vocational', 'is_agneevir', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['code', 'course_code', 'trade_id', 'is_practical', 'on_demand', 'is_language', 'medium_code', 'is_science', 'is_pilot', 'tma_max_marks', 'tma_min_marks', 'theory_max_marks', 'is_iti_toc', 'is_toc', 'is_vocational', 'is_agneevir', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by'], 'integer'],
+            [['practical_max_marks'], 'number'],
             [['guid'], 'string', 'max' => 40],
             [['name'], 'string', 'max' => 100],
             [['guid'], 'unique'],
@@ -149,13 +156,13 @@ class Subject extends \yii\db\ActiveRecord
     }
 
     /**
-     * Gets query for [[ArchivePublicExamCentreChanges]].
+     * Gets query for [[ArchPublicExamCentreChanges]].
      *
      * @return \yii\db\ActiveQuery
      */
-    public function getArchivePublicExamCentreChanges()
+    public function getArchPublicExamCentreChanges()
     {
-        return $this->hasMany(ArchivePublicExamCentreChange::class, ['subject_code' => 'code']);
+        return $this->hasMany(ArchPublicExamCentreChange::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -296,6 +303,16 @@ class Subject extends \yii\db\ActiveRecord
     public function getLabPracticals()
     {
         return $this->hasMany(LabPractical::class, ['subject_code' => 'code']);
+    }
+
+    /**
+     * Gets query for [[LogAwdStudentSubjects]].
+     *
+     * @return \yii\db\ActiveQuery
+     */
+    public function getLogAwdStudentSubjects()
+    {
+        return $this->hasMany(LogAwdStudentSubject::class, ['subject_code' => 'code']);
     }
 
     /**
@@ -637,4 +654,5 @@ class Subject extends \yii\db\ActiveRecord
     {
         return $this->hasMany(VideoGallery::class, ['subject_code' => 'code']);
     }
+
 }

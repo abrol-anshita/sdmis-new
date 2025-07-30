@@ -174,6 +174,10 @@ class ExamOnDemand extends BaseExamOnDemand
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student.id = exam_on_demand.student_id');
 
+            if (isset($params['streamCode'])) {
+                $modelAQ->andWhere('student.stream_code =:streamCode', [':streamCode' => $params['streamCode']]);
+            }
+
             if (isset($params['applicationStatus'])) {
                 $modelAQ->andWhere('student.application_status =:applicationStatus', [':applicationStatus' => $params['applicationStatus']]);
             }

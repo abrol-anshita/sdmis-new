@@ -119,8 +119,27 @@ class SummativeAssessmentController extends AdminController
                     return \components\Helper::outputJsonResponse(['success' => 0, 'errors' => 'Invalid guid']);
                 }
                 $summativeModel = ExamOnDemandPractical::findByGuid($postData['guid'],['resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT]);
+                
                 if($summativeModel == NULL){
                     throw new \components\exceptions\AppException(Yii::t('app', 'Invalid Student'));
+                }
+
+                $streamSubjectMarks = ExamOnDemand::findById($summativeModel->exam_on_demand_id, [
+                    'selectCols' => ['student.stream_code', 'subject.practical_max_marks'],
+                    'joinStudent' => 'innerJoin',
+                    'joinSubject' => 'innerJoin'
+                ]);
+                
+                if ($streamSubjectMarks == NULL){
+                    throw new \components\exceptions\AppException(Yii::t('app', 'Invalid Exam On Demand Value'));
+                }
+                $maxMarks = $streamSubjectMarks['practical_max_marks'] * 2;
+                if ($streamSubjectMarks['stream_code'] == Stream::STREAM_1CODE) {
+                    $maxMarks = $streamSubjectMarks['practical_max_marks'];
+                }
+                if ($postData['sumMarks'] > $maxMarks)
+                {
+                    throw new \components\exceptions\AppException(Yii::t('app', 'Summative marks can not be greater than maximum practical marks.'));
                 }
                 $success = 1;
                 $summativeModel->modified_by = \Yii::$app->user->id;

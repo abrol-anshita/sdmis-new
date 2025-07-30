@@ -93,6 +93,7 @@ class SummativeAssessmentSearch extends Model
 
             $queryParams['academicYearCode'] = empty($this->exam_year) ? $activeBlockDate['academic_year_code'] : $this->exam_year;
             $queryParams['blockCode'] = empty($this->exam_block) ? $activeBlockDate['block_code']: $this->exam_block;
+            $queryParams['subjectIsPractical'] = 1;
 
             //Pagination
             $students = ExamOnDemandPractical::getSummativeStudentList($this->subject_code,\yii\helpers\ArrayHelper::merge($queryParams,['pagination' => TRUE]));
@@ -102,6 +103,7 @@ class SummativeAssessmentSearch extends Model
 
             $query = ExamOnDemandPractical::getSummativeStudentList($this->subject_code, \yii\helpers\ArrayHelper::merge($queryParams,$extraParams));
             $studentData= ExamOnDemandPractical::addSummativeData($query,$queryParams); 
+            // echo'<pre>'; print_r($studentData);die;
             $studentData['headerData']['assessment_centre_id'] = $this->study_centre_id;
 
             return [

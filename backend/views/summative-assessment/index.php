@@ -39,6 +39,7 @@ $this->params['breadcrumbMenu'][] = ['label' => 'Search', 'icon' => 'fa fa-searc
                                         <th width="15%" style="text-align:center; font-weight:bold; width:15%">EXAM DATE</th>
                                         <!-- <th width="15%" style="text-align:center; font-weight:bold; width:15%">EXAMINER</th> -->
                                         <th width="15%" style="text-align:center; font-weight:bold; width:15%">SUMMATIVE MARKS</th>
+                                        <th width="15%" style="text-align:center; font-weight:bold; width:15%">MAXIMUM MARKS</th>
                                         <th width="15%" style="text-align:center; font-weight:bold; width:15%">ATTENDANCE</th>
                                     </tr>
                                 </thead>
