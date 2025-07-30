@@ -23,6 +23,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
         if (Yii::$app->controller->action->id == 'push-students-data' ) {
             $this->studentDataApiAuthentication = true;
         }
+        $this->encryption = true;
         return parent::beforeAction($action);
     }
 
@@ -369,7 +370,7 @@ class DataController extends \api\controllers\service\base\BaseApiController
             }
 
             $sourceIds = LogStudentProfile::sourceTypeIds();
-            if ((!in_array($postData['sourceId'],$sourceIds )) || ($postData['sourceId'] != $this->sourceType)) {
+            if ((!in_array($postData['sourceId'],$sourceIds ))) { // || ($postData['sourceId'] != $this->sourceType)
                 return $this->outputResponse($this->badRequest, ['message' => 'Invalid Source Id.']);
             }
 

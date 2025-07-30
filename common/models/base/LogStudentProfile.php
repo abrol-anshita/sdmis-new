@@ -9,7 +9,7 @@ use Yii;
  *
  * @property int $id
  * @property string $source_type
- * @property int $tejasvini_id
+ * @property int|null $tejasvini_id
  * @property int|null $iti_roll_no
  * @property int|null $student_id
  * @property string|null $application_no
@@ -22,7 +22,7 @@ use Yii;
  * @property string|null $father_name
  * @property string|null $mother_name
  * @property string|null $postal_address
- * @property int $pin_code
+ * @property int|null $pin_code
  * @property string|null $email
  * @property int|null $mobile_no
  * @property string|null $aadhar_number
@@ -61,8 +61,7 @@ use Yii;
  * @property string|null $address_proof_url
  * @property string|null $error
  * @property int $status
- * @property string $recieved_data
- * @property int|null $tp_id
+ * @property string|null $recieved_data
  * @property string|null $first_step_response
  * @property string|null $second_step_response
  * @property int|null $modified_by
@@ -74,6 +73,8 @@ use Yii;
  */
 class LogStudentProfile extends \yii\db\ActiveRecord
 {
+
+
     /**
      * {@inheritdoc}
      */
@@ -88,9 +89,11 @@ class LogStudentProfile extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['source_type', 'tejasvini_id', 'pin_code', 'recieved_data'], 'required'],
-            [['tejasvini_id', 'iti_roll_no', 'student_id', 'stream_block', 'course_name', 'pin_code', 'mobile_no', 'pa_pin_code', 'status', 'tp_id', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
-            [['date_of_birth'], 'safe'],
+            [['tejasvini_id', 'iti_roll_no', 'application_no', 'reference_no', 'enrollment_no', 'stream_block', 'course_name', 'allocated_study_centre', 'student_name', 'father_name', 'mother_name', 'postal_address', 'pin_code', 'email', 'mobile_no', 'aadhar_number', 'permanent_address', 'pa_pin_code', 'date_of_birth', 'gender', 'category', 'social_category', 'disability', 'disability_description', 'medium_of_study', 'nationality', 'religious', 'mother_tongue', 'geographical_area', 'extra_curricular', 'identity_no', 'identity_type', 'economical_backward_class', 'previous_qualification', 'previous_qualification_status', 'part_admission', 'dual_enrollment', 'study_centre_preference_1', 'study_centre_preference_2', 'study_centre_preference_3', 'family_income_per_year', 'father_educational_qualification', 'mother_educational_qualification', 'rural_urban', 'nios_subject', 'photo_url', 'signature_url', 'dob_proof_url', 'address_proof_url', 'error', 'recieved_data', 'first_step_response', 'second_step_response', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'default', 'value' => null],
+            [['status'], 'default', 'value' => 0],
+            [['source_type'], 'required'],
+            [['tejasvini_id', 'iti_roll_no', 'student_id', 'stream_block', 'course_name', 'pin_code', 'mobile_no', 'pa_pin_code', 'status', 'modified_by', 'created_by', 'modified_on', 'created_on'], 'integer'],
+            [['date_of_birth', 'nios_subject', 'recieved_data'], 'safe'],
             [['source_type'], 'string', 'max' => 16],
             [['application_no', 'reference_no', 'enrollment_no', 'aadhar_number'], 'string', 'max' => 12],
             [['allocated_study_centre', 'study_centre_preference_1', 'study_centre_preference_2', 'study_centre_preference_3'], 'string', 'max' => 7],
@@ -100,7 +103,6 @@ class LogStudentProfile extends \yii\db\ActiveRecord
             [['category', 'nationality', 'previous_qualification_status', 'dual_enrollment'], 'string', 'max' => 64],
             [['religious', 'mother_tongue'], 'string', 'max' => 32],
             [['previous_qualification'], 'string', 'max' => 128],
-            [['nios_subject', 'recieved_data'], 'string', 'max' => 500],
             [['error', 'first_step_response', 'second_step_response'], 'string', 'max' => 2048],
             [['student_id'], 'exist', 'skipOnError' => true, 'targetClass' => Student::class, 'targetAttribute' => ['student_id' => 'id']],
         ];
@@ -167,7 +169,6 @@ class LogStudentProfile extends \yii\db\ActiveRecord
             'error' => 'Error',
             'status' => 'Status',
             'recieved_data' => 'Recieved Data',
-            'tp_id' => 'Tp ID',
             'first_step_response' => 'First Step Response',
             'second_step_response' => 'Second Step Response',
             'modified_by' => 'Modified By',
@@ -186,4 +187,5 @@ class LogStudentProfile extends \yii\db\ActiveRecord
     {
         return $this->hasOne(Student::class, ['id' => 'student_id']);
     }
+
 }
