@@ -23,7 +23,6 @@ use common\models\LogUnmask;
 use common\models\User;
 use common\models\LogAwdStudentSubject;
 use common\models\StudentDocument;
-
 /**
  * Description of StudentController
  *
@@ -2347,10 +2346,10 @@ class StudentController extends \backend\controllers\AdminController
         }
         $students = explode(',', $postParams['students']);
         if (is_array($students) && count($students) > 0) {
-            $studentModels = Student::findByKeys(['selectCols' => ['id', 'academic_year_code', 'block_code', 'admission_type', 'pay_status'], 'inIds' => $students, 'resultCount' => ModelCache::RETURN_ALL]);
+            $studentModels = Student::findByKeys(['selectCols' => ['id', 'academic_year_code', 'block_code', 'admission_type', 'pay_status', 'form_step'], 'inIds' => $students, 'resultCount' => ModelCache::RETURN_ALL]);
             // echo '<pre>'; print_r($studentModels);die;
             foreach ($studentModels as $studentModel) {
-                if ($studentModel['pay_status'] != 1) {
+                if ($studentModel['pay_status'] != 1 && $studentModel['form_step'] >= \ai\models\form\RegistrationForm::FORM_STEP_6) {
                     if ($studentModel['admission_type'] == Student::ADMISSION_TYPE_DOMESTIC) {
                         \common\models\StudentFee::calculateStudentFees($studentModel['id']);
                     } elseif ($studentModel['admission_type'] == Student::ADMISSION_TYPE_FOREIGN) {
