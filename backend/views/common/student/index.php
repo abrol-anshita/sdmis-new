@@ -253,7 +253,7 @@
                                     ]),
                                 ],
                                         [
-                                    'attribute' => 'is_books_sent',
+                                    'attribute' => 'student.is_books_sent',
                                     'label' => 'Book Status',
                                     'format' => 'raw',
                                     'filter' => false,
@@ -267,7 +267,7 @@
                                     },
                                 ],
                                 [
-                                    'attribute' => 'application_status',
+                                    'attribute' => 'student.application_status',
                                     'label' => 'Adm. Status',
                                     'format' => 'raw',
                                     'filter' => false,
@@ -299,7 +299,7 @@
                                     },
                                 ],
                                 [
-                                    'attribute' => 'created_on',
+                                    'attribute' => 'student.created_on',
                                     'label' => 'Date',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
@@ -340,13 +340,13 @@
                                 // ],
                                 
                                 [
-                                    'attribute' => 'reference_no',
+                                    'attribute' => 'student.reference_no',
                                     'label' => 'Reference No',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                 ],
                                 [
-                                    'attribute' => 'name',
+                                    'attribute' => 'student.name',
                                     'filter' => false,
                                     'format' => 'raw', 
                                     'sortLinkOptions' => ['class' => 'sort'],
@@ -355,7 +355,7 @@
                                     }
                                 ],
                                 [
-                                    'attribute' => 'father_name',
+                                    'attribute' => 'student.father_name',
                                     'label' => 'Father Name',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
@@ -364,7 +364,7 @@
                                     }
                                 ],
                                 [
-                                    'attribute' => 'stream_code',
+                                    'attribute' => 'student.stream_code',
                                     'label' => 'Stream',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
@@ -373,7 +373,7 @@
                                     }
                                 ],
                                 [
-                                    'attribute' => 'course_code',
+                                    'attribute' => 'student.course_code',
                                     'label' => 'Course',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
@@ -383,7 +383,7 @@
                                 ],
                                 
                                 [
-                                    'attribute' => 'state_code',
+                                    'attribute' => 'student.state_code',
                                     'label' => 'State',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
@@ -392,7 +392,7 @@
                                     }
                                 ],
                                 [
-                                    'attribute' => 'religion_id',
+                                    'attribute' => 'student_profile.religion_id',
                                     'label' => 'Religion',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
@@ -402,7 +402,7 @@
                                 ],
                                 
                                 [
-                                    'attribute' => 'medium_code',
+                                    'attribute' => 'student.medium_code',
                                     'label' => 'Medium',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
@@ -411,13 +411,13 @@
                                     }
                                 ],
                                 [
-                                    'attribute' => 'enrollment_no',
+                                    'attribute' => 'student.enrollment_no',
                                     'label' => 'Enrollment',
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                 ],
                                 [
-                                    'attribute' => 'email',
+                                    'attribute' => 'student.email',
                                     'filter' => false,
                                     'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
@@ -426,7 +426,7 @@
                                     },
                                 ],
                                 [
-                                    'attribute' => 'mobile_no',
+                                    'attribute' => 'student.mobile_no',
                                     'filter' => false,
                                     'visible' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasAdminViewRole()),
                                     'sortLinkOptions' => ['class' => 'sort'],
