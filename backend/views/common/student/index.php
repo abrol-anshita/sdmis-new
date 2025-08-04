@@ -340,10 +340,10 @@
                                 // ],
                                 
                                 [
-                                    'attribute' => 'student.reference_no',
+                                    'attribute' => 'reference_no',
                                     'label' => 'Reference No',
                                     'filter' => false,
-                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'sortLinkOptions' => ['class' => 'sort']
                                 ],
                                 [
                                     'attribute' => 'student.name',
@@ -388,6 +388,7 @@
                                     'filter' => false,
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function ($model) use($stateData) {
+                                        echo $model->state_code;
                                         return isset( $stateData[$model->state_code]['name'] ) ? $stateData[$model->state_code]['name'] : '';
                                     }
                                 ],
@@ -411,10 +412,10 @@
                                     }
                                 ],
                                 [
-                                    'attribute' => 'student.enrollment_no',
+                                    'attribute' => 'enrollment_no',
                                     'label' => 'Enrollment',
                                     'filter' => false,
-                                    'sortLinkOptions' => ['class' => 'sort'],
+                                    'sortLinkOptions' => ['class' => 'sort']
                                 ],
                                 [
                                     'attribute' => 'student.email',
