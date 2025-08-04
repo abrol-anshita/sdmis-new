@@ -1914,7 +1914,7 @@ class Student extends BaseStudent implements IdentityInterface
         else {
             $payStatus = $student['pay_status'];
             $applicationStatus = $student['application_status'];
-            $submissionStatus =  $student['form_step'];
+            $submissionStatus =  $student['form_step'] ?? '';
         }
         if ($payStatus == 0 && $submissionStatus != Student::FORM_STEP_FINAL_SUBMITTED) {
             return 'Submission Pending';
