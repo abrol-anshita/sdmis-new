@@ -910,6 +910,11 @@ class AdminSidebarWidget extends Widget
                 'url' => Url::toRoute(['/modules/regional/index']),
                 'name' => 'Summary',
             ];
+            $this->menu['unpaid'] = [
+                'icon' => 'fas fa-tv',
+                'url' => Url::toRoute(['/student/unpaid']),
+                'name' => 'Unpaid',
+            ];
             $this->menu['public-exam-attendance'] = [
                 'icon' => 'fa fa-list',
                 'url' => Url::toRoute(['/modules/regional/public-exam-center']),
