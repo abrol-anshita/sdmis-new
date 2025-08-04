@@ -246,7 +246,7 @@ return [
     'awardEntryAgniveer' => [
         'entry' => [
             'startDate' => '2025-06-26',
-            'endDate' => '2025-07-27',
+            'endDate' => '2025-08-31',
         ],
     ],
     'nilp-ullas' => [
