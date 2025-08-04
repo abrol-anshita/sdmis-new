@@ -7,6 +7,7 @@
    use common\models\search\StudentSearch;
    use common\models\StudentDocument;
 
+   $actionUrl = Yii::$app->controller->id . '/' . Yii::$app->controller->action->id;
    $studyCenterIsNodal = (isset($isNodal)) ? true : false;
    Yii::$app->session->set('backUrl', Url::current([], TRUE));
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
