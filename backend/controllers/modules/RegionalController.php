@@ -3,12 +3,13 @@
 namespace backend\controllers\modules;
 use common\models\AuthItem;
 use Yii;
+use backend\controllers\common\StudentController;
 /**
  * Description of RegionalController
  *
  * @author Pawan Kumar
  */
-class RegionalController extends \backend\controllers\AdminController
+class RegionalController extends StudentController
 {
 
     private $regionalCenterCode;
@@ -214,6 +215,15 @@ class RegionalController extends \backend\controllers\AdminController
             return \components\Helper::outputJsonResponse(['success' => $success, 'template' => $htmlTemplate]);
         }
     }
-
+    public function actionUnpaid() {
+        if (!Yii::$app->user->can(AuthItem::UNPAID_STUDENT)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.request'));
+        }
+        if (!Yii::$app->user->hasRegionalCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $this->unpaid = true;
+        return Yii::$app->runAction('common/student/index');
+    }
     
 }

@@ -912,7 +912,7 @@ class AdminSidebarWidget extends Widget
             ];
             $this->menu['unpaid'] = [
                 'icon' => 'fas fa-tv',
-                'url' => Url::toRoute(['/student/unpaid']),
+                'url' => Url::toRoute(['/modules/regional/unpaid']),
                 'name' => 'Unpaid',
             ];
             $this->menu['public-exam-attendance'] = [
