@@ -209,10 +209,10 @@ $form = ActiveForm::begin([
                                 <span class="is__review-section__list--field">Previous Qualification Status</span>
                                 <span class="is__review-section__list--detail"><?= !empty($studentModel->previous_qualification_status) ? 'Passed' : 'Failed/Compartment' ; ?></span>
                             </li> 
-                            <li class="third">
+                            <!--<li class="third">
                                 <span class="is__review-section__list--field">Are You Applying Under Part Admission or Dual Enrollment</span>
-                                <span class="is__review-section__list--detail"><?= $studentModel->part_admission == Student::IS_PART_ADMISSION_YES ? 'Yes' : 'No'; ?></span>
-                            </li>
+                                <span class="is__review-section__list--detail"><?php //$studentModel->part_admission == Student::IS_PART_ADMISSION_YES ? 'Yes' : 'No'; ?></span>
+                            </li>-->
                             <?php if ($studentModel->course_code == \common\models\Course::SENIOR_SECONDARY) { ?>
                                 <li class="third">
                                     <span class="is__review-section__list--field">Persuing Pilot Licence</span>
