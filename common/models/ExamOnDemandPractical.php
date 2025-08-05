@@ -132,7 +132,7 @@ class ExamOnDemandPractical extends BaseExamOnDemandPractical
 
     public static function getSummativeStudentList($subjectCode,$params = [])
     {
-        $confirmStartDateBefore15Days = date('Y-m-d', strtotime('-15 days'));
+        $confirmStartDateBefore15Days = date('Y-m-d', strtotime('-25 days')); // 15 to 25 as per Naveen sir
         $yesterday = date('Y-m-d', strtotime('-1 days'));
 
         $columns = 'exam_on_demand.id as exam_on_demand_id,exam_on_demand.subject_code,'.

@@ -176,7 +176,7 @@ SummativeAssessmentController.Summary = (function($) {
             var sumMarks = elem.val();
             var attendanceType = $('#attendance-'+id).val();
             var maxMarks = $('#max-marks-'+id).text();
-            if(sumMarks > maxMarks) {
+            if(Number(sumMarks) > Number(maxMarks)) {
                 alert('Summative marks can not be greater than maximum marks');
                 return;
             }
