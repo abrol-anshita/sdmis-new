@@ -7,7 +7,7 @@
    use common\models\search\StudentSearch;
    use common\models\StudentDocument;
 
-   //$actionUrl = Yii::$app->controller->id . '/' . Yii::$app->controller->action->id;
+   $actionUrl = Yii::$app->controller->id . '/' . Yii::$app->controller->action->id;
    $studyCenterIsNodal = (isset($isNodal)) ? true : false;
    Yii::$app->session->set('backUrl', Url::current([], TRUE));
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
@@ -352,7 +352,7 @@
                                     'format' => 'raw', 
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) use($actionUrl){
-                                        return '<a target="_blank" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
+                                        return '<a href="'.yii\helpers\Url::toRoute(['view-details', 'guid' => $model->guid]).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
                                     }
                                 ],
                                 [
