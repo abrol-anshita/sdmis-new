@@ -1051,7 +1051,7 @@ class AuthController extends AdminController
             ->andWhere('regional_code is NOT NULL')
           //  ->andWhere(['mobile_no' => 9717087856])
                // ->andWhere(['is_special_category' => 15])
-            ->andWhere(['academic_year_code' => 2024, 'block_code' =>12])
+            ->andWhere(['academic_year_code' => 2025, 'block_code' =>11])
            // ->andWhere(['id' => 4749951])
               //  ->limit(50)
             //                        ->andWhere('regional_code = 105')
@@ -1059,7 +1059,7 @@ class AuthController extends AdminController
             //                ->orderBy(['stream_code' => SORT_ASC])
            ->asArray()->all();
              //  var_dump($students->createCommand()->getRawSql());die;
-               //var_dump(count($students));die;
+             // var_dump(count($students));die;
         foreach ($students as $value) {
             Student::generateReferenceNumberCopy($value['id']);
         }
