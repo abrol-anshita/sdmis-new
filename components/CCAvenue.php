@@ -17,11 +17,11 @@ class CCAvenue extends \yii\base\Component
 
     public $testingOnly = false; // for staging only 
 
-    
+
     public $url = "https://secure.ccavenue.com/transaction/transaction.do?command=initiateTransaction"; // payment request url 
-    
+
     // apiUrl Doc https://mars.ccavenue.com/downloads/Updated_API_Document.pdf
-    public $apiDetailsUrl = "https://api.ccavenue.com/apis/servlet/DoWebTran"; // status and other commands api
+    public $apiDetailsUrl = "https://api.ccavenue.com/apis/servlet/DoWebTrans?"; // status and other commands api
     private $apiDetailsResponse;
 
     public function __construct($config = [])
@@ -86,12 +86,12 @@ class CCAvenue extends \yii\base\Component
     public function get_parameter_string()
     {
         $merchant_data = '';
-        foreach ($this->defaultParameters as $key => $value){
-            $merchant_data.=$key.'='.$value.'&';
+        foreach ($this->defaultParameters as $key => $value) {
+            $merchant_data .= $key . '=' . $value . '&';
         }
 
-        return $this->encrypt($merchant_data,$this->workingKey);
-        
+        return $this->encrypt($merchant_data, $this->workingKey);
+
         // $message_text = '';
         // foreach ($this->defaultParameters as $p => $v) {
         //     $message_text .= $p . '=' . $v . '|';
@@ -107,19 +107,20 @@ class CCAvenue extends \yii\base\Component
         $rcvdString = $this->decrypt($encResponse);
         $decryptValues = explode('&', $rcvdString);
         $dataSize = sizeof($decryptValues);
-        for($i = 0; $i < $dataSize; $i++){
-            list($key,$value) = explode('=',$decryptValues[$i]);
+        for ($i = 0; $i < $dataSize; $i++) {
+            list($key, $value) = explode('=', $decryptValues[$i]);
             $responseArray[$key] = $value;
         }
         return $responseArray;
     }
 
-    public function processResponse($responseString){
+    public function processResponse($responseString)
+    {
         $responseArray = [];
         $decryptValues = explode('&', $responseString);
         $dataSize = sizeof($decryptValues);
-        for($i = 0; $i < $dataSize; $i++){
-            list($key,$value) = explode('=',$decryptValues[$i]);
+        for ($i = 0; $i < $dataSize; $i++) {
+            list($key, $value) = explode('=', $decryptValues[$i]);
             $responseArray[$key] = $value;
         }
         return $responseArray;
@@ -139,41 +140,33 @@ class CCAvenue extends \yii\base\Component
             "access_code" => $this->accessCode,
             "request_type" => "JSON",
             "command" => $command,
-            "order_no" => $transactionId,
+            // "order_no" => $transactionId,
             "version" => "1.2"
         ];
 
         $postQueryString = http_build_query($postParams);
-        
+
         $this->apiDetailsResponse = null;
         $this->apiRequest($this->apiDetailsUrl, $postQueryString, 'Check Status');
-        if($testing){
+        if ($testing) {
             return $this->apiDetailsResponse;
         }
-        if(!empty($this->apiDetailsResponse)){
+
+        if (!empty($this->apiDetailsResponse)) {
             try {
-                $response = json_decode($this->apiDetailsResponse,true);
-                // if(empty($response)){
-                //     return [
-                //         'success' => 111, // sending for debug
-                //         'response' => [
-                //             'status' => 1, // ccavenue status 1 is error
-                //             'error_message' => $response,
-                //             'error_code' => ''
-                //         ]
-                //     ];
-                //     // throw new exceptions\AppException("CCAVENUE Check Status Error - " . $ex->getMessage());
-                // }
-                if(isset($response['status'])){
+                $response = $this->processResponse($this->apiDetailsResponse);
+
+                if (isset($response['status'])) {
                     // status 0 is sent on success 
-                    if($response['status'] == 0){
+                    if ($response['status'] == 0) {
                         $encResponse = $response['enc_response'];
-                        $decryptResponse = $this->decrypt($encResponse);
+                        $decryptResponse = $this->decryptv2($encResponse);
+                        // print_r($decryptResponse);die;
                         return [
                             'success' => 1, // check api response status internally 
                             'response' => $decryptResponse
                         ];
-                    } elseif($response['status'] == 1) {
+                    } elseif ($response['status'] == 1) {
                         // status 1 is sent on failure 
                         return [
                             'success' => 0, // check api response status internally
@@ -210,6 +203,46 @@ class CCAvenue extends \yii\base\Component
         return $decryptedText;
     }
 
+    private function decryptv2($encryptedText)
+    { // Clean input
+        $encryptedText = trim($encryptedText);
+        $encryptedText = str_replace(' ', '', $encryptedText); // Remove any accidental spaces
+        $encryptedText = preg_replace('/[^0-9a-fA-F]/', '', $encryptedText); // Keep only hex characters
+
+        // Validate length
+        if (strlen($encryptedText) % 2 !== 0) {
+            throw new \Exception("Hex string has odd length. Decryption aborted.");
+        }
+
+        // Decode key
+        $key = $this->hextobin(md5($this->workingKey));
+
+        // 16-byte IV
+        $initVector = pack(
+            "C*", 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f
+        );
+
+        // Decode encrypted text
+        $binaryText = $this->hextobin($encryptedText);
+
+        // Decrypt
+        $decryptedText = openssl_decrypt(
+            $binaryText,
+            'AES-128-CBC',
+            $key,
+            OPENSSL_RAW_DATA,
+            $initVector
+        );
+
+        if ($decryptedText === false) {
+            throw new \Exception("Decryption failed. Check key, IV, or input format.");
+        }
+
+        $decryptedText = json_decode($decryptedText, true);
+
+        return $decryptedText;
+    }
+
     private function hextobin($hexString)
     {
         $length = strlen($hexString);
@@ -242,7 +275,8 @@ class CCAvenue extends \yii\base\Component
             curl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 0);
             curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, 0);
             $this->apiDetailsResponse = curl_exec($curl);
-            if($this->testingOnly){
+            // print_r($this->apiDetailsResponse); //die;
+            if ($this->testingOnly) {
                 $returnData['post'] = $postData;
                 $returnData['resp'] = $this->apiDetailsResponse;
                 $returnData['error'] = curl_getinfo($curl);
@@ -253,8 +287,7 @@ class CCAvenue extends \yii\base\Component
             }
 
             curl_close($curl);
-        }
-        catch (\Exception $ex) {
+        } catch (\Exception $ex) {
             throw new exceptions\AppException("CCAVENUE {$command} Request Error - " . $ex->getMessage());
         }
     }
