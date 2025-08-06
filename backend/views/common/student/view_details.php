@@ -388,7 +388,7 @@ $this->registerJs('CropController.crop();');
                             </div>
                         </li>
                         <?php 
-                        if($model->is_special_category != Student::SPECIAL_CATEGORY_OBE){
+                        if($model->stream_code != common\models\Stream::STREAM_5CODE){
                         ?>
                         <li class="adm-c-readOnly__screen__container__list">
                             <div class="field-label">Part Admission <br />
