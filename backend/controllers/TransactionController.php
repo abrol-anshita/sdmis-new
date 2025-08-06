@@ -42,6 +42,7 @@ class TransactionController extends AdminController
             if (Yii::$app->request->isPost) {
                 $txnId = Yii::$app->request->post('txnid');
                 $method = Yii::$app->request->post('method');
+                
                 $transactionModel = Transaction::findByTransactionId($txnId,[
                     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
                 ]);
@@ -85,6 +86,7 @@ class TransactionController extends AdminController
                     // check status api request
                     $responseData = $obj->checkStatus($txnId);
                     $this->updateCCAvenueTransaction($responseData,$transactionModel);
+                    $response = $responseData['response'];
                 } elseif($method == StudentFee::PAYMENT_MODE_BLEAP) {
                     $payu = new \components\PayuMoney(['paymentMethod' => $method]);
                     $payu->verifyPayment($txnId);
@@ -139,10 +141,6 @@ class TransactionController extends AdminController
             if($responseData['success'] == 1 && isset($responseData['response'])){
                 $response = $responseData['response'];
     
-                // $transactionModel = Transaction::findByTransactionId($response['txnid'], [
-                //     'resultFormat' => \common\models\caching\ModelCache::RETURN_TYPE_OBJECT
-                // ]);
-    
                 $transactionModel->is_processed = Transaction::IS_PROCESSED;
                 $transactionModel->response_amount = !empty($response['order_amt']) ? $response['order_amt'] : (
                     !empty($transactionModel->response_amount) ? $transactionModel->response_amount : null
@@ -151,7 +149,7 @@ class TransactionController extends AdminController
                     empty($transactionModel->gateway_id) ? null : $transactionModel->gateway_id
                 );
 
-                if ($response['order_status'] == Transaction::CCAVENUE_SUCCESS) {
+                if (in_array($response['order_status'], [Transaction::CCAVENUE_SUCCESS, Transaction::CCAVENUE_SHIPPED])) {
                     $transactionModel->status = Transaction::TYPE_STATUS_PAID;
                     $transactionModel->is_consumed = Transaction::IS_CONSUMED_YES;
                 } elseif (in_array($response['order_status'],Transaction::ccavenuePendingStatuses())) {

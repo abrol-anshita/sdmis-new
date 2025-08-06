@@ -44,6 +44,20 @@ $this->registerJs('ExamCenterController.calendar();');
                                         </ul>
                                     </div>    
                                 </div>
+                            <?php elseif (!empty($transaction) && $method == \common\models\Transaction::PAYMENT_TYPE_CCAVENUE): ?>
+                                <div class="is__review-container">
+                                    <div class="is__review-section">
+                                        <div class="is__review-section--title"><span class="text">Transaction Details</span></div> 
+                                        <ul class="is__review-section__list">
+                                            <?php foreach ($transaction as $transKey => $trans): ?>
+                                                <li>
+                                                    <span class="is__review-section__list--field"><?= $transKey ?> </span>
+                                                    <span class="is__review-section__list--detail"><?php  if(in_array($transKey ,['transaction_amount','amt', 'net_amount_debit','additional_charges', 'disc'])){ echo common\models\Student::currencySign($admission_type); } echo  $trans ?></span>
+                                                </li>
+                                            <?php endforeach; ?>
+                                        </ul>
+                                    </div>    
+                                </div>
                             <?php elseif (!empty($transaction) && $method != \common\models\Transaction::PAYMENT_TYPE_ICICI): ?>
                                 <div class="is__review-container">
                                     <div class="is__review-section">
