@@ -2980,6 +2980,14 @@ class Student extends BaseStudent implements IdentityInterface
                     \common\models\StudentProfile::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
                 }
                 
+                //Detele student from Student Profile
+                $apiLog = ApiLog::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT
+                ]);
+                if(!empty($apiLog)){
+                    \common\models\ApiLog::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+                }
+                
                 $dummyData = $model->getAllStudentChildData($model);
                 
                 if(!empty($dummyData['studentModified'])){
@@ -5912,28 +5920,24 @@ class Student extends BaseStudent implements IdentityInterface
             \common\models\StudentSubject::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
-        // Deleting Student Eservices
-        $studentEservices = \common\models\StudentEservice::findByStudentId($model->id, [
-                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
-                    'resultCount' => 'all'
-        ]);
-        $data['student_eservices'] = [];
-        if (!empty($student_eservices)) {
-            $data['student_eservices'] = \yii\helpers\ArrayHelper::toArray($studentEservices);
-            $tempModified = array_column( $data['student_eservices'], 'modified_on');
-             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
-            \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
-        }
+       
+        
         
          // Deleting Student Parent Child
         $data['student_parent_child'] = [];
         $data['student_child'] = [];
          
         $studentParent = StudentParentChild::findByStudentId($model->id, ['resultCount' => 'all','resultFormat' => ModelCache::RETURN_TYPE_OBJECT,]);
-       
+        //print_r($studentParent);exit;
         if (!empty($studentParent)) {
             $data['student_parent_child'] = \yii\helpers\ArrayHelper::toArray($studentParent);
             StudentParentChild::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
+        $studentRelatedParent = StudentParentChild::findByParentId($model->id, ['resultCount' => 'all','resultFormat' => ModelCache::RETURN_TYPE_OBJECT,]);
+        if (!empty($studentRelatedParent)) {
+            $data['student_related_parent'] = \yii\helpers\ArrayHelper::toArray($studentRelatedParent);
+            StudentParentChild::deleteAll('parent_id =:parentId', [':parentId' => $model->id]);
         }
         
         $studentChild = StudentParentChild::findByChildId($model->id, ['resultCount' => 'all','resultFormat' => ModelCache::RETURN_TYPE_OBJECT,]);
@@ -5942,6 +5946,19 @@ class Student extends BaseStudent implements IdentityInterface
             StudentParentChild::deleteAll('child_id =:childId', [':childId' => $model->id]);
         }
 
+         // Deleting Student Eservices
+        $studentEservices = \common\models\StudentEservice::findByStudentId($model->id, [
+                    'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
+                    'resultCount' => 'all'
+        ]);
+         $data['student_eservices'] = [];
+        if (!empty($studentEservices)) {
+            $data['student_eservices'] = \yii\helpers\ArrayHelper::toArray($studentEservices);
+            $tempModified = array_column( $data['student_eservices'], 'modified_on');
+             $data['studentModified'] = array_merge($data['studentModified'],$tempModified );
+            \common\models\StudentEservice::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
+        }
+        
         // Deleting Transaction & Transaction Details
         $transactions = \common\models\Transaction::findByStudentId($model->id, [
             'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,
@@ -6000,6 +6017,8 @@ class Student extends BaseStudent implements IdentityInterface
             \common\models\StudentFee::deleteAll('student_id =:studentId', [':studentId' => $model->id]);
         }
 
+       
+        
         // Deleting Exam On Demand
         $examsOnDemand = \common\models\ExamOnDemand::findByStudentId($model->id, [
                     'resultFormat' => ModelCache::RETURN_TYPE_OBJECT,

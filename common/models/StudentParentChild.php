@@ -55,6 +55,10 @@ class StudentParentChild extends BaseStudentParentChild
             $modelAQ->andWhere($tableName.'.child_id =:childId', [':childId' => $params['childId']]);
         }
         
+        if (isset($params['parentId'])) {
+            $modelAQ->andWhere($tableName.'.parent_id =:parentId', [':parentId' => $params['parentId']]);
+        }
+        
         if (isset($params['joinStudent'])) {
             $modelAQ->innerJoin('student', 'student_parent_child.student_id = student.id');
         }
@@ -79,5 +83,9 @@ class StudentParentChild extends BaseStudentParentChild
         return self::findByParams(\yii\helpers\ArrayHelper::merge(['childId' => $childId], $params));
     }
     
+    public static function findByParentId($parentId, $params = [])
+    {
+        return self::findByParams(\yii\helpers\ArrayHelper::merge(['parentId' => $parentId], $params));
+    }
     
 }

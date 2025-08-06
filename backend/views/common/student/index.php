@@ -7,7 +7,6 @@
    use common\models\search\StudentSearch;
    use common\models\StudentDocument;
 
-   $actionUrl = Yii::$app->controller->id . '/' . Yii::$app->controller->action->id;
    $studyCenterIsNodal = (isset($isNodal)) ? true : false;
    Yii::$app->session->set('backUrl', Url::current([], TRUE));
    $noDataClass = ($dataProvider->getTotalCount() <= 0) ? ' no-data' : '';
@@ -352,7 +351,7 @@
                                     'format' => 'raw', 
                                     'sortLinkOptions' => ['class' => 'sort'],
                                     'value' => function($model) use($actionUrl){
-                                        return '<a href="'.yii\helpers\Url::toRoute(['view-details', 'guid' => $model->guid]).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
+                                       return '<a target="_blank" href="'.(isset($actionUrl) ? yii\helpers\Url::toRoute([$actionUrl, 'guid' => $model->guid]) : 'javascript:void(0);' ).'" class="link-blue">'.strtoupper($model->name).'</a>'; 
                                     }
                                 ],
                                 [
@@ -529,7 +528,7 @@
                                     'class' => 'yii\grid\ActionColumn',
                                     'visibleButtons'=>[
                                         //'view' => !Yii::$app->user->hasAccountantRole(),
-                                        'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasRegionalCenterRole()),
+                                        'delete' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasRegionalCenterRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole()),
                                         'hall-ticket' => (Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasAdminViewRole()),
                                         'id-card' => Yii::$app->user->hasAdminRole() || Yii::$app->user->hasSubAdminRole() || Yii::$app->user->hasMakerRole() || Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasOnDemandMakerRole() || Yii::$app->user->hasOnDemandCheckerRole() || Yii::$app->user->hasAdminViewRole(),
                                         'print' => Yii::$app->user->hasSuperAdminRole() || Yii::$app->user->hasAdminRole() ||
@@ -611,7 +610,11 @@
                                             return '';
                                         },
                                         'delete' => function ($url, $model, $key) {
-                                            return '<li class="red"><a  class="dropdown-item deleteConfirmation" href="' . yii\helpers\Url::toRoute(['delete', 'guid' => $model->guid]) . '"><i class="icon fa fa-trash"></i> Delete</a></li>';
+                                             if($model->pay_status == \common\models\STudent::PAY_STATUS_UNPAID  ){
+                                            return '<li class="red"><a  class="dropdown-item deleteConfirmation" href="' . yii\helpers\Url::toRoute(['delete-unpaid', 'guid' => $model->guid]) . '"><i class="icon fa fa-trash"></i> Delete</a></li>';
+                                            }else{
+                                                return '';
+                                            }
                                         },
                                         'result_entry' => function ($url, $model, $key) {
                                             if($model->stream_code == \common\models\Stream::STREAM_5CODE  ){

@@ -697,6 +697,28 @@ class StudentController extends \backend\controllers\AdminController
         return $this->redirect(['view-details', 'guid' => $guid]);
     }
 
+    public function actionDeleteUnpaid($guid)
+    {
+        //$postData = Yii::$app->request->post();
+
+        if (empty($guid)) {
+            throw new \components\exceptions\AppException('Missing Required Parameters.');
+        }
+        
+        if (!Yii::$app->user->can(AuthItem::STUDENT_UNPAID_DELETE)) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $params['selectCols'] = ['id', 'guid', 'pay_status'];
+        $model = Student::findByGuid($guid, $params);
+        if($model['pay_status'] == Student::PAY_STATUS_PAID){
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        Student::deleteSingle($model['id']);
+        $this->setSuccessMessage('Record Deleted Successfully');
+        return $this->redirect(Yii::$app->request->referrer);
+        
+    }
+    
     public function actionDelete($guid)
     {
         if (!Yii::$app->user->can(AuthItem::DELETE_STUDENT)) {
@@ -1566,7 +1588,7 @@ class StudentController extends \backend\controllers\AdminController
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         } elseif (Yii::$app->user->hasVerifierRole() || Yii::$app->user->hasMakerRole()) { //Validation against regional verifier and maker
-            if ((int)$model->regional_code !== (int)$this->regionalCode || $model->pay_status !== \common\models\Student::PAY_STATUS_PAID) {
+            if ((int)$model->regional_code !== (int)$this->regionalCode ) {
                 throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
             }
         } elseif (Yii::$app->user->hasAdmissionVerifierRole() || Yii::$app->user->hasAdmissionApproverRole()) {
