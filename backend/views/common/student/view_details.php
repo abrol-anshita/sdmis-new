@@ -387,6 +387,9 @@ $this->registerJs('CropController.crop();');
                                 <?= \common\models\Medium::getName($model->medium_code); ?>
                             </div>
                         </li>
+                        <?php 
+                        if($model->is_special_category != Student::SPECIAL_CATEGORY_OBE){
+                        ?>
                         <li class="adm-c-readOnly__screen__container__list">
                             <div class="field-label">Part Admission <br />
                                 or Dual Enrollment</div>
@@ -394,6 +397,7 @@ $this->registerJs('CropController.crop();');
                                 <?= $model->part_admission == Student::IS_PART_ADMISSION_YES ? 'Yes' : 'No'; ?>
                             </div>
                         </li>
+                        <?php } ?>
                         <?php if ($model->course_code == \common\models\Course::SENIOR_SECONDARY): ?>
                             <li class="adm-c-readOnly__screen__container__list">
                                 <div class="field-label">Pursuing Pilot License</div>
