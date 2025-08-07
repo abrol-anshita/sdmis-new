@@ -10,6 +10,12 @@ var SummativeAssessmentController = (function($) {
                 var studyCentre = $('#studyCentreId').val();
                 var elem = $(this);
                 var courseCode = elem.val();
+                if (courseCode == 2) {
+                    $("#summativeassessmentsearch-exam_block").html('<option value="31">Stream 3 Block 1<option><option value="32">Stream 3 Block 2<option>');
+                } else if (courseCode == 3) {
+                    $("#summativeassessmentsearch-exam_block").html('<option value="41">Stream 4 Block 1<option><option value="42">Stream 4 Block 2<option>');
+                }
+                $("#summativeassessmentsearch-exam_block").trigger('chosen:updated');
                 if(studyCentre == ""){
                     bootbox.alert("Invalid StudyCentre", function(){
                         elem.val('');

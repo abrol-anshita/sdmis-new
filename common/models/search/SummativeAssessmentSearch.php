@@ -18,7 +18,7 @@ use common\models\ExamOnDemandPractical;
 class SummativeAssessmentSearch extends Model
 {
     public $subject_code;
-    public $stream_code;
+    // public $stream_code;
     public $course_code;
     public $exam_year;
     public $exam_block;
@@ -38,7 +38,7 @@ class SummativeAssessmentSearch extends Model
     {
         return [
             [['subject_code','course_code','study_centre_id'], 'required'],
-            [['stream_code','regional_code','study_centre_id','course_code','exam_year','exam_block','subject_code','is_download_format','is_download_data','is_freeze','assessment_type'], 'integer'],
+            [['regional_code','study_centre_id','course_code','exam_year','exam_block','subject_code','is_download_format','is_download_data','is_freeze','assessment_type'], 'integer'], // 'stream_code',
             [['attendance_type'], 'string'],
         ];
     }    
@@ -77,9 +77,9 @@ class SummativeAssessmentSearch extends Model
             if(!empty($this->course_code)) {
                 $queryParams['courseCode'] =  $this->course_code;
             }
-            if(!empty($this->stream_code)) {
-                $queryParams['streamCode'] =  $this->stream_code;
-            }
+            // if(!empty($this->stream_code)) {
+            //     $queryParams['streamCode'] =  $this->stream_code;
+            // }
             if(!empty($this->attendance_type)) {
                 $queryParams['attendanceType'] =  $this->attendance_type;
             }   
