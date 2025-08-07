@@ -496,11 +496,11 @@ class StudentSearch extends \common\models\Student
             }
         }
 
-        if (Yii::$app->user->hasProjectManagerRole()) {
+        /*if (Yii::$app->user->hasProjectManagerRole()) {
             $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_SSSLSG]);
             // $query->andFilterWhere(['student.pay_status' => Student::PAY_STATUS_UNPAID]);
             $query->andFilterWhere(['student.form_step' => Student::FORM_STEP_FINAL_SUBMITTED]);
-        }
+        }*/
 
         if (Yii::$app->user->hasProjectManagerJEURole()) {
             $query->andwhere('student.is_special_category = :isSpecialCategory', [':isSpecialCategory' => Student::SPECIAL_CATEGORY_JAMAAT_E_ULEMA]);
@@ -778,7 +778,7 @@ class StudentSearch extends \common\models\Student
             }
         }
 
-        // echo $query->createCommand()->getRawSql();die;
+       //  echo $query->createCommand()->getRawSql();die;
 
         if (isset($isArray) && !empty($isArray)) {
             return $query->asArray()->all();
