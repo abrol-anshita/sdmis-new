@@ -94,18 +94,32 @@ $showSearchCls = (isset($searchParams['SummativeAssessmentSearch']) && array_fil
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-
                     <?=
-                        $form->field($model, 'stream_code', [
+                        $form->field($model, 'course_code', [
                             'template' => "{label}\n{input}\n{hint}\n{error}",
                         ])
                         ->dropDownList(
-                        \common\models\Stream::getOdeStream(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                        \common\models\Course::getCourseDropdown(), ['class' => 'chzn-select','id' => 'courseCode','prompt' => 'Select Course']
                         )->label(FALSE)
                     ?>
                 </div>
             </div>
         </div>
+        <!-- <div class="form-grider design1">
+            <div class="cop-form--container">
+                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
+
+                    <?php
+                        // $form->field($model, 'stream_code', [
+                        //     'template' => "{label}\n{input}\n{hint}\n{error}",
+                        // ])
+                        // ->dropDownList(
+                        // \common\models\Stream::getOdeStream(), ['class' => 'chzn-select', 'prompt' => 'Select Stream']
+                        // )->label(FALSE)
+                    ?>
+                </div>
+            </div>
+        </div> -->
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
@@ -135,20 +149,7 @@ $showSearchCls = (isset($searchParams['SummativeAssessmentSearch']) && array_fil
                 </div>
             </div>
         </div>
-        <div class="form-grider design1">
-            <div class="cop-form--container">
-                <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
-                    <?=
-                        $form->field($model, 'course_code', [
-                            'template' => "{label}\n{input}\n{hint}\n{error}",
-                        ])
-                        ->dropDownList(
-                        \common\models\Course::getCourseDropdown(), ['class' => 'chzn-select','id' => 'courseCode','prompt' => 'Select Course']
-                        )->label(FALSE)
-                    ?>
-                </div>
-            </div>
-        </div>
+        
         <div class="form-grider design1">
             <div class="cop-form--container">
                 <div class="dropdowns-customized chosen fs14__regular adm-u-fieldHeight48">
