@@ -1005,7 +1005,7 @@ class Transaction extends BaseTransaction
             $params['id'] =  $transaction->id;
             $params['response'] = $response;
             $params['amt'] = $response['order_amt'];
-            if (isset($response['order_status']) && $response['order_status'] == self::CCAVENUE_SUCCESS) {
+            if (isset($response['order_status']) && in_array($response['order_status'], [ self::CCAVENUE_SUCCESS, self::CCAVENUE_SHIPPED])) {
                 // updating transaction success
                 $params['gateway_id'] = !empty($response['reference_no']) ? $response['reference_no'] : (
                     empty($transaction->gateway_id) ? null : $transaction->gateway_id
