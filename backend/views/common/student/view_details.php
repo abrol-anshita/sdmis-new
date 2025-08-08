@@ -226,6 +226,9 @@ $this->registerJs('CropController.crop();');
                                     <a class="icon text-primary " href="<?= \yii\helpers\Url::toRoute(['update', 'guid' => $model->guid]) ?>"><i class="far fa-edit"></i></a>
                                 <?php endif; ?>
                             <?php endif; ?>
+                            <?php if (\Yii::$app->user->hasRegionalCenterRole()): ?>
+                                    <a class="icon text-primary " href="<?= \yii\helpers\Url::toRoute(['update-qualification', 'guid' => $model->guid]) ?>"><i class="far fa-edit"></i></a>
+                            <?php endif; ?>
                             <?php if (\Yii::$app->user->hasAdminRole() || \Yii::$app->user->hasSubAdminRole()): ?>
                                 <a class="icon text-success" href="<?= \yii\helpers\Url::toRoute(['change-password', 'guid' => $model->guid]) ?>"><span class="fa fa-key"></span></a>
                             <?php endif; ?>

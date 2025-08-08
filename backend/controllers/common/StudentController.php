@@ -18,11 +18,14 @@ use common\models\StudentSubject;
 use common\models\Transaction;
 use yii\data\ActiveDataProvider;
 use common\models\AuthItem;
+use common\models\Course;
 use common\models\StudyCenter;
 use common\models\LogUnmask;
 use common\models\User;
 use common\models\LogAwdStudentSubject;
 use common\models\StudentDocument;
+use components\exceptions\AppException;
+
 /**
  * Description of StudentController
  *
@@ -695,6 +698,41 @@ class StudentController extends \backend\controllers\AdminController
             }
         }
         return $this->redirect(['view-details', 'guid' => $guid]);
+    }
+
+    public function actionUpdateQualification($guid)
+    {
+        if (!Yii::$app->user->can(AuthItem::UPDATE_STUDENT) || !\Yii::$app->user->hasRegionalCenterRole()) {
+            throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+
+        $studentModel = $this->findByModel($guid);
+
+        $model = new \backend\models\BasicDetailForm;
+        $model->attributes = $studentModel->attributes;
+        $model->scenario = \backend\models\BasicDetailForm::SCENARIO_UPDATE_QUALIFICATION;
+
+        if (Yii::$app->request->isPost) {
+            $postParams = Yii::$app->request->post();
+            if ($studentModel->part_admission == 0 && $postParams['BasicDetailForm']['part_admission'] == 1) {
+                if ($studentModel->course_code == Course::SECONDARY && $studentModel->is_toc == 1) {
+                    throw new AppException('You can not update part admission if student has TOC');
+                }
+                if (count($studentModel->studentSubjects) > 4) {
+                    throw new AppException('Maximum subjects allowed for part admission are 4');
+                    return $this->redirect(['view-details', 'guid' => $guid]);
+                }
+            }
+            if ($model->load($postParams) && $model->validate() && $model->save()) {
+                $model->saveStudentActivityLog($studentModel, $postParams['BasicDetailForm']);
+                $this->setSuccessMessage('Student basic details has been updated successfully.');
+                return $this->redirect(['view-details', 'guid' => $guid]);
+            }
+        }
+        return $this->render('update', [
+            'model' => $model,
+            'studentModel' => $studentModel
+        ]);
     }
 
     public function actionDelete($guid)
