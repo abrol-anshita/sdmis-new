@@ -2842,16 +2842,25 @@ class AdminSidebarWidget extends Widget
 
     public function studyCenterMenu()
     {
-        $urlAdd = 'https://examsadmin.nios.ac.in';
-        $studyCenterId = Yii::$app->user->getStudyCenter();
+       $urlAdd = 'https://examsadmin.nios.ac.in';
+       $studyCenterId = Yii::$app->user->getStudyCenter();
+//        if(!empty($studyCenterId)){
+//            $studyCenterCode = StudyCenter::getCode($studyCenterId);
+//            if(!empty($studyCenterCode)){
+//                $valid = time() + (5 * 60); //5 min
+//                $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
+//                $urlAdd = 'https://examsadmin.nios.ac.in/auth/study-center-login'.'?code='.$studyCenterCode.'&otp='. $token;
+//            }
+//        }
         if(!empty($studyCenterId)){
-            $studyCenterCode = StudyCenter::getCode($studyCenterId);
-            if(!empty($studyCenterCode)){
-                $valid = time() + (5 * 60); //5 min
-                $token = md5(Yii::$app->security->generateRandomString(32)) . '_' . $valid;
-                $urlAdd = 'https://examsadmin.nios.ac.in/auth/study-centre-login'.'?code='.$studyCenterCode.'&otp='. $token;
+            $studyCenterGuid = StudyCenter::getGuid($studyCenterId);
+            if(!empty($studyCenterGuid)){
+               //  $urlAdd = "/study-centre/other-login?guid=". $studyCenterGuid.'&link=1';
+                 $urlAdd = "/study-center/other-login?".'link=3';
             }
         }
+       // $urlAdd = "/study-centre/other-login?guid=". $studyCentreModel['guid'].'&link=1';
+             
         $this->menu['dashboard'] = [
             'icon' => 'fas fa-tv',
             'url' => Url::toRoute(['/home/index']),

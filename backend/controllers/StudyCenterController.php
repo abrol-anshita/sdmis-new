@@ -1001,10 +1001,15 @@ class StudyCenterController extends AdminController
         ]);
     }
     
-    public function actionOtherLogin($guid, $link)
+    public function actionOtherLogin($link)
     {
         if (!Yii::$app->user->can(AuthItem::OTHER_LOGIN)) {
             throw new \components\exceptions\AppException(Yii::t('app', 'forbidden.access'));
+        }
+        $studyCenterId = Yii::$app->user->getStudyCenter();
+        if(!empty($studyCenterId)){
+            $guid = StudyCenter::getGuid($studyCenterId);
+           
         }
         try {
             if($link == 1){
@@ -1012,6 +1017,8 @@ class StudyCenterController extends AdminController
             }
             if($link == 2){
                 $url = 'home/eservice-history';
+            }else{
+                $url = 'home/index';
             }
             $studyCentreModel = $this->findByModel($guid);
             if ($studyCentreModel->is_active != 1) {

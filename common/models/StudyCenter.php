@@ -940,7 +940,7 @@ class StudyCenter extends BaseStudyCenter {
         return $list;
     }
     
-     public static function getCode($id)
+    public static function getCode($id)
     {
         $data = self::findById($id);
         if(empty($data)){
@@ -949,6 +949,14 @@ class StudyCenter extends BaseStudyCenter {
         return $data['code'];
     }
     
+    public static function getGuid($id)
+    {
+        $data = self::findById($id);
+        if(empty($data)){
+            return 'Invalid Id';
+        }
+        return $data['guid'];
+    }
     
     public static function getNodalCenterAddress($studentId)
     {
