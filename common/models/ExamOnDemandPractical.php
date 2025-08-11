@@ -112,6 +112,7 @@ class ExamOnDemandPractical extends BaseExamOnDemandPractical
                 }
             } 
         }
+        // echo $modelAQ->createCommand()->getRawSql();die;
         return (new caching\ModelCache(self::className(), $params))->getOrSetByParams($modelAQ, $params);
     }
 
@@ -132,8 +133,8 @@ class ExamOnDemandPractical extends BaseExamOnDemandPractical
 
     public static function getSummativeStudentList($subjectCode,$params = [])
     {
-        $confirmStartDateBefore15Days = date('Y-m-d', strtotime('-25 days')); // 15 to 25 as per Naveen sir
-        $yesterday = date('Y-m-d', strtotime('-1 days'));
+        // $confirmStartDateBefore15Days = date('Y-m-d', strtotime('-15 days'));
+        // $yesterday = date('Y-m-d', strtotime('-1 days'));
 
         $columns = 'exam_on_demand.id as exam_on_demand_id,exam_on_demand.subject_code,'.
                     'subject.name as subject_name,subject.practical_max_marks,student.enrollment_no, student.name, student.reference_no, student.stream_code,student.course_code,'.
@@ -149,8 +150,8 @@ class ExamOnDemandPractical extends BaseExamOnDemandPractical
            'applicationStatus' => \common\models\Student::APPLICATION_STATUS_APPROVED,
            'orderBy' => ['student.enrollment_no' => SORT_ASC],
            'resultCount' => \common\models\caching\ModelCache::RETURN_ALL,
-           'confirmFromDate' => $confirmStartDateBefore15Days,
-           'confirmToDate' => $yesterday
+        //    'confirmFromDate' => $confirmStartDateBefore15Days,
+        //    'confirmToDate' => $yesterday
         ];
         $students = \common\models\ExamOnDemand::findBySubjectCode($subjectCode, \yii\helpers\ArrayHelper::merge($queryParams, $params));
         

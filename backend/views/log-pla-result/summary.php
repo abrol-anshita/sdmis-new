@@ -7,7 +7,7 @@ use result\models\LogPlaResultApi;
 use yii\helpers\Html;
 use yii\grid\GridView;
 use \yii\helpers\Url;
-$this->title = 'Log PLA Result Manager';
+$this->title = 'ULLAS Result Manager';
 $url =  Url::toRoute(['stream/save']);
 $noDataClass = ($dataProvider && $dataProvider->getTotalCount() <= 0) ? ' no-data': '';
 $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['home/index'])];

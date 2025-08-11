@@ -99,6 +99,10 @@ class StudentDocument extends BaseStudentDocument
         if (isset($params['reUploadedOnly'])) {
             $modelAQ->andWhere($tableName.'.is_approved = :reUploadedOnly', [':reUploadedOnly' => self::IS_RE_UPLOADED]);
         }
+
+        if (isset($params['approvedOnly'])) {
+            $modelAQ->andWhere($tableName.'.is_approved = :isApproved', [':isApproved' => self::IS_APPROVED_YES]);
+        }
         
         if (isset($params['pending'])) {
             $modelAQ->andWhere(['IN', $tableName.'.is_approved', [self::IS_APPROVED_NO, ]]);

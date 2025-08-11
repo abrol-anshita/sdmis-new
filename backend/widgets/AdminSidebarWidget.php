@@ -4470,7 +4470,7 @@ class AdminSidebarWidget extends Widget
         $this->menu['log_result_pla'] = [
             'icon' => 'fa fa-list',
             'url' => Url::toRoute(['/log-pla-result/index']),
-            'name' => 'Log Result ULLAS',
+            'name' => 'ULLAS Result Manager',
             'children' => [
                 [
                     'icon' => 'fa fa-angle-double-right',
