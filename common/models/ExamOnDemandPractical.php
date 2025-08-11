@@ -133,8 +133,15 @@ class ExamOnDemandPractical extends BaseExamOnDemandPractical
 
     public static function getSummativeStudentList($subjectCode,$params = [])
     {
-        // $confirmStartDateBefore15Days = date('Y-m-d', strtotime('-15 days'));
-        // $yesterday = date('Y-m-d', strtotime('-1 days'));
+        $confirmStartDateBefore15Days = date('Y-m-d', strtotime('-15 days'));
+        $yesterday = date('Y-m-d', strtotime('-1 days'));
+        if (!isset($params['confirmFromDate']) || empty($params['confirmFromDate'])) {
+            $params['confirmFromDate'] = $confirmStartDateBefore15Days;
+        }
+
+        if (!isset($params['confirmToDate']) || empty($params['confirmToDate'])) {
+            $params['confirmToDate'] = $yesterday;
+        }
 
         $columns = 'exam_on_demand.id as exam_on_demand_id,exam_on_demand.subject_code,'.
                     'subject.name as subject_name,subject.practical_max_marks,student.enrollment_no, student.name, student.reference_no, student.stream_code,student.course_code,'.
