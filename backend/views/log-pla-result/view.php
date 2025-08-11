@@ -4,7 +4,7 @@ use common\models\location\District;
 use common\models\location\State;
 use result\models\LogPlaResultApi;
 use yii\helpers\Url;
-$this->title = 'View Log PLA Result';
+$this->title = 'View ULLAS Result';
 // die('ss');
 $this->params['breadcrumb'][] = ['label' => 'Dashboard', 'url' => Url::toRoute(['log-pla-result/index'])];
 $this->params['breadcrumb'][] = ['label' => $this->title,  'class' => 'active'];

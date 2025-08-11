@@ -136,7 +136,7 @@
                                 'sortLinkOptions' => ['class' => 'sort'],
                                 'contentOptions' => ['style' => 'text-align: right;'],
                                 'value' => function ($model) {
-                                    return (isset($model->theoryMaxMarks) ?  "TH-".$model->theoryMaxMarks."," : '').(isset($model->practMaxMarks) ? "Pr-".$model->practMaxMarks."," : '').(isset($model->tmaMaxMarks) ? "TMA-".$model->tmaMaxMarks : '');
+                                    return (isset($model->theoryMaxMarks) ?  "TH-".$model->theoryMaxMarks."," : '').(isset($model->practMaxMarks) ? "Pr-".($model->practMaxMarks  * 2)."," : '').(isset($model->tmaMaxMarks) ? "TMA-".$model->tmaMaxMarks : '');
                                 }
                             ],
 
@@ -171,7 +171,7 @@
                                     return '<div class="field-registrationform-name required"> 
                                         <input type="text"  maxlength="3" style="width:100px;text-align: right;" class="practMarks marks form-control is__form__field text-uppercase"  
                                         value="' . $marks . '" name="" data-subject-code="' . $model->subject_code . '" 
-                                        data-student-guid="' . $model->guid . ' "data-practical-marks="' . $model->practMaxMarks .' "placeholder="Marks" aria-required="true" '.$disabled .'"> 
+                                        data-student-guid="' . $model->guid . ' "data-practical-marks="' . ($model->practMaxMarks*2) .' "placeholder="Marks" aria-required="true" '.$disabled .'"> 
                                     </div>';
                                 }
                                 

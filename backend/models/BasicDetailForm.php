@@ -36,6 +36,7 @@ class BasicDetailForm extends \yii\base\Model
 
     const SCENARIO_UPDATE_UNPAID = 'updateUnPaid';
     const SCENARIO_UPDATE_PAID = 'updatePaid';
+    const SCENARIO_UPDATE_QUALIFICATION = 'updateQualification';
 
     private $studentProfileModelAttributes = [];
 
@@ -62,6 +63,7 @@ class BasicDetailForm extends \yii\base\Model
         $scenarios = parent::scenarios();
         $scenarios[self::SCENARIO_UPDATE_PAID] = ['guid', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'social_class_id', 'disadvantage_group_id', 'part_admission', 'guardian_name', 'persuing_pilot_licence', 'previous_qualification_id', 'previous_qualification_status', 'master_name'];
         $scenarios[self::SCENARIO_UPDATE_UNPAID] = ['guid', 'name', 'father_name', 'mother_name', 'date_of_birth', 'gender', 'aadhaar_number'];
+        $scenarios[self::SCENARIO_UPDATE_QUALIFICATION] = ['guid', 'part_admission', 'previous_qualification_id', 'previous_qualification_status'];
         return $scenarios;
     }
 

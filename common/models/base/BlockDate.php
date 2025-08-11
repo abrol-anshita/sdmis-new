@@ -18,6 +18,8 @@ use Yii;
  * @property string|null $last_verification_date
  * @property string|null $ondemand_start_date
  * @property string|null $ondemand_end_date
+ * @property string|null $ondemand_practical_start_date
+ * @property string|null $ondemand_practical_end_date
  * @property string $exam_fee_start_date
  * @property string $exam_fee_end_date
  * @property string $exam_fee_extended_date
@@ -58,6 +60,8 @@ use Yii;
  */
 class BlockDate extends \yii\db\ActiveRecord
 {
+
+
     /**
      * {@inheritdoc}
      */
@@ -72,14 +76,17 @@ class BlockDate extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
+            [['last_verification_date', 'ondemand_start_date', 'ondemand_end_date', 'ondemand_practical_start_date', 'ondemand_practical_end_date', 'fa_fee_start_date', 'fa_fee_end_date', 'fa_fee_extended_date', 'last_document_upload_date', 'tma_fee_start_date', 'tma_fee_end_date', 'tma_fee_extended_date', 'created_on', 'created_by', 'modified_on', 'modified_by', 'tma_start_date_ai', 'tma_end_date_ai', 'tma_start_date_rc', 'tma_end_date_rc', 'tma_receiving_start_date', 'tma_receiving_end_date', 'tma_receiving_start_date_rc', 'tma_receiving_end_date_rc', 'datesheet_upload_start_date', 'datesheet_upload_end_date'], 'default', 'value' => null],
+            [['is_active'], 'default', 'value' => 1],
+            [['is_pcp_active'], 'default', 'value' => 0],
             [['stream_code', 'block_code', 'academic_year_code', 'start_date', 'end_date', 'extension_date', 'last_confirm_date', 'last_payment_date', 'exam_fee_start_date', 'exam_fee_end_date', 'exam_fee_extended_date', 'exam_data_download_date', 'exam_year', 'exam_month', 'exam_valid_from', 'exam_valid_upto'], 'required'],
             [['stream_code', 'block_code', 'academic_year_code', 'exam_year', 'exam_month', 'is_active', 'is_deleted', 'created_on', 'created_by', 'modified_on', 'modified_by', 'is_pcp_active'], 'integer'],
-            [['start_date', 'end_date', 'extension_date', 'last_confirm_date', 'last_payment_date', 'last_verification_date', 'ondemand_start_date', 'ondemand_end_date', 'exam_fee_start_date', 'exam_fee_end_date', 'exam_fee_extended_date', 'exam_data_download_date', 'fa_fee_start_date', 'fa_fee_end_date', 'fa_fee_extended_date', 'last_document_upload_date', 'tma_fee_start_date', 'tma_fee_end_date', 'tma_fee_extended_date', 'exam_valid_from', 'exam_valid_upto', 'tma_start_date_ai', 'tma_end_date_ai', 'tma_start_date_rc', 'tma_end_date_rc', 'tma_receiving_start_date', 'tma_receiving_end_date', 'tma_receiving_start_date_rc', 'tma_receiving_end_date_rc', 'datesheet_upload_start_date', 'datesheet_upload_end_date'], 'safe'],
+            [['start_date', 'end_date', 'extension_date', 'last_confirm_date', 'last_payment_date', 'last_verification_date', 'ondemand_start_date', 'ondemand_end_date', 'ondemand_practical_start_date', 'ondemand_practical_end_date', 'exam_fee_start_date', 'exam_fee_end_date', 'exam_fee_extended_date', 'exam_data_download_date', 'fa_fee_start_date', 'fa_fee_end_date', 'fa_fee_extended_date', 'last_document_upload_date', 'tma_fee_start_date', 'tma_fee_end_date', 'tma_fee_extended_date', 'exam_valid_from', 'exam_valid_upto', 'tma_start_date_ai', 'tma_end_date_ai', 'tma_start_date_rc', 'tma_end_date_rc', 'tma_receiving_start_date', 'tma_receiving_end_date', 'tma_receiving_start_date_rc', 'tma_receiving_end_date_rc', 'datesheet_upload_start_date', 'datesheet_upload_end_date'], 'safe'],
             [['block_code', 'academic_year_code'], 'unique', 'targetAttribute' => ['block_code', 'academic_year_code']],
-            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::className(), 'targetAttribute' => ['academic_year_code' => 'code']],
-            [['stream_code', 'block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::className(), 'targetAttribute' => ['stream_code' => 'stream_code', 'block_code' => 'code']],
-            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['created_by' => 'id']],
-            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::className(), 'targetAttribute' => ['modified_by' => 'id']],
+            [['academic_year_code'], 'exist', 'skipOnError' => true, 'targetClass' => AcademicYear::class, 'targetAttribute' => ['academic_year_code' => 'code']],
+            [['stream_code', 'block_code'], 'exist', 'skipOnError' => true, 'targetClass' => Block::class, 'targetAttribute' => ['stream_code' => 'stream_code', 'block_code' => 'code']],
+            [['created_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['created_by' => 'id']],
+            [['modified_by'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['modified_by' => 'id']],
         ];
     }
 
@@ -100,6 +107,8 @@ class BlockDate extends \yii\db\ActiveRecord
             'last_verification_date' => 'Last Verification Date',
             'ondemand_start_date' => 'Ondemand Start Date',
             'ondemand_end_date' => 'Ondemand End Date',
+            'ondemand_practical_start_date' => 'Ondemand Practical Start Date',
+            'ondemand_practical_end_date' => 'Ondemand Practical End Date',
             'exam_fee_start_date' => 'Exam Fee Start Date',
             'exam_fee_end_date' => 'Exam Fee End Date',
             'exam_fee_extended_date' => 'Exam Fee Extended Date',
@@ -142,7 +151,7 @@ class BlockDate extends \yii\db\ActiveRecord
      */
     public function getAcademicYearCode()
     {
-        return $this->hasOne(AcademicYear::className(), ['code' => 'academic_year_code']);
+        return $this->hasOne(AcademicYear::class, ['code' => 'academic_year_code']);
     }
 
     /**
@@ -152,7 +161,7 @@ class BlockDate extends \yii\db\ActiveRecord
      */
     public function getCreatedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'created_by']);
+        return $this->hasOne(User::class, ['id' => 'created_by']);
     }
 
     /**
@@ -162,7 +171,7 @@ class BlockDate extends \yii\db\ActiveRecord
      */
     public function getModifiedBy()
     {
-        return $this->hasOne(User::className(), ['id' => 'modified_by']);
+        return $this->hasOne(User::class, ['id' => 'modified_by']);
     }
 
     /**
@@ -172,6 +181,7 @@ class BlockDate extends \yii\db\ActiveRecord
      */
     public function getStreamCode()
     {
-        return $this->hasOne(Block::className(), ['stream_code' => 'stream_code', 'code' => 'block_code']);
+        return $this->hasOne(Block::class, ['stream_code' => 'stream_code', 'code' => 'block_code']);
     }
+
 }

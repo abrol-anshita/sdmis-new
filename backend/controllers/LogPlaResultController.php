@@ -15,7 +15,7 @@ use Exception;
 
 /**
  * LogPlaResultController handles CRUD and status update operations 
- * for Log PLA result entries in the admin panel.
+ * for Log ULLAS result entries in the admin panel.
  *
  * @author Jasbeer Singh<jasbeer@inspheresolutions.in>
  */
@@ -34,7 +34,7 @@ class LogPlaResultController extends AdminController
     }
 
     /**
-     * Renders a summary view of the Log PLA results.
+     * Renders a summary view of the Log ULLAS results.
      */
     public function actionSummary()
     {
@@ -58,7 +58,7 @@ class LogPlaResultController extends AdminController
     }
 
     /**
-     * Lists all Log PLA result entries.
+     * Lists all Log ULLAS result entries.
      */
     public function actionIndex($export = 0)
     {
@@ -213,7 +213,7 @@ class LogPlaResultController extends AdminController
             ]);
 
             if ($model === NULL) {
-                throw new \yii\web\HttpException("Invalid Log PLA Result!");
+                throw new \yii\web\HttpException("Invalid Log ULLAS Result!");
             }
 
             return $this->render('view', [
@@ -293,8 +293,8 @@ class LogPlaResultController extends AdminController
             $ullasApiObj = new UllasApi();
             $ullasApiObj->acknowledgeRecords($apiData);
 
-            $this->setSuccessMessage('Log PLA Result updated successfully.');
-            return \components\Helper::outputJsonResponse(['success' => 1, 'message' => 'Log PLA Result updated successfully.']);
+            $this->setSuccessMessage('Log ULLAS Result updated successfully.');
+            return \components\Helper::outputJsonResponse(['success' => 1, 'message' => 'Log ULLAS Result updated successfully.']);
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }
@@ -364,8 +364,8 @@ class LogPlaResultController extends AdminController
             //     ]
             // ]);
 
-            $this->setSuccessMessage('Log PLA Result updated successfully.');
-            return \components\Helper::outputJsonResponse(['success' => 1, 'message' => 'Log PLA Result updated successfully.']);
+            $this->setSuccessMessage('Log ULLAS Result updated successfully.');
+            return \components\Helper::outputJsonResponse(['success' => 1, 'message' => 'Log ULLAS Result updated successfully.']);
         } catch (\Exception $ex) {
             throw new \components\exceptions\AppException($ex->getMessage());
         }

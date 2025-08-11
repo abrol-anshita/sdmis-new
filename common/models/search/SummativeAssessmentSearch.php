@@ -94,6 +94,8 @@ class SummativeAssessmentSearch extends Model
             $queryParams['academicYearCode'] = empty($this->exam_year) ? $activeBlockDate['academic_year_code'] : $this->exam_year;
             $queryParams['blockCode'] = empty($this->exam_block) ? $activeBlockDate['block_code']: $this->exam_block;
             $queryParams['subjectIsPractical'] = 1;
+            $queryParams['confirmFromDate'] = $activeBlockDate['ondemand_practical_start_date'];
+            $queryParams['confirmToDate'] = $activeBlockDate['ondemand_practical_end_date'];
 
             //Pagination
             $students = ExamOnDemandPractical::getSummativeStudentList($this->subject_code,\yii\helpers\ArrayHelper::merge($queryParams,['pagination' => TRUE]));
