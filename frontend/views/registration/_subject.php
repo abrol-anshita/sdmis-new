@@ -83,13 +83,18 @@ $form = ActiveForm::begin([
             ?>
             
             <?php if(in_array($studentModel->is_special_category,$agniveerCategories)){
-                $title = 'Trade '. \common\models\Trade::getNameById($studentModel->trade_id);
+                if(!empty($studentModel->trade_id)){
+                    $title = 'Form For Trade '. \common\models\Trade::getNameById($studentModel->trade_id);
+                }else{
+                    $title = '';
+                }
+                
             }else{
-                $title = 'Stream'. $studentModel->stream_code .'|'. \common\models\Course::getNameByCode($studentModel->course_code);
+                $title = 'Form For Stream'. $studentModel->stream_code .'|'. \common\models\Course::getNameByCode($studentModel->course_code);
             }
             ?>
             
-            <div class="is__section-head">Online Registration Form For  <?= $title ?> </div>
+            <div class="is__section-head">Online Registration   <?= $title ?> </div>
             <div class="is__accordion">
                 <div id="accordion">
                     <div class="card">
